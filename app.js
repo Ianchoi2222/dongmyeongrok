@@ -1060,7 +1060,7 @@
     var cur = me.current;
     var who = poolWho(st);
     var h = '<section class="sec"><div class="sec-head"><span class="sec-num">08</span><h2>' + who + ' 사건 통계</h2>' +
-      '<div class="desc">공개 기록으로 생년월일과 사건 연도가 확인되는 인물 ' + POOL.length + '명 · 사건 ' + TOTAL_EVENTS + '건과 대조했습니다.</div></div>';
+      '<div class="desc">공개 자료로 대조한 인물 ' + ALL.length.toLocaleString() + '명(사건 기록 보유 ' + WD.length.toLocaleString() + '명 · 사건 ' + TOTAL_EVENTS.toLocaleString() + '건)</div></div>';
 
     h += '<div class="match-ladder">';
     var lad = [
@@ -1441,6 +1441,6 @@
   window.DONG_DEBUG = {
     run: run, doMatch: doMatch, buildStats: buildStats, render: render,
     seunSignals: seunSignals, buildSummary: buildSummary,
-    pool: POOL, analyze: function (i) { return SAJU.analyze(i); }
+    pool: ALL, wd: WD, og: OG, analyze: function (i) { return SAJU.analyze(i); }
   };
 })();
