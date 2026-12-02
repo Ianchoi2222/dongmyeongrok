@@ -378,9 +378,12 @@
         '<div class="cv">' + pct + '%</div></div>';
     }
     h += '</div>';
-    h += '<div class="note" style="margin-top:14px;border-top:1px solid #EFE9DD;padding-top:12px">같은 표본의 <b>내 나이대(±5세)</b> 사건은 ' +
-      st.nearAge + '건입니다. 이 나이대에서 가장 많았던 분류는 <b>' + CATS[topCatOf(st.nearAgeCat)] +
-      '</b>(' + st.nearAgeCat[topCatOf(st.nearAgeCat)] + '건)입니다.</div>';
+    h += '<div class="note" style="margin-top:14px;border-top:1px solid #EFE9DD;padding-top:12px">' +
+      (st.nearAge
+        ? '같은 표본의 <b>내 나이대(±5세)</b> 사건은 ' + st.nearAge + '건입니다. 이 나이대에서 가장 많았던 분류는 <b>' +
+          CATS[topCatOf(st.nearAgeCat)] + '</b>(' + st.nearAgeCat[topCatOf(st.nearAgeCat)] + '건)입니다.'
+        : '같은 표본에서 <b>내 나이대(±5세)</b>에 남은 사건 기록은 아직 없습니다. 표본이 젊은 편이라, 통계는 <b>대운 흐름</b> 기준으로만 읽어 주세요.') +
+      '</div>';
     h += '</div>';
 
     // 사건 리스트
