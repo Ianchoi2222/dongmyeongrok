@@ -275,7 +275,8 @@ footer .meta { font-size: 10.5px; color: #A8A399; margin-top: 12px; letter-spaci
   .pillar-grid { gap: 14px; }
 }
 @media (min-width: 760px) {
-  .dw-scroll { flex-wrap: wrap; overflow: visible; }
+  .dw-scroll { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; overflow: visible; }
+  .dw { min-width: 0; flex: initial; }
   body { display: flex; flex-direction: column; min-height: 100vh; }
   main.wrap { flex: 1 0 auto; width: 100%; }
   .hero { padding-bottom: 40px; }
