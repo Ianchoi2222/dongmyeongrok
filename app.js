@@ -664,7 +664,7 @@
       if (age < 16) return;
       if (dth && e[0] > dth[0]) return;
       var s = 0;
-      if (/노벨|아카데미|그래미|올림픽 금메달|우승|챔피언|MVP|대통령 취임|대통령 당선/.test(e[2])) s = 3;
+      if (/노벨상|아카데미상|그래미상|올림픽 금메달|우승|챔피언|MVP|대통령 취임|대통령 당선/.test(e[2])) s = 3;
       if (/수상|금메달|1위|대상/.test(e[2])) s = 2;
       if (/취임|당선|선출|임명|사무총장|감독|창업/.test(e[2])) s = 1.6;
       if (/월드컵|올림픽|아시안게임|결승/.test(e[2])) s = Math.max(s, 1);
@@ -885,7 +885,7 @@
     var past = L.slice(0, idx + 1);
     var next = L[idx + 1] || null;
     var pr = pastReview(me);
-    var name = me.input.name || '당신';
+    var name = me.input.name ? me.input.name + '님' : '당신';
     var h = '<div class="chapters">';
     h += '<div class="chap-head"><span>한 편으로 읽는 내 인생</span><b>' + me.age + '세, 지금 이 자리까지</b></div>';
     h += '<div class="chap-flow">';
@@ -895,15 +895,15 @@
       h += '<div class="chap' + (isNow ? ' now' : '') + (hardest ? ' hard' : '') + '">' +
         '<div class="chap-age">' + d.fromAge + '–' + d.toAge + '세</div>' +
         '<div class="chap-gz">' + SAJU.STEMS[d.s] + SAJU.BRANCHES[d.br] + ' <small>' + SAJU.GODS[d.god] + '</small></div>' +
-        '<div class="chap-txt">' + (hardest ? '가장 무겁던 ' : '') + phaseWord(d.fromAge) +
-        ' — ' + GOD_PLAIN[SAJU.GODS[d.god]] + (isNow ? ' <b>지금 여기</b>' : '') + '</div></div>';
+        '<div class="chap-txt">' + (hardest ? '<b>가장 무거웠던 시기</b> — ' : '') + phaseWord(d.fromAge) +
+        ' · ' + GOD_PLAIN[SAJU.GODS[d.god]] + (isNow ? ' <b>지금 여기</b>' : '') + '</div></div>';
     });
     h += '</div>';
 
     var first = past[0], last = past[past.length - 1];
     h += '<div class="letter chap-letter">';
-    h += '<div class="letter-h">' + esc(name) + '님의 지나온 길</div>';
-    h += '<p>' + first.fromAge + '세에 ' + SAJU.STEMS[first.s] + SAJU.BRANCHES[first.br] + ' ' + SAJU.GODS[first.god] + ' 대운으로 문을 열고, ' +
+    h += '<div class="letter-h">' + esc(name) + '의 지나온 길</div>';
+    h += '<p>첫 대운은 ' + first.fromAge + '–' + first.toAge + '세의 ' + SAJU.STEMS[first.s] + SAJU.BRANCHES[first.br] + ' ' + SAJU.GODS[first.god] + ' 대운에서 열렸고, ' +
       '지금은 ' + last.fromAge + '–' + last.toAge + '세의 <b>' + SAJU.STEMS[last.s] + SAJU.BRANCHES[last.br] + ' ' + SAJU.GODS[last.god] + ' 대운</b>을 지나는 중입니다. ' +
       '이 ' + past.length + '개의 문을 지나오면서, 잘 풀릴 때는 이유 없이 잘 풀렸고 막힐 때는 아무리 애써도 막혔을 것입니다.</p>';
     if (pr && pr.score >= 2 && pr.d) {
@@ -930,13 +930,16 @@
     var names = ['100% 8자 일치', '삼주+성별 일치', '최소 기준 일치', '일주·격국 일치'];
     for (var i = 0; i < tiers.length && !found.length; i++) {
       withEvents(tiers[i]).forEach(function (p) {
-        var best = null, bestD = 99;
+        var best = null, bestScore = -1;
         p.e.forEach(function (e) {
           var a = e[0] - p.y;
           var d = Math.abs(a - me.age);
-          if (d <= 3 && d < bestD) { best = e; bestD = d; }
+          if (d > 3) return;
+          var sc = (e[3] ? 2 : 0) + (/수상|취임|데뷔|우승|당선|대상|금메달|창업|설립|출간|발매|개봉/.test(e[2]) ? 3 : 0) + (/^[\uac00-\ud7a3]/.test(e[2]) ? 1 : 0);
+          sc = sc * 10 - d;
+          if (sc > bestScore) { best = e; bestScore = sc; }
         });
-        if (best) found.push({ p: p, ev: best, age: best[0] - p.y, d: bestD });
+        if (best) found.push({ p: p, ev: best, age: best[0] - p.y, d: Math.abs(best[0] - p.y - me.age) });
       });
       if (found.length) tierName = names[i];
     }
@@ -948,7 +951,7 @@
       seen[x.p.q || x.p.n + x.p.b] = 1;
       picked.push(x);
     });
-    var h = '<section class="sec parallel"><div class="sec-head"><span class="sec-num">01½</span><h2>당신 혼자가 아닙니다</h2>' +
+    var h = '<section class="sec parallel"><div class="sec-head"><span class="sec-num">01+</span><h2>당신 혼자가 아닙니다</h2>' +
       '<div class="desc">' + tierName + ' · 내 나이 ' + me.age + '세 무렵(±3년), 그들은 이 선택을 했습니다.</div></div>';
     h += '<div class="pl-grid">';
     picked.forEach(function (x) {
@@ -1202,11 +1205,11 @@
     var y = me.eokbu.yong;
     var rx = RX[y];
     var gi = SAJU.CONTROLS[y];
-    var name = me.input.name || '당신';
+    var name = me.input.name ? me.input.name + '님' : '당신';
     var h = '<section class="sec rxsec"><div class="sec-head"><span class="sec-num">10</span><h2>동명록이 건네는 처방전</h2>' +
       '<div class="desc">용신 ' + SAJU.EL[y] + ' ' + SAJU.EL_KO[y] + ' 기운을 살리는 현실적인 세 가지.</div></div>';
     h += '<div class="rx">';
-    h += '<div class="rx-to">' + esc(name) + '님께</div>';
+    h += '<div class="rx-to">' + esc(name) + '께</div>';
     h += '<p class="rx-intro">이 리포트를 여기까지 읽으셨다면, 이미 자신을 들여다보는 시간을 낸 것입니다. 그 시간은 반드시 어딘가에 쌓입니다.</p>';
     h += '<p class="rx-intro">사주는 정해진 운명이 아니라 <b>기울어진 저울</b>입니다. 지금의 저울은 ' + SAJU.EL[y] + '(' + SAJU.EL_KO[y] + ') 쪽으로 무게를 옮겨 주면 균형이 잡힙니다. 거창할 필요 없습니다. 아래 세 가지만, 오늘부터.</p>';
     h += '<div class="rx-item"><div class="rx-n">1</div><div><b>색과 방향</b> — ' + rx.color + '을 옷이나 소품에 곁들이고, 앉을 때 ' + rx.dir + '을 등지게 하세요.</div></div>';
@@ -1297,7 +1300,7 @@
           '<div class="pz">' + SAJU.STEMS[p.ys] + SAJU.BRANCHES[p.yb] + ' · ' +
           SAJU.STEMS[p.ms] + SAJU.BRANCHES[p.mb] + ' · ' +
           SAJU.STEMS[p.ds] + SAJU.BRANCHES[p.didx % 12] + '</div>' +
-          '<div class="pf">사건 ' + p.e.length + '건 · <a href="' + srcUrl(p) + '" target="_blank" rel="noopener">출처</a></div></div>';
+          '<div class="pf">사건 ' + p.e.length + '건' + (srcUrl(p) ? ' · <a href="' + srcUrl(p) + '" target="_blank" rel="noopener">출처</a>' : ' · 생년월일만 공개') + '</div></div>';
       });
       h += '</div>';
     }
@@ -1336,6 +1339,8 @@
   }
 
   function poolWho(st) {
+    if (st.pool.key === 't8') return '나와 8자·성별이 모두 같은 사람들의';
+    if (st.pool.key === 'samju') return '나와 삼주·성별이 같은 사람들의';
     if (st.pool.key === 'core' || st.pool.key === 't1') return '나와 최소 기준(성별·일주·월지)이 같은 사람들의';
     if (st.pool.key === 't2') return '나와 대운 리듬이 같은(성별·월지·일간) 사람들의';
     if (st.pool.key === 'dm') return '나와 같은 일주·격국인 사람들의';
@@ -1343,6 +1348,7 @@
     return '나와 같은 일간인 사람들의';
   }
   function srcUrl(p) {
+    if (!p.q) return null;
     if (String(p.q).indexOf('ko:') === 0) return 'https://ko.wikipedia.org/wiki/' + encodeURIComponent(String(p.q).slice(3));
     return 'https://www.wikidata.org/wiki/' + p.q;
   }
