@@ -378,7 +378,7 @@
         '<div class="cv">' + pct + '%</div></div>';
     }
     h += '</div>';
-    h += '<div class="note" style="margin-top:14px;border-top:1px solid #EFE9DD;padding-top:12px">' +
+    h += '<div class="note sep">' +
       (st.nearAge
         ? '같은 표본의 <b>내 나이대(±5세)</b> 사건은 ' + st.nearAge + '건입니다. 이 나이대에서 가장 많았던 분류는 <b>' +
           CATS[topCatOf(st.nearAgeCat)] + '</b>(' + st.nearAgeCat[topCatOf(st.nearAgeCat)] + '건)입니다.'
