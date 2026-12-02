@@ -693,7 +693,7 @@ table.mx .wn small { display: block; font-weight: 400; font-size: 10px; color: v
 .mx-c small { display: block; font-size: 9.5px; color: var(--gray-2); margin-top: 2px; }
 .mx-c.unk .mx-gz { color: #C9C2B4; letter-spacing: .1em; }
 .mx-muted { color: var(--gray-2); font-size: 10.5px; }
-td.why { font-size: 11px; color: var(--navy-2); line-height: 1.55; min-width: 190px; max-width: 250px; }
+td.why { font-size: 11px; color: var(--navy-2); line-height: 1.55; min-width: 190px; max-width: 250px; overflow-wrap: anywhere; }
 td.why b { color: var(--navy); }
 
 /* 연령대 표 */
@@ -714,7 +714,7 @@ table.dec tbody th.who small { display: block; font-size: 9.5px; color: var(--gr
 .dc-e.body { border-color: var(--d-body); }
 .dc-e.end { border-color: var(--d-end); }
 .dc-age { font-size: 9.5px; color: var(--gray-2); margin-right: 4px; font-variant-numeric: tabular-nums; }
-.dc-tx { font-size: 11px; color: var(--navy-2); line-height: 1.45; }
+.dc-tx { font-size: 11px; color: var(--navy-2); line-height: 1.45; overflow-wrap: anywhere; }
 .dc-e.sev .dc-tx { color: #8E3B2C; }
 .dc-more { font-size: 9.5px; color: var(--gray-2); padding-left: 9px; }
 table.dec tfoot td { font-size: 11px; color: var(--gray); background: #FAF7F0; }
@@ -738,7 +738,7 @@ table.dec tfoot .sev-n { display: block; font-size: 9.5px; color: #8E3B2C; }
 .dm-row.body .dm-bar i { background: var(--d-body); }
 .dm-row.end .dm-bar i { background: var(--d-end); }
 .dm-ex { display: grid; gap: 2px; }
-.dm-e { font-size: 11px; color: var(--navy-2); line-height: 1.5; }
+.dm-e { font-size: 11px; color: var(--navy-2); line-height: 1.5; overflow-wrap: anywhere; }
 .dm-e b { color: var(--navy); font-weight: 600; margin-right: 4px; }
 .dm-e.none { color: var(--gray-2); }
 
@@ -783,7 +783,7 @@ ol.tl { list-style: none; margin: 6px 0 0; padding: 0; }
 .tli-yr { font-size: 10px; color: var(--gray-2); font-variant-numeric: tabular-nums; }
 .tli-dw { font-size: 10px; color: var(--gray); background: #F7F4EC; border-radius: 999px; padding: 1px 7px; }
 .tli-me { font-size: 9.5px; font-weight: 700; color: #8A6A2E; background: #FBF3E3; border: 1px solid var(--gold-soft); border-radius: 999px; padding: 1px 6px; }
-.tli-t { font-size: 12.5px; color: var(--navy-2); line-height: 1.6; margin-top: 4px; }
+.tli-t { font-size: 12.5px; color: var(--navy-2); line-height: 1.6; margin-top: 4px; overflow-wrap: anywhere; }
 .tli.sev .tli-t { color: #8E3B2C; }
 
 /* 03 로드맵 */

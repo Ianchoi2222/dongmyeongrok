@@ -1242,10 +1242,10 @@
       : p.b.replace(/-/g, '.') + ' · ' + (dead ? age + '세에 작고' : '만 ' + age + '세') + ' · ' + FIELDS[p.f];
     h += '<div class="mate-meta">' + meta + '</div>';
     if (!isOg) {
-      h += '<div class="mate-line">';
-      h += peak ? '<span class="mt good">정점 ' + (peak[0] - p.y) + '세</span> ' + esc(showLabel(peak[2], 44)) : '<span class="mt">정점 기록 없음</span>';
-      h += crisis ? ' <span class="mt bad">위기 ' + (crisis[0] - p.y) + '세</span> ' + esc(showLabel(crisis[2], 44)) : '';
-      h += '</div>';
+      h += '<div class="mate-line">' +
+        (peak ? '<span class="mt good">정점 ' + (peak[0] - p.y) + '세</span> ' + esc(showLabel(peak[2], 44)) : '<span class="mt">정점 기록 없음</span>') + '</div>';
+      if (crisis) h += '<div class="mate-line">' +
+        '<span class="mt bad">위기 ' + (crisis[0] - p.y) + '세</span> ' + esc(showLabel(crisis[2], 44)) + '</div>';
       h += '<div class="mate-bar"><div class="mate-track">' + bar(peak, 'good', '정점') + bar(crisis, 'bad', '위기') +
         '<i class="mk me" style="left:' + myLeft + '%" title="내 나이"></i></div>' +
         '<div class="mate-legend"><span>0</span><span class="lg">내 나이 ' + me.age + '세</span><span>' + maxAge + '세</span></div></div>';
