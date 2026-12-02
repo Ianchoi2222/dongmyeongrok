@@ -748,7 +748,7 @@
       '<small>' + (kind === 'day' ? '일간' : SAJU.GODS[god]) + '</small></td>';
   }
 
-  function diffNote(me, p) {
+  function diffNote(me, p, short) {
     var diffs = [];
     if (p.ys !== me.p.ys || p.yb !== me.p.yb) diffs.push('년주');
     if (p.ms !== me.p.ms || p.mb !== me.p.mb) diffs.push('월주');
@@ -756,7 +756,10 @@
     var noTime = (p.hs === null || p.hs === undefined || !p.t);
     var out = '';
     if (!diffs.length) {
-      out = '년·월·일 세 기둥이 모두 같습니다. 남은 차이는 <b>태어난 시(時)</b>와 집안·환경 — 그래서 같은 판에서도 <b>' + (FIELDS[p.f] || '다른 분야') + '</b> 쪽으로 삶이 갈렸습니다.';
+      out = short ? '세 기둥 동일 — 시(時)·집안이 갈랐음'
+        : '년·월·일 세 기둥이 모두 같습니다. 남은 차이는 <b>태어난 시(時)</b>와 집안·환경 — 그래서 같은 판에서도 <b>' + (FIELDS[p.f] || '다른 분야') + '</b> 쪽으로 삶이 갈렸습니다.';
+    } else if (short) {
+      out = diffs.join('·') + '만 다름 — ' + (diffs.indexOf('년주') >= 0 ? '초년·집안, ' : '') + (diffs.indexOf('월주') >= 0 ? '부모·직장' : '나·배우자') + '에서 갈림';
     } else {
       var why = diffs.map(function (d) {
         return d + '(' + ({ '년주': '초년·집안', '월주': '부모·직장', '일주': '나·배우자' }[d]) + ')';
@@ -772,6 +775,7 @@
   }
 
   function matrixTable(me, people) {
+    var seenNote = {};
     var h = '<div class="tbl-wrap"><table class="mx"><thead><tr>' +
       '<th class="who">나 / 비교 인물</th>' +
       '<th>년주<em>초년 · 집안</em></th><th>월주<em>부모 · 직장</em></th><th>일주<em>나 · 배우자</em></th><th>시주<em>자녀 · 말년</em></th>' +
@@ -784,10 +788,13 @@
       '<td class="why"><b>기준</b> — 내 원국</td></tr>';
     people.forEach(function (p) {
       var ph = photo(p);
+      var noteKey = [p.ys, p.ms, p.ds].join('|');
+      var shortNote = !!seenNote[noteKey];
+      seenNote[noteKey] = 1;
       h += '<tr><td class="who"><span class="av">' + (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy">' : esc(p.n.slice(0, 1))) + '</span>' +
         '<span class="wn">' + esc(p.n) + '<small>' + p.b.slice(0, 4) + ' · ' + (FIELDS[p.f] || '분야 미상') + '</small></span></td>' +
         mxCell(p, 'year', me) + mxCell(p, 'month', me) + mxCell(p, 'day', me) + mxCell(p, 'hour', me, false) +
-        '<td class="why">' + diffNote(me, p) + '</td></tr>';
+        '<td class="why">' + diffNote(me, p, shortNote) + '</td></tr>';
     });
     h += '</tbody></table></div>';
     return h;
@@ -1036,7 +1043,7 @@
     sig.forEach(function (s) {
       var dw = myDwAt(me, s.age);
       var ev = yearEvidence(me, s.age);
-      h += '<article class="yr ' + s.level + '">';
+      h += '<article class="yrc ' + s.level + '">';
       h += '<div class="yr-h"><b>' + s.year + '</b><span>' + s.gz + ' · ' + s.age + '세</span><em>' + levelIcon(s.level) + ' ' + levelWord(s.level) + '</em></div>';
       h += '<div class="yr-l1"><i>①</i><div>' + s.godName + '(' + SAJU.STEMS[s.stem] + ') · ' + GOD_PLAIN[s.godName] +
         (dw ? ' · 대운 ' + SAJU.STEMS[dw.s] + SAJU.BRANCHES[dw.br] + ' ' + SAJU.GODS[dw.god] : '') +
@@ -1236,8 +1243,8 @@
     h += '<div class="mate-meta">' + meta + '</div>';
     if (!isOg) {
       h += '<div class="mate-line">';
-      h += peak ? '<span class="mt good">정점 ' + (peak[0] - p.y) + '세</span> ' + esc(showLabel(peak[2], 54)) : '<span class="mt">정점 기록 없음</span>';
-      h += crisis ? ' <span class="mt bad">위기 ' + (crisis[0] - p.y) + '세</span> ' + esc(showLabel(crisis[2], 54)) : '';
+      h += peak ? '<span class="mt good">정점 ' + (peak[0] - p.y) + '세</span> ' + esc(showLabel(peak[2], 44)) : '<span class="mt">정점 기록 없음</span>';
+      h += crisis ? ' <span class="mt bad">위기 ' + (crisis[0] - p.y) + '세</span> ' + esc(showLabel(crisis[2], 44)) : '';
       h += '</div>';
       h += '<div class="mate-bar"><div class="mate-track">' + bar(peak, 'good', '정점') + bar(crisis, 'bad', '위기') +
         '<i class="mk me" style="left:' + myLeft + '%" title="내 나이"></i></div>' +
