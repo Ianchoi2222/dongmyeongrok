@@ -81,11 +81,13 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
   var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var HAN_BAT = { '甲': 1, '乙': 1, '丙': 1, '丁': 1, '戊': 0, '己': 0, '庚': 1, '辛': 1, '壬': 1, '癸': 0,
+    '子': 0, '丑': 1, '寅': 1, '卯': 0, '辰': 1, '巳': 0, '午': 0, '未': 0, '申': 1, '酉': 0, '戌': 1, '亥': 0 };
   var josa = function (word, kind) {
     if (!word) return '';
     var ch = word.charAt(word.length - 1);
     var code = ch.charCodeAt(0) - 0xAC00;
-    var bat = code >= 0 && code <= 11171 ? (code % 28 !== 0) : /[0-9]/.test(ch);
+    var bat = HAN_BAT[ch] !== undefined ? !!HAN_BAT[ch] : (code >= 0 && code <= 11171 ? (code % 28 !== 0) : /[0-9]/.test(ch));
     if (kind === 'eun') return bat ? '은' : '는';
     if (kind === 'i') return bat ? '이' : '가';
     return '';
