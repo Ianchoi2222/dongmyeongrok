@@ -387,10 +387,7 @@
     h += '</div>';
 
     // 사건 리스트
-    var list = st.base.slice().sort(function (a, b) {
-      var da = Math.abs(a.age - me.age), db = Math.abs(b.age - me.age);
-      return da - db;
-    }).slice(0, 12);
+    var list = pickDiverse(st.base, me.age, 12, 2);
     if (list.length) {
       h += '<div class="card" style="margin-top:14px"><div class="stat-head"><h3 style="font-size:16px">실제로 있었던 일</h3>' +
         '<div class="sample">내 나이(' + me.age + '세)와 가까운 순</div></div><div class="event-list">';
@@ -423,6 +420,21 @@
     }
     h += '</section>';
     return h;
+  }
+
+  function pickDiverse(items, age, max, perPerson) {
+    var sorted = items.slice().sort(function (a, b) {
+      return Math.abs(a.age - age) - Math.abs(b.age - age);
+    });
+    var count = {}, out = [];
+    sorted.forEach(function (x) {
+      var k = x.p.q + '|' + x.p.n;
+      if ((count[k] || 0) >= perPerson) return;
+      if (out.length >= max) return;
+      count[k] = (count[k] || 0) + 1;
+      out.push(x);
+    });
+    return out;
   }
 
   function poolWho(st) {
@@ -601,7 +613,7 @@
       var s6 = pptx.addSlide(); bg(s6);
       head(s6, '05', '실제로 있었던 일', '내 나이와 가까운 순');
       var rows = [['인물', '연도·나이', '사건', '분류']];
-      st.base.slice().sort(function (a, b) { return Math.abs(a.age - me.age) - Math.abs(b.age - me.age); }).slice(0, 8).forEach(function (x) {
+      pickDiverse(st.base, me.age, 8, 2).forEach(function (x) {
         rows.push([x.p.n, x.y + ' · ' + x.age + '세', x.label, CATS[x.cat]]);
       });
       s6.addTable(rows.map(function (r, i) {
