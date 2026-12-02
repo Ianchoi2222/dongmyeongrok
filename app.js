@@ -1215,7 +1215,7 @@
     h += '<div class="rx-to">' + esc(name) + '께</div>';
     h += '<p class="rx-intro">이 리포트를 여기까지 읽으셨다면, 이미 자신을 들여다보는 시간을 낸 것입니다. 그 시간은 반드시 어딘가에 쌓입니다.</p>';
     h += '<p class="rx-intro">사주는 정해진 운명이 아니라 <b>기울어진 저울</b>입니다. 지금의 저울은 ' + SAJU.EL[y] + '(' + SAJU.EL_KO[y] + ') 쪽으로 무게를 옮겨 주면 균형이 잡힙니다. 거창할 필요 없습니다. 아래 세 가지만, 오늘부터.</p>';
-    h += '<div class="rx-item"><div class="rx-n">1</div><div><b>색과 방향</b> — ' + rx.color + '을 옷이나 소품에 곁들이고, 앉을 때 ' + rx.dir + '을 등지게 하세요.</div></div>';
+    h += '<div class="rx-item"><div class="rx-n">1</div><div><b>색과 방향</b> — ' + rx.color + ' 계열을 옷이나 소품에 곁들이고, 앉을 때 ' + rx.dir + '을 등지게 하세요.</div></div>';
     h += '<div class="rx-item"><div class="rx-n">2</div><div><b>매일의 루틴</b> — ' + rx.habit + '.</div></div>';
     h += '<div class="rx-item"><div class="rx-n">3</div><div><b>사람을 대하는 태도</b> — ' + rx.rel + '.</div></div>';
     h += '<div class="rx-avoid">피하면 좋은 것 — ' + rx.avoid + '. 그리고 기신 ' + SAJU.EL[gi] + '(' + SAJU.EL_KO[gi] + ') 기운이 강한 사람·일에는 <b>한 박자 늦게</b> 반응하세요.</div>';
