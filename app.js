@@ -81,6 +81,15 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
   var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var josa = function (word, kind) {
+    if (!word) return '';
+    var ch = word.charAt(word.length - 1);
+    var code = ch.charCodeAt(0) - 0xAC00;
+    var bat = code >= 0 && code <= 11171 ? (code % 28 !== 0) : /[0-9]/.test(ch);
+    if (kind === 'eun') return bat ? '은' : '는';
+    if (kind === 'i') return bat ? '이' : '가';
+    return '';
+  };
 
   var state = { sex: 'M', me: null, pool: null, match: null, stats: null, signals: null, summary: null };
 
@@ -945,10 +954,10 @@
         ' 이슈가 겹칠 확률이 상대적으로 높았습니다.']);
     }
     var w = state.summary.worst;
-    rows.push(['三', w.year + '년 ' + w.gz + '은 신호등이 <b>' + levelIcon(w.level) + ' ' + levelWord(w.level) + '</b>입니다. 그해에는 ' +
-      w.watchLong + '에 특히 주의하세요.']);
+    rows.push(['三', w.year + '년 ' + w.gz + josa(w.gz, 'eun') + ' 신호등이 <b>' + levelIcon(w.level) + ' ' + levelWord(w.level) + '</b>입니다. ' +
+      (w.level === 'green' ? '큰 충돌은 없지만, ' : '그해에는 ') + w.watchLong + '에 특히 주의하세요.']);
     var b = state.summary.best;
-    if (b && b !== w) rows.push(['四', '반대로 ' + b.year + '년 ' + b.gz + '은 <b>' + levelIcon(b.level) + ' ' + levelWord(b.level) + '</b>입니다. 미뤄 둔 신청·계약·이동은 이 해에 밀면 힘이 덜 듭니다.']);
+    if (b && b !== w) rows.push(['四', '반대로 ' + b.year + '년 ' + b.gz + josa(b.gz, 'eun') + ' <b>' + levelIcon(b.level) + ' ' + levelWord(b.level) + '</b>입니다. 미뤄 둔 신청·계약·이동은 이 해에 밀면 힘이 덜 듭니다.']);
     rows.push(['五', '이론 합의 지수 ' + me.agreement.score + '% — ' + me.agreement.note + '. 합의가 낮을수록 해석이 갈리는 사주이므로 단정하지 말고 두 흐름을 함께 보세요.']);
     return rows.map(function (r) { return '<div class="row"><div class="k">' + r[0] + '</div><div>' + r[1] + '</div></div>'; }).join('');
   }
