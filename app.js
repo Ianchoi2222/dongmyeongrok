@@ -898,7 +898,7 @@
       h += '<div class="chap' + (isNow ? ' now' : '') + (hardest ? ' hard' : '') + '">' +
         '<div class="chap-age">' + d.fromAge + '–' + d.toAge + '세</div>' +
         '<div class="chap-gz">' + SAJU.STEMS[d.s] + SAJU.BRANCHES[d.br] + ' <small>' + SAJU.GODS[d.god] + '</small></div>' +
-        '<div class="chap-txt">' + (hardest ? '<b>가장 무거웠던 시기</b> — ' : '') + phaseWord(d.fromAge) +
+        '<div class="chap-txt">' + (hardest ? '<b>가장 무거웠던 시기</b> — ' : '') + phaseWord((d.fromAge + d.toAge) / 2) +
         ' · ' + GOD_PLAIN[SAJU.GODS[d.god]] + (isNow ? ' <b>지금 여기</b>' : '') + '</div></div>';
     });
     h += '</div>';
