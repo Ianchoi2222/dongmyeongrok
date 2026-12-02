@@ -450,12 +450,19 @@ def main():
     print('with img', sum(1 for p in people if p['img']), flush=True)
     print('events', sum(len(p['e']) for p in people), _c.Counter(e[1] for p in people for e in p['e']), flush=True)
     print('sev', sum(1 for p in people for e in p['e'] if e[3]), flush=True)
+    # OGDB 출생시각 매칭 결과 반영
+    try:
+        MATCH = json.load(open(ROOT + '/tools/cache/ogdb_match.json', encoding='utf-8'))
+    except Exception:
+        MATCH = {}
+    for p in people:
+        p['time'] = MATCH.get(p['q'], {}).get('time')
     json.dump(people, open(ROOT + '/tools/people_v2.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
     # data.js 작성
     arr = []
     for p in people:
-        arr.append([p['n'], p['s'], p['b'], p['q'], p['f'], p['e'], p['img'] or None])
+        arr.append([p['n'], p['s'], p['b'], p['q'], p['f'], p['e'], p['img'] or None, p.get('time') or None])
     body = json.dumps(arr, ensure_ascii=False, separators=(',', ':'))
     head = ('/* 동명록 실존 인물 데이터셋 (v2)\n'
             ' * 모든 인물과 사건은 Wikidata 공개 기록(생년월일 P569, 직책 P39, 수상 P166, 혼인 P26, 자녀 P40,\n'
@@ -463,7 +470,7 @@ def main():
             ' * 사망 P570·사인 P509)에서 날짜가 확인되는 것만 옮겼습니다.\n'
             ' * 각 인물 출처: https://www.wikidata.org/wiki/{QID} · 라이선스 CC0\n'
             ' * 인물 ' + str(len(arr)) + '명 / 사건 ' + str(sum(len(p[5]) for p in arr)) + '건\n'
-            ' * [이름, 성별, 생년월일, QID, 직업군, [[연도, 분류, 설명, 위기여부]...], 사진파일]\n'
+            ' * [이름, 성별, 생년월일, QID, 직업군, [[연도, 분류, 설명, 위기여부]...], 사진파일, 출생시각]\n'
             ' * 분류: 0 일·명예 상승 · 1 돈·사업 · 2 만남·결혼·이별 · 3 가족·자녀 · 4 이직·이사 · 5 배움·자격 · 6 건강·사고·위기\n'
             ' */\n')
     open(ROOT + '/data.js', 'w', encoding='utf-8').write(head + 'window.DONG_PEOPLE=' + body + ';\n')
