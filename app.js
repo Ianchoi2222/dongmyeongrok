@@ -342,7 +342,8 @@
 
   function renderDong(me, m, st) {
     var cur = me.current;
-    var h = '<section class="sec"><div class="sec-head"><span class="sec-num">05</span><h2>같은 사주의 실존 인물들</h2>' +
+    var who = poolWho(st);
+    var h = '<section class="sec"><div class="sec-head"><span class="sec-num">05</span><h2>' + who + ' 실존 인물들</h2>' +
       '<div class="desc">공개 기록으로 생년월일과 사건 연도가 확인되는 인물 ' + POOL.length + '명 · 사건 ' +
       POOL.reduce(function (a, p) { return a + p.e.length; }, 0) + '건과 대조했습니다.</div></div>';
 
@@ -418,6 +419,10 @@
     }
     h += '</section>';
     return h;
+  }
+
+  function poolWho(st) {
+    return st.pool.key === 'dm' ? '나와 같은 일주·격국인' : st.pool.key === 'd' ? '나와 같은 일주인' : '나와 같은 일간인';
   }
 
   function srcUrl(p) {
@@ -575,7 +580,7 @@
 
       // 5. 동명 통계
       var s5 = pptx.addSlide(); bg(s5);
-      head(s5, '04', '같은 사주의 실존 인물 통계',
+      head(s5, '04', poolWho(st) + ' 실존 인물 통계',
         '표본 ' + st.people + '명(' + st.poolLabel + ') · 사건 ' + st.total + '건' + (st.useGod ? ' · ' + SAJU.GODS[st.god] + ' 대운 구간' : ''));
       var mx = Math.max.apply(null, st.counts.concat([1]));
       for (var c2 = 0; c2 < 7; c2++) {

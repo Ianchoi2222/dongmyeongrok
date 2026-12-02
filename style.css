@@ -252,7 +252,10 @@ footer .meta { font-size: 10.5px; color: #A8A399; margin-top: 12px; letter-spaci
   .hero { padding: 34px 0 18px; }
   .hero h1 { font-size: 29px; }
   .field-row { grid-template-columns: 1fr; }
-  .notice-mini { display: none; }
+  .notice-mini { display: block; font-size: 9px; max-width: 46%; line-height: 1.35; color: #8E8A80; }
+  .topbar .wrap { height: auto; padding: 8px 0; flex-wrap: nowrap; align-items: center; }
+  .brand { font-size: 16px; white-space: nowrap; }
+  .brand small { display: none; }
   .grid-2, .grid-3, .people, .actions { grid-template-columns: 1fr; }
   .match-ladder { grid-template-columns: 1fr 1fr; }
   .sec-head { flex-wrap: wrap; }
@@ -272,7 +275,9 @@ footer .meta { font-size: 10.5px; color: #A8A399; margin-top: 12px; letter-spaci
 @media print {
   @page { size: A4; margin: 14mm 13mm 16mm; }
   html, body { background: #fff !important; font-size: 10.5pt; }
-  .topbar, #hero, .actions, .build-status, .dw-scroll { display: none !important; }
+  .topbar, #hero, .actions, .build-status { display: none !important; }
+  .dw-scroll { display: flex !important; flex-wrap: wrap; overflow: visible !important; gap: 4px; }
+  .dw { min-width: 68px; flex: 0 0 auto; padding: 6px 4px; }
   #report { padding: 0; }
   .sec { margin-top: 16px; page-break-inside: avoid; }
   .sec-head { margin-bottom: 10px; padding-bottom: 6px; }

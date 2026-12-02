@@ -398,7 +398,8 @@
     var b = { y: y, m: m, d: d, h: 12, mi: 0, sex: sex, unknown: true };
     var p = pillars(b);
     var dw = daewoon(b, p);
-    return { p: p, dw: dw, ds: p.ds, mb: p.mb, didx: p.didx, ys: p.ys, ms: p.ms };
+    return { p: p, dw: dw, ds: p.ds, db: p.db, mb: p.mb, didx: p.didx,
+      ys: p.ys, yb: p.yb, ms: p.ms, hs: p.hs, hb: p.hb };
   }
 
   global.SAJU = {
