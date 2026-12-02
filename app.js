@@ -968,9 +968,20 @@
   }
 
   function storyCards(me, m) {
-    var pool = m.t2.length >= 2 ? m.t2 : (m.dm.length ? m.dm : m.t3);
+    var pools = [m.t2, m.dm, m.t3, m.t4];
     var out = [];
+    for (var pi = 0; pi < pools.length && out.length < 2; pi++) {
+      var pool = pools[pi];
+      collectStories(me, pool, out);
+      if (out.length >= 2) break;
+    }
+    out.sort(function (a, b) { return a.gap - b.gap; });
+    return out.slice(0, 2);
+  }
+
+  function collectStories(me, pool, out) {
     withEvents(pool).forEach(function (p) {
+      if (out.some(function (o) { return o.p === p; })) return;
       var cr = crisisOf(p), pk = peakOf(p);
       if (!cr || !pk) return;
       var ca = cr[0] - p.y, pa = pk[0] - p.y;
@@ -978,8 +989,6 @@
       if (Math.abs(ca - me.age) > 12) return;
       out.push({ p: p, cr: cr, pk: pk, ca: ca, pa: pa, gap: Math.abs(ca - me.age) });
     });
-    out.sort(function (a, b) { return a.gap - b.gap; });
-    return out.slice(0, 2);
   }
 
   function renderLife(me, m, st) {
