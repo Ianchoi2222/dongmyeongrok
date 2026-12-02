@@ -562,8 +562,10 @@ footer .meta { font-size: 10.5px; color: #A8A399; margin-top: 12px; letter-spaci
 .chap-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .chap-head span { font-size: 11.5px; letter-spacing: .14em; color: #B8924A; text-transform: uppercase; }
 .chap-head b { font-family: var(--serif); font-size: 17px; color: var(--navy); font-weight: 500; }
-.chap-flow { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
-.chap { flex: 0 0 auto; min-width: 132px; background: #fff; border: 1px solid #EFE7D8; border-radius: 12px; padding: 12px 13px; }
+.chap-flow { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: thin; }
+.chap-flow::-webkit-scrollbar { height: 6px; }
+.chap-flow::-webkit-scrollbar-thumb { background: #E3D8C3; border-radius: 3px; }
+.chap { flex: 0 0 196px; background: #fff; border: 1px solid #EFE7D8; border-radius: 12px; padding: 12px 13px; }
 .chap.now { border-color: #B8924A; box-shadow: 0 0 0 2px rgba(184,146,74,.14); }
 .chap.hard { background: #FCF7F4; }
 .chap-age { font-size: 11px; color: #8C8579; letter-spacing: .04em; }
@@ -601,3 +603,5 @@ footer .meta { font-size: 10.5px; color: #A8A399; margin-top: 12px; letter-spaci
 @media print {
   .chapters, .pl, .chap { break-inside: avoid; }
 }
+
+.chap-hint { font-size: 11.5px; color: #A79E8E; margin: -6px 0 8px; letter-spacing: .02em; }

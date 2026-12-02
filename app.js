@@ -888,7 +888,8 @@
     var pr = pastReview(me);
     var name = me.input.name ? me.input.name + '님' : '당신';
     var h = '<div class="chapters">';
-    h += '<div class="chap-head"><span>한 편으로 읽는 내 인생</span><b>' + me.age + '세, 지금 이 자리까지</b></div>';
+    h += '<div class="chap-head"><span>한 편으로 읽는 내 인생</span><b>' + me.age + '세, 지금 이 자리까지</b></div>' +
+      '<div class="chap-hint">옆으로 넘기면 지나온 대운이 이어집니다 →</div>';
     h += '<div class="chap-flow">';
     past.forEach(function (d, k) {
       var isNow = cur && d.i === cur.i;
