@@ -100,9 +100,21 @@ TRANS = {
  'Greensill scandal': '그린실 스캔들',
 }
 
+CAUSE_KO = {
+  'shot to the head': '총상', 'myocardial infarction': '심근경색', 'cardiac arrest': '심정지',
+  'heart attack': '심장마비', 'cancer': '암', 'pneumonia': '폐렴', 'stroke': '뇌졸중',
+  'cerebral hemorrhage': '뇌출혈', 'traffic collision': '교통사고', 'drowning': '익사',
+  'assassination': '암살', 'natural causes': '노환', 'respiratory failure': '호흡부전',
+  'multiple organ failure': '다발성 장기부전', 'liver cancer': '간암', 'lung cancer': '폐암',
+  'pancreatic cancer': '췌장암', 'breast cancer': '유방암', 'stomach cancer': '위암',
+  'prostate cancer': '전립선암', 'leukemia': '백혈병', 'diabetes': '당뇨', 'tuberculosis': '결핵',
+  'aortic dissection': '대동맥 박리', 'sepsis': '패혈증', 'kidney failure': '신부전',
+}
+
 def ko_label(name):
     if not name: return name
     if name in TRANS: return TRANS[name]
+    if name.lower() in CAUSE_KO: return CAUSE_KO[name.lower()]
     m = re.match(r'World Economic Forum Annual Meeting (\d{4})', name)
     if m: return '세계경제포럼 연차총회'
     m = re.match(r'member of the (.+)$', name)
