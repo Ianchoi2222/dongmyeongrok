@@ -621,7 +621,7 @@
     var gName = me.gyeokguk.name;
 
     var h = '<section class="sec" id="roster"><div class="sec-head"><span class="sec-num">01</span><h2>나와 같은 사주를 타고난 사람들</h2>' +
-      '<div class="desc">' + gz + ' ' + gzKo + '일주 · ' + gName + ' — 공개 기록이 남은 실존 인물만 모았습니다.</div></div>';
+      '<div class="desc">' + gz + ' ' + gzKo + '일주 · ' + gName + '</div></div>';
 
     h += '<div class="roster-lead">' + rosterSentence(me) + '</div>';
 
@@ -1027,7 +1027,8 @@
         var peak = peakOf(p), crisis = crisisOf(p);
         s2.addShape(pptx.ShapeType.roundRect, { x: x, y: y, w: 4.35, h: 0.9, fill: { color: 'FFFFFF' }, line: { color: LINE, width: 0.75 }, rectRadius: 0.05 });
         s2.addText(p.n, { x: x + 0.15, y: y + 0.07, w: 2.9, h: 0.26, fontSize: 11, bold: true, color: NAVY, fontFace: F });
-        s2.addText(p.b.replace(/-/g, '.') + ' · 만 ' + (me.todayYear - p.y) + '세 · ' + FIELDS[p.f], { x: x + 0.15, y: y + 0.32, w: 4.0, h: 0.2, fontSize: 7.5, color: GRAY, fontFace: F });
+        var pdead = deathOf(p);
+        s2.addText(p.b.replace(/-/g, '.') + ' · ' + (pdead ? (pdead[0] - p.y) + '세에 작고' : '만 ' + (me.todayYear - p.y) + '세') + ' · ' + FIELDS[p.f], { x: x + 0.15, y: y + 0.32, w: 4.0, h: 0.2, fontSize: 7.5, color: GRAY, fontFace: F });
         s2.addText('정점 ' + (peak ? (peak[0] - p.y) + '세 ' + peak[2] : '—'), { x: x + 0.15, y: y + 0.52, w: 4.0, h: 0.18, fontSize: 7.5, color: GREEN, fontFace: F });
         s2.addText('위기 ' + (crisis ? (crisis[0] - p.y) + '세 ' + crisis[2] : '—'), { x: x + 0.15, y: y + 0.69, w: 4.0, h: 0.18, fontSize: 7.5, color: RED, fontFace: F });
       });
