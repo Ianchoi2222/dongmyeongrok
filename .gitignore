@@ -1,0 +1,4 @@
+tools/cache/
+tools/__pycache__/
+tools/raw_events.json
+tools/people_v2.json
