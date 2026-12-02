@@ -287,10 +287,11 @@ footer .meta { font-size: 10.5px; color: #A8A399; margin-top: 12px; letter-spaci
   @page { size: A4; margin: 14mm 13mm 16mm; }
   html, body { background: #fff !important; font-size: 10.5pt; }
   .topbar, #hero, .actions, .build-status { display: none !important; }
-  .dw-scroll { display: flex !important; flex-wrap: wrap; overflow: visible !important; gap: 4px; }
-  .dw { min-width: 68px; flex: 0 0 auto; padding: 6px 4px; }
+  .dw-scroll { display: grid !important; grid-template-columns: repeat(5, 1fr); overflow: visible !important; gap: 4px; }
+  .dw { min-width: 0; padding: 6px 4px; }
   #report { padding: 0; }
-  .sec { margin-top: 16px; page-break-inside: avoid; }
+  .sec { margin-top: 16px; page-break-inside: auto; }
+  .sec-head { page-break-after: avoid; }
   .sec-head { margin-bottom: 10px; padding-bottom: 6px; }
   .sec-head h2 { font-size: 15pt; }
   .cover { border: 1px solid #D8D0C0; padding: 16px; page-break-after: avoid; }
