@@ -395,11 +395,12 @@
       h += '<div class="card" style="margin-top:14px"><div class="stat-head"><h3 style="font-size:16px">실제로 있었던 일</h3>' +
         '<div class="sample">내 나이(' + me.age + '세)와 가까운 순</div></div><div class="event-list">';
       list.forEach(function (x) {
-        h += '<div class="event"><div class="who">' + esc(x.p.n) + '<small>' + x.y + '년 · ' + x.age + '세</small></div>' +
-          '<div class="what">' + esc(x.label) + '<div class="tags">' +
+        h += '<div class="event"><div class="who">' + esc(x.p.n) +
+          '<small>' + x.y + '년 · ' + x.age + '세 · ' + FIELDS[x.p.f] + '</small></div>' +
+          '<div class="what">' + esc(x.label) + '</div><div class="tags">' +
           '<span class="tag cat">' + CATS[x.cat] + '</span>' +
           (x.god !== null ? '<span class="tag">' + SAJU.GODS[x.god] + ' 대운</span>' : '') +
-          '<span class="tag">' + FIELDS[x.p.f] + '</span></div></div></div>';
+          '</div></div>';
       });
       h += '</div></div>';
     }
