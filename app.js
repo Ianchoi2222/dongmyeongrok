@@ -596,7 +596,7 @@
     h += '<div class="actions">' +
       '<button class="btn" id="dlPptx"><span class="ic">⤓</span> PPTX 리포트</button>' +
       '<button class="btn ghost" id="dlPdf"><span class="ic">⎙</span> PDF 저장 / 인쇄</button></div>' +
-      '<div class="build-status" id="buildStatus">PPTX는 10장 슬라이드로 생성됩니다.</div>';
+      '<div class="build-status" id="buildStatus">PPTX는 11장 슬라이드로 생성됩니다.</div>';
 
 
 
@@ -617,10 +617,12 @@
   // ── 동명인 명부 ─────────────────────────────
   function peakOf(p) {
     var best = null, bestScore = -1;
+    var dth = deathOf(p);
     p.e.forEach(function (e) {
       if (e[1] !== 0 || e[3]) return;
       var age = e[0] - p.y;
       if (age < 16) return;
+      if (dth && e[0] > dth[0]) return;
       var s = 0;
       if (/노벨|아카데미|그래미|올림픽 금메달|우승|챔피언|MVP|대통령 취임|대통령 당선/.test(e[2])) s = 3;
       if (/수상|금메달|1위|대상/.test(e[2])) s = 2;
@@ -648,8 +650,10 @@
 
   function crisisOf(p) {
     var best = null, bestRank = 0;
+    var dth = deathOf(p);
     p.e.forEach(function (e) {
       if (!e[3]) return;
+      if (dth && e[0] > dth[0]) return;
       var age = e[0] - p.y;
       var r = 1;
       if (/탄핵|암살|피습|구속|수감|파산|전쟁|망명|추방|테러|납치|총격/.test(e[2])) r = 3;
@@ -1084,7 +1088,7 @@
         '<div class="lv">' + x.v + '<span>명</span></div></div>';
     });
     h += '</div>';
-    h += '<div class="note" style="margin:12px 0 0">8자 완전 일치(시주까지)는 공개 인물의 <b>출생시각 기록이 거의 없어</b> 판정하지 않습니다. 대신 지금 내 대운과 <b>같은 십신 흐름</b>을 지난 표본으로 통계를 냅니다.</div>';
+    h += '<div class="note" style="margin:12px 0 0">시주까지 같은 <b>8자 완전 일치 ' + m.t8.length + '명</b> · 삼주 일치 ' + m.samju.length + '명. 생시를 모르면 8자 일치는 계산하지 않고, 지금 내 대운과 <b>같은 십신 흐름</b>을 지난 표본으로 통계를 냅니다.</div>';
 
     h += '<div class="card" style="margin-top:16px">';
     h += '<div class="stat-head"><div><h3>' +
@@ -1419,7 +1423,31 @@
         });
       }), { x: 0.5, y: 1.55, w: 9, colW: [1.7, 1.4, 4.5, 1.4], border: { type: 'solid', color: LINE, pt: 0.5 } });
 
-      // 10. 마무리
+      // 10. 지나온 길 + 처방
+      var sr = pptx.addSlide(); bg(sr);
+      head(sr, '09', '지나온 길, 그리고 처방', '가장 버거웠을 구간과, 지금의 균형을 맞추는 세 가지');
+      var pr0 = pastReview(me);
+      if (pr0 && pr0.score >= 2) {
+        sr.addText(pr0.d.fromYear + '–' + pr0.d.toYear + '년 (' + pr0.d.fromAge + '–' + pr0.d.toAge + '세) · ' +
+          SAJU.STEMS[pr0.d.s] + SAJU.BRANCHES[pr0.d.br] + ' ' + SAJU.GODS[pr0.d.god] + ' 대운',
+          { x: 0.5, y: 1.5, w: 9, h: 0.3, fontSize: 12, bold: true, color: NAVY, fontFace: F });
+        sr.addText('그 시기를 버텨내신 것이 지금의 단단함입니다. 그때의 결정들은 기록에 남지 않아도 다음 대운에서 판을 키우는 힘으로 남아 있습니다.',
+          { x: 0.5, y: 1.85, w: 9, h: 0.6, fontSize: 9.5, color: GRAY, fontFace: F, lineSpacingMultiple: 1.25 });
+      }
+      var rxp = RX[me.eokbu.yong];
+      sr.addText('용신 ' + SAJU.EL[me.eokbu.yong] + ' 기운을 살리는 세 가지', { x: 0.5, y: 2.55, w: 9, h: 0.3, fontSize: 11, bold: true, color: GOLD, fontFace: F });
+      var rxLines = [
+        '색과 방향 — ' + rxp.color + '을 곁들이고 ' + rxp.dir + '을 등지게',
+        '매일의 루틴 — ' + rxp.habit,
+        '사람을 대하는 태도 — ' + rxp.rel
+      ];
+      rxLines.forEach(function (t, i) {
+        sr.addText((i + 1) + '. ' + t, { x: 0.5, y: 2.95 + i * 0.42, w: 9, h: 0.36, fontSize: 9.5, color: '2B3A55', fontFace: F });
+      });
+      sr.addText('피하면 좋은 것 — ' + rxp.avoid + ' · 기신 ' + SAJU.EL[me.eokbu.gi] + ' 기운에는 한 박자 늦게 반응하기',
+        { x: 0.5, y: 4.35, w: 9, h: 0.3, fontSize: 8.5, color: '8E5B45', fontFace: F });
+
+      // 11. 마무리
       var s10 = pptx.addSlide(); bg(s10, NAVY);
       s10.addText('同命錄', { x: 0.7, y: 1.1, w: 8.6, h: 0.6, fontSize: 28, bold: true, color: 'FAF7F2', fontFace: F });
       s10.addText(name + '님의 리포트', { x: 0.7, y: 1.72, w: 8.6, h: 0.4, fontSize: 13, color: 'D9C49B', fontFace: F });
