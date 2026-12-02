@@ -114,7 +114,7 @@
       hs = ((didx % 10) % 5 * 2 + hb) % 10;
     }
     return { n: a[0], s: a[1], b: a[2], q: a[3], f: a[4], e: a[5] || [], img: a[6] || null, t: t,
-      y: ymd[0], m: ymd[1], d: ymd[2], pr: null, pl: null, src: 'wd', yidx: yidx,
+      y: ymd[0], m: ymd[1], d: ymd[2], pr: null, pl: null, src: 'wd', yidx: yidx, kr: a[11] || 0,
       didx: didx, mb: mb, ds: didx % 10, ys: yidx % 10, yb: yidx % 12, ms: mstemOf(yidx, mb),
       hs: hs, hb: hb };
   });
@@ -130,7 +130,8 @@
       if (f.length < 7) return;
       var ymd = f[2].split('-').map(Number);
       var yidx = +f[4], mb = +f[5], didx = +f[6];
-      out.push({ n: f[0], s: f[1], b: f[2], q: null, f: +f[3], e: [], img: null, t: null,
+      var fld = +f[3];
+      out.push({ n: f[0], s: f[1], b: f[2], q: null, f: fld % 100, e: [], img: null, t: null, kr: fld >= 100 ? 1 : 0,
         y: ymd[0], m: ymd[1], d: ymd[2], pr: null, pl: null, src: 'pool', yidx: yidx,
         didx: didx, mb: mb, ds: didx % 10, ys: yidx % 10, yb: yidx % 12, ms: mstemOf(yidx, mb),
         hs: null, hb: null });
@@ -780,7 +781,7 @@
       var ev = p.e ? p.e.length : 0;
       var prox = Math.max(0, 30 - Math.abs(p.y - myY) / 2);
       var tier = m ? tierOf(p, m) : 0;
-      return tier * 1000 + (ev > 0 ? 300 : 0) + (p.img ? 90 : 0) + ev * 4 + prox;
+      return tier * 2000 + (p.kr ? 700 : 0) + (ev > 0 ? 300 : 0) + (p.img ? 90 : 0) + ev * 4 + prox;
     };
     return list.slice().sort(function (a, b) { return rank(b) - rank(a); });
   }
@@ -935,7 +936,7 @@
           var a = e[0] - p.y;
           var d = Math.abs(a - me.age);
           if (d > 3) return;
-          var sc = (e[3] ? 2 : 0) + (/수상|취임|데뷔|우승|당선|대상|금메달|창업|설립|출간|발매|개봉/.test(e[2]) ? 3 : 0) + (/^[\uac00-\ud7a3]/.test(e[2]) ? 1 : 0);
+          var sc = (e[3] ? 2 : 0) + (/수상|취임|데뷔|우승|당선|대상|금메달|창업|설립|출간|발매|개봉/.test(e[2]) ? 3 : 0) + (/^[\uac00-\ud7a3]/.test(e[2]) ? 1 : 0) + (p.kr ? 2 : 0);
           sc = sc * 10 - d;
           if (sc > bestScore) { best = e; bestScore = sc; }
         });

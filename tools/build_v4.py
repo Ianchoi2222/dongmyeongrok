@@ -95,7 +95,7 @@ def main():
     wp = {q: {'title': t} for q, t in json.load(open(CACHE + '/kowiki_birth.json', encoding='utf-8')).items()}
 
     # 기존 1,450명 (검증된 v3 데이터)
-    s = open(ROOT + '/data.js', encoding='utf-8').read()
+    s = open(ROOT + '/tools/base_v3.js', encoding='utf-8').read()
     base = json.loads(s[s.index('window.DONG_PEOPLE=') + len('window.DONG_PEOPLE='):].rstrip().rstrip(';'))
     base_by_q = {p[3]: p for p in base}
     print('base', len(base), flush=True)
@@ -105,7 +105,7 @@ def main():
     # ① 기존 인물 유지
     for p in base:
         people.append({'n': p[0], 's': p[1], 'b': p[2], 'q': p[3], 'f': p[4], 'e': p[5],
-                       'img': p[6], 'time': p[7]})
+                       'img': p[6], 'time': p[7], 'kr': p[11] if len(p) > 11 else 0})
         seen_q.add(p[3])
 
     # ② 한국인
@@ -137,7 +137,7 @@ def main():
         f = field_from_labels(meta.get('occ'), occ_labels)
         people.append({'n': meta.get('label') or q, 's': meta.get('sex') or rec.get('sex') or '',
                        'b': dob, 'q': q, 'f': f, 'e': ev,
-                       'img': rec.get('img') or meta.get('img'), 'time': None})
+                       'img': rec.get('img') or meta.get('img'), 'time': None, 'kr': 1})
         seen_q.add(q)
         kr_full += 1
     print('after korean', len(people), 'korean_full', kr_full, flush=True)
@@ -184,7 +184,7 @@ def main():
     for p in people:
         pl = p['pl']
         arr.append([p['n'], p['s'], p['b'], p['q'], p['f'], p['e'], p['img'] or None, p['time'],
-                    pl['yidx'], pl['mb'], pl['didx']])
+                    pl['yidx'], pl['mb'], pl['didx'], p.get('kr') or 0])
     body = json.dumps(arr, ensure_ascii=False, separators=(',', ':'))
     head = ('/* 동명록 실존 인물 데이터셋 (v4)\n'
             ' * 출처: Wikidata 공개 기록(CC0) + 한국어 위키백과 문서 서술 + OGDB(opengauquelin.org, CC BY-SA)\n'
@@ -211,7 +211,7 @@ def main():
         occ_labels = [meta.get('occLabel', {}).get(o, '') for o in meta.get('occ', [])]
         f = field_from_labels(meta.get('occ'), occ_labels)
         pool.append('%s|%s|%s|%d|%d|%d|%d' % (meta.get('label') or q, meta.get('sex') or '', meta['dob'],
-                                              f, pl['yidx'], pl['mb'], pl['didx']))
+                                              f + 100, pl['yidx'], pl['mb'], pl['didx']))
     n_kr_pool = len(pool)
     for q, meta in wm.items():
         if q in seen_q or meta.get('prec', 0) < 11 or not meta.get('dob'):
