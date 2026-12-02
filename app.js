@@ -727,10 +727,12 @@
     };
   }
 
-  function sortRoster(list) {
+  function sortRoster(list, me) {
+    var myY = me ? me.input.y : 1975;
     var rank = function (p) {
       var ev = p.e ? p.e.length : 0;
-      return (ev > 0 ? 100 : 0) + (p.img ? 50 : 0) + ev;
+      var prox = Math.max(0, 30 - Math.abs(p.y - myY) / 2);
+      return (ev > 0 ? 100 : 0) + (p.img ? 50 : 0) + ev + prox;
     };
     return list.slice().sort(function (a, b) { return rank(b) - rank(a); });
   }
@@ -738,11 +740,11 @@
   function rosterListHtml(me, m) {
     var mode = rosterState.mode;
     var conf = tierLists(m)[mode];
-    var list = sortRoster(conf.list);
+    var list = sortRoster(conf.list, me);
     var shown = list.slice(0, 12);
     var h = '';
     if (mode === 't1') {
-      var t2 = sortRoster(m.t2).filter(function (p) { return m.t1.indexOf(p) < 0; }).slice(0, 4);
+      var t2 = sortRoster(m.t2, me).filter(function (p) { return m.t1.indexOf(p) < 0; }).slice(0, 4);
       if (!shown.length && !t2.length) {
         h += '<div class="card"><div class="note">성별·월지·일주가 모두 같은 표본이 아직 없습니다. <b>일주·격국</b> 탭으로 넓혀 보세요.</div></div>';
       }
@@ -1295,9 +1297,9 @@
       var s2 = pptx.addSlide(); bg(s2);
       head(s2, '01', '나와 같은 사주를 타고난 사람들', SAJU.STEMS[me.p.ds] + SAJU.BRANCHES[me.p.db] + ' 일주 · ' + me.gyeokguk.name +
         ' · 대세운 일치 ' + m.t1.length + '명 / 일주·격국 ' + m.dm.length + '명 / 일주 ' + m.t3.length + '명');
-      var dmList = sortRoster(m.t1).slice(0, 4);
-      sortRoster(m.dm).forEach(function (p) { if (dmList.length < 6 && dmList.indexOf(p) < 0) dmList.push(p); });
-      sortRoster(m.t3).forEach(function (p) { if (dmList.length < 6 && dmList.indexOf(p) < 0) dmList.push(p); });
+      var dmList = sortRoster(m.t1, me).slice(0, 4);
+      sortRoster(m.dm, me).forEach(function (p) { if (dmList.length < 6 && dmList.indexOf(p) < 0) dmList.push(p); });
+      sortRoster(m.t3, me).forEach(function (p) { if (dmList.length < 6 && dmList.indexOf(p) < 0) dmList.push(p); });
       dmList.forEach(function (p, i) {
         var col = i % 2, row = Math.floor(i / 2);
         var x = 0.5 + col * 4.55, y = 1.55 + row * 1.02;
