@@ -113,6 +113,7 @@ CAUSE_KO = {
 
 def ko_label(name):
     if not name: return name
+    if re.match(r'^Q\d+$', str(name)): return ''   # 라벨을 못 받은 항목은 문구에서 뺀다
     if name in TRANS: return TRANS[name]
     if name.lower() in CAUSE_KO: return CAUSE_KO[name.lower()]
     m = re.match(r'World Economic Forum Annual Meeting (\d{4})', name)

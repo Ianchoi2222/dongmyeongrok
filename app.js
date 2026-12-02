@@ -803,10 +803,11 @@
       shown.forEach(function (p) { h += mateCard(p, me, conf.badge); });
       h += '</div>';
     }
-    if (mode === 'core' && shown.length < 4) {
+    var coreWithEv = withEvents(m.core).length;
+    if (mode === 'core' && coreWithEv < 3) {
       var extra = sortRoster(m.ref, me, m).filter(function (p) { return m.core.indexOf(p) < 0; }).slice(0, 4);
       if (extra.length) {
-        h += '<div class="widen-note">유의미한 최소 기준(성별·일주·월지) 표본이 <b>' + m.core.length + '명</b>뿐이라, 성별·월지 조건을 넓힌 <b>참고 표본</b>을 아래에 함께 놓았습니다.</div>';
+        h += '<div class="widen-note">최소 기준(성별·일주·월지) 표본은 <b>' + m.core.length + '명</b>이지만 사건 기록이 남은 사람이 <b>' + coreWithEv + '명</b>뿐이라, 일주 조건까지 넓힌 <b>참고 표본</b>을 아래에 함께 놓았습니다.</div>';
         h += '<div class="mates">';
         extra.forEach(function (p) { h += mateCard(p, me, { cls: 'soft', text: '참고 · 일주 일치' }); });
         h += '</div>';

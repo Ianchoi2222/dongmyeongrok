@@ -44,6 +44,7 @@ def field_from_labels(occs, rec_labels):
 
 def trim_events(ev, cap=12):
     ev = [[e[0], e[1], (e[2][:60] + '…' if len(e[2]) > 60 else e[2]), e[3]] for e in ev]
+    ev = [e for e in ev if not re.match(r'^Q\d+', e[2])]
     if len(ev) <= cap:
         return ev
     crisis = [e for e in ev if e[3]]
@@ -104,6 +105,7 @@ def main():
     seen_q = set()
     # ① 기존 인물 유지
     for p in base:
+        p[5] = [e for e in p[5] if not re.match(r'^Q\d', e[2])]
         people.append({'n': p[0], 's': p[1], 'b': p[2], 'q': p[3], 'f': p[4], 'e': p[5],
                        'img': p[6], 'time': p[7], 'kr': p[11] if len(p) > 11 else 0})
         seen_q.add(p[3])

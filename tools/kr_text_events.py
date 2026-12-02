@@ -84,6 +84,11 @@ def parse(content, birth, death):
             s = sent.strip()
             if len(s) < 8 or len(s) > 160:
                 continue
+            m0 = YEAR_RE.search(s)
+            if m0 and m0.start() > 22:
+                # 연도가 문장 뒤쪽에서 한 번 스쳐 지나가는 문장은 사건으로 쓰지 않는다
+                if not any(w in s[:40] for w in ('수상', '결혼', '사망', '취임', '데뷔', '입단', '창업', '설립', '당선')):
+                    continue
             ys = [int(x) for x in YEAR_RE.findall(s)]
             if not ys:
                 if prev_year and any(w in s for w in CARRY):
