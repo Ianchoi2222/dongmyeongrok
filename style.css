@@ -504,8 +504,11 @@ footer .meta { font-size: 10.5px; color: #A8A399; margin-top: 12px; letter-spaci
 .scope i { display: block; font-style: normal; font-size: 9.5px; color: var(--gray-2); margin-top: 1px; }
 .scope.on { border-color: var(--gold); background: #FFF7E8; box-shadow: 0 0 0 2px rgba(184,146,74,.12); }
 .scope.on b { color: var(--gold); }
-.sg-palace { margin-top: 7px; display: grid; gap: 4px; }
-.pchip { font-size: 11px; line-height: 1.5; padding: 3px 9px; border-left: 3px solid var(--line); background: #FFFFFF; color: var(--navy-2); border-radius: 0 6px 6px 0; display: block; }
+.sg-palace { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 5px; }
+.pchip { font-size: 11px; line-height: 1.5; padding: 3px 9px; border-left: 3px solid var(--line); background: #FFFFFF; color: var(--navy-2); border-radius: 0 7px 7px 0; display: inline-block; border-top: 1px solid var(--line-2); border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.pchip.충 { background: #FDF3F0; }
+.pchip.합 { background: #F2F7F1; }
+.pchip.형 { background: #FBF6E9; }
 .pchip b { font-weight: 700; margin-right: 4px; }
 .pchip.충 { border-color: #C96A55; }
 .pchip.충 b { color: #8E3B2C; }
