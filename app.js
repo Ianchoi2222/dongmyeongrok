@@ -1644,6 +1644,7 @@
       if (!cr || !pk) return;
       var ca = cr[0] - p.y, pa = pk[0] - p.y;
       if (pa <= ca) return;
+      if (/대상이었다|사찰|의혹|비판|구설|고소|소송|논란|구속|기소|체포|조사|사고|부상|사망/.test(pk[2])) return;
       if (!/수상|취임|당선|데뷔|우승|금메달|대상|임명|출간|개봉|발매|선출|합격|창업|설립|1위|MVP|챔피언|출전/.test(pk[2])) return;
       if (Math.abs(ca - me.age) > 12) return;
       out.push({ p: p, cr: cr, pk: pk, ca: ca, pa: pa, gap: Math.abs(ca - me.age) });

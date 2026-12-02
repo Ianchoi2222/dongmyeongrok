@@ -564,7 +564,8 @@ footer .meta { font-size: 10.5px; color: #A8A399; margin-top: 12px; letter-spaci
 .chap-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .chap-head span { font-size: 11.5px; letter-spacing: .14em; color: #B8924A; text-transform: uppercase; }
 .chap-head b { font-family: var(--serif); font-size: 17px; color: var(--navy); font-weight: 500; }
-.chap-flow { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: thin; }
+.chap-flow { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(90deg, #000 94%, rgba(0,0,0,.15)); -webkit-mask-image: linear-gradient(90deg, #000 94%, rgba(0,0,0,.15)); }
 .chap-flow::-webkit-scrollbar { height: 6px; }
 .chap-flow::-webkit-scrollbar-thumb { background: #E3D8C3; border-radius: 3px; }
 .chap { flex: 0 0 196px; background: #fff; border: 1px solid #EFE7D8; border-radius: 12px; padding: 12px 13px; }
@@ -663,7 +664,7 @@ section.sec { scroll-margin-top: 70px; }
 .sub-h span { font-size: 11.5px; color: var(--gray-2); }
 
 /* 공용 표 */
-.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); scrollbar-width: thin; }
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); scrollbar-width: thin; }
 table.mx, table.dec { width: 100%; border-collapse: collapse; }
 table.mx { min-width: 680px; }
 table.dec { min-width: 760px; }
@@ -671,8 +672,8 @@ table.mx th, table.dec th { font-weight: 500; font-size: 10.5px; letter-spacing:
 table.mx th em, table.dec th em { display: block; font-style: normal; font-size: 9.5px; color: #A8A399; letter-spacing: 0; margin-top: 2px; }
 table.mx td, table.dec td { padding: 10px 12px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
 
-table.mx th.who, table.dec th.who { position: sticky; left: 0; z-index: 2; min-width: 148px; }
-table.mx td.who, table.dec td.who { background: var(--paper); }
+table.mx th.who, table.dec th.who { position: sticky; left: 0; z-index: 2; min-width: 148px; box-shadow: 1px 0 0 var(--line); }
+table.mx td.who, table.dec td.who { background: var(--paper); box-shadow: 1px 0 0 var(--line); }
 table.mx tr.me td { background: #FFFCF4; }
 table.mx tr.me td.who { background: #FFF8EA; }
 table.mx td.who { display: flex; gap: 9px; align-items: center; }
