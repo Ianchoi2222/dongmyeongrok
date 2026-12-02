@@ -94,23 +94,49 @@
   };
 
   var state = { sex: 'M', me: null, pool: null, match: null, stats: null, signals: null, summary: null };
-  var rosterState = { mode: 't1' };
+  var rosterState = { mode: 'core' };
 
   // ── 데이터 풀 ──────────────────────────────
-  // ① 위키데이터 실존 인물(사건 기록 보유) ② OGDB 탄생시각 대조군(사건 기록 없음)
+  // ① 위키데이터·한국어 위키백과 실존 인물(사건 기록 보유) ② 생년월일만 확인된 대조군
+  // ③ OGDB 탄생시각 대조군(사건 기록 없음)
+  function mstemOf(yidx, mb) { return ((yidx % 10) % 5 * 2 + 2 + ((mb - 2 + 12) % 12)) % 10; }
+
   var WD = (window.DONG_PEOPLE || []).map(function (a) {
     var ymd = a[2].split('-').map(Number);
     var t = a[7] || null;
-    var hh = 12, mi = 0;
-    if (t) { var tm = String(t).split(':'); hh = +tm[0]; mi = +tm[1]; }
-    var pr = SAJU.profile(ymd[0], ymd[1], ymd[2], a[1]);
-    var pl = null;
-    try { pl = SAJU.pillars({ y: ymd[0], m: ymd[1], d: ymd[2], h: hh, mi: mi, sex: a[1], unknown: !t }); } catch (e) { pl = null; }
+    var yidx = a[8], mb = a[9], didx = a[10];
+    var hs = null, hb = null;
+    if (t) {
+      var tm = String(t).split(':');
+      var hh = +tm[0];
+      if (hh >= 23) didx = (didx + 1) % 60;   // 자시(23시 이후)는 다음 날 일주
+      hb = Math.floor(((hh + 1) % 24) / 2);
+      hs = ((didx % 10) % 5 * 2 + hb) % 10;
+    }
     return { n: a[0], s: a[1], b: a[2], q: a[3], f: a[4], e: a[5] || [], img: a[6] || null, t: t,
-      y: ymd[0], m: ymd[1], d: ymd[2], pr: pr, pl: pl, src: 'wd',
-      didx: pr.p.didx, mb: pr.p.mb, ds: pr.p.ds, ys: pr.p.ys, yb: pr.p.yb, ms: pr.p.ms,
-      hs: pl && !pl.unknown ? pl.hs : null, hb: pl && !pl.unknown ? pl.hb : null };
+      y: ymd[0], m: ymd[1], d: ymd[2], pr: null, pl: null, src: 'wd', yidx: yidx,
+      didx: didx, mb: mb, ds: didx % 10, ys: yidx % 10, yb: yidx % 12, ms: mstemOf(yidx, mb),
+      hs: hs, hb: hb };
   });
+
+  // 생년월일만 확인된 대조군 — 사건 기록은 없지만 같은 사주를 넓게 대조하기 위해 포함
+  var POOL = (function () {
+    var raw = window.DONG_POOL || '';
+    if (!raw) return [];
+    var out = [];
+    raw.split('\n').forEach(function (line) {
+      if (!line) return;
+      var f = line.split('|');
+      if (f.length < 7) return;
+      var ymd = f[2].split('-').map(Number);
+      var yidx = +f[4], mb = +f[5], didx = +f[6];
+      out.push({ n: f[0], s: f[1], b: f[2], q: null, f: +f[3], e: [], img: null, t: null,
+        y: ymd[0], m: ymd[1], d: ymd[2], pr: null, pl: null, src: 'pool', yidx: yidx,
+        didx: didx, mb: mb, ds: didx % 10, ys: yidx % 10, yb: yidx % 12, ms: mstemOf(yidx, mb),
+        hs: null, hb: null });
+    });
+    return out;
+  })();
 
   var OG = (window.DONG_OGDB || []).map(function (a) {
     return { n: a[0], b: a[1], t: a[2] || null, occ: a[3], ctry: a[4], f: a[5],
@@ -119,9 +145,15 @@
       ds: a[10] % 10, e: [], img: null, s: null, y: +a[1].slice(0, 4), src: 'og' };
   });
 
-  var ALL = WD.concat(OG);
+  var ALL = WD.concat(POOL, OG);
   var TOTAL_EVENTS = WD.reduce(function (a, p) { return a + p.e.length; }, 0);
   var WITH_TIME = ALL.filter(function (p) { return p.hs !== null && p.hs !== undefined && p.t; }).length;
+
+  function ensurePr(p) {
+    if (p.pr) return p.pr;
+    try { p.pr = SAJU.profile(p.y, p.m, p.d, p.s || 'M'); } catch (e) { p.pr = null; }
+    return p.pr;
+  }
 
   function dwOf(pr, age) {
     var L = pr.dw.list;
@@ -131,8 +163,9 @@
     return L[L.length - 1];
   }
   function eventGod(p, year) {
-    if (!p.pr) return null;
-    var dw = dwOf(p.pr, year - p.y);
+    var pr = ensurePr(p);
+    if (!pr) return null;
+    var dw = dwOf(pr, year - p.y);
     return dw ? dw.god : null;
   }
   function photo(p) {
@@ -198,20 +231,22 @@
 
   function doMatch(me) {
     var p = me.p, sex = me.input.sex, hasTime = !me.unknown;
-    var t = { t8: [], samju: [], t1: [], t2: [], t3: [], t4: [] };
+    var t = { t8: [], samju: [], core: [], ref: [], dm: [], t2: [], t3: [], t4: [] };
     ALL.forEach(function (x) {
       if (x.didx === p.didx && x.mb === p.mb) {
         if (x.ys === p.ys && x.yb === p.yb && x.ms === p.ms) {
-          t.samju.push(x);
-          if (hasTime && x.hs !== null && x.hb !== null && x.hs === p.hs && x.hb === p.hb) t.t8.push(x);
+          if (x.s === sex) t.samju.push(x);
+          if (hasTime && x.s === sex && x.hs !== null && x.hs !== undefined && x.hs === p.hs && x.hb === p.hb) t.t8.push(x);
         }
       }
-      if (x.didx === p.didx && x.mb === p.mb && x.s && x.s === sex) t.t1.push(x);
-      if (x.ds === p.ds && x.mb === p.mb && x.s && x.s === sex) t.t2.push(x);
+      if (x.didx === p.didx && x.mb === p.mb && x.s === sex) t.core.push(x);   // 최소 기준: 성별+일주+월지
+      if (x.didx === p.didx && x.mb === p.mb) t.dm.push(x);                    // 일주·격국(성별 무관)
+      if (x.ds === p.ds && x.mb === p.mb && x.s === sex) t.t2.push(x);         // 일간·월지·성별
       if (x.didx === p.didx) t.t3.push(x);
       if (x.ds === p.ds) t.t4.push(x);
     });
-    t.dm = t.t3.filter(function (x) { return x.mb === p.mb; });
+    t.ref = t.dm.concat(t.t3.filter(function (x) { return t.dm.indexOf(x) < 0; }));
+    t.t1 = t.core;   // 하위 모듈 호환
     return t;
   }
 
@@ -220,11 +255,12 @@
   function buildStats(me, m) {
     // 대세운 유사도 순: ①성별·월지·일주 ②성별·월지·일간 ③일주·격국 ④일주 ⑤일간
     var pools = [
-      { key: 't1', label: '동일 성별·월지·일주', short: '대세운 일치', list: m.t1 },
-      { key: 't2', label: '동일 성별·월지·일간', short: '대운 리듬 일치', list: m.t2 },
-      { key: 'dm', label: '동일 일주·격국', short: '일주·격국 일치', list: m.dm },
-      { key: 'd', label: '동일 일주', short: '일주 일치', list: m.t3 },
-      { key: 'g', label: '동일 일간', short: '일간 일치', list: m.t4 }
+      { key: 't8', label: '8자+성별 완전 일치', short: '8자 완전 일치', list: m.t8 },
+      { key: 'samju', label: '삼주+성별 일치', short: '삼주 일치', list: m.samju },
+      { key: 'core', label: '최소 기준(성별·일주·월지)', short: '최소 기준', list: m.core },
+      { key: 'dm', label: '일주·격국(성별 무관)', short: '일주·격국', list: m.dm },
+      { key: 'd', label: '일주 일치(60갑자)', short: '일주 일치', list: m.t3 },
+      { key: 'g', label: '일간 일치', short: '일간 일치', list: m.t4 }
     ];
     var chosen = null;
     for (var i = 0; i < pools.length; i++) {
@@ -262,8 +298,8 @@
       counts: tally(base), total: base.length,
       all: all, sameGod: sameGod,
       nearAge: nearAge.length, nearAgeCat: tally(nearAge),
-      ladder: { samju: m.samju.length, t8: m.t8.length, t1: m.t1.length, t2: m.t2.length,
-        dm: m.dm.length, t3: m.t3.length, t4: m.t4.length }
+      ladder: { samju: m.samju.length, t8: m.t8.length, core: m.core.length, t1: m.core.length,
+        t2: m.t2.length, dm: m.dm.length, t3: m.t3.length, t4: m.t4.length }
     };
   }
 
@@ -486,6 +522,9 @@
     // ── 01 동명인 명부
     h += renderRoster(me, m, st);
 
+    // ── 01½ 인생 평행이론
+    h += parallelLives(me, m);
+
     // ── 02 원국
     h += '<section class="sec"><div class="sec-head"><span class="sec-num">02</span><h2>내 원국 한눈에</h2>' +
       '<div class="desc">일간 기질과 오행 분포. 통계·해석의 출발점입니다.</div></div>';
@@ -554,6 +593,7 @@
         '<div class="sub">' + GOD_KEY[SAJU.GODS[cur.god]] + ' · ' + cur.fromAge + '–' + cur.toAge + '세 (' + cur.fromYear + '–' + cur.toYear + ') — ' + GOD_PLAIN[SAJU.GODS[cur.god]] + '</div>' +
         '<p>' + GOD_ADVICE[SAJU.GOD_EL[cur.god]] + '</p></div></div>';
     }
+    h += renderChapters(me);
     h += '</section>';
 
     // ── 05 세운 신호등
@@ -720,19 +760,27 @@
 
   function tierLists(m) {
     return {
-      t1: { list: m.t1, badge: { cls: '', text: '대세운 일치 · 동일 성별·월지' } },
-      dm: { list: m.dm, badge: { cls: 'soft', text: '일주·격국 일치' } },
-      samju: { list: m.samju, badge: { cls: 'soft', text: '삼주 일치' } },
-      t8: { list: m.t8, badge: { cls: '', text: '8자 완전 일치 · 시주까지' } }
+      t8: { list: m.t8, badge: { cls: '', text: '100% · 8자+성별 일치' } },
+      samju: { list: m.samju, badge: { cls: '', text: '삼주+성별 일치' } },
+      core: { list: m.core, badge: { cls: 'soft', text: '최소 기준 · 성별·일주·월지' } },
+      ref: { list: m.ref, badge: { cls: 'soft', text: '참고 · 일주 일치' } }
     };
   }
 
-  function sortRoster(list, me) {
+  function tierOf(p, m) {
+    if (m.t8.indexOf(p) >= 0) return 3;
+    if (m.samju.indexOf(p) >= 0) return 2;
+    if (m.core.indexOf(p) >= 0) return 1;
+    return 0;
+  }
+
+  function sortRoster(list, me, m) {
     var myY = me ? me.input.y : 1975;
     var rank = function (p) {
       var ev = p.e ? p.e.length : 0;
       var prox = Math.max(0, 30 - Math.abs(p.y - myY) / 2);
-      return (ev > 0 ? 100 : 0) + (p.img ? 50 : 0) + ev + prox;
+      var tier = m ? tierOf(p, m) : 0;
+      return tier * 1000 + (ev > 0 ? 300 : 0) + (p.img ? 90 : 0) + ev * 4 + prox;
     };
     return list.slice().sort(function (a, b) { return rank(b) - rank(a); });
   }
@@ -740,27 +788,26 @@
   function rosterListHtml(me, m) {
     var mode = rosterState.mode;
     var conf = tierLists(m)[mode];
-    var list = sortRoster(conf.list, me);
+    var list = sortRoster(conf.list, me, m);
     var shown = list.slice(0, 12);
     var h = '';
-    if (mode === 't1') {
-      var t2 = sortRoster(m.t2, me).filter(function (p) { return m.t1.indexOf(p) < 0; }).slice(0, 4);
-      if (!shown.length && !t2.length) {
-        h += '<div class="card"><div class="note">성별·월지·일주가 모두 같은 표본이 아직 없습니다. <b>일주·격국</b> 탭으로 넓혀 보세요.</div></div>';
-      }
+    if (!shown.length) {
+      h += '<div class="card"><div class="note">' + (mode === 't8'
+        ? '시주까지 같은 8자를 가진 인물이 아직 데이터에 없습니다. <b>삼주+성별</b> 탭으로 한 칸 넓혀 보세요.'
+        : mode === 'samju'
+          ? '생년월일(년·월·일)까지 같은 인물이 아직 없습니다. <b>최소 기준</b> 탭으로 넓혀 보세요.'
+          : '이 조건에 맞는 인물이 데이터에 없습니다.') + '</div></div>';
+    } else {
       h += '<div class="mates">';
       shown.forEach(function (p) { h += mateCard(p, me, conf.badge); });
-      t2.forEach(function (p) { h += mateCard(p, me, { cls: 'soft', text: '대운 리듬 일치 · 성별·월지·일간' }); });
       h += '</div>';
-      if (t2.length) h += '<div class="note" style="margin-top:10px">아래 카드는 <b>월지와 성별이 같아 대운 순행·역행과 계절 기운이 같은</b> 사람들입니다(일간만 다름).</div>';
-    } else {
-      if (!shown.length) {
-        h += '<div class="card"><div class="note">' + (mode === 't8'
-          ? '시주까지 완전히 같은 8자를 가진 인물이 아직 데이터에 없습니다. 삼주·일주 탭으로 넓혀 보세요.'
-          : '이 조건에 맞는 인물이 데이터에 없습니다.') + '</div></div>';
-      } else {
+    }
+    if (mode === 'core' && shown.length < 4) {
+      var extra = sortRoster(m.ref, me, m).filter(function (p) { return m.core.indexOf(p) < 0; }).slice(0, 4);
+      if (extra.length) {
+        h += '<div class="widen-note">유의미한 최소 기준(성별·일주·월지) 표본이 <b>' + m.core.length + '명</b>뿐이라, 성별·월지 조건을 넓힌 <b>참고 표본</b>을 아래에 함께 놓았습니다.</div>';
         h += '<div class="mates">';
-        shown.forEach(function (p) { h += mateCard(p, me, conf.badge); });
+        extra.forEach(function (p) { h += mateCard(p, me, { cls: 'soft', text: '참고 · 일주 일치' }); });
         h += '</div>';
       }
     }
@@ -769,10 +816,10 @@
 
   function rosterCountsHtml(m) {
     var rows = [
-      { k: 't1', n: m.t1.length, t: '대세운 일치', s: '성별·월지·일주' },
-      { k: 'dm', n: m.dm.length, t: '일주·격국', s: '일주+월지' },
-      { k: 'samju', n: m.samju.length, t: '삼주', s: '년·월·일' },
-      { k: 't8', n: m.t8.length, t: '8자 일치', s: '시주까지' }
+      { k: 't8', n: m.t8.length, t: '100% 8자 일치', s: '성별+년월일시' },
+      { k: 'samju', n: m.samju.length, t: '삼주+성별', s: '생년월일까지' },
+      { k: 'core', n: m.core.length, t: '최소 기준', s: '성별·일주·월지' },
+      { k: 'ref', n: m.ref.length, t: '참고', s: '일주·일간' }
     ];
     var out = '';
     rows.forEach(function (r) {
@@ -790,11 +837,11 @@
 
     h += '<div class="cohort">' +
       '<div class="cohort-main"><b>' + ALL.length.toLocaleString() + '</b><span>공개 자료로 대조 가능한 인물</span></div>' +
-      '<div class="cohort-sub">출생시각(시주) 보유 <b>' + WITH_TIME.toLocaleString() + '명</b> · 사건 기록 보유 <b>' + WD.length.toLocaleString() + '명</b></div>' +
-      '<div class="cohort-src">Wikidata + Open Gauquelin Database(OGDB, opengauquelin.org)</div></div>';
+      '<div class="cohort-sub">사건 기록 보유 <b>' + WD.length.toLocaleString() + '명</b> · 생년월일만 확인 <b>' + POOL.length.toLocaleString() + '명</b> · 출생시각(시주) 보유 <b>' + WITH_TIME.toLocaleString() + '명</b></div>' +
+      '<div class="cohort-src">Wikidata CC0 + 한국어 위키백과 + Open Gauquelin Database(OGDB)</div></div>';
 
     h += '<div class="roster-lead">' + rosterSentence(me) + '</div>';
-    h += '<div class="why-rule"><b>왜 성별·월지가 같아야 하나요?</b> 대운은 <b>월주</b>에서 출발해 <b>성별과 년간의 음양</b>으로 순행·역행이 갈립니다. 그래서 일주만 같으면 성향은 비슷해도 10년 흥망의 리듬은 달라집니다. <b>성별·월지·일주가 같은 사람</b>이 진짜 ‘대세운 도플갱어’입니다.</div>';
+    h += '<div class="why-rule"><b>유의미한 최소 기준 — 성별 · 일주(일간+일지) · 월지.</b> 대운은 <b>월지</b>에서 출발해 <b>성별과 년간의 음양</b>으로 순행·역행이 갈리므로, 이 셋이 같아야 10년 흥망의 리듬이 진짜 겹칩니다. 여기에 <b>월간·년간·년지</b>까지 같으면 생년월일이 같고(삼주+성별), <b>시간·시지</b>까지 같으면 8자가 모두 같은 100% 일치입니다.</div>';
 
     h += '<div class="scopes" id="rosterScopes">' + rosterCountsHtml(m) + '</div>';
     if (me.unknown) {
@@ -817,7 +864,108 @@
     }[g] || '자기 자리를 만들어 가는';
     return '<b>' + DAY_SHORT[ds] + ' ' + SAJU.STEMS_KO[ds] + '(' + SAJU.STEMS[ds] + ') 일간</b>에 <b>' + g + '</b>의 틀 — ' + trait +
       ' 사람들입니다. 같은 여덟 글자를 타고난 사람은 세상에 수만 명이지만, 인생 기록이 공개된 사람은 이만큼입니다. ' +
-      '아래 사람들이 <b>내 나이에 무엇을 하고 있었는지</b>부터 보세요.';
+      '가장 먼저 볼 것은 <b>내 나이 무렵</b> 그들이 무엇을 하고 있었는지입니다.';
+  }
+
+  // ── 인생 서사(대운을 한 편의 글로) ─────────
+  var PHASE_WORD = { 0: '뿌리를 내리던 때', 1: '세상에 이름을 알리기 시작한 때', 2: '무게가 실리던 때', 3: '판을 바꾸기 시작한 때', 4: '남은 것을 추스르는 때' };
+  function phaseWord(age) {
+    if (age < 16) return PHASE_WORD[0];
+    if (age < 31) return PHASE_WORD[1];
+    if (age < 51) return PHASE_WORD[2];
+    if (age < 66) return PHASE_WORD[3];
+    return PHASE_WORD[4];
+  }
+
+  function renderChapters(me) {
+    var L = me.daewoon.list, cur = me.current;
+    if (!L || !L.length) return '';
+    var idx = 0;
+    for (var i = 0; i < L.length; i++) if (cur && L[i].i === cur.i) idx = i;
+    var past = L.slice(0, idx + 1);
+    var next = L[idx + 1] || null;
+    var pr = pastReview(me);
+    var name = me.input.name || '당신';
+    var h = '<div class="chapters">';
+    h += '<div class="chap-head"><span>한 편으로 읽는 내 인생</span><b>' + me.age + '세, 지금 이 자리까지</b></div>';
+    h += '<div class="chap-flow">';
+    past.forEach(function (d, k) {
+      var isNow = cur && d.i === cur.i;
+      var hardest = pr && pr.d && pr.d.i === d.i && pr.score >= 2;
+      h += '<div class="chap' + (isNow ? ' now' : '') + (hardest ? ' hard' : '') + '">' +
+        '<div class="chap-age">' + d.fromAge + '–' + d.toAge + '세</div>' +
+        '<div class="chap-gz">' + SAJU.STEMS[d.s] + SAJU.BRANCHES[d.br] + ' <small>' + SAJU.GODS[d.god] + '</small></div>' +
+        '<div class="chap-txt">' + (hardest ? '가장 무겁던 ' : '') + phaseWord(d.fromAge) +
+        ' — ' + GOD_PLAIN[SAJU.GODS[d.god]] + (isNow ? ' <b>지금 여기</b>' : '') + '</div></div>';
+    });
+    h += '</div>';
+
+    var first = past[0], last = past[past.length - 1];
+    h += '<div class="letter chap-letter">';
+    h += '<div class="letter-h">' + esc(name) + '님의 지나온 길</div>';
+    h += '<p>' + first.fromAge + '세에 ' + SAJU.STEMS[first.s] + SAJU.BRANCHES[first.br] + ' ' + SAJU.GODS[first.god] + ' 대운으로 문을 열고, ' +
+      '지금은 ' + last.fromAge + '–' + last.toAge + '세의 <b>' + SAJU.STEMS[last.s] + SAJU.BRANCHES[last.br] + ' ' + SAJU.GODS[last.god] + ' 대운</b>을 지나는 중입니다. ' +
+      '이 ' + past.length + '개의 문을 지나오면서, 잘 풀릴 때는 이유 없이 잘 풀렸고 막힐 때는 아무리 애써도 막혔을 것입니다.</p>';
+    if (pr && pr.score >= 2 && pr.d) {
+      h += '<p><b>' + pr.d.fromAge + '–' + pr.d.toAge + '세</b>의 구간이 특히 무거웠습니다. ' + pr.why.slice(0, 1).join('') + '. ' +
+        '그때 내린 결정 중 몇 개는 지금도 아프게 남아 있을지 모릅니다. 그래도 그 시간을 버텨 여기까지 왔다는 사실만은, 누구도 가져갈 수 없는 기록입니다.</p>';
+    }
+    h += '<p>사주는 <b>같은 파도가 같은 간격으로 온다</b>고 말합니다. 파도 자체는 막을 수 없지만, 어느 쪽으로 배를 돌릴지는 매번 내가 정했습니다. 지금까지 그렇게 오셨습니다.</p>';
+    h += '<div class="letter-sign">— 지나온 시간이 남긴 한 줄</div>';
+    h += '</div>';
+
+    if (next) {
+      h += '<div class="chap-next"><b>다음 문 — ' + next.fromAge + '–' + next.toAge + '세, ' + next.fromYear + '년부터</b>' +
+        '<span>' + SAJU.STEMS[next.s] + SAJU.BRANCHES[next.br] + ' ' + SAJU.GODS[next.god] + ' 대운 · ' + GOD_PLAIN[SAJU.GODS[next.god]] + '</span>' +
+        '<em>' + GOD_ADVICE[SAJU.GOD_EL[next.god]] + '</em></div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  // ── 인생 평행이론: 내 나이 무렵 동명인 ─────
+  function parallelLives(me, m) {
+    var tiers = [m.t8, m.samju, m.core, m.dm];
+    var found = [], tierName = '';
+    var names = ['100% 8자 일치', '삼주+성별 일치', '최소 기준 일치', '일주·격국 일치'];
+    for (var i = 0; i < tiers.length && !found.length; i++) {
+      withEvents(tiers[i]).forEach(function (p) {
+        var best = null, bestD = 99;
+        p.e.forEach(function (e) {
+          var a = e[0] - p.y;
+          var d = Math.abs(a - me.age);
+          if (d <= 3 && d < bestD) { best = e; bestD = d; }
+        });
+        if (best) found.push({ p: p, ev: best, age: best[0] - p.y, d: bestD });
+      });
+      if (found.length) tierName = names[i];
+    }
+    if (!found.length) return '';
+    found.sort(function (a, b) { return a.d - b.d; });
+    var picked = [], seen = {};
+    found.forEach(function (x) {
+      if (picked.length >= 3 || seen[x.p.q || x.p.n + x.p.b]) return;
+      seen[x.p.q || x.p.n + x.p.b] = 1;
+      picked.push(x);
+    });
+    var h = '<section class="sec parallel"><div class="sec-head"><span class="sec-num">01½</span><h2>당신 혼자가 아닙니다</h2>' +
+      '<div class="desc">' + tierName + ' · 내 나이 ' + me.age + '세 무렵(±3년), 그들은 이 선택을 했습니다.</div></div>';
+    h += '<div class="pl-grid">';
+    picked.forEach(function (x) {
+      var p = x.p;
+      var ph = photo(p);
+      h += '<article class="pl">' +
+        '<div class="pl-photo">' + (ph ? '<img src="' + esc(ph) + '" alt="' + esc(p.n) + '" loading="lazy">' : '<span>' + esc(p.n.slice(0, 1)) + '</span>') + '</div>' +
+        '<div class="pl-body"><div class="pl-name">' + esc(p.n) + '<em>' + p.b.replace(/-/g, '.') + ' · ' + (p.s === 'F' ? '여' : '남') + ' · ' + FIELDS[p.f] + '</em></div>' +
+        '<div class="pl-quote">“' + esc(x.ev[2]) + '”</div>' +
+        '<div class="pl-note"><b>' + x.age + '세</b> — 지금 내 나이' + (x.age === me.age ? '와 꼭 같은 나이' : (x.age > me.age ? '보다 ' + (x.age - me.age) + '살 위' : '보다 ' + (me.age - x.age) + '살 아래')) + '에 남긴 기록</div></div></article>';
+    });
+    h += '</div>';
+    h += '<div class="letter pl-letter"><p>같은 사주를 타고난 사람들도 <b>' + me.age + '세 무렵</b>에는 답을 모른 채 선택했습니다. ' +
+      '어떤 사람은 그 나이에 처음 이름을 얻었고, 어떤 사람은 가장 큰 것을 잃었습니다. ' +
+      '당신의 지금도 그 줄 위에 있습니다. <b>혼자 이상한 길을 가고 있는 것이 아닙니다.</b></p></div>';
+    h += '</section>';
+    return h;
   }
 
   // ── 위험·주의 구간 경보 ─────────────────────
@@ -1059,12 +1207,20 @@
       '<div class="desc">용신 ' + SAJU.EL[y] + ' ' + SAJU.EL_KO[y] + ' 기운을 살리는 현실적인 세 가지.</div></div>';
     h += '<div class="rx">';
     h += '<div class="rx-to">' + esc(name) + '님께</div>';
+    h += '<p class="rx-intro">이 리포트를 여기까지 읽으셨다면, 이미 자신을 들여다보는 시간을 낸 것입니다. 그 시간은 반드시 어딘가에 쌓입니다.</p>';
     h += '<p class="rx-intro">사주는 정해진 운명이 아니라 <b>기울어진 저울</b>입니다. 지금의 저울은 ' + SAJU.EL[y] + '(' + SAJU.EL_KO[y] + ') 쪽으로 무게를 옮겨 주면 균형이 잡힙니다. 거창할 필요 없습니다. 아래 세 가지만, 오늘부터.</p>';
     h += '<div class="rx-item"><div class="rx-n">1</div><div><b>색과 방향</b> — ' + rx.color + '을 옷이나 소품에 곁들이고, 앉을 때 ' + rx.dir + '을 등지게 하세요.</div></div>';
     h += '<div class="rx-item"><div class="rx-n">2</div><div><b>매일의 루틴</b> — ' + rx.habit + '.</div></div>';
     h += '<div class="rx-item"><div class="rx-n">3</div><div><b>사람을 대하는 태도</b> — ' + rx.rel + '.</div></div>';
     h += '<div class="rx-avoid">피하면 좋은 것 — ' + rx.avoid + '. 그리고 기신 ' + SAJU.EL[gi] + '(' + SAJU.EL_KO[gi] + ') 기운이 강한 사람·일에는 <b>한 박자 늦게</b> 반응하세요.</div>';
     h += '<p class="rx-close">운은 크게 오지 않습니다. 작게, 자주, 오래 — 그게 이 사주가 이기는 방법입니다.</p>';
+    h += '<div class="rx-letter">';
+    h += '<p>오늘 밤, 잠들기 전에 딱 한 가지 만 해보세요. <b>' + rx.habit.split(',')[0] + '</b>. ' +
+      '그 작은 행동 하나가 내일 아침의 나를 조금 다르게 만들고, 그 하루가 쌓여 대운 하나를 바꿉니다.</p>';
+    h += '<p>지금이 끝이 아니라 <b>다음 장의 첫 줄</b>입니다. ' + (me.current ? '이 ' + SAJU.STEMS[me.current.s] + SAJU.BRANCHES[me.current.br] + ' 대운이 ' + me.current.fromAge + '세부터 ' + me.current.toAge + '세까지 당신을 덮고 있으니, ' : '') +
+      '그 안에서 충분히 천천히 가셔도 됩니다.</p>';
+    h += '<p class="rx-last">당신의 사주를 함께 탄 사람들이 이미 그 길을 걸어갔고, 지금도 걸어가고 있습니다. 당신만 늦은 것이 아닙니다.</p>';
+    h += '</div>';
     h += '<div class="rx-sign">同命錄 드림</div>';
     h += '</div></section>';
     return h;
@@ -1079,18 +1235,18 @@
 
     h += '<div class="match-ladder">';
     var lad = [
-      { lb: '같은 삼주<br>년·월·일', v: m.samju.length, hot: false },
-      { lb: '같은 일주·격국<br>(일주+월지)', v: m.dm.length, hot: st.pool.key === 'dm' },
-      { lb: '같은 성별·월지<br>+일주', v: m.t1.length, hot: st.pool.key === 't1' },
-      { lb: '같은 일주<br>(같은 60갑자)', v: m.t3.length, hot: st.pool.key === 'd' },
-      { lb: '같은 일간<br>(같은 천간)', v: m.t4.length, hot: st.pool.key === 'g' }
+      { lb: '100%<br>8자+성별', v: m.t8.length, hot: st.pool.key === 't8' },
+      { lb: '삼주+성별<br>(생년월일까지)', v: m.samju.length, hot: st.pool.key === 'samju' },
+      { lb: '최소 기준<br>성별·일주·월지', v: m.core.length, hot: st.pool.key === 'core' || st.pool.key === 't1' },
+      { lb: '참고 — 일주·격국<br>(성별 무관)', v: m.dm.length, hot: st.pool.key === 'dm' },
+      { lb: '참고 — 일주<br>(같은 60갑자)', v: m.t3.length, hot: st.pool.key === 'd' }
     ];
     lad.forEach(function (x) {
       h += '<div class="ladder' + (x.hot ? ' hot' : '') + '"><div class="lb">' + x.lb + '</div>' +
         '<div class="lv">' + x.v + '<span>명</span></div></div>';
     });
     h += '</div>';
-    h += '<div class="note" style="margin:12px 0 0">시주까지 같은 <b>8자 완전 일치 ' + m.t8.length + '명</b> · 삼주 일치 ' + m.samju.length + '명. 생시를 모르면 8자 일치는 계산하지 않고, 지금 내 대운과 <b>같은 십신 흐름</b>을 지난 표본으로 통계를 냅니다.</div>';
+    h += '<div class="note" style="margin:12px 0 0">성별까지 같은 <b>8자 완전 일치 ' + m.t8.length + '명</b> · 생년월일까지 같은 삼주+성별 <b>' + m.samju.length + '명</b> · 최소 기준(성별·일주·월지) <b>' + m.core.length + '명</b>. 생시를 모르면 8자 일치는 계산하지 않고, 지금 내 대운과 <b>같은 십신 흐름</b>을 지난 표본으로 통계를 냅니다.</div>';
 
     h += '<div class="card" style="margin-top:16px">';
     h += '<div class="stat-head"><div><h3>' +
@@ -1138,9 +1294,9 @@
       people.forEach(function (p) {
         h += '<div class="person"><div class="pn">' + esc(p.n) + '</div>' +
           '<div class="pd">' + p.b.replace(/-/g, '.') + ' · ' + (p.s === 'M' ? '남' : '여') + ' · ' + FIELDS[p.f] + '</div>' +
-          '<div class="pz">' + SAJU.STEMS[p.pr.ys] + SAJU.BRANCHES[p.pr.yb] + ' · ' +
-          SAJU.STEMS[p.pr.ms] + SAJU.BRANCHES[p.pr.mb] + ' · ' +
-          SAJU.STEMS[p.pr.ds] + SAJU.BRANCHES[p.pr.didx % 12] + '</div>' +
+          '<div class="pz">' + SAJU.STEMS[p.ys] + SAJU.BRANCHES[p.yb] + ' · ' +
+          SAJU.STEMS[p.ms] + SAJU.BRANCHES[p.mb] + ' · ' +
+          SAJU.STEMS[p.ds] + SAJU.BRANCHES[p.didx % 12] + '</div>' +
           '<div class="pf">사건 ' + p.e.length + '건 · <a href="' + srcUrl(p) + '" target="_blank" rel="noopener">출처</a></div></div>';
       });
       h += '</div>';
@@ -1180,7 +1336,7 @@
   }
 
   function poolWho(st) {
-    if (st.pool.key === 't1') return '나와 대세운이 같은(성별·월지·일주) 사람들의';
+    if (st.pool.key === 'core' || st.pool.key === 't1') return '나와 최소 기준(성별·일주·월지)이 같은 사람들의';
     if (st.pool.key === 't2') return '나와 대운 리듬이 같은(성별·월지·일간) 사람들의';
     if (st.pool.key === 'dm') return '나와 같은 일주·격국인 사람들의';
     if (st.pool.key === 'd') return '나와 같은 일주인 사람들의';

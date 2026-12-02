@@ -556,3 +556,48 @@ footer .meta { font-size: 10.5px; color: #A8A399; margin-top: 12px; letter-spaci
   .rx { padding: 12px 14px; }
   .letter p, .rx-item { font-size: 9pt; }
 }
+
+/* ── v4: 인생 서사 · 평행이론 ─────────────── */
+.chapters { margin-top: 18px; background: #FFFDF8; border: 1px solid #EFE7D8; border-radius: 16px; padding: 22px 24px; }
+.chap-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.chap-head span { font-size: 11.5px; letter-spacing: .14em; color: #B8924A; text-transform: uppercase; }
+.chap-head b { font-family: var(--serif); font-size: 17px; color: var(--navy); font-weight: 500; }
+.chap-flow { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+.chap { flex: 0 0 auto; min-width: 132px; background: #fff; border: 1px solid #EFE7D8; border-radius: 12px; padding: 12px 13px; }
+.chap.now { border-color: #B8924A; box-shadow: 0 0 0 2px rgba(184,146,74,.14); }
+.chap.hard { background: #FCF7F4; }
+.chap-age { font-size: 11px; color: #8C8579; letter-spacing: .04em; }
+.chap-gz { font-family: var(--serif); font-size: 19px; color: var(--navy); margin: 3px 0 4px; }
+.chap-gz small { font-size: 11px; color: #8C8579; margin-left: 4px; }
+.chap-txt { font-size: 11.5px; color: #6C665C; line-height: 1.55; }
+.chap-txt b { color: #B8924A; }
+.chap-letter { margin-top: 16px; }
+.chap-next { margin-top: 14px; border-top: 1px dashed #E3D8C3; padding-top: 13px; display: flex; flex-direction: column; gap: 4px; }
+.chap-next b { font-size: 12.5px; color: var(--navy); letter-spacing: .03em; }
+.chap-next span { font-size: 13px; color: #6C665C; }
+.chap-next em { font-size: 13px; color: #8E5B45; font-style: normal; line-height: 1.7; }
+.parallel .desc { color: #8C8579; }
+.pl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pl { background: #fff; border: 1px solid #EFE7D8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.pl-photo { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #F2ECE1; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 22px; color: #B8924A; border: 1px solid #EFE7D8; }
+.pl-photo img { width: 100%; height: 100%; object-fit: cover; }
+.pl-name { font-family: var(--serif); font-size: 16px; color: var(--navy); }
+.pl-name em { display: block; font-style: normal; font-family: var(--sans, inherit); font-size: 11px; color: #8C8579; margin-top: 3px; letter-spacing: .02em; }
+.pl-quote { font-size: 13px; color: #3A3733; line-height: 1.65; border-left: 2px solid #E7D9BC; padding-left: 10px; }
+.pl-note { font-size: 11.5px; color: #8C8579; }
+.pl-note b { color: #B8924A; }
+.pl-letter { margin-top: 14px; }
+.pl-letter p { font-family: var(--serif); font-size: 14.5px; line-height: 1.9; color: var(--navy-2); }
+.widen-note { margin: 14px 0 10px; font-size: 12.5px; color: #8C8579; background: #FCFAF4; border: 1px dashed #E7D9BC; border-radius: 10px; padding: 10px 12px; line-height: 1.6; }
+.widen-note b { color: var(--navy); }
+.rx-letter { margin-top: 16px; border-top: 1px dashed #E7D9BC; padding-top: 14px; }
+.rx-letter p { font-family: var(--serif); font-size: 14.5px; line-height: 1.95; color: var(--navy-2); margin: 0 0 10px; }
+.rx-letter b { color: var(--navy); }
+.rx-last { color: #8E5B45 !important; }
+@media (max-width: 760px) {
+  .pl-grid { grid-template-columns: 1fr; }
+  .chapters { padding: 18px 16px; }
+}
+@media print {
+  .chapters, .pl, .chap { break-inside: avoid; }
+}
