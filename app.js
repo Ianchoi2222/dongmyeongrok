@@ -599,12 +599,12 @@
       (me.unknown ? ' · 시각 미상' : ' · ' + p2(me.input.h) + ':' + p2(me.input.mi));
     var cur = me.current;
     var gz = SAJU.STEMS[me.p.ys] + SAJU.BRANCHES[me.p.yb] + ' · ' + SAJU.STEMS[me.p.ms] + SAJU.BRANCHES[me.p.mb] + ' · ' +
-      SAJU.STEMS[me.p.ds] + SAJU.BRANCHES[me.p.db] + ' · ' + (me.unknown ? '··' : SAJU.STEMS[me.p.hs] + SAJU.BRANCHES[me.p.hb]);
+      SAJU.STEMS[me.p.ds] + SAJU.BRANCHES[me.p.db] + (me.unknown ? '' : ' · ' + SAJU.STEMS[me.p.hs] + SAJU.BRANCHES[me.p.hb]);
     var h = '<section class="cover">';
     h += '<div class="cover-top"><div><div class="cover-name">' + esc(name) + '</div>' +
       '<div class="cover-meta">' + birthTxt + ' · ' + sexTxt + ' · 만 ' + me.age + '세</div></div>' +
       '<div class="cover-badge">' + (me.unknown ? '삼주 기준 추정' : '사주 8자 완성') + '</div></div>';
-    h += '<div class="cover-gz">' + gz + '<small>년 · 월 · 일 · 시</small></div>';
+    h += '<div class="cover-gz">' + gz + '<small>' + (me.unknown ? '년 · 월 · 일 — 시주는 미상' : '년 · 월 · 일 · 시') + '</small></div>';
     h += '<div class="cover-foot">';
     if (cur) h += '<span class="chip gold">현재 대운 ' + SAJU.STEMS[cur.s] + SAJU.BRANCHES[cur.br] + ' · ' + SAJU.GODS[cur.god] + '</span>';
     h += '<span class="chip">대운수 ' + me.daewoon.number + ' · ' + (me.daewoon.forward ? '순행' : '역행') + '</span>';
