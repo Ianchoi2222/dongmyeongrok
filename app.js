@@ -756,6 +756,32 @@
       h += '<div class="card"><div class="note">이 구간에 위기 기록이 아직 없습니다. 좋은 뜻은 아니고, <b>표본이 아직 얇다</b>는 뜻입니다. 통계 수치보다 세운 신호등을 우선 보세요.</div></div>';
     }
 
+    // 내 나이 언저리에서 같은 표본이 겪은 위기 — 대운 구간과 무관하게
+    var nearAll = eventsOf(cur.ladder.list).filter(function (x) {
+      return x.sev && Math.abs(x.age - me.age) <= 10;
+    });
+    var shownKeys = {};
+    shown.forEach(function (x) { shownKeys[x.p.q + '|' + x.y + '|' + x.label] = 1; });
+    nearAll = nearAll.filter(function (x) { return !shownKeys[x.p.q + '|' + x.y + '|' + x.label]; })
+      .sort(function (a, b) { return Math.abs(a.age - me.age) - Math.abs(b.age - me.age); });
+    var nearPick = [], nearSeen = {};
+    nearAll.forEach(function (x) {
+      if (nearPick.length >= 6) return;
+      if (nearSeen[x.p.q]) return;
+      nearSeen[x.p.q] = 1; nearPick.push(x);
+    });
+    if (nearPick.length >= 3) {
+      h += '<div class="sub-alert"><div class="sa-head">내 나이 <b>' + (me.age - 10) + '–' + (me.age + 10) + '세</b> 무렵, 같은 표본이 겪은 위기 (' + nearAll.length + '건)</div><div class="sa-grid">';
+      nearPick.forEach(function (x) {
+        h += '<div class="dng"><div class="dng-top"><span class="dng-name">' + esc(x.p.n) + '</span>' +
+          '<span class="dng-yr">' + x.y + ' · ' + x.age + '세</span></div>' +
+          '<div class="dng-what">' + esc(x.label) + '</div>' +
+          '<div class="dng-tags"><span class="tag cat">' + CATS[x.cat] + '</span>' +
+          (x.god !== null ? '<span class="tag">' + SAJU.GODS[x.god] + ' 대운</span>' : '') + '</div></div>';
+      });
+      h += '</div></div>';
+    }
+
     if (ds.gi && ds.gi.sev.length >= 3) {
       var giShown = dangerCards(ds.gi.sev, me, 4);
       h += '<div class="sub-alert"><div class="sa-head">한 번 더 — 내 기신 <b>' + ds.giGod + '</b> 대운에서 남긴 기록 (' + ds.gi.sev.length + '건)</div><div class="sa-grid">';
