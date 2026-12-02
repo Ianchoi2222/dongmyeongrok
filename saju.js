@@ -263,7 +263,7 @@
     return {
       el: e, god: elementGod(p.ds, e),
       note: JOHU_NOTE[e],
-      label: '궁통보감 ' + STEMS[p.ds] + BRANCHES[p.mb] + '월 조후'
+      label: '궁통보감 ' + STEMS[p.ds] + '일간 · ' + BRANCHES[p.mb] + '월 조후'
     };
   }
   function elementGod(dayStem, el) {
