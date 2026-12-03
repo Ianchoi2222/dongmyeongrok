@@ -644,7 +644,7 @@ section.sec { scroll-margin-top: 70px; }
   font-family: var(--serif); font-size: 44px; line-height: 1.18; color: var(--navy); letter-spacing: .02em;
 }
 .cgz-p { display: inline-block; letter-spacing: .03em; }
-.cgz-dot { font-style: normal; font-family: var(--sans); font-size: .38em; color: var(--gold-soft); margin: 0 .62em; }
+.cgz-dot { font-style: normal; font-family: var(--sans); font-size: .42em; color: #C7B28A; margin: 0 .58em; }
 .cover-gz small { display: block; font-family: var(--sans); font-size: 10.5px; letter-spacing: .18em; color: var(--gray-2); margin-top: 9px; }
 .cover-nav { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line-2); display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .cover-nav a {
@@ -1024,4 +1024,9 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
 @media (max-width: 420px) {
   .cgz-row { font-size: 28px; }
   .cgz-dot { margin: 0 .38em; }
+}
+
+/* 인쇄에서 배경 인쇄가 꺼져 있어도 오행 분포 막대는 색으로 읽히게 (글자색은 별도로 살아 있음) */
+@media print {
+  .el-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
