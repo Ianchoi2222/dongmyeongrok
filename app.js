@@ -96,20 +96,33 @@
   var state = { sex: 'M', me: null, pool: null, match: null, stats: null, signals: null, summary: null };
   var rosterState = { mode: 'core' };
 
-  // ── 데이터 풀 ──────────────────────────────
-  // ① 위키데이터·한국어 위키백과 실존 인물(사건 기록 보유) ② 생년월일만 확인된 대조군
-  // ③ OGDB 탄생시각 대조군(사건 기록 없음)
+  // ── 데이터: 일주(60갑자) 샤드 ─────────────────
+  // 전 세계 1850~2010년 출생 4,055,263명을 60개 일주 샤드로 나눠 두었다.
+  // 사용자의 일주에 해당하는 샤드 1개(약 6.8만 명)만 받아 전수 대조한다.
+  var TOTALS = { people: 4055263, eventPeople: 81655, events: 274788, eight: 9460, generated: '2026-12-03' };
+  var SHARD = { mode: null, didx: null, rows: 0, eight: 0, error: null, seq: 0 };
+  var WD = [], POOL = [], OG = [], ALL = [];
+  var TOTAL_EVENTS = 0, WITH_TIME = 0;
+
   function mstemOf(yidx, mb) { return ((yidx % 10) % 5 * 2 + 2 + ((mb - 2 + 12) % 12)) % 10; }
 
-  var WD = (window.DONG_PEOPLE || []).map(function (a) {
-    var ymd = a[2].split('-').map(Number);
+  function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
+  function fetchJson(url) {
+    return fetch(url, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' — ' + url);
+      return r.json();
+    });
+  }
+  function rowKey(a) { return a[3] ? 'q:' + a[3] : 'n:' + a[0] + '|' + a[2]; }
+
+  // 샤드 row → 앱 인물 객체. row[10]은 23시 이후 보정 전 일주이므로, 배치된 샤드 번호(보정 후)를 쓴다.
+  function personFromRow(a, didx) {
+    var ymd = String(a[2]).split('-').map(Number);
     var t = a[7] || null;
-    var yidx = a[8], mb = a[9], didx = a[10];
+    var yidx = a[8], mb = a[9];
     var hs = null, hb = null;
     if (t) {
-      var tm = String(t).split(':');
-      var hh = +tm[0];
-      if (hh >= 23) didx = (didx + 1) % 60;   // 자시(23시 이후)는 다음 날 일주
+      var hh = +String(t).split(':')[0];
       hb = Math.floor(((hh + 1) % 24) / 2);
       hs = ((didx % 10) % 5 * 2 + hb) % 10;
     }
@@ -117,38 +130,104 @@
       y: ymd[0], m: ymd[1], d: ymd[2], pr: null, pl: null, src: 'wd', yidx: yidx, kr: a[11] || 0,
       didx: didx, mb: mb, ds: didx % 10, ys: yidx % 10, yb: yidx % 12, ms: mstemOf(yidx, mb),
       hs: hs, hb: hb };
-  });
+  }
 
-  // 생년월일만 확인된 대조군 — 사건 기록은 없지만 같은 사주를 넓게 대조하기 위해 포함
-  var POOL = (function () {
-    var raw = window.DONG_POOL || '';
-    if (!raw) return [];
-    var out = [];
-    raw.split('\n').forEach(function (line) {
-      if (!line) return;
-      var f = line.split('|');
-      if (f.length < 7) return;
-      var ymd = f[2].split('-').map(Number);
-      var yidx = +f[4], mb = +f[5], didx = +f[6];
-      var fld = +f[3];
-      out.push({ n: f[0], s: f[1], b: f[2], q: null, f: fld % 100, e: [], img: null, t: null, kr: fld >= 100 ? 1 : 0,
-        y: ymd[0], m: ymd[1], d: ymd[2], pr: null, pl: null, src: 'pool', yidx: yidx,
-        didx: didx, mb: mb, ds: didx % 10, ys: yidx % 10, yb: yidx % 12, ms: mstemOf(yidx, mb),
-        hs: null, hb: null });
+  function setDataset(list, mode) {
+    ALL = list;
+    WD = list.filter(function (p) { return p.e && p.e.length; });
+    POOL = []; OG = [];
+    TOTAL_EVENTS = WD.reduce(function (a, p) { return a + p.e.length; }, 0);
+    WITH_TIME = list.filter(function (p) { return p.t && p.hs !== null && p.hs !== undefined; }).length;
+    SHARD.mode = mode;
+  }
+
+  // 일주 샤드 1개(+ 출생시각 인덱스)를 받아 대조군을 만든다.
+  function loadShard(me) {
+    var didx = me.p.didx;
+    var seq = ++SHARD.seq;
+    var mainP = fetchJson('shards/' + shardFile(didx));
+    var timeP = me.unknown ? Promise.resolve(null)
+      : fetchJson('shards/time/' + shardFile(didx)).catch(function () { return null; });
+    return Promise.all([mainP, timeP]).then(function (res) {
+      if (seq !== SHARD.seq) return null;
+      var rows = res[0], trows = res[1] || [];
+      var seen = {}, list = [];
+      for (var i = 0; i < rows.length; i++) { list.push(personFromRow(rows[i], didx)); seen[rowKey(rows[i])] = 1; }
+      for (var j = 0; j < trows.length; j++) {
+        var k = rowKey(trows[j]);
+        if (seen[k]) continue;
+        seen[k] = 1; list.push(personFromRow(trows[j], didx));
+      }
+      setDataset(list, 'shard');
+      SHARD.didx = didx; SHARD.rows = rows.length; SHARD.eight = WITH_TIME; SHARD.error = null;
+      return list;
     });
-    return out;
-  })();
+  }
 
-  var OG = (window.DONG_OGDB || []).map(function (a) {
-    return { n: a[0], b: a[1], t: a[2] || null, occ: a[3], ctry: a[4], f: a[5],
-      ys: a[6], yb: a[7], ms: a[8], mb: a[9], didx: a[10],
-      hs: a[11] >= 0 ? a[11] : null, hb: a[12] >= 0 ? a[12] : null,
-      ds: a[10] % 10, e: [], img: null, s: null, y: +a[1].slice(0, 4), src: 'og' };
-  });
+  // fetch가 막히는 환경(file:// 등)에서는 기존 내장 데이터(7만 명)로 되돌린다.
+  function loadLegacy() {
+    function build() {
+      var wd = (window.DONG_PEOPLE || []).map(function (a) {
+        var ymd = a[2].split('-').map(Number);
+        var t = a[7] || null;
+        var yidx = a[8], mb = a[9], didx = a[10];
+        var hs = null, hb = null;
+        if (t) {
+          var hh = +String(t).split(':')[0];
+          if (hh >= 23) didx = (didx + 1) % 60;   // 자시(23시 이후)는 다음 날 일주
+          hb = Math.floor(((hh + 1) % 24) / 2);
+          hs = ((didx % 10) % 5 * 2 + hb) % 10;
+        }
+        return { n: a[0], s: a[1], b: a[2], q: a[3], f: a[4], e: a[5] || [], img: a[6] || null, t: t,
+          y: ymd[0], m: ymd[1], d: ymd[2], pr: null, pl: null, src: 'wd', yidx: yidx, kr: a[11] || 0,
+          didx: didx, mb: mb, ds: didx % 10, ys: yidx % 10, yb: yidx % 12, ms: mstemOf(yidx, mb), hs: hs, hb: hb };
+      });
+      var pool = [];
+      String(window.DONG_POOL || '').split('\n').forEach(function (line) {
+        if (!line) return;
+        var f = line.split('|');
+        if (f.length < 7) return;
+        var ymd = f[2].split('-').map(Number);
+        var yidx = +f[4], mb = +f[5], didx = +f[6], fld = +f[3];
+        pool.push({ n: f[0], s: f[1], b: f[2], q: null, f: fld % 100, e: [], img: null, t: null, kr: fld >= 100 ? 1 : 0,
+          y: ymd[0], m: ymd[1], d: ymd[2], pr: null, pl: null, src: 'pool', yidx: yidx,
+          didx: didx, mb: mb, ds: didx % 10, ys: yidx % 10, yb: yidx % 12, ms: mstemOf(yidx, mb), hs: null, hb: null });
+      });
+      var og = (window.DONG_OGDB || []).map(function (a) {
+        return { n: a[0], b: a[1], t: a[2] || null, occ: a[3], ctry: a[4], f: a[5],
+          ys: a[6], yb: a[7], ms: a[8], mb: a[9], didx: a[10],
+          hs: a[11] >= 0 ? a[11] : null, hb: a[12] >= 0 ? a[12] : null,
+          ds: a[10] % 10, e: [], img: null, s: null, y: +a[1].slice(0, 4), src: 'og' };
+      });
+      setDataset(wd.concat(pool, og), 'legacy');
+      WD = wd; POOL = pool; OG = og;
+      TOTAL_EVENTS = wd.reduce(function (a, p) { return a + p.e.length; }, 0);
+    }
+    if (window.DONG_PEOPLE || window.DONG_POOL) { build(); return Promise.resolve(ALL); }
+    return new Promise(function (resolve, reject) {
+      var files = ['data.js', 'data-pool.js', 'data-ogdb.js'], i = 0;
+      (function next() {
+        if (i >= files.length) { try { build(); resolve(ALL); } catch (e) { reject(e); } return; }
+        var s = document.createElement('script');
+        s.src = files[i++] + '?v=5.4';
+        s.onload = next;
+        s.onerror = function () { reject(new Error('내장 데이터를 불러오지 못했습니다.')); };
+        document.head.appendChild(s);
+      })();
+    });
+  }
 
-  var ALL = WD.concat(POOL, OG);
-  var TOTAL_EVENTS = WD.reduce(function (a, p) { return a + p.e.length; }, 0);
-  var WITH_TIME = ALL.filter(function (p) { return p.hs !== null && p.hs !== undefined && p.t; }).length;
+  // 표지·통계에 쓰는 전체 모수 (shards/stats.json, 실패하면 상수 유지)
+  function loadTotals() {
+    fetchJson('shards/stats.json').then(function (s) {
+      var a = (s && (s.after || s)) || null;
+      if (!a) return;
+      TOTALS.people = a.total || a.total_people || TOTALS.people;
+      TOTALS.eventPeople = a.events_people || TOTALS.eventPeople;
+      TOTALS.events = a.events_total || TOTALS.events;
+      TOTALS.eight = a.eight_char || TOTALS.eight;
+    }).catch(function () {});
+  }
 
   function ensurePr(p) {
     if (p.pr) return p.pr;
@@ -214,38 +293,79 @@
   }
 
   // ── 실행 ───────────────────────────────────
+  function loadingBlock(me) {
+    var gz = SAJU.STEMS[me.p.ds] + SAJU.BRANCHES[me.p.db];
+    return '<section class="loading" id="loading">' +
+      '<div class="spin" aria-hidden="true"></div>' +
+      '<div class="load-t" id="loadTitle">일주 샤드(약 6.8만 명) 불러오는 중...</div>' +
+      '<div class="load-d" id="loadDesc">' + gz + '일주 · 전체 4,055,263명 중 이 일주 샤드 1개만 받습니다. 첫 방문에만 약 5MB(압축 약 1.5MB)를 내려받고, 다음부터는 브라우저 캐시에서 바로 엽니다.</div>' +
+      '<div class="load-bar"><i id="loadBar"></i></div></section>';
+  }
+  function setLoadText(t) { var el = $('#loadTitle'); if (el) el.textContent = t; }
+  function setLoadBar(pct) { var el = $('#loadBar'); if (el) el.style.width = Math.max(6, Math.min(100, pct)) + '%'; }
+
   function run(input) {
     var me = SAJU.analyze(input);
     state.me = me;
+    var rep = $('#report');
+    rep.hidden = false;
+    rep.innerHTML = loadingBlock(me);
+    rep.classList.remove('fade-in');
+    void rep.offsetWidth;
+    rep.classList.add('fade-in');
+    rep.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setLoadBar(16);
+    loadShard(me).then(function (list) {
+      if (!list) return;
+      setLoadBar(88);
+      finishRun(me);
+    }).catch(function (err) {
+      SHARD.error = err && err.message ? err.message : String(err);
+      setLoadText('샤드를 불러오지 못해 내장 대조군(7만 명)으로 계산합니다...');
+      setLoadBar(40);
+      return loadLegacy().then(function () { finishRun(me); }).catch(function (e2) {
+        rep.innerHTML = '<section class="loading err"><div class="load-t">데이터를 불러오지 못했습니다</div>' +
+          '<div class="load-d">네트워크 또는 브라우저 보안 설정 때문에 일주 샤드를 읽지 못했습니다. (파일을 직접 열었다면 웹 서버로 열어야 합니다.)<br><code>' +
+          esc(SHARD.error || (e2 && e2.message)) + '</code></div></section>';
+      });
+    });
+  }
+
+  function finishRun(me) {
     state.match = doMatch(me);
     state.stats = buildStats(me, state.match);
     state.signals = seunSignals(me);
     state.summary = buildSummary(me, state.signals);
     render(me, state.match, state.stats);
-    var rep = $('#report');
-    rep.hidden = false;
-    rep.classList.remove('fade-in');
-    void rep.offsetWidth;
-    rep.classList.add('fade-in');
-    rep.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var status = $('#buildStatus');
+    if (status) {
+      status.textContent = SHARD.mode === 'shard'
+        ? '이 리포트는 전체 ' + TOTALS.people.toLocaleString() + '명 중 ' + SHARD.rows.toLocaleString() + '명(일주 샤드) 전수 대조로 계산했습니다.'
+        : '네트워크 문제로 내장 대조군(7만 명)으로 계산했습니다.';
+    }
   }
 
   function doMatch(me) {
     var p = me.p, sex = me.input.sex, hasTime = !me.unknown;
     var t = { t8: [], samju: [], core: [], ref: [], dm: [], t2: [], t3: [], t4: [] };
     ALL.forEach(function (x) {
+      x._t = 0;
       if (x.didx === p.didx && x.mb === p.mb) {
         if (x.ys === p.ys && x.yb === p.yb && x.ms === p.ms) {
-          if (x.s === sex) t.samju.push(x);
-          if (hasTime && x.s === sex && x.hs !== null && x.hs !== undefined && x.hs === p.hs && x.hb === p.hb) t.t8.push(x);
+          if (x.s === sex) {
+            t.samju.push(x); x._t = 2;
+            if (hasTime && x.hs !== null && x.hs !== undefined && x.hs === p.hs && x.hb === p.hb) { t.t8.push(x); x._t = 3; }
+          }
         }
       }
-      if (x.didx === p.didx && x.mb === p.mb && x.s === sex) t.core.push(x);   // 최소 기준: 성별+일주+월지
+      if (x.didx === p.didx && x.mb === p.mb && x.s === sex) { t.core.push(x); if (!x._t) x._t = 1; }   // 최소 기준: 성별+일주+월지
       if (x.didx === p.didx && x.mb === p.mb) t.dm.push(x);                    // 일주·격국(성별 무관)
-      if (x.ds === p.ds && x.mb === p.mb && x.s === sex) t.t2.push(x);         // 일간·월지·성별
+      if (x.ds === p.ds && x.mb === p.mb && x.s === sex) t.t2.push(x);          // 일간·월지·성별
       if (x.didx === p.didx) t.t3.push(x);
-      if (x.ds === p.ds) t.t4.push(x);
+      if (x.ds === p.ds && SHARD.mode !== 'shard') t.t4.push(x);                // 일간 일치(샤드 밖은 볼 수 없음)
     });
+    // 일주 샤드는 같은 일주만 담으므로 '일간 일치'는 일주 일치와 같은 범위까지만 볼 수 있다
+    if (SHARD.mode === 'shard') t.t4 = t.t3.slice();
     t.ref = t.dm.concat(t.t3.filter(function (x) { return t.dm.indexOf(x) < 0; }));
     t.t1 = t.core;   // 하위 모듈 호환
     return t;
@@ -563,8 +683,9 @@
     var bstr = birthStr(me);
     var list = st().pool.list.filter(function (p) { return pv(p).length >= 1; });
     var score = function (p) {
-      return (p.b === bstr ? 5 : 0) + tierOf(p, m) * 2 + (p.kr ? 2 : 0) + (p.img ? 1 : 0) +
-        Math.min(3, pv(p).length / 3) + Math.min(2, (p.e || []).length / 6);
+      var ev = (p.e || []).length;
+      return (p.b === bstr ? 8 : 0) + tierOf(p, m) * 3 + (p.img ? 2.5 : 0) + (p.kr ? 2 : 0) +
+        Math.min(4, ev / 2) + Math.min(2, pv(p).length / 3);
     };
     list.sort(function (a, b) { return score(b) - score(a); });
     var out = [], seen = {};
@@ -605,11 +726,16 @@
       '<div class="cover-meta">' + birthTxt + ' · ' + sexTxt + ' · 만 ' + me.age + '세</div></div>' +
       '<div class="cover-badge">' + (me.unknown ? '삼주 기준 추정' : '사주 8자 완성') + '</div></div>';
     h += '<div class="cover-gz">' + gz + '<small>' + (me.unknown ? '년 · 월 · 일 — 시주는 미상' : '년 · 월 · 일 · 시') + '</small></div>';
+    h += '<div class="cover-scale">' +
+      '<span><b>' + TOTALS.people.toLocaleString() + '</b>명 전수 대조</span>' +
+      '<span><b>' + TOTALS.eight.toLocaleString() + '</b>명 8자(출생시각) 보유</span>' +
+      '<span><b>' + TOTALS.events.toLocaleString() + '</b>건 공개 사건</span></div>';
     h += '<div class="cover-foot">';
     if (cur) h += '<span class="chip gold">현재 대운 ' + SAJU.STEMS[cur.s] + SAJU.BRANCHES[cur.br] + ' · ' + SAJU.GODS[cur.god] + '</span>';
     h += '<span class="chip">대운수 ' + me.daewoon.number + ' · ' + (me.daewoon.forward ? '순행' : '역행') + '</span>';
     h += '<span class="chip">' + me.daewoon.startDate + ' 대운 시작</span>';
     h += '<span class="chip">' + me.todayYear + '년 세운 ' + (function () { var s = SAJU.seun(me.todayYear); return SAJU.STEMS[s.s] + SAJU.BRANCHES[s.b]; })() + '</span>';
+    if (state.match) h += '<span class="chip gold">삼주 일치 ' + state.match.samju.length.toLocaleString() + '명 · 최소 기준 ' + state.match.core.length.toLocaleString() + '명</span>';
     h += '</div>';
     h += '<nav class="cover-nav">' +
       '<a href="#s1"><b>01</b>내 원국·설계도</a>' +
@@ -901,6 +1027,21 @@
     return h;
   }
 
+  function ladderHtml(m, stx) {
+    var rows = [
+      { lb: '100% 8자<br>+성별 일치', v: m.t8.length, hot: stx.pool.key === 't8' },
+      { lb: '삼주+성별<br>(생년월일까지)', v: m.samju.length, hot: stx.pool.key === 'samju' },
+      { lb: '최소 기준<br>성별·일주·월지', v: m.core.length, hot: stx.pool.key === 'core' || stx.pool.key === 't1' },
+      { lb: '같은 일주 전체<br>(60갑자 샤드)', v: m.t3.length, hot: stx.pool.key === 'd' }
+    ];
+    var h = '<div class="match-ladder">';
+    rows.forEach(function (x) {
+      h += '<div class="ladder' + (x.hot ? ' hot' : '') + '"><div class="lb">' + x.lb + '</div>' +
+        '<div class="lv">' + x.v.toLocaleString() + '<span>명</span></div></div>';
+    });
+    return h + '</div>';
+  }
+
   function sec02(me, m, stx) {
     var people = topPeople(me, m, 5);
     var pool = stx.pool.list;
@@ -916,6 +1057,12 @@
       '<div><b>' + sameBirth + '</b><span>생일까지 같은 사람</span><i>성별 포함</i></div>' +
       '<div><b>' + poolEv + '</b><span>표본의 공개 사건</span><i>날짜 확인분</i></div>' +
       '<div><b>' + people.length + '</b><span>시간축 비교 인물</span><i>사건 보유</i></div></div>';
+    h += '<div class="cohort" style="margin:0 0 10px">' +
+      '<div class="cohort-main"><b>' + TOTALS.people.toLocaleString() + '</b><span>전 세계 사주 대조 인물</span></div>' +
+      '<div class="cohort-sub">사건 기록 <b>' + TOTALS.eventPeople.toLocaleString() + '명 · ' + TOTALS.events.toLocaleString() + '건</b> · 8자(출생시각) <b>' + TOTALS.eight.toLocaleString() + '명</b> · 이 일주 샤드 <b>' + ALL.length.toLocaleString() + '명</b> 전수 대조</div>' +
+      '<div class="cohort-src">' + (SHARD.mode === 'shard' ? '내 일주 샤드만 내려받아 계산' : '내장 대조군') + '</div></div>';
+    h += ladderHtml(m, stx);
+    h += '<div class="note" style="margin-top:10px">매칭 사다리 — 생일까지 같으면 <b>삼주+성별 ' + m.samju.length.toLocaleString() + '명</b>, 월지까지 넓히면 <b>최소 기준 ' + m.core.length.toLocaleString() + '명</b>입니다. 사건 기록이 풍부하고 사진이 있는 인물을 먼저 세우고, 위의 표·표·명부는 사건을 남긴 사람만 골라 보여줍니다.</div>';
     h += '<div class="roster-lead">' + rosterSentence(me) + '</div>';
 
     h += subHead('먼저, 이 사람들입니다', '얼굴과 이름 — 내 사주를 함께 탄 실존 인물');
@@ -1274,14 +1421,16 @@
   }
 
   function sortRoster(list, me, m) {
+    // 대표 인물 우선순위: 같은 생일 → 삼주·최소기준 → 사건 기록이 많은 사람 → 사진 보유 → 한국인 → 내 나이 근처
     var myY = me ? me.input.y : 1975;
-    var rank = function (p) {
+    var bstr = me ? birthStr(me) : '';
+    function score(p) {
       var ev = p.e ? p.e.length : 0;
-      var prox = Math.max(0, 30 - Math.abs(p.y - myY) / 2);
-      var tier = m ? tierOf(p, m) : 0;
-      return tier * 2000 + (p.kr ? 700 : 0) + (ev > 0 ? 300 : 0) + (p.img ? 90 : 0) + ev * 4 + prox;
-    };
-    return list.slice().sort(function (a, b) { return rank(b) - rank(a); });
+      var tier = p._t || 0;
+      return tier * 8000 + Math.min(ev, 40) * 420 + (ev > 0 ? 1500 : 0) + (p.img ? 900 : 0) +
+        (p.kr ? 600 : 0) + Math.max(0, 300 - Math.abs(p.y - myY) * 3) + (p.b === bstr ? 60000 : 0);
+    }
+    return list.slice().sort(function (a, b) { return score(b) - score(a); });
   }
 
   function rosterListHtml(me, m) {
@@ -1319,7 +1468,7 @@
       { k: 't8', n: m.t8.length, t: '100% 8자 일치', s: '성별+년월일시' },
       { k: 'samju', n: m.samju.length, t: '삼주+성별', s: '생년월일까지' },
       { k: 'core', n: m.core.length, t: '최소 기준', s: '성별·일주·월지' },
-      { k: 'ref', n: m.ref.length, t: '참고', s: '일주·일간' }
+      { k: 'ref', n: m.ref.length, t: '참고', s: '같은 일주 전체' }
     ];
     var out = '';
     rows.forEach(function (r) {
@@ -1336,9 +1485,9 @@
       '<div class="desc">' + gz + ' ' + gzKo + '일주 · ' + me.gyeokguk.name + '</div></div>';
 
     h += '<div class="cohort">' +
-      '<div class="cohort-main"><b>' + ALL.length.toLocaleString() + '</b><span>공개 자료로 대조 가능한 인물</span></div>' +
-      '<div class="cohort-sub">사건 기록 보유 <b>' + WD.length.toLocaleString() + '명</b> · 생년월일만 확인 <b>' + POOL.length.toLocaleString() + '명</b> · 출생시각(시주) 보유 <b>' + WITH_TIME.toLocaleString() + '명</b></div>' +
-      '<div class="cohort-src">Wikidata CC0 + 한국어 위키백과 + Open Gauquelin Database(OGDB)</div></div>';
+      '<div class="cohort-main"><b>' + TOTALS.people.toLocaleString() + '</b><span>전 세계 사주 대조 인물</span></div>' +
+      '<div class="cohort-sub">사건 기록 보유 <b>' + TOTALS.eventPeople.toLocaleString() + '명 · 사건 ' + TOTALS.events.toLocaleString() + '건</b> · 8자(출생시각) 완비 <b>' + TOTALS.eight.toLocaleString() + '명</b> · 이 일주 샤드 <b>' + ALL.length.toLocaleString() + '명</b></div>' +
+      '<div class="cohort-src">60개 일주 샤드 중 1개만 불러와 전수 대조 · Wikidata CC0 + 한국어 위키백과 + OGDB</div></div>';
 
     h += '<div class="roster-lead">' + rosterSentence(me) + '</div>';
     h += '<div class="why-rule"><b>유의미한 최소 기준 — 성별 · 일주(일간+일지) · 월지.</b> 대운은 <b>월지</b>에서 출발해 <b>성별과 년간의 음양</b>으로 순행·역행이 갈리므로, 이 셋이 같아야 10년 흥망의 리듬이 진짜 겹칩니다. 여기에 <b>월간·년간·년지</b>까지 같으면 생년월일이 같고(삼주+성별), <b>시간·시지</b>까지 같으면 8자가 모두 같은 100% 일치입니다.</div>';
@@ -1363,7 +1512,7 @@
       '편인격': '남다른 감각으로 파고드는 전문형', '정인격': '배움과 보호를 자산으로 쌓는 학구형'
     }[g] || '자기 자리를 만들어 가는';
     return '<b>' + DAY_SHORT[ds] + ' ' + SAJU.STEMS_KO[ds] + '(' + SAJU.STEMS[ds] + ') 일간</b>에 <b>' + g + '</b>의 틀 — ' + trait +
-      ' 사람들입니다. 같은 여덟 글자를 타고난 사람은 세상에 수만 명이지만, 인생 기록이 공개된 사람은 이만큼입니다. ' +
+      ' 사람들입니다. 전 세계 <b>' + TOTALS.people.toLocaleString() + '명</b> 중 같은 일주(60갑자) 샤드 <b>' + ALL.length.toLocaleString() + '명</b>을 받아 전수 대조했고, 그중 사건 기록이 남은 사람은 <b>' + WD.length.toLocaleString() + '명</b>입니다. ' +
       '가장 먼저 볼 것은 <b>내 나이 무렵</b> 그들이 무엇을 하고 있었는지입니다.';
   }
 
@@ -2168,13 +2317,16 @@
   }
 
   // ── 부트 ───────────────────────────────────
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initForm);
-  else initForm();
+  function boot() { initForm(); loadTotals(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 
   window.DONG_DEBUG = {
     run: run, doMatch: doMatch, buildStats: buildStats, render: render,
     seunSignals: seunSignals, buildSummary: buildSummary,
-    pool: ALL, wd: WD, og: OG, analyze: function (i) { return SAJU.analyze(i); },
+    pool: function () { return ALL; }, wd: function () { return WD; }, og: function () { return OG; },
+    shard: function () { return SHARD; }, totals: function () { return TOTALS; },
+    analyze: function (i) { return SAJU.analyze(i); },
     pv: pv, topPeople: topPeople, dom: domainOf, st: function () { return state.stats; }
   };
 })();
