@@ -1,0 +1,228 @@
+{
+ "generated_at": "2026-12-03",
+ "engine": "fine.js v5.6",
+ "events_total": 288703,
+ "event_people": 85478,
+ "categories": [
+  {
+   "code": 0,
+   "label": "대형 수입",
+   "group": "재물",
+   "count": 334,
+   "share": 0.12
+  },
+  {
+   "code": 1,
+   "label": "빚·담보",
+   "group": "재물",
+   "count": 55,
+   "share": 0.02
+  },
+  {
+   "code": 2,
+   "label": "투자 손실",
+   "group": "재물",
+   "count": 3,
+   "share": 0.0
+  },
+  {
+   "code": 3,
+   "label": "파산·도산",
+   "group": "재물",
+   "count": 63,
+   "share": 0.02
+  },
+  {
+   "code": 4,
+   "label": "결혼",
+   "group": "관계",
+   "count": 7344,
+   "share": 2.54
+  },
+  {
+   "code": 5,
+   "label": "이혼",
+   "group": "관계",
+   "count": 1962,
+   "share": 0.68
+  },
+  {
+   "code": 6,
+   "label": "이별",
+   "group": "관계",
+   "count": 17,
+   "share": 0.01
+  },
+  {
+   "code": 7,
+   "label": "배우자 사별",
+   "group": "관계",
+   "count": 388,
+   "share": 0.13
+  },
+  {
+   "code": 8,
+   "label": "부모 상(부음)",
+   "group": "관계",
+   "count": 20,
+   "share": 0.01
+  },
+  {
+   "code": 9,
+   "label": "출산",
+   "group": "가족",
+   "count": 311,
+   "share": 0.11
+  },
+  {
+   "code": 10,
+   "label": "자녀 문제",
+   "group": "가족",
+   "count": 7,
+   "share": 0.0
+  },
+  {
+   "code": 11,
+   "label": "승진·성공",
+   "group": "커리어",
+   "count": 181005,
+   "share": 62.7
+  },
+  {
+   "code": 12,
+   "label": "해고·퇴직",
+   "group": "커리어",
+   "count": 5674,
+   "share": 1.97
+  },
+  {
+   "code": 13,
+   "label": "창업",
+   "group": "커리어",
+   "count": 3007,
+   "share": 1.04
+  },
+  {
+   "code": 14,
+   "label": "폐업·휴업",
+   "group": "커리어",
+   "count": 18,
+   "share": 0.01
+  },
+  {
+   "code": 15,
+   "label": "중대 질환",
+   "group": "신체",
+   "count": 1309,
+   "share": 0.45
+  },
+  {
+   "code": 16,
+   "label": "사고·재해",
+   "group": "신체",
+   "count": 783,
+   "share": 0.27
+  },
+  {
+   "code": 17,
+   "label": "회복",
+   "group": "신체",
+   "count": 252,
+   "share": 0.09
+  },
+  {
+   "code": 18,
+   "label": "이사",
+   "group": "이동",
+   "count": 9,
+   "share": 0.0
+  },
+  {
+   "code": 19,
+   "label": "이민·해외진출",
+   "group": "이동",
+   "count": 36,
+   "share": 0.01
+  },
+  {
+   "code": 20,
+   "label": "소송·분쟁·처벌",
+   "group": "법",
+   "count": 4286,
+   "share": 1.48
+  },
+  {
+   "code": 21,
+   "label": "학업·자격",
+   "group": "배움",
+   "count": 18558,
+   "share": 6.43
+  },
+  {
+   "code": 22,
+   "label": "별세",
+   "group": "말년",
+   "count": 33663,
+   "share": 11.66
+  },
+  {
+   "code": 23,
+   "label": "기타",
+   "group": "기타",
+   "count": 29599,
+   "share": 10.25
+  }
+ ],
+ "groups": [
+  {
+   "group": "재물",
+   "count": 455,
+   "share": 0.16
+  },
+  {
+   "group": "관계",
+   "count": 9731,
+   "share": 3.37
+  },
+  {
+   "group": "가족",
+   "count": 318,
+   "share": 0.11
+  },
+  {
+   "group": "커리어",
+   "count": 189704,
+   "share": 65.71
+  },
+  {
+   "group": "신체",
+   "count": 2344,
+   "share": 0.81
+  },
+  {
+   "group": "이동",
+   "count": 45,
+   "share": 0.02
+  },
+  {
+   "group": "법",
+   "count": 4286,
+   "share": 1.48
+  },
+  {
+   "group": "배움",
+   "count": 18558,
+   "share": 6.43
+  },
+  {
+   "group": "말년",
+   "count": 33663,
+   "share": 11.66
+  },
+  {
+   "group": "기타",
+   "count": 29599,
+   "share": 10.25
+  }
+ ]
+}
