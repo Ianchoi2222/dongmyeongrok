@@ -898,7 +898,6 @@
       '<div><span>기신</span><b>' + SAJU.EL[me.yongsin.giEl] + ' ' + SAJU.EL_KO[me.yongsin.giEl] + '</b></div>' +
       '<div><span>조후</span><b>' + SAJU.EL[me.johu.el] + ' ' + (me.johu.urgent ? '1순위' : '보조') + '</b></div>' +
       '<div><span>합의</span><b>' + me.agreement.score + '%</b></div></div>';
-    h += classicalChips(me);
     h += '<div class="note" style="margin-top:10px">강약·억부·용신·성패·조후·통근·12운성은 <b>고전 명리 엔진</b>(왕상휴수사·통근·성패·조건부 조후) 계산입니다. <b>세운 신호등 등급만</b> v5.9 약식 점수(억부 용신·기신 + 충 + 십신)를 씁니다 — 85,413명 재검증에서 등급을 바꿀 근거가 없었습니다.</div>';
 
     h += '<div class="grid-2" style="margin-top:16px">';
