@@ -1026,7 +1026,8 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   .cgz-dot { margin: 0 .38em; }
 }
 
-/* 인쇄에서 배경 인쇄가 꺼져 있어도 오행 분포 막대는 색으로 읽히게 (글자색은 별도로 살아 있음) */
+/* 인쇄에서 배경 인쇄가 꺼지면 막대가 비어 보이므로, 인쇄에서는 이름·비율 두 칸으로 정리한다 */
 @media print {
-  .el-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .el-row { grid-template-columns: 1fr auto; gap: 6px; }
+  .el-track { display: none; }
 }
