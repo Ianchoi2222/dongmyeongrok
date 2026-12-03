@@ -113,7 +113,7 @@
 
   function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
   // 데이터·스크립트 버전 — 샤드/통계 JSON 이 갱신되면 반드시 올린다(재방문자 캐시 무효화).
-  var VER = '5.8';
+  var VER = '5.9';
   function bustUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + VER; }
   function fetchJson(url) {
     var u = bustUrl(url);
@@ -292,11 +292,13 @@
       if (!bd) { $('#birth').focus(); return; }
       var p = bd.split('-').map(Number);
       var unknown = unk.checked || hEl.value === '';
+      var solEl = $('#solarAdjust');
       run({
         name: ($('#name').value || '').trim(), sex: state.sex,
         y: p[0], m: p[1], d: p[2],
         h: unknown ? 12 : +hEl.value, mi: unknown ? 0 : (+mEl.value || 0),
-        unknown: unknown
+        unknown: unknown,
+        solarAdjust: solEl ? solEl.checked : true   // 진태양시 보정 (기본 켜짐)
       });
     });
   }
@@ -803,6 +805,22 @@
       '<div class="pb-m">' + mean + '</div></div>';
   }
 
+  // 진태양시 보정 안내 — 원국 바로 아래에 붙인다.
+  function solarNote(me) {
+    if (me.unknown) {
+      return '<div class="solar-note off">출생시각 미상 — 진태양시 보정 없이 년·월·일 세 기둥으로 계산했습니다.</div>';
+    }
+    var s = me.p.solar;
+    var kst = p2(me.input.h) + ':' + p2(me.input.mi);
+    if (!s) {
+      return '<div class="solar-note off">입력한 출생시각 <b>' + kst + '</b> 그대로 계산했습니다 — 진태양시 보정 꺼짐.</div>';
+    }
+    return '<div class="solar-note">출생시각 <b>' + kst + '</b>(KST) → 진태양시 <b>' + p2(s.h) + ':' + p2(s.mi) + '</b> · ' +
+      SAJU.BRANCHES[me.p.hb] + '시' +
+      '<em>' + (s.dst ? '서머타임 -60분 포함 (총 -' + s.offsetMin + '분)' : '한국 표준시 -30분') + '</em>' +
+      (s.shiftedDay ? '<em>진태양시 날짜 ' + s.m + '월 ' + s.d + '일</em>' : '') + '</div>';
+  }
+
   function sec01(me) {
     var pl = me.pillars;
     var h = '<section class="sec" id="s1">' + secHead('01', '내 사주 원국 &amp; 핵심 설계도',
@@ -813,6 +831,7 @@
       pillarBlock('日', '일주', '나 · 배우자 · 기반', pl.day, true) +
       pillarBlock('時', '시주', '자녀 · 결실 · 말년', pl.hour, me.unknown) +
       '</div>';
+    h += solarNote(me);
     h += '<div class="design">' +
       '<div><span>일간</span><b>' + SAJU.STEMS[me.p.ds] + ' ' + SAJU.STEMS_KO[me.p.ds] + '</b></div>' +
       '<div><span>강약</span><b>' + (me.eokbu.strong ? '신강' : '신약') + ' ' + Math.round(me.eokbu.score * 100) + '%</b></div>' +

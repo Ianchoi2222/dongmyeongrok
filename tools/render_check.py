@@ -84,11 +84,12 @@ def main():
     # 대상 일주 계산용: saju 로 일주 인덱스 먼저 뽑는다 (샤드 파일 선택)
     y, m, d = [int(x) for x in bdate.split('-')]
     h = int(hhmm.split(':')[0]) if hhmm else 12
+    mi = int(hhmm.split(':')[1]) if hhmm and ':' in hhmm else 0
 
     # 앱과 같은 방식으로 샤드 파일을 고른다: SAJU.analyze 결과의 didx
-    probe = ctx.eval("(function(){var a=SAJU.analyze({name:'',sex:'%s',y:%d,m:%d,d:%d,h:%d,mi:0,unknown:%s});"
+    probe = ctx.eval("(function(){var a=SAJU.analyze({name:'',sex:'%s',y:%d,m:%d,d:%d,h:%d,mi:%d,unknown:%s});"
                      "return JSON.stringify({didx:a.p.didx,didx0:a.p.db});})()"
-                     % (sex, y, m, d, h, 'true' if not hhmm else 'false'))
+                     % (sex, y, m, d, h, mi, 'true' if not hhmm else 'false'))
     didx = json.loads(str(probe))['didx']
     shard = 'shards/ilju_%02d.json' % didx
     tshard = 'shards/time/ilju_%02d.json' % didx
@@ -107,7 +108,7 @@ def main():
     try {
       DONG_DEBUG.run({name: '검증', sex: '%s', y: %d, m: %d, d: %d, h: %d, mi: %d, unknown: %s});
     } catch (e) { window.__out.err = String(e && e.stack ? e.stack : e); }
-    """ % (sex, y, m, d, h, 0 if hhmm else 0, 'false' if hhmm else 'true')
+    """ % (sex, y, m, d, h, mi, 'false' if hhmm else 'true')
     ctx.eval(run_js)
     for _ in range(2000):
         if not ctx.execute_pending_job():
@@ -153,8 +154,31 @@ def main():
     ck('02 안심 코멘트', '예언이 아니라' in html and '갈림길 사례' in html and '무사히 넘겼거나 위기 뒤에 다시 올라섰습니다' in html)
     ck('리포트 성격 안내', '정해진 운명의 예언이 아니라' in html and '미리 대비하는 도구입니다' in html)
     idx = open('index.html', encoding='utf-8').read()
-    ck('캐시 버전 v5.8', ('style.css?v=5.8' in idx) and ('fine.js?v=5.8' in idx) and ('app.js?v=5.8' in idx) and
-       re.search(r"VER = '5\.8'", open('app.js', encoding='utf-8').read()) is not None)
+    ck('캐시 버전 v5.9', ('style.css?v=5.9' in idx) and ('saju.js?v=5.9' in idx) and ('fine.js?v=5.9' in idx) and
+       ('app.js?v=5.9' in idx) and
+       re.search(r"VER = '5\.9'", open('app.js', encoding='utf-8').read()) is not None)
+    ck('진태양시 토글 존재', 'id="solarAdjust"' in idx)
+
+    # ── 진태양시·서머타임 보정 엔진 검증 ──
+    engine = json.loads(str(ctx.eval(r"""(function(){
+      function gz(a){ return SAJU.STEMS[a.p.ys]+SAJU.BRANCHES[a.p.yb]+' '+SAJU.STEMS[a.p.ms]+SAJU.BRANCHES[a.p.mb]+' '+
+        SAJU.STEMS[a.p.ds]+SAJU.BRANCHES[a.p.db]+' '+(a.p.hs===null?'--':SAJU.STEMS[a.p.hs]+SAJU.BRANCHES[a.p.hb]); }
+      function one(i){ var a=SAJU.analyze(i); return {gz:gz(a), solar: a.p.solar ? a.p.solar.offsetMin : null,
+        hb: a.p.hb, didx: a.p.didx}; }
+      return JSON.stringify({
+        c1978: one({sex:'F',y:1978,m:5,d:25,h:11,mi:0,unknown:false}),
+        c1978off: one({sex:'F',y:1978,m:5,d:25,h:11,mi:0,unknown:false,solarAdjust:false}),
+        k2310: one({sex:'M',y:2000,m:3,d:3,h:23,mi:10,unknown:false}),
+        k2340: one({sex:'M',y:2000,m:3,d:3,h:23,mi:40,unknown:false}),
+        dst88: one({sex:'M',y:1988,m:7,d:1,h:12,mi:0,unknown:false})
+      });
+    })()""")))
+    ck('1978-05-25 11:00 여 → 戊午 丁巳 丁亥 乙巳', engine['c1978']['gz'] == '戊午 丁巳 丁亥 乙巳', engine['c1978']['gz'])
+    ck('보정 끄면 기존 丙午 시주 유지', engine['c1978off']['gz'] == '戊午 丁巳 丁亥 丙午', engine['c1978off']['gz'])
+    ck('23:10 → 진태양시 22:40 당일 亥', engine['k2310']['hb'] == 11)
+    ck('23:40 → 진태양시 23:10 다음날 子', engine['k2340']['hb'] == 0 and engine['k2340']['didx'] != engine['k2310']['didx'])
+    ck('1988 서머타임 -90분', engine['dst88']['solar'] == 90, str(engine['dst88']['solar']))
+    ck('원국 아래 진태양시 표기', '진태양시' in html)
 
     ok = True
     for name, res, extra in checks:

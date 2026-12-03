@@ -99,6 +99,53 @@
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
+  // ── 진태양시(한국 표준시) 보정 ─────────────────
+  // 한국 표준시는 동경 135도(UTC+9) 기준이라, 서울(동경 약 127도)의 실제 태양 위치보다 30분 빠르다.
+  // 그래서 태어난 시각에서 30분을 빼 '진태양시'를 구한다. 서머타임(UTC+10) 시행 기간에는 시계가
+  // 1시간 더 앞서 있었으므로 60분을 더 뺀다(합계 -90분).
+  // (1961-08-10 이전 표준시가 UTC+8:30이던 시기는 이 엔진의 보정 범위 밖이다.)
+  // 구간은 [시작, 끝) 벽시계 기준이며 tz database(Asia/Seoul) 전환일과 맞췄다.
+  var KR_DST = [
+    [[1948, 6, 1, 0, 0], [1948, 9, 13, 0, 0]],
+    [[1949, 4, 3, 0, 0], [1949, 9, 11, 0, 0]],
+    [[1950, 4, 1, 0, 0], [1950, 9, 10, 0, 0]],
+    [[1951, 5, 6, 0, 0], [1951, 9, 9, 0, 0]],
+    [[1955, 5, 5, 0, 0], [1955, 9, 9, 0, 0]],
+    [[1956, 5, 20, 0, 0], [1956, 9, 30, 0, 0]],
+    [[1957, 5, 5, 0, 0], [1957, 9, 22, 0, 0]],
+    [[1958, 5, 4, 0, 0], [1958, 9, 21, 0, 0]],
+    [[1959, 5, 3, 0, 0], [1959, 9, 20, 0, 0]],
+    [[1960, 5, 1, 0, 0], [1960, 9, 18, 0, 0]],
+    [[1987, 5, 10, 2, 0], [1987, 10, 11, 3, 0]],
+    [[1988, 5, 8, 2, 0], [1988, 10, 9, 3, 0]]
+  ];
+
+  function wallMs(y, mo, d, h, mi) { return Date.UTC(y, mo - 1, d, h, mi || 0, 0); }
+
+  function inKrDst(y, mo, d, h, mi) {
+    var t = wallMs(y, mo, d, h, mi);
+    for (var i = 0; i < KR_DST.length; i++) {
+      var s = KR_DST[i][0], e = KR_DST[i][1];
+      if (t >= wallMs(s[0], s[1], s[2], s[3], s[4]) && t < wallMs(e[0], e[1], e[2], e[3], e[4])) return true;
+    }
+    return false;
+  }
+
+  // 입력(KST 벽시계) → 진태양시. 반환 객체의 y/m/d/h/mi 는 보정된 벽시계 값이다.
+  function solarClock(b) {
+    var mi = b.mi || 0;
+    var dst = inKrDst(b.y, b.m, b.d, b.h, mi);
+    var off = 30 + (dst ? 60 : 0);
+    var ts = wallMs(b.y, b.m, b.d, b.h, mi) - off * 60000;
+    var c = new Date(ts);
+    return {
+      offsetMin: off, dst: dst, ts: ts,
+      y: c.getUTCFullYear(), m: c.getUTCMonth() + 1, d: c.getUTCDate(),
+      h: c.getUTCHours(), mi: c.getUTCMinutes(),
+      shiftedDay: !(c.getUTCFullYear() === b.y && c.getUTCMonth() + 1 === b.m && c.getUTCDate() === b.d)
+    };
+  }
+
   function jdn(y, m, d) {
     var a = Math.floor((14 - m) / 12), y2 = y + 4800 - a, m2 = m + 12 * a - 3;
     return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) -
@@ -109,6 +156,10 @@
   function pillars(b) {
     var y = b.y, mo = b.m, d = b.d, h = b.h, mi = b.mi || 0;
     var t = Date.UTC(y, mo - 1, d, h, mi, 0);
+
+    // 진태양시 보정: 절입 시각 비교는 KST 원시 시각(t)으로, 일주·시주 판정은 보정 시각으로 한다.
+    var sc = (!b.unknown && b.solarAdjust !== false) ? solarClock(b) : null;
+    var ch = sc ? sc.h : h;
 
     // 가장 최근의 '절'(짝수 k) 찾기
     var lastK = null, lastY = null;
@@ -129,16 +180,17 @@
     var mb = lastK === null ? 0 : (Math.floor(lastK / 2) + 1) % 12;
     var mstem = ((yidx % 10) % 5 * 2 + 2 + ((mb - 2 + 12) % 12)) % 10;
 
-    var dy = y, dm = mo, dd = d;
-    if (h >= 23) {
-      var nx = new Date(Date.UTC(y, mo - 1, d) + 86400000);
+    // 일주: 진태양시 기준 날짜. 23시 이후는 다음날 일주(조자시)로 넘긴다.
+    var dy = sc ? sc.y : y, dm = sc ? sc.m : mo, dd = sc ? sc.d : d;
+    if (ch >= 23) {
+      var nx = new Date(Date.UTC(dy, dm - 1, dd) + 86400000);
       dy = nx.getUTCFullYear(); dm = nx.getUTCMonth() + 1; dd = nx.getUTCDate();
     }
     var didx = ((jdn(dy, dm, dd) + 49) % 60 + 60) % 60;
 
     var hb = null, hstem = null;
     if (!b.unknown) {
-      hb = Math.floor(((h + 1) % 24) / 2);
+      hb = Math.floor(((ch + 1) % 24) / 2);
       hstem = ((didx % 10) % 5 * 2 + hb) % 10;
     }
 
@@ -150,7 +202,8 @@
       unknown: !!b.unknown,
       solarYear: yr,
       lastTerm: lastK === null ? null : { k: lastK, year: lastY, label: TERM_NAMES[lastK] + ' ' + termLabel(lastY, lastK) },
-      birthTs: t
+      birthTs: t,
+      solar: sc // null 이면 진태양시 보정을 쓰지 않음
     };
   }
 
@@ -353,7 +406,8 @@
     var b = {
       y: input.y, m: input.m, d: input.d,
       h: input.unknown ? 12 : input.h, mi: input.unknown ? 0 : input.mi,
-      sex: input.sex, unknown: !!input.unknown
+      sex: input.sex, unknown: !!input.unknown,
+      solarAdjust: input.solarAdjust !== false // 기본 true(진태양시 보정)
     };
     var p = pillars(b);
     var dw = daewoon(b, p);
@@ -395,8 +449,9 @@
   }
 
   // 인물 데이터셋용 간단 프로필 (대운 십신 계산에 사용)
+  // 실존 인물 DB(shards/, shards/time/)의 시각은 각 나라 현지 시각 그대로이므로 진태양시 보정을 쓰지 않는다.
   function profile(y, m, d, sex) {
-    var b = { y: y, m: m, d: d, h: 12, mi: 0, sex: sex, unknown: true };
+    var b = { y: y, m: m, d: d, h: 12, mi: 0, sex: sex, unknown: true, solarAdjust: false };
     var p = pillars(b);
     var dw = daewoon(b, p);
     return { p: p, dw: dw, ds: p.ds, db: p.db, mb: p.mb, didx: p.didx,
@@ -409,6 +464,7 @@
     EL: EL, EL_KO: EL_KO, EL_COLOR: EL_COLOR, STEM_EL: STEM_EL, BRANCH_EL: BRANCH_EL,
     GODS: GODS, GOD_EL: GOD_EL, GENERATES: GENERATES, CONTROLS: CONTROLS,
     JIJANGAN: JIJANGAN, TERM_NAMES: TERM_NAMES, termTime: termTime, termLabel: termLabel,
-    cycleIndex: cycleIndex, elementGod: elementGod, JIJANGAN_W: JIJANGAN_W
+    cycleIndex: cycleIndex, elementGod: elementGod, JIJANGAN_W: JIJANGAN_W,
+    solarClock: solarClock, inKrDst: inKrDst, KR_DST: KR_DST
   };
 })(window);

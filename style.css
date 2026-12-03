@@ -84,6 +84,9 @@ input:focus, select:focus { border-color: var(--gold-soft); box-shadow: 0 0 0 3p
 .time-box select { width: auto; }
 .unknown-toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gray); cursor: pointer; user-select: none; }
 .unknown-toggle input { width: 17px; height: 17px; accent-color: var(--gold); }
+.solar-toggle { display: flex; align-items: flex-start; gap: 8px; margin-top: 9px; font-size: 12px; color: var(--gray); cursor: pointer; user-select: none; line-height: 1.35; }
+.solar-toggle input { width: 16px; height: 16px; margin-top: 1px; accent-color: var(--gold); flex: none; }
+.solar-toggle small { display: block; font-size: 10.5px; color: var(--gray-2); letter-spacing: .01em; }
 
 .submit {
   margin-top: 22px; width: 100%; border: 0; cursor: pointer;
@@ -94,6 +97,16 @@ input:focus, select:focus { border-color: var(--gold-soft); box-shadow: 0 0 0 3p
 .submit:hover { background: #1D2C46; }
 .submit:active { transform: scale(.995); }
 .form-note { margin-top: 12px; font-size: 11.5px; color: var(--gray-2); text-align: center; }
+
+/* 진태양시 보정 안내 (원국 바로 아래) */
+.solar-note {
+  margin-top: 11px; font-size: 12px; color: var(--gray); line-height: 1.6;
+  background: rgba(184, 146, 74, .06); border: 1px solid rgba(184, 146, 74, .22);
+  border-radius: 9px; padding: 9px 13px;
+}
+.solar-note b { color: var(--navy); font-weight: 600; }
+.solar-note em { font-style: normal; color: var(--gold); margin-left: 8px; font-size: 11px; }
+.solar-note.off { background: rgba(22, 34, 56, .03); border-color: var(--line); color: var(--gray-2); }
 
 /* ── 리포트 공통 ── */
 #report { padding-bottom: 70px; scroll-margin-top: 72px; }
