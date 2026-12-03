@@ -154,9 +154,14 @@ def main():
     ck('02 안심 코멘트', '예언이 아니라' in html and '갈림길 사례' in html and '무사히 넘겼거나 위기 뒤에 다시 올라섰습니다' in html)
     ck('리포트 성격 안내', '정해진 운명의 예언이 아니라' in html and '미리 대비하는 도구입니다' in html)
     idx = open('index.html', encoding='utf-8').read()
-    ck('캐시 버전 v6.0', ('style.css?v=6.0' in idx) and ('saju.js?v=6.0' in idx) and ('fine.js?v=6.0' in idx) and
-       ('app.js?v=6.0' in idx) and
-       re.search(r"VER = '6\.0'", open('app.js', encoding='utf-8').read()) is not None)
+    # 캐시 버전 — index.html이 참조하는 버전과 app.js 내부 VER가 같아야 한다(버전 숫자는 배포마다 바뀐다)
+    m_ver = re.search(r'app\.js\?v=([0-9.]+)', idx)
+    cur_ver = m_ver.group(1) if m_ver else None
+    ck('캐시 버전 일치(?v=%s)' % cur_ver,
+       bool(cur_ver) and ('style.css?v=' + cur_ver) in idx and ('saju.js?v=' + cur_ver) in idx and
+       ('fine.js?v=' + cur_ver) in idx and ('app.js?v=' + cur_ver) in idx and
+       re.search(r"VER = '" + re.escape(cur_ver) + r"'", open('app.js', encoding='utf-8').read()) is not None,
+       cur_ver or '')
     ck('진태양시 토글 존재', 'id="solarAdjust"' in idx)
 
     # ── 진태양시·서머타임 보정 엔진 검증 ──
