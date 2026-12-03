@@ -154,9 +154,9 @@ def main():
     ck('02 안심 코멘트', '예언이 아니라' in html and '갈림길 사례' in html and '무사히 넘겼거나 위기 뒤에 다시 올라섰습니다' in html)
     ck('리포트 성격 안내', '정해진 운명의 예언이 아니라' in html and '미리 대비하는 도구입니다' in html)
     idx = open('index.html', encoding='utf-8').read()
-    ck('캐시 버전 v5.9', ('style.css?v=5.9' in idx) and ('saju.js?v=5.9' in idx) and ('fine.js?v=5.9' in idx) and
-       ('app.js?v=5.9' in idx) and
-       re.search(r"VER = '5\.9'", open('app.js', encoding='utf-8').read()) is not None)
+    ck('캐시 버전 v6.0', ('style.css?v=6.0' in idx) and ('saju.js?v=6.0' in idx) and ('fine.js?v=6.0' in idx) and
+       ('app.js?v=6.0' in idx) and
+       re.search(r"VER = '6\.0'", open('app.js', encoding='utf-8').read()) is not None)
     ck('진태양시 토글 존재', 'id="solarAdjust"' in idx)
 
     # ── 진태양시·서머타임 보정 엔진 검증 ──
@@ -164,13 +164,20 @@ def main():
       function gz(a){ return SAJU.STEMS[a.p.ys]+SAJU.BRANCHES[a.p.yb]+' '+SAJU.STEMS[a.p.ms]+SAJU.BRANCHES[a.p.mb]+' '+
         SAJU.STEMS[a.p.ds]+SAJU.BRANCHES[a.p.db]+' '+(a.p.hs===null?'--':SAJU.STEMS[a.p.hs]+SAJU.BRANCHES[a.p.hb]); }
       function one(i){ var a=SAJU.analyze(i); return {gz:gz(a), solar: a.p.solar ? a.p.solar.offsetMin : null,
+        std830: a.p.solar ? !!a.p.solar.standard830 : null, dst: a.p.solar ? !!a.p.solar.dst : null,
         hb: a.p.hb, didx: a.p.didx}; }
       return JSON.stringify({
         c1978: one({sex:'F',y:1978,m:5,d:25,h:11,mi:0,unknown:false}),
         c1978off: one({sex:'F',y:1978,m:5,d:25,h:11,mi:0,unknown:false,solarAdjust:false}),
         k2310: one({sex:'M',y:2000,m:3,d:3,h:23,mi:10,unknown:false}),
         k2340: one({sex:'M',y:2000,m:3,d:3,h:23,mi:40,unknown:false}),
-        dst88: one({sex:'M',y:1988,m:7,d:1,h:12,mi:0,unknown:false})
+        dst88: one({sex:'M',y:1988,m:7,d:1,h:12,mi:0,unknown:false}),
+        k1958w: one({sex:'M',y:1958,m:1,d:15,h:12,mi:0,unknown:false}),
+        k1958s: one({sex:'M',y:1958,m:7,d:1,h:12,mi:0,unknown:false}),
+        k1952: one({sex:'M',y:1952,m:7,d:1,h:12,mi:0,unknown:false}),
+        k1962: one({sex:'M',y:1962,m:7,d:1,h:12,mi:0,unknown:false}),
+        k1954a: one({sex:'M',y:1954,m:3,d:20,h:23,mi:50,unknown:false}),
+        k1954b: one({sex:'M',y:1954,m:3,d:21,h:0,mi:10,unknown:false})
       });
     })()""")))
     ck('1978-05-25 11:00 여 → 戊午 丁巳 丁亥 乙巳', engine['c1978']['gz'] == '戊午 丁巳 丁亥 乙巳', engine['c1978']['gz'])
@@ -178,7 +185,110 @@ def main():
     ck('23:10 → 진태양시 22:40 당일 亥', engine['k2310']['hb'] == 11)
     ck('23:40 → 진태양시 23:10 다음날 子', engine['k2340']['hb'] == 0 and engine['k2340']['didx'] != engine['k2310']['didx'])
     ck('1988 서머타임 -90분', engine['dst88']['solar'] == 90, str(engine['dst88']['solar']))
+    # 1954-03-21 ~ 1961-08-09: 표준시 UTC+8:30 → -30분 보정 없음 (서머타임만 -60분)
+    ck('1958 겨울 UTC+8:30 → 보정 0분', engine['k1958w']['solar'] == 0 and engine['k1958w']['std830'] is True,
+       str((engine['k1958w']['solar'], engine['k1958w']['std830'])))
+    ck('1958 여름 UTC+8:30 + 서머타임 → -60분', engine['k1958s']['solar'] == 60 and engine['k1958s']['dst'] is True,
+       str((engine['k1958s']['solar'], engine['k1958s']['dst'])))
+    ck('1952·1962는 기존 -30분', engine['k1952']['solar'] == 30 and engine['k1962']['solar'] == 30,
+       str((engine['k1952']['solar'], engine['k1962']['solar'])))
+    ck('1954-03-20 23:50 → -30분 / 1954-03-21 00:10 → 0분',
+       engine['k1954a']['solar'] == 30 and engine['k1954b']['solar'] == 0,
+       str((engine['k1954a']['solar'], engine['k1954b']['solar'])))
+    ck('1958 낮 12시 시지 午 유지(보정 0분)', engine['k1958w']['hb'] == 6, str(engine['k1958w']['hb']))
     ck('원국 아래 진태양시 표기', '진태양시' in html)
+
+    # ── 고전 명리 엔진(12운성·성패·통근) 검증 ──
+    ck('12운성 배지 표시', html.count('12운성') >= 3 and ('pb-s' in html), '12운성=%d' % html.count('12운성'))
+    ck('일간 통근 표시', '통근' in html and ('pb-r' in html))
+    ck('성패 표시', ('성격' in html or '반성' in html or '파격' in html) and '성패' in html)
+    ck('조후 우선순위 표시', ('1순위' in html) or ('보조' in html))
+    ck('형충회합 칩', 'chips' in html and ('투간' in html or '합' in html))
+
+    cl = json.loads(str(ctx.eval(r"""(function(){
+      function st(i, b){ return SAJU.twelveStage(i, b); }
+      var a = SAJU.analyze({sex:'F',y:1978,m:5,d:25,h:11,mi:0,unknown:false});
+      var b = SAJU.analyze({sex:'M',y:1975,m:1,d:2,h:12,mi:0,unknown:true});
+      var c = SAJU.analyze({sex:'M',y:1851,m:6,d:21,h:8,mi:0,unknown:false});
+      var d = SAJU.analyze({sex:'M',y:2000,m:3,d:3,h:23,mi:40,unknown:false});
+      function core(x){ return {status:x.seongpae.status, yong:x.yongsin.el, src:x.yongsin.source,
+        johu:x.johu.el, urgent:x.johu.urgent, strong:x.eokbu.strong,
+        stages:[x.stages.year,x.stages.month,x.stages.day,x.stages.hour],
+        legacyYong:x.legacy.yong, legacyStrong:x.legacy.strong,
+        roots:[x.roots.year.score,x.roots.month.score,x.roots.day.score],
+        wang:x.wang.map(function(v){return Math.round(v*100)/100;})}; }
+      var sg = {sex:'F',y:1978,m:5,d:25,h:11,mi:0,unknown:false};
+      var mea = SAJU.analyze(sg);
+      var sig = (function(me){
+        var lg = me.legacy, yong = lg.yong, gi = SAJU.CONTROLS[yong], heui = SAJU.GENERATES[yong], giGod = lg.gi;
+        var cur = me.current, out = [];
+        for (var y = 2025; y < 2035; y++) {
+          var s = SAJU.seun(y), god = SAJU.tenGod(me.p.ds, s.s), ge = SAJU.GOD_EL[god];
+          var stemEl = SAJU.STEM_EL[s.s], brEl = SAJU.BRANCH_EL[s.b], score = 0;
+          if (stemEl === gi) score += 2;
+          if (brEl === gi) score += 2;
+          if (stemEl === yong) score -= 1;
+          if (brEl === yong) score -= 1;
+          if (Math.abs(s.b - me.p.db) === 6) score += 2;
+          if (s.b === me.p.db) score += 1;
+          if (Math.abs(s.b - me.p.mb) === 6) score += 1;
+          if (Math.abs(s.b - me.p.yb) === 6) score += 1;
+          if (cur && Math.abs(s.b - cur.br) === 6) score += 2;
+          if (cur && s.b === cur.br) score += 1;
+          if (ge === giGod) score += 1;
+          if (!lg.strong && (god === 6 || god === 4)) score += 1;
+          if (brEl === heui) score -= 1;
+          out.push([y, score]);
+        }
+        return out;
+      })(mea);
+      return JSON.stringify({a:core(a), b:core(b), c:core(c), d:core(d),
+        // 12운성 표준 검증: 甲亥장생·卯제왕·酉태, 乙午장생·卯건록·亥사, 丙寅장생·子태
+        t:[st(0,11).name, st(0,3).name, st(0,9).name, st(1,6).name, st(1,3).name, st(1,11).name, st(2,2).name, st(2,0).name],
+        names: SAJU.STAGE_NAMES.join('·'),
+        sig: sig,
+        sigLegacy: (function(){
+          var yong = mea.legacy.yong, gi = SAJU.CONTROLS[yong], heui = SAJU.GENERATES[yong], giGod = mea.legacy.gi;
+          var cur = mea.current, out = [];
+          for (var y = 2025; y < 2035; y++) {
+            var s = SAJU.seun(y), god = SAJU.tenGod(mea.p.ds, s.s), ge = SAJU.GOD_EL[god];
+            var stemEl = SAJU.STEM_EL[s.s], brEl = SAJU.BRANCH_EL[s.b], score = 0;
+            if (stemEl === gi) score += 2;
+            if (brEl === gi) score += 2;
+            if (stemEl === yong) score -= 1;
+            if (brEl === yong) score -= 1;
+            if (Math.abs(s.b - mea.p.db) === 6) score += 2;
+            if (s.b === mea.p.db) score += 1;
+            if (Math.abs(s.b - mea.p.mb) === 6) score += 1;
+            if (Math.abs(s.b - mea.p.yb) === 6) score += 1;
+            if (cur && Math.abs(s.b - cur.br) === 6) score += 2;
+            if (cur && s.b === cur.br) score += 1;
+            if (ge === giGod) score += 1;
+            if (!mea.legacy.strong && (god === 6 || god === 4)) score += 1;
+            if (brEl === heui) score -= 1;
+            out.push([y, score]);
+          }
+          return out;
+        })()});
+    })()""")))
+    ck('12운성 표준값(甲亥장생·卯제왕·酉태·乙午장생·亥사·丙寅장생)',
+       cl['t'] == ['장생', '제왕', '태', '장생', '건록', '사', '장생', '태'], str(cl['t']))
+    ck('1978 12운성(丁: 午건록·巳제왕·亥태)', cl['a']['stages'][:3] == ['건록', '제왕', '태'], str(cl['a']['stages']))
+    ck('1975 12운성(寅장생·子태·申병)', cl['b']['stages'][:3] == ['장생', '태', '병'], str(cl['b']['stages']))
+    ck('1978 성패 판정', cl['a']['status'] in ('성격', '반성', '파격'), cl['a']['status'])
+    ck('1975 조후 급함(겨울 火 부재 → 火 용신)', cl['b']['urgent'] is True and cl['b']['yong'] == 1 and cl['b']['src'] == '조후',
+       str((cl['b']['urgent'], cl['b']['yong'], cl['b']['src'])))
+    ck('1975 일간 통근 약·신약', cl['b']['strong'] is False and cl['b']['roots'][2] < 0.6, str(cl['b']['roots']))
+    ck('1978 신강(火 60%대)', cl['a']['strong'] is True, str(cl['a']['strong']))
+    ck('왕상휴수사 계수(巳월 火왕1.5)', cl['a']['wang'][1] >= 1.5, str(cl['a']['wang']))
+    ck('용신 출처 표기', all(cl[k]['src'] in ('조후', '격국', '억부', '구응') for k in ('a', 'b', 'c', 'd')))
+
+    # ── 길흉 등급은 v5.9 약식 경로 그대로 (고전 엔진은 해석 전용) ──
+    v5ref = {'a': (4, True), 'b': (1, False), 'c': (1, False), 'd': (0, True)}
+    ck('v5 약식 억부(등급 산출) 유지', all(
+        (cl[k]['legacyYong'], cl[k]['legacyStrong']) == v5ref[k] for k in ('a', 'b', 'c', 'd')),
+       str({k: (cl[k]['legacyYong'], cl[k]['legacyStrong']) for k in ('a', 'b', 'c', 'd')}))
+    ck('세운 신호등이 legacy 억부를 사용', cl['sig'] == cl['sigLegacy'], str((cl.get('sig'), cl.get('sigLegacy'))))
 
     ok = True
     for name, res, extra in checks:

@@ -658,11 +658,28 @@ section.sec { scroll-margin-top: 70px; }
 .pb-g { display: inline-block; margin-top: 9px; font-size: 11px; color: var(--gold); border-top: 1px solid var(--line-2); padding-top: 7px; width: 100%; }
 .pb-m { font-size: 10px; color: var(--gray-2); margin-top: 3px; }
 .pb.day .pb-g { color: #8A6A2E; }
+.pb-s { margin-top: 7px; font-size: 10px; color: var(--navy-2); letter-spacing: .02em; }
+.pb-s b { font-family: var(--serif); font-size: 13px; color: var(--navy); }
+.pb.day .pb-s b { color: #8A6A2E; }
+.pb-r { font-size: 9.5px; color: var(--gray-2); margin-top: 1px; }
+.pb-r b { color: var(--gray); font-weight: 600; }
 
-.design { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
+.design { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
 .design > div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #FFFDF9; }
 .design span { display: block; font-size: 10px; letter-spacing: .1em; color: var(--gray-2); }
 .design b { font-family: var(--serif); font-size: 15px; color: var(--navy); font-weight: 700; }
+.design b.sp-ok { color: #3F6B4A; }
+.design b.sp-mid { color: #8A6A2E; }
+.design b.sp-bad { color: #8E3B2C; }
+
+/* 고전 분석 칩 — 통근·형충회합·투간 */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { display: inline-block; font-size: 11px; line-height: 1.5; padding: 4px 9px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: #FFFDF9; color: var(--navy-2); }
+.chip.good { border-color: #C9D8C4; background: #F4F8F1; color: #3F6B4A; }
+.chip.bad { border-color: #E4C9BE; background: #FCF4F1; color: #8E5B45; }
+.theory h3 em.rank { font-style: normal; font-family: var(--sans, inherit); font-size: 10.5px; color: var(--gold);
+  border: 1px solid var(--gold-soft); border-radius: 999px; padding: 1px 7px; vertical-align: middle; margin-left: 4px; }
 
 /* 02 */
 .main .sec-head h2 { font-size: 26px; }
@@ -837,7 +854,7 @@ ol.tl { list-style: none; margin: 6px 0 0; padding: 0; }
   .cover-nav { grid-template-columns: 1fr 1fr; }
   .board { grid-template-columns: 1fr 1fr; }
   .pb-h { font-size: 27px; }
-  .design { grid-template-columns: 1fr 1fr 1fr; }
+  .design { grid-template-columns: 1fr 1fr; }
   .kpis { grid-template-columns: 1fr 1fr; }
   .main .sec-head h2 { font-size: 22px; }
   .dm-row { grid-template-columns: 1fr; gap: 6px; }
@@ -868,7 +885,7 @@ ol.tl { list-style: none; margin: 6px 0 0; padding: 0; }
   .kpis > div { padding: 6px 8px; }
   .pb-h { font-size: 18pt; }
   .board { gap: 5px; }
-  .design { grid-template-columns: repeat(6, 1fr); }
+  .design { grid-template-columns: repeat(4, 1fr); }
   .design b { font-size: 9pt; }
   .dm-row { padding: 6px 9px; grid-template-columns: 150px 70px 1fr; gap: 8px; }
   .dm-e { font-size: 7pt; }

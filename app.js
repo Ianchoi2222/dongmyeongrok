@@ -113,7 +113,7 @@
 
   function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
   // 데이터·스크립트 버전 — 샤드/통계 JSON 이 갱신되면 반드시 올린다(재방문자 캐시 무효화).
-  var VER = '5.9';
+  var VER = '6.0';
   function bustUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + VER; }
   function fetchJson(url) {
     var u = bustUrl(url);
@@ -488,14 +488,18 @@
     return out;
   }
 
-  // ── 세운 신호등(10년) ───────────────────────
+  // ── 세운 신호등(10년) — 등급은 v5.9 약식 규칙 그대로 ─────────
+  // 85,413명 재검증 결과(analysis/재검증비교_v6.md): 고전 엔진으로 등급을 바꿔도 위기 사건 예측력은
+  // 생기지 않았고(두 엔진 모두 p>0.18), 기존의 미세한 차이는 오히려 사라졌다. 그래서 등급은 v5.9의
+  // 약식 점수(억부 용신·기신 + 충·십신)를 그대로 쓰고, 고전 엔진(성패·조후·통근·12운성)은 원국 해석에만 쓴다.
   function clash(a, b) { return Math.abs(a - b) === 6; }
 
   function seunSignals(me) {
-    var yong = me.eokbu.yong;
+    var lg = me.legacy || { yong: me.eokbu.yong, gi: me.eokbu.gi, strong: me.eokbu.strong };
+    var yong = lg.yong;
     var gi = SAJU.CONTROLS[yong];
     var heui = SAJU.GENERATES[yong];
-    var giGod = me.eokbu.gi;
+    var giGod = lg.gi;
     var cur = me.current;
     var out = [];
     for (var y = me.todayYear; y < me.todayYear + 10; y++) {
@@ -515,16 +519,18 @@
       if (cur && clash(s.b, cur.br)) { score += 2; reasons.push('지금 대운의 지지와 충돌 — 판이 통째로 흔들림'); }
       if (cur && s.b === cur.br) { score += 1; reasons.push('지금 대운과 같은 글자가 겹치는 해 — 큰일을 벌이기보다 정리'); }
       if (ge === giGod) { score += 1; reasons.push('내 기신인 ' + giGod + ' 기운이 겹침'); }
-      if (!me.eokbu.strong && (god === 6 || god === 4)) { score += 1; reasons.push('신약한 일간을 누르는 ' + SAJU.GODS[god] + ' 기운'); }
+      if (!lg.strong && (god === 6 || god === 4)) { score += 1; reasons.push('신약한 일간을 누르는 ' + SAJU.GODS[god] + ' 기운'); }
       if (brEl === heui) { score -= 1; }
 
       var palaces = palaceHits(me, s.b);
       if (palaces.some(function (x) { return x.rel === '형' && x.palace === '일주'; })) score += 1;
 
       var level = score >= 5 ? 'red' : score >= 2 ? 'yellow' : 'green';
+      var stage = SAJU.twelveStage(me.p.ds, s.b);
       out.push({
         year: y, gz: SAJU.STEMS[s.s] + SAJU.BRANCHES[s.b], stem: s.s, branch: s.b,
         god: god, godName: SAJU.GODS[god], godEl: ge, age: y - me.input.y,
+        stage: stage ? stage.name : null,   // 표시용(점수 미반영)
         score: score, level: level, reasons: reasons, palaces: palaces,
         watch: WATCH[ge].slice(), watchLong: WATCH_LONG[ge]
       });
@@ -571,7 +577,7 @@
       weapon: { title: weapon[0], body: weapon[1], god: topGod, score: c[topGod],
         need: me.eokbu.strong ? '힘을 빼서 균형을 잡는' : '부족한 힘을 보태는' },
       trap: { title: GOD_TRAP[trapEl], god: trapEl, gz: cur ? SAJU.STEMS[cur.s] + SAJU.BRANCHES[cur.br] : '',
-        godName: cur ? SAJU.GODS[cur.god] : '', isGi: trapEl === me.eokbu.gi },
+        godName: cur ? SAJU.GODS[cur.god] : '', isGi: trapEl === (me.yongsin ? me.yongsin.gi : me.eokbu.gi) },
       worst: worst, best: best
     };
   }
@@ -793,6 +799,12 @@
   }
 
   // ── 01 원국 & 설계도 ─────────────────
+  function rootWord(root) {
+    if (!root) return '—';
+    var lv = root.level;
+    var t = lv === '강' ? '강' : lv === '중' ? '보통' : lv === '약' ? '약' : '무근(虛浮)';
+    return t + (root.score > 0.001 ? ' ' + root.score.toFixed(1) : '');
+  }
   function pillarBlock(han, label, mean, p, day) {
     if (!p) {
       return '<div class="pb unknown"><div class="pb-l">' + han + ' ' + label + '</div>' +
@@ -801,8 +813,50 @@
     return '<div class="pb' + (day ? ' day' : '') + '"><div class="pb-l">' + han + ' ' + label + '</div>' +
       '<div class="pb-h">' + SAJU.STEMS[p.s] + SAJU.BRANCHES[p.b] + '</div>' +
       '<div class="pb-k">' + SAJU.STEMS_KO[p.s] + SAJU.BRANCHES_KO[p.b] + '</div>' +
+      (p.stage ? '<div class="pb-s">12운성 <b>' + p.stage + '</b></div>' : '') +
+      '<div class="pb-r">' + (day ? '일간' : '천간') + ' 통근 <b>' + rootWord(p.root) + '</b></div>' +
       '<div class="pb-g">' + (day ? '일간 · 나' : SAJU.GODS[p.god]) + '</div>' +
       '<div class="pb-m">' + mean + '</div></div>';
+  }
+
+  // 고전 분석 요약 칩 — 통근·형층회합·투간
+  function classicalChips(me) {
+    var chips = [];
+    var P = me.pillars;
+    function sk(k) { return P[k] ? SAJU.STEMS[P[k].s] : '·'; }
+    function bk(k) { return P[k] ? SAJU.BRANCHES[P[k].b] : '·'; }
+    var stg = me.strength || {};
+    var deuk = [];
+    if (stg.deukRyeong) deuk.push('득령');
+    if (stg.deukJi) deuk.push('득지');
+    if (stg.deukSe) deuk.push('득세');
+    if (stg.deukGeun) deuk.push('득근');
+    chips.push('<span class="chip good">일간 ' + SAJU.STEMS[me.p.ds] + ' 통근 ' + rootWord(me.roots.day) + '</span>');
+    chips.push('<span class="chip">' + (deuk.length ? deuk.join('·') : '득령·득지 없음') + '</span>');
+    (me.inter.stemHaps || []).forEach(function (x) {
+      chips.push('<span class="chip">천간 ' + sk(x.a) + sk(x.b) + '합 → ' + SAJU.EL[x.el] +
+        (x.transformed ? ' 합화' : ' 합거(작용 감소)') + '</span>');
+    });
+    (me.inter.branchHaps || []).forEach(function (x) {
+      chips.push('<span class="chip">' + x.type + ' ' + x.br.map(function (b) { return SAJU.BRANCHES[b]; }).join('') + ' → ' + SAJU.EL[x.el] + '</span>');
+    });
+    var seen = {};
+    (me.inter.chungs || []).forEach(function (x) {
+      var t = '충 ' + x.br.map(function (b) { return SAJU.BRANCHES[b]; }).join('');
+      if (seen[t]) return;
+      seen[t] = 1;
+      chips.push('<span class="chip bad">' + t + ' — 뿌리 흔들림</span>');
+    });
+    (me.inter.hyeongs || []).forEach(function (x) {
+      var t = x.type + ' ' + x.br.map(function (b) { return SAJU.BRANCHES[b]; }).join('');
+      if (seen[t]) return;
+      seen[t] = 1;
+      chips.push('<span class="chip bad">' + t + '</span>');
+    });
+    (me.roots.tougan || []).slice(0, 3).forEach(function (x) {
+      chips.push('<span class="chip">투간 ' + x.stem + '(' + x.br + '→' + x.in + '·' + x.god + ')</span>');
+    });
+    return '<div class="chips">' + chips.join('') + '</div>';
   }
 
   // 진태양시 보정 안내 — 원국 바로 아래에 붙인다.
@@ -817,7 +871,9 @@
     }
     return '<div class="solar-note">출생시각 <b>' + kst + '</b>(KST) → 진태양시 <b>' + p2(s.h) + ':' + p2(s.mi) + '</b> · ' +
       SAJU.BRANCHES[me.p.hb] + '시' +
-      '<em>' + (s.dst ? '서머타임 -60분 포함 (총 -' + s.offsetMin + '분)' : '한국 표준시 -30분') + '</em>' +
+      '<em>' + (s.standard830
+        ? '1954~1961년 한국 표준시(UTC+8:30) 적용 — -30분 보정 없음' + (s.dst ? ' · 서머타임 -60분' : '')
+        : (s.dst ? '서머타임 -60분 포함 (총 -' + s.offsetMin + '분)' : '한국 표준시 -30분')) + '</em>' +
       (s.shiftedDay ? '<em>진태양시 날짜 ' + s.m + '월 ' + s.d + '일</em>' : '') + '</div>';
   }
 
@@ -832,13 +888,18 @@
       pillarBlock('時', '시주', '자녀 · 결실 · 말년', pl.hour, me.unknown) +
       '</div>';
     h += solarNote(me);
+    var spCls = me.seongpae.status === '성격' ? 'sp-ok' : me.seongpae.status === '파격' ? 'sp-bad' : 'sp-mid';
     h += '<div class="design">' +
       '<div><span>일간</span><b>' + SAJU.STEMS[me.p.ds] + ' ' + SAJU.STEMS_KO[me.p.ds] + '</b></div>' +
       '<div><span>강약</span><b>' + (me.eokbu.strong ? '신강' : '신약') + ' ' + Math.round(me.eokbu.score * 100) + '%</b></div>' +
       '<div><span>격국</span><b>' + me.gyeokguk.name + '</b></div>' +
-      '<div><span>용신</span><b>' + SAJU.EL[me.eokbu.yong] + ' ' + SAJU.EL_KO[me.eokbu.yong] + '</b></div>' +
-      '<div><span>기신</span><b>' + SAJU.EL[SAJU.CONTROLS[me.eokbu.yong]] + ' ' + SAJU.EL_KO[SAJU.CONTROLS[me.eokbu.yong]] + '</b></div>' +
+      '<div><span>성패</span><b class="' + spCls + '">' + me.seongpae.status + '</b></div>' +
+      '<div><span>용신</span><b>' + SAJU.EL[me.yongsin.el] + ' ' + SAJU.EL_KO[me.yongsin.el] + ' · ' + me.yongsin.source + '</b></div>' +
+      '<div><span>기신</span><b>' + SAJU.EL[me.yongsin.giEl] + ' ' + SAJU.EL_KO[me.yongsin.giEl] + '</b></div>' +
+      '<div><span>조후</span><b>' + SAJU.EL[me.johu.el] + ' ' + (me.johu.urgent ? '1순위' : '보조') + '</b></div>' +
       '<div><span>합의</span><b>' + me.agreement.score + '%</b></div></div>';
+    h += classicalChips(me);
+    h += '<div class="note" style="margin-top:10px">강약·억부·용신·성패·조후·통근·12운성은 <b>고전 명리 엔진</b>(왕상휴수사·통근·성패·조건부 조후) 계산입니다. <b>세운 신호등 등급만</b> v5.9 약식 점수(억부 용신·기신 + 충 + 십신)를 씁니다 — 85,413명 재검증에서 등급을 바꿀 근거가 없었습니다.</div>';
 
     h += '<div class="grid-2" style="margin-top:16px">';
     h += '<div class="card"><div class="el-bars">';
@@ -859,19 +920,22 @@
     h += '</div>';
 
     h += '<div class="grid-3" style="margin-top:16px">';
-    h += '<div class="card theory"><div class="src">자평진전 · 격국</div><h3>' + me.gyeokguk.name + '</h3>' +
+    h += '<div class="card theory"><div class="src">자평진전 · 격국과 성패</div><h3>' + me.gyeokguk.name + ' — ' + me.seongpae.status + '</h3>' +
       '<div class="sub">' + me.gyeokguk.basis + ' · ' + me.gyeokguk.stem + ' ' + me.gyeokguk.god + '</div>' +
-      '<p>' + me.gyeokguk.desc + '</p>' +
-      '<div class="big">기본 성격 — ' + SAJU.EL[me.agreement.els[0]] + ' ' + SAJU.EL_KO[me.agreement.els[0]] + '</div></div>';
-    h += '<div class="card theory"><div class="src">궁통보감 · 조후</div><h3>조후용신 ' + SAJU.EL[me.johu.el] + ' ' + SAJU.EL_KO[me.johu.el] + '</h3>' +
+      '<p>' + me.seongpae.reason + '. ' + me.gyeokguk.desc + '</p>' +
+      '<div class="big">' + me.seongpae.status + ' · 격국 용신 ' + SAJU.EL[SAJU.relationEl(me.p.ds, me.seongpae.sang[0])] + '</div></div>';
+    h += '<div class="card theory"><div class="src">궁통보감 · 조후</div><h3>조후용신 ' + SAJU.EL[me.johu.el] + ' ' + SAJU.EL_KO[me.johu.el] +
+      ' <em class="rank">' + (me.johu.urgent ? '1순위' : '보조') + '</em></h3>' +
       '<div class="sub">' + me.johu.label + ' · ' + me.johu.god + '</div>' +
-      '<p>' + me.johu.note + '이 필요하다고 보는 판정입니다. 태어난 계절의 차고 더움을 먼저 맞추는 축입니다.</p>' +
-      '<div class="big">' + SAJU.EL[me.johu.el] + ' 기운으로 온도 맞추기</div></div>';
-    h += '<div class="card theory"><div class="src">억부 · 힘의 균형</div><h3>용신 ' + SAJU.EL[me.eokbu.yong] + ' ' + SAJU.EL_KO[me.eokbu.yong] + '</h3>' +
+      '<p>' + me.johu.basis + '. ' + me.johu.note + '.</p>' +
+      '<div class="big">' + (me.johu.urgent ? '조후가 급해 용신 1순위로 씁니다' : '조후는 갖춰져 격국·억부를 먼저 봅니다') + '</div></div>';
+    h += '<div class="card theory"><div class="src">억부 · 힘의 균형</div><h3>억부 용신 ' + SAJU.EL[me.eokbu.yong] + ' ' + SAJU.EL_KO[me.eokbu.yong] + '</h3>' +
       '<div class="sub">' + (me.eokbu.strong ? '신강' : '신약') + ' · 일간 지지 ' + Math.round(me.eokbu.score * 100) + '%</div>' +
       '<p>' + (me.eokbu.strong ? '일간이 강해 식상·재성·관성으로 힘을 빼는 쪽이 균형입니다.' : '일간이 약해 인성·비겁으로 힘을 보태는 쪽이 균형입니다.') + '</p>' +
-      '<div class="big">희신 ' + SAJU.EL[SAJU.GENERATES[me.eokbu.yong]] + ' · 기신 ' + SAJU.EL[SAJU.CONTROLS[me.eokbu.yong]] + '</div></div>';
+      '<div class="big">희신 ' + SAJU.EL[me.eokbu.heuiEl] + ' · 기신 ' + SAJU.EL[me.eokbu.giEl] + '</div></div>';
     h += '</div>';
+    h += '<div class="card" style="margin-top:14px"><div class="src" style="font-size:10.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase">통근 · 형층회합 · 투간</div>' +
+      classicalChips(me) + '</div>';
 
     h += '<div class="card" style="margin-top:14px"><div class="agree">' +
       '<div class="agree-head"><span class="t">이론 합의 지수 — 세 이론이 같은 결론을 내는 정도</span><span class="v">' + me.agreement.score + '%</span></div>' +
@@ -1395,7 +1459,7 @@
       h += '</article>';
     });
     h += '</div>';
-    h += '<div class="note" style="margin-top:12px">신호등은 <b>용신·기신 오행</b>, <b>일지·월지·년지·대운과의 충(沖)</b>, <b>십신</b>을 함께 계산한 참고 지표입니다. ②의 사건은 같은 사주군이 <b>같은 나이 무렵</b> 실제로 남긴 공개 기록이며, 같은 해에 같은 일이 일어난다는 뜻이 아닙니다.</div>';
+    h += '<div class="note" style="margin-top:12px">신호등 등급은 v5.9부터 쓰던 <b>약식 점수</b>입니다 — <b>억부 용신·기신 오행</b>, <b>일지·월지·년지·대운과의 충(沖)</b>, <b>십신</b>만 계산하며 정통 성패·조후·12운성은 등급에 넣지 않습니다(원국 해석에만 사용). ②의 사건은 같은 사주군이 <b>같은 나이 무렵</b> 실제로 남긴 공개 기록이며, 같은 해에 같은 일이 일어난다는 뜻이 아닙니다.</div>';
     h += '</section>';
     return h;
   }
@@ -1423,9 +1487,9 @@
   }
 
   function rxBlock(me) {
-    var y = me.eokbu.yong;
+    var y = me.yongsin ? me.yongsin.el : me.eokbu.yong;
     var rx = RX[y];
-    var gi = SAJU.CONTROLS[y];
+    var gi = me.yongsin ? me.yongsin.giEl : SAJU.CONTROLS[y];
     var name = me.input.name ? me.input.name + '님' : '당신';
     var h = '<div class="rx">';
     h += '<div class="rx-to">' + esc(name) + '께</div>';
@@ -1813,8 +1877,8 @@
   }
 
   function dangerSet(me, m, st) {
-    var curEl = me.current ? SAJU.GOD_EL[me.current.god] : me.eokbu.gi;
-    var giGod = me.eokbu.gi;
+    var curEl = me.current ? SAJU.GOD_EL[me.current.god] : (me.yongsin ? me.yongsin.gi : me.eokbu.gi);
+    var giGod = me.yongsin ? me.yongsin.gi : me.eokbu.gi;
     var ladders = [
       { list: st.pool.list, label: st.poolLabel, key: st.pool.key },
       { list: m.t3, label: '동일 일주', key: 'd' },
@@ -1936,7 +2000,7 @@
 
   // ── 지나온 길 · 동명인 전환점 ───────────────
   function pastReview(me) {
-    var gi = me.eokbu.gi;
+    var gi = me.yongsin ? me.yongsin.gi : me.eokbu.gi;
     var cands = [];
     me.daewoon.list.forEach(function (d) {
       if (d.fromYear >= me.todayYear) return;
@@ -2032,9 +2096,9 @@
   ];
 
   function renderPrescription(me) {
-    var y = me.eokbu.yong;
+    var y = me.yongsin ? me.yongsin.el : me.eokbu.yong;
     var rx = RX[y];
-    var gi = SAJU.CONTROLS[y];
+    var gi = me.yongsin ? me.yongsin.giEl : SAJU.CONTROLS[y];
     var name = me.input.name ? me.input.name + '님' : '당신';
     var h = '<section class="sec rxsec"><div class="sec-head"><span class="sec-num">10</span><h2>동명록이 건네는 처방전</h2>' +
       '<div class="desc">용신 ' + SAJU.EL[y] + ' ' + SAJU.EL_KO[y] + ' 기운을 살리는 현실적인 세 가지.</div></div>';
@@ -2265,7 +2329,7 @@
         SAJU.STEMS[me.p.ds] + SAJU.BRANCHES[me.p.db] + '  ' + (me.unknown ? '··' : SAJU.STEMS[me.p.hs] + SAJU.BRANCHES[me.p.hb]);
       s1.addText(gz, { x: 0.7, y: 1.6, w: 8.8, h: 0.55, fontSize: 26, color: NAVY, fontFace: F, charSpacing: 6 });
       s1.addText((me.current ? '현재 대운 ' + SAJU.STEMS[me.current.s] + SAJU.BRANCHES[me.current.br] + ' · ' + SAJU.GODS[me.current.god] + '   |   ' : '') +
-        '격국 ' + me.gyeokguk.name + '   |   용신 ' + SAJU.EL[me.eokbu.yong] + '   |   이론 합의 ' + me.agreement.score + '%',
+        '격국 ' + me.gyeokguk.name + ' (' + me.seongpae.status + ')   |   용신 ' + SAJU.EL[me.yongsin.el] + ' · ' + me.yongsin.source + '   |   이론 합의 ' + me.agreement.score + '%',
         { x: 0.7, y: 2.16, w: 8.8, h: 0.28, fontSize: 10, color: NAVY, fontFace: F });
       var briefs = [
         ['1', sm.weapon.title, '내 사주에서 ' + sm.weapon.need + ' 기운은 ' + sm.weapon.god + ' — ' + sm.weapon.body],
@@ -2296,15 +2360,16 @@
         if (pls[i]) {
           s2.addText(SAJU.STEMS[pls[i].s] + SAJU.BRANCHES[pls[i].b], { x: x, y: 1.75, w: 2.05, h: 0.6, fontSize: 26, bold: true, color: NAVY, align: 'center', fontFace: F });
           s2.addText(SAJU.STEMS_KO[pls[i].s] + SAJU.BRANCHES_KO[pls[i].b], { x: x, y: 2.36, w: 2.05, h: 0.22, fontSize: 8.5, color: GRAY, align: 'center', fontFace: F });
-          s2.addText(i === 2 ? '일간 · 나' : SAJU.GODS[pls[i].god], { x: x, y: 2.6, w: 2.05, h: 0.22, fontSize: 8.5, color: GOLD, align: 'center', fontFace: F });
+          s2.addText(i === 2 ? '일간 · 나' : SAJU.GODS[pls[i].god], { x: x, y: 2.6, w: 2.05, h: 0.2, fontSize: 8.5, color: GOLD, align: 'center', fontFace: F });
+          if (pls[i].stage) s2.addText('12운성 ' + pls[i].stage, { x: x, y: 2.79, w: 2.05, h: 0.16, fontSize: 6.5, color: GRAY, align: 'center', fontFace: F });
         } else {
           s2.addText('시각 미상', { x: x, y: 1.9, w: 2.05, h: 0.4, fontSize: 13, color: 'A9A395', align: 'center', fontFace: F });
         }
       }
       var design = [
         ['일간', SAJU.STEMS[me.p.ds] + ' ' + SAJU.STEMS_KO[me.p.ds]], ['강약', (me.eokbu.strong ? '신강' : '신약') + ' ' + Math.round(me.eokbu.score * 100) + '%'],
-        ['격국', me.gyeokguk.name], ['용신', SAJU.EL[me.eokbu.yong] + ' ' + SAJU.EL_KO[me.eokbu.yong]],
-        ['기신', (function(){ var k = SAJU.CONTROLS[me.eokbu.yong]; return SAJU.EL[k] + ' ' + SAJU.EL_KO[k]; })()], ['합의', me.agreement.score + '%']
+        ['격국 · 성패', me.gyeokguk.name + ' · ' + me.seongpae.status], ['용신', SAJU.EL[me.yongsin.el] + ' ' + SAJU.EL_KO[me.yongsin.el]],
+        ['기신', SAJU.EL[me.yongsin.giEl] + ' ' + SAJU.EL_KO[me.yongsin.giEl]], ['조후', SAJU.EL[me.johu.el] + ' ' + (me.johu.urgent ? '1순위' : '보조')]
       ];
       design.forEach(function (d, k) {
         var x2 = 0.5 + k * 1.52;
@@ -2322,10 +2387,10 @@
         s2.addText(pct + '%', { x: 3.65, y: y0, w: 0.5, h: 0.18, fontSize: 7, color: NAVY, fontFace: F });
       }
       var theories = [
-        ['자평진전 · 격국', me.gyeokguk.name, me.gyeokguk.basis + ' · ' + me.gyeokguk.god, trunc(me.gyeokguk.desc, 80)],
-        ['궁통보감 · 조후', '조후용신 ' + SAJU.EL[me.johu.el], me.johu.label + ' · ' + me.johu.god, trunc(me.johu.note + '이 필요하다는 판정', 80)],
-        ['억부 · 균형', '용신 ' + SAJU.EL[me.eokbu.yong], (me.eokbu.strong ? '신강' : '신약') + ' · 지지 ' + Math.round(me.eokbu.score * 100) + '%',
-          '희신 ' + SAJU.EL[SAJU.GENERATES[me.eokbu.yong]] + ' · 기신 ' + SAJU.EL[SAJU.CONTROLS[me.eokbu.yong]]]
+        ['자평진전 · 성패', me.gyeokguk.name + ' ' + me.seongpae.status, me.gyeokguk.basis + ' · ' + me.gyeokguk.stem + ' ' + me.gyeokguk.god, trunc(me.seongpae.reason, 90)],
+        ['궁통보감 · 조후', '조후용신 ' + SAJU.EL[me.johu.el] + (me.johu.urgent ? ' 1순위' : ' 보조'), me.johu.label + ' · ' + me.johu.god, trunc(me.johu.basis, 90)],
+        ['억부 · 균형', '억부 용신 ' + SAJU.EL[me.eokbu.yong], (me.eokbu.strong ? '신강' : '신약') + ' · 지지 ' + Math.round(me.eokbu.score * 100) + '%',
+          '희신 ' + SAJU.EL[me.eokbu.heuiEl] + ' · 기신 ' + SAJU.EL[me.eokbu.giEl]]
       ];
       theories.forEach(function (c, k) {
         var x3 = 4.5 + k * 1.75;
@@ -2458,14 +2523,14 @@
         s8.addText('그 시기를 버텨내신 것이 지금의 단단함입니다. 그때의 결정들은 기록에 남지 않아도 다음 대운에서 판을 키우는 힘으로 남아 있습니다.',
           { x: 0.5, y: 1.75, w: 9, h: 0.5, fontSize: 9, color: GRAY, fontFace: F, lineSpacingMultiple: 1.25 });
       }
-      var rxp = RX[me.eokbu.yong];
-      s8.addText('용신 ' + SAJU.EL[me.eokbu.yong] + ' 기운을 살리는 세 가지', { x: 0.5, y: 2.32, w: 9, h: 0.3, fontSize: 11, bold: true, color: GOLD, fontFace: F });
+      var rxp = RX[me.yongsin.el];
+      s8.addText('용신 ' + SAJU.EL[me.yongsin.el] + ' 기운을 살리는 세 가지', { x: 0.5, y: 2.32, w: 9, h: 0.3, fontSize: 11, bold: true, color: GOLD, fontFace: F });
       ['색과 방향 — ' + rxp.color + '을 곁들이고 ' + rxp.dir + '을 등지게',
         '매일의 루틴 — ' + rxp.habit,
         '사람을 대하는 태도 — ' + rxp.rel].forEach(function (t, i) {
         s8.addText((i + 1) + '. ' + t, { x: 0.5, y: 2.68 + i * 0.4, w: 9, h: 0.34, fontSize: 9.5, color: '2B3A55', fontFace: F });
       });
-      s8.addText('피하면 좋은 것 — ' + rxp.avoid + ' · 기신 ' + SAJU.EL[SAJU.CONTROLS[me.eokbu.yong]] + ' 기운에는 한 박자 늦게 반응하기',
+      s8.addText('피하면 좋은 것 — ' + rxp.avoid + ' · 기신 ' + SAJU.EL[me.yongsin.giEl] + ' 기운에는 한 박자 늦게 반응하기',
         { x: 0.5, y: 3.96, w: 9, h: 0.3, fontSize: 8.5, color: '8E5B45', fontFace: F });
       s8.addText('운은 크게 오지 않습니다. 작게, 자주, 오래 — 그게 이 사주가 이기는 방법입니다.',
         { x: 0.5, y: 4.36, w: 9, h: 0.3, fontSize: 10, italic: true, color: NAVY, fontFace: F });
