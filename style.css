@@ -1031,3 +1031,8 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   .el-row { grid-template-columns: 1fr auto; gap: 6px; }
   .el-track { display: none; }
 }
+
+/* 좁은 화면에서는 표지 배지를 다음 줄로 내려 이름·생년월일이 한 줄에 읽히게 */
+@media (max-width: 420px) {
+  .cover-top { flex-wrap: wrap; gap: 8px 12px; }
+}
