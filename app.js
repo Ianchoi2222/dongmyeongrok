@@ -5,9 +5,14 @@
 (function () {
   'use strict';
 
-  var CATS = ['일·명예 상승', '돈·사업', '만남·결혼·이별', '가족·자녀', '이직·이사', '배움·자격', '건강·사고·위기'];
-  var CAT_ICON = ['▲', '₩', '♥', '⊕', '→', '✎', '⚠'];
-  var CAT_HINT = ['직책·수상·데뷔', '창업·계약·자산', '만남·혼인·이별', '출생·가족', '이적·이주·소속', '입학·자격·학위', '질병·사고·은퇴'];
+  // 사건 세분류(24분류)는 fine.js 의 규칙과 라벨을 그대로 쓴다.
+  var FINE = window.FINE;
+  var NF = FINE.N;
+  var flabel = function (c) { return FINE.label(c); };
+  var fgroup = function (c) { return FINE.group(c); };
+  var fhint = function (c) { return FINE.hint(c); };
+  // 세분류를 뽑는 순서 — 위기·드문 분류를 먼저 세워 한 분류가 목록을 독차지하지 않게 한다
+  var FINE_ORDER = [3, 1, 2, 0, 7, 8, 5, 6, 10, 9, 12, 14, 13, 15, 16, 17, 20, 19, 18, 4, 22, 21, 11, 23];
   var FIELDS = ['정치·행정', '과학·학술', '기업·경영', '음악', '영화·방송', '문학·언론', '스포츠', '예술', '사회·활동', '종교', '기타', '법조·군인'];
 
   var DAY_DESC = [
@@ -99,7 +104,7 @@
   // ── 데이터: 일주(60갑자) 샤드 ─────────────────
   // 전 세계 1850~2010년 출생 4,055,263명을 60개 일주 샤드로 나눠 두었다.
   // 사용자의 일주에 해당하는 샤드 1개(약 6.8만 명)만 받아 전수 대조한다.
-  var TOTALS = { people: 4055263, eventPeople: 81655, events: 274788, eight: 9460, generated: '2026-12-03' };
+  var TOTALS = { people: 4055263, eventPeople: 85478, events: 288703, eight: 9460, generated: '2026-12-03' };
   var SHARD = { mode: null, didx: null, rows: 0, eight: 0, error: null, seq: 0 };
   var WD = [], POOL = [], OG = [], ALL = [];
   var TOTAL_EVENTS = 0, WITH_TIME = 0;
@@ -396,7 +401,7 @@
     chosen.list.forEach(function (p) {
       (p.e || []).forEach(function (ev) {
         var g = eventGod(p, ev[0]);
-        var item = { p: p, y: ev[0], cat: ev[1], label: ev[2], sev: ev[3] || 0, age: ev[0] - p.y, god: g,
+        var item = { p: p, y: ev[0], cat: fineOf(ev), label: ev[2], sev: ev[3] || 0, age: ev[0] - p.y, god: g,
           godEl: g === null ? null : SAJU.GOD_EL[g] };
         all.push(item);
         if (godEl !== null && g !== null && SAJU.GOD_EL[g] === godEl) sameGod.push(item);
@@ -404,7 +409,7 @@
     });
 
     function tally(list) {
-      var c = [0, 0, 0, 0, 0, 0, 0];
+      var c = zeroTally();
       list.forEach(function (x) { c[x.cat] += 1; });
       return c;
     }
@@ -606,6 +611,18 @@
   var PALACE_CAUTION = { year: '소속·평판·대외 환경', month: '직장·부모·체력', day: '배우자·주거·계약', hour: '자녀·후배·말년 계획' };
 
   function evText(t) { return String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); }
+  // 사건 배열 [연도, 기존분류, 원문, 위기] 끝의 5번째 칸이 세분류 코드. 없으면 그 자리에서 계산해 채운다.
+  function fineOf(ev) {
+    if (ev.length > 4 && typeof ev[4] === 'number') return ev[4];
+    var c = FINE.classify(ev[2]);
+    ev[4] = c;
+    return c;
+  }
+  function zeroTally() {
+    var a = [];
+    for (var i = 0; i < NF; i++) a.push(0);
+    return a;
+  }
   function evNoise(t) {
     if (!t) return true;
     if (/사망|별세|서거|작고|타계|순국|전사|피살/.test(t)) return false;
@@ -635,7 +652,7 @@
       var t = evText(ev[2]);
       if (evNoise(t)) return;
       var age = ev[0] - p.y;
-      out.push({ p: p, y: ev[0], age: age, cat: ev[1], label: t, sev: ev[3] || 0, dom: domainOf(ev, age) });
+      out.push({ p: p, y: ev[0], age: age, cat: fineOf(ev), label: t, sev: ev[3] || 0, dom: domainOf(ev, age) });
     });
     out.sort(function (a, b) { return a.age - b.age; });
     var seen = {}, ded = [];
@@ -962,6 +979,135 @@
     return h;
   }
 
+  // ── 시기별 세분류 집계 ("이 시기에 빚·담보 사건 N건") ──
+  // 세분류는 사건 수가 적으면 0건만 보이므로, 표본이 얇으면 더 넓은 사다리(최소 기준 → 일주·격국 → 일주)로 넓힌다.
+  function finePool(st) {
+    var m = state.match;
+    var tiers = [
+      { key: st.pool.key, label: st.poolShort || st.poolLabel, list: st.pool.list },
+      { key: 'core', label: '최소 기준(성별·일주·월지)', list: m.core },
+      { key: 'dm', label: '일주·격국(성별 무관)', list: m.dm },
+      { key: 'd', label: '일주 일치(60갑자)', list: m.t3 }
+    ];
+    var seen = {}, best = null;
+    for (var i = 0; i < tiers.length; i++) {
+      if (seen[tiers[i].key]) continue;
+      seen[tiers[i].key] = 1;
+      // 기록이 한 건뿐인 사람(대개 사망 기록만 있는 경우)은 세분류 통계에서 빼고 센다
+      var list = tiers[i].list.filter(function (p) { return pv(p).length >= 2; });
+      var n = 0;
+      list.forEach(function (p) { n += pv(p).length; });
+      var cand = { list: list, label: tiers[i].label, key: tiers[i].key, events: n, widened: i > 0 };
+      if (!best) best = cand;
+      if (n >= 300) return cand;
+    }
+    return best;
+  }
+
+  function fineDistHtml(counts, total) {
+    var h = '<div class="fine-top">';
+    var ranked = counts.map(function (v, i) { return i; })
+      .filter(function (i) { return counts[i] > 0; })
+      .sort(function (a, b) { return counts[b] - counts[a]; });
+    var top = ranked.slice(0, 8);
+    var max = Math.max.apply(null, top.map(function (i) { return counts[i]; }).concat([1]));
+    top.forEach(function (i) {
+      var c = counts[i];
+      var pct = total ? Math.round(c / total * 1000) / 10 : 0;
+      h += '<div class="cat-row"><div class="cn">' + flabel(i) + '<em>' + fgroup(i) + '</em></div>' +
+        '<div class="ct"><div class="cf" style="width:' + Math.max(4, c / max * 100) + '%">' + c + '</div></div>' +
+        '<div class="cv">' + pct + '%</div></div>';
+    });
+    h += '</div>';
+
+    // 24개 세분류 전부 — 표본에 없는 분류도 0으로 보여 준다
+    h += '<div class="fine-all">';
+    FINE.GROUPS.forEach(function (g) {
+      var rows = [], i2;
+      for (i2 = 0; i2 < NF; i2++) if (FINE.LIST[i2].g === g) rows.push(i2);
+      if (!rows.length) return;
+      h += '<div class="fg"><div class="fg-h">' + g + '</div><div class="fg-c">';
+      rows.forEach(function (k) {
+        h += '<span class="fchip' + (counts[k] ? ' on' : '') + '" title="' + fhint(k) + '">' +
+          flabel(k) + '<b>' + counts[k] + '</b></span>';
+      });
+      h += '</div></div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  // 02 화면용 — 세분류 분포 카드
+  function fineStatsCard(me, st) {
+    var fp = finePool(st);
+    var counts = zeroTally(), n = 0;
+    fp.list.forEach(function (p) {
+      pv(p).forEach(function (x) { counts[x.cat] += 1; n += 1; });
+    });
+    if (!n) return '';
+    var h = '<div class="card" style="margin-top:14px">';
+    h += '<div class="stat-head"><div><h3>사건 세분류 분포 — 24분류</h3>' +
+      '<div class="sample">표본 ' + fp.list.length.toLocaleString() + '명(' + fp.label + ', 사건 2건 이상) · 사건 ' + n.toLocaleString() + '건</div></div>' +
+      '<div class="sample">' + (fp.widened ? '표본이 얇아 넓혀 셈' : '내 표본 그대로') + '</div></div>';
+    h += fineDistHtml(counts, n);
+    h += '<div class="note sep">사건은 <b>24개 세분류</b>로 나눠 셉니다(위 여덟 개는 많은 순). 회색 칩은 이 표본에 그 분류의 기록이 <b>0건</b>이라는 뜻입니다 — ' +
+      '공개 기록은 직위·수상 같은 활동기 사실에 몰려 있어 <b>재물·신체·이동</b> 분류는 드물게 나옵니다.</div>';
+    h += '</div>';
+    return h;
+  }
+
+  function decadeIdxOf(age) {
+    for (var i = 0; i < DECADES.length; i++) if (age >= DECADES[i].from && age < DECADES[i].to) return i;
+    return -1;
+  }
+
+  function fineDecadeTable(me) {
+    var fp = finePool(st());
+    var pool = fp.list;
+    var tally = {}, colTot = [0, 0, 0, 0, 0], n = 0;
+    pool.forEach(function (p) {
+      pv(p).forEach(function (x) {
+        var di = decadeIdxOf(x.age);
+        if (di < 0) return;
+        if (!tally[x.cat]) tally[x.cat] = [0, 0, 0, 0, 0];
+        tally[x.cat][di] += 1;
+        colTot[di] += 1; n += 1;
+      });
+    });
+    var codes = Object.keys(tally).map(Number).filter(function (c) {
+      return tally[c].reduce(function (a, b) { return a + b; }, 0) > 0;
+    }).sort(function (a, b) {
+      var sa = tally[a].reduce(function (p2, q) { return p2 + q; }, 0);
+      var sb = tally[b].reduce(function (p2, q) { return p2 + q; }, 0);
+      return sb - sa;
+    });
+    if (!codes.length) return '';
+    var shown = codes.slice(0, 10);
+    var myDi = decadeIdxOf(me.age);
+
+    var h = '<div class="fdec-lead">같은 사주군 <b>' + pool.length.toLocaleString() + '명</b>(' + fp.label + ')이 남긴 사건 <b>' + n.toLocaleString() +
+      '건</b>(10세 이후)을 시기별·세분류로 셌습니다. 칸의 숫자가 곧 <b>“이 시기에 그런 일이 몇 건 있었나”</b>입니다' +
+      (myDi >= 0 ? ' — <b>' + DECADES[myDi].label + '</b>는 내가 지나는 시기' : '') + '.</div>';
+    h += '<div class="tbl-wrap"><table class="fdec"><thead><tr><th class="who">세분류</th>';
+    DECADES.forEach(function (d, i) { h += '<th' + (i === myDi ? ' class="now"' : '') + '>' + d.label + '</th>'; });
+    h += '<th class="sum">합계</th></tr></thead><tbody>';
+    shown.forEach(function (c) {
+      var row = tally[c];
+      var t = row.reduce(function (a, b) { return a + b; }, 0);
+      h += '<tr><th class="who"><b>' + flabel(c) + '</b><small>' + fgroup(c) + '</small></th>';
+      row.forEach(function (v, i) {
+        h += '<td class="' + (i === myDi ? 'now ' : '') + (v ? '' : 'zero') + '">' + (v || '·') + '</td>';
+      });
+      h += '<td class="sum">' + t + '</td></tr>';
+    });
+    h += '</tbody><tfoot><tr><th class="who">표본 합계</th>';
+    colTot.forEach(function (v, i) { h += '<td class="' + (i === myDi ? 'now' : '') + '"><b>' + v + '</b></td>'; });
+    h += '<td class="sum"><b>' + n + '</b></td></tr></tfoot></table></div>';
+    h += '<div class="note" style="margin-top:10px">위에서 열 개만 세웠습니다(나머지는 위 통계 카드 참고). <b>·</b>는 그 시기에 그 분류의 기록이 없었다는 뜻이며, ' +
+      '아무 일도 없었다는 뜻은 아닙니다. 같은 사주군 <b>' + pool.length + '명</b> 기준입니다.</div>';
+    return h;
+  }
+
   function domainMap(me) {
     var pool = st().pool.list, all = [], tally = { root: 0, work: 0, bond: 0, body: 0, end: 0 };
     pool.forEach(function (p) {
@@ -1018,6 +1164,7 @@
       h += '<li class="tli ' + x.dom + (x.sev ? ' sev' : '') + '">' +
         '<span class="tli-age">' + x.age + '<small>세</small></span>' +
         '<div class="tli-b"><div class="tli-top"><span class="dbadge ' + x.dom + '">' + DOMAINS[x.dom].label + '</span>' +
+        '<span class="tli-fine">' + flabel(x.cat) + '</span>' +
         '<span class="tli-yr">' + x.y + '년</span>' +
         (dw ? '<span class="tli-dw">' + dw.gz + ' ' + dw.god + '</span>' : '') +
         (Math.abs(x.age - me.age) <= 2 ? '<span class="tli-me">내 나이</span>' : '') + '</div>' +
@@ -1075,6 +1222,10 @@
     h += subHead('연령대별 시간축 — 같은 나이에 무엇이 왔나', '행 = 인물, 열 = 나이 · 맨 윗줄은 그 나이의 내 대운');
     h += decadeTable(me, people);
     h += '<div class="note" style="margin-top:10px">칸 하나에 그 연령대의 사건을 가장 중요한 것부터 두 개만 담았습니다. 공개 기록은 <b>활동기(20~40대)에 몰려</b> 있어 뒷칸이 비는 사람이 많습니다 — 기록이 없다는 뜻이지, 아무 일도 없었다는 뜻은 아닙니다.</div>';
+
+    h += subHead('시기별 세분류 — 이 시기에 무엇이 몇 건 왔나', '24분류로 다시 세운 연령대별 집계');
+    h += fineDecadeTable(me);
+    h += fineStatsCard(me, stx);
 
     h += subHead('5대 영역 지도 — 어떤 집안 · 직업 · 인연 · 건강 · 마지막', '표본 ' + pool.length + '명의 사건 ' + poolEv + '건을 영역별로');
     h += domainMap(me);
@@ -1627,7 +1778,7 @@
     list.forEach(function (p) {
       p.e.forEach(function (ev) {
         var g = eventGod(p, ev[0]);
-        out.push({ p: p, y: ev[0], cat: ev[1], label: ev[2], sev: ev[3] || 0, age: ev[0] - p.y,
+        out.push({ p: p, y: ev[0], cat: fineOf(ev), label: ev[2], sev: ev[3] || 0, age: ev[0] - p.y,
           god: g, godEl: g === null ? null : SAJU.GOD_EL[g] });
       });
     });
@@ -1683,7 +1834,7 @@
     var poolN = cur.ladder.list.length;
     var peopleN = {};
     cur.sev.forEach(function (x) { peopleN[x.p.q] = 1; });
-    var catTop = topCatOf(cur.sev.reduce(function (c, x) { c[x.cat] += 1; return c; }, [0, 0, 0, 0, 0, 0, 0]));
+    var catTop = topCatOf(cur.sev.reduce(function (c, x) { c[x.cat] += 1; return c; }, zeroTally()));
 
     var h = '<section class="sec danger"><div class="sec-head"><span class="sec-num">06</span><h2>위험·주의 구간 경보</h2>' +
       '<div class="desc">내가 지금 지나는 <b>' + cur.target + '</b> 구간을 같은 사주 사람들이 어떻게 통과했는지 모은 기록입니다.</div></div>';
@@ -1693,7 +1844,7 @@
       (cur.target === ds.giGod ? ' — 내 기신(가장 조심할 기운)' : '') + '</div>';
     h += '<div class="alert-d">' + (cur.ladder.key === st.pool.key ? '같은 일주·격국' : cur.ladder.label) + ' 표본 <b>' + poolN + '명</b>이 이 구간에서 남긴 <b>위기·변동 기록 ' + cur.sev.length + '건</b>' +
       (cur.evs.length ? ' (전체 ' + cur.evs.length + '건 중 ' + Math.round(cur.sev.length / Math.max(1, cur.evs.length) * 100) + '%)' : '') + '. ' +
-      '가장 많이 겹친 유형은 <b>' + CATS[catTop] + '</b>입니다. 아래는 <b>내 나이(' + me.age + '세)와 가까운 순서</b>입니다.</div>';
+      '가장 많이 겹친 유형은 <b>' + flabel(catTop) + '</b>입니다. 아래는 <b>내 나이(' + me.age + '세)와 가까운 순서</b>입니다.</div>';
     h += '<div class="alert-meta">' + (cur.ladder.key === st.pool.key ? '같은 일주·격국 표본에서 바로 집계' : '같은 일주·격국 표본에 위기 기록이 적어 <b>' + cur.ladder.label + ' ' + poolN + '명</b>까지 넓혀 집계했습니다') +
       (Object.keys(peopleN).length ? ' · 위기를 남긴 사람 ' + Object.keys(peopleN).length + '명' : '') + '</div>';
     h += '</div>';
@@ -1705,7 +1856,7 @@
         h += '<div class="dng"><div class="dng-top"><span class="dng-name">' + esc(x.p.n) + '</span>' +
           '<span class="dng-yr">' + x.y + ' · ' + x.age + '세</span></div>' +
           '<div class="dng-what">' + esc(x.label) + '</div>' +
-          '<div class="dng-tags"><span class="tag cat">' + CATS[x.cat] + '</span>' +
+          '<div class="dng-tags"><span class="tag cat">' + flabel(x.cat) + '</span>' +
           (x.god !== null ? '<span class="tag">' + SAJU.GODS[x.god] + ' 대운</span>' : '') +
           (Math.abs(x.age - me.age) <= 5 ? '<span class="tag hot">내 나이대</span>' : '') + '</div></div>';
       });
@@ -1734,7 +1885,7 @@
         h += '<div class="dng"><div class="dng-top"><span class="dng-name">' + esc(x.p.n) + '</span>' +
           '<span class="dng-yr">' + x.y + ' · ' + x.age + '세</span></div>' +
           '<div class="dng-what">' + esc(x.label) + '</div>' +
-          '<div class="dng-tags"><span class="tag cat">' + CATS[x.cat] + '</span>' +
+          '<div class="dng-tags"><span class="tag cat">' + flabel(x.cat) + '</span>' +
           (x.god !== null ? '<span class="tag">' + SAJU.GODS[x.god] + ' 대운</span>' : '') + '</div></div>';
       });
       h += '</div></div>';
@@ -1909,20 +2060,12 @@
       '</h3><div class="sample">표본 ' + st.people + '명 · ' + st.poolLabel + ' · 사건 ' + st.total + '건</div></div>' +
       '<div class="sample">' + (st.useGod ? '내 대운 ' + SAJU.STEMS[cur.s] + SAJU.BRANCHES[cur.br] + ' ' + SAJU.GODS[cur.god] + '(' + st.godEl + ')와 같은 ' + st.godEl + ' 대운 구간만 집계' : '같은 흐름 표본이 적어 전체 구간으로 집계') + '</div></div>';
 
-    h += '<div class="cat-rows">';
-    var max = Math.max.apply(null, st.counts.concat([1]));
-    for (var i = 0; i < 7; i++) {
-      var c = st.counts[i];
-      var pct = st.total ? Math.round(c / st.total * 100) : 0;
-      h += '<div class="cat-row"><div class="cn">' + CATS[i] + '</div>' +
-        '<div class="ct"><div class="cf" style="width:' + (c ? Math.max(6, c / max * 100) : 0) + '%">' + (c ? c : '') + '</div></div>' +
-        '<div class="cv">' + pct + '%</div></div>';
-    }
-    h += '</div>';
+    h += fineDistHtml(st.counts, st.total);
+    h += '<div class="note sep">사건은 <b>24개 세분류</b>로 나눠 셉니다(위 여덟 개는 많은 순). 회색 칩은 이 표본에 그 분류의 기록이 <b>0건</b>이라는 뜻입니다.</div>';
     h += '<div class="note sep">' +
       (st.nearAge
         ? '같은 표본의 <b>내 나이대(±5세)</b> 사건은 ' + st.nearAge + '건입니다. 이 나이대에서 가장 많았던 분류는 <b>' +
-          CATS[topCatOf(st.nearAgeCat)] + '</b>(' + st.nearAgeCat[topCatOf(st.nearAgeCat)] + '건)입니다.'
+          flabel(topCatOf(st.nearAgeCat)) + '</b>(' + st.nearAgeCat[topCatOf(st.nearAgeCat)] + '건)입니다.'
         : '같은 표본에서 <b>내 나이대(±5세)</b>에 남은 사건 기록은 아직 없습니다. 통계는 <b>대운 흐름</b> 기준으로만 읽어 주세요.') +
       '</div>';
     h += '</div>';
@@ -1935,7 +2078,7 @@
         h += '<div class="event' + (x.sev ? ' sev' : '') + '"><div class="who">' + esc(x.p.n) +
           '<small>' + x.y + '년 · ' + x.age + '세 · ' + FIELDS[x.p.f] + '</small></div>' +
           '<div class="what">' + esc(x.label) + '</div><div class="tags">' +
-          '<span class="tag cat">' + CATS[x.cat] + '</span>' +
+          '<span class="tag cat">' + flabel(x.cat) + '</span>' +
           (x.god !== null ? '<span class="tag">' + SAJU.GODS[x.god] + ' 대운</span>' : '') +
           (x.sev ? '<span class="tag hot">위기·변동</span>' : '') +
           '</div></div>';
@@ -1962,10 +2105,10 @@
 
   function pickDiverse(items, age, max, perPerson) {
     var sorted = items.slice().sort(function (a, b) { return Math.abs(a.age - age) - Math.abs(b.age - age); });
-    var byCat = [[], [], [], [], [], [], []];
-    sorted.forEach(function (x) { byCat[x.cat].push(x); });
-    // 한 분류가 도배되지 않게 돌아가며 뽑는다 (위기·돈·인연 → 가족·배움·이사 → 커리어)
-    var order = [6, 1, 2, 3, 5, 4, 0];
+    var byCat = zeroTally().map(function () { return []; });
+    sorted.forEach(function (x) { if (byCat[x.cat]) byCat[x.cat].push(x); });
+    // 한 분류가 도배되지 않게 돌아가며 뽑는다 (위기·재물·가족 → 법·신체 → 관계·커리어)
+    var order = FINE_ORDER;
     var out = [], count = {}, seen = {};
     var guard = 0;
     while (out.length < max && guard < 200) {
@@ -2028,12 +2171,20 @@
     var cur = me.current;
     var rows = [];
     if (cur) rows.push(['一', GOD_ADVICE[SAJU.GOD_EL[cur.god]] + ' (' + SAJU.GODS[cur.god] + ' 대운)']);
-    var topCat = 0;
-    for (var i = 1; i < 7; i++) if (st.counts[i] > st.counts[topCat]) topCat = i;
+    var topCat = 0, crisisCat = -1, crisisN = 0;
+    for (var i = 1; i < NF; i++) {
+      if (st.counts[i] > st.counts[topCat]) topCat = i;
+      if (FINE.isCrisis(i) && st.counts[i] > crisisN) { crisisN = st.counts[i]; crisisCat = i; }
+    }
     if (st.total) {
-      rows.push(['二', '같은 표본에서 가장 많이 나타난 사건은 <b>' + CATS[topCat] + '</b>(' +
-        Math.round(st.counts[topCat] / st.total * 100) + '%)입니다. 이 구간에 ' + CAT_HINT[topCat] +
-        ' 이슈가 겹칠 확률이 상대적으로 높았습니다.']);
+      if (crisisCat >= 0 && crisisN >= 2) {
+        rows.push(['二', '같은 표본에서 가장 많이 겹친 <b>위기 유형은 ' + flabel(crisisCat) + '</b>(' + crisisN + '건, ' +
+          Math.round(crisisN / st.total * 100) + '%)입니다. 이 구간에는 ' + fhint(crisisCat) +
+          ' 같은 일이 겹칠 수 있으니 미리 확인해 두세요.']);
+      } else {
+        rows.push(['二', '같은 표본에서 가장 많이 나타난 사건은 <b>' + flabel(topCat) + '</b>(' +
+          Math.round(st.counts[topCat] / st.total * 100) + '%)입니다.']);
+      }
     }
     var w = state.summary.worst;
     rows.push(['三', w.year + '년 ' + w.gz + josa(w.gz, 'eun') + ' 신호등이 <b>' + levelIcon(w.level) + ' ' + levelWord(w.level) + '</b>입니다. ' +
@@ -2325,6 +2476,7 @@
     run: run, doMatch: doMatch, buildStats: buildStats, render: render,
     seunSignals: seunSignals, buildSummary: buildSummary,
     pool: function () { return ALL; }, wd: function () { return WD; }, og: function () { return OG; },
+    match: function () { return state.match; }, fine: function () { return FINE; },
     shard: function () { return SHARD; }, totals: function () { return TOTALS; },
     analyze: function (i) { return SAJU.analyze(i); },
     pv: pv, topPeople: topPeople, dom: domainOf, st: function () { return state.stats; }

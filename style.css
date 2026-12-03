@@ -896,3 +896,37 @@ ol.tl { list-style: none; margin: 6px 0 0; padding: 0; }
 .load-bar i { display: block; height: 100%; width: 6%; background: var(--gold); border-radius: 999px; transition: width .5s ease; }
 .loading.err .spin { display: none; }
 @media print { .loading { display: none; } }
+
+/* ── v5.6 사건 세분류(24분류) ── */
+.fine-top { display: grid; gap: 9px; }
+.fine-top .cat-row { grid-template-columns: 136px 1fr 54px; }
+.fine-top .cat-row .cn em { display: block; font-style: normal; font-size: 9.5px; color: var(--gray-2); letter-spacing: .05em; margin-top: 1px; }
+.fine-all { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); display: grid; gap: 9px; }
+.fine-all .fg { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: start; }
+.fine-all .fg-h { font-size: 10px; letter-spacing: .1em; color: var(--gray-2); padding-top: 6px; }
+.fine-all .fg-c { display: flex; flex-wrap: wrap; gap: 6px; }
+.fchip { display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: #FFFDF9; font-size: 11.5px; color: #B7B2A8; }
+.fchip b { font-family: var(--serif); font-size: 12.5px; font-weight: 600; color: inherit; }
+.fchip.on { color: var(--navy-2); border-color: var(--gold-soft); background: #FBF3E3; }
+.fchip.on b { color: #8A6A2E; }
+
+.fdec-lead { font-size: 12.5px; color: var(--gray); margin: 0 0 10px; line-height: 1.7; }
+table.fdec { width: 100%; border-collapse: collapse; min-width: 640px; }
+table.fdec th, table.fdec td { font-weight: 500; font-size: 11.5px; padding: 9px 10px; border-bottom: 1px solid var(--line-2); text-align: center; font-variant-numeric: tabular-nums; }
+table.fdec thead th { font-size: 10.5px; color: var(--gray-2); background: #FFFDF9; border-bottom: 1px solid var(--line); }
+table.fdec th.who { position: sticky; left: 0; z-index: 2; min-width: 136px; text-align: left; background: var(--paper); box-shadow: 1px 0 0 var(--line); }
+table.fdec th.who b { display: block; font-size: 12px; color: var(--navy); font-weight: 600; }
+table.fdec th.who small { display: block; font-size: 9.5px; color: var(--gray-2); font-weight: 400; margin-top: 2px; }
+table.fdec td.zero { color: #D2CCC1; }
+table.fdec td.sum, table.fdec th.sum { font-weight: 600; color: var(--navy); background: #FAF7F0; }
+table.fdec .now { background: #FBF3E3; }
+table.fdec tfoot th, table.fdec tfoot td { background: #FAF7F0; color: var(--gray); font-size: 11px; }
+table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(--navy); }
+
+@media (max-width: 640px) {
+  .fine-top .cat-row { grid-template-columns: 104px 1fr 42px; }
+  .fine-all .fg { grid-template-columns: 1fr; gap: 4px; }
+  .fine-all .fg-h { padding-top: 0; }
+  .fchip { font-size: 10.5px; padding: 3px 8px; }
+}
+.tli-fine { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #FBF3E3; border: 1px solid var(--gold-soft); color: #8A6A2E; font-size: 9.5px; letter-spacing: .02em; }
