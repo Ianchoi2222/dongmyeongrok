@@ -19,8 +19,8 @@
  "after": {
   "total": 4055263,
   "sex_dob": 4052590,
-  "events_people": 81655,
-  "events_total": 274788,
+  "events_people": 85478,
+  "events_total": 288703,
   "eight_char": 9460,
   "korean": 34057,
   "tiers_1975_male": {
@@ -76,5 +76,11 @@
   "eight_char": 9444,
   "with_events": 6399,
   "events": 9782
+ },
+ "augment_2026_12_03": {
+  "source": "한국어 위키백과 본문(생애·약력·논란·사건 절) 중 연도가 명시된 문장",
+  "people_added": 9078,
+  "events_added": 13915,
+  "engine": "fine.js v5.6 (24종)"
  }
 }
