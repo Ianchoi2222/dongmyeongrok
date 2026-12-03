@@ -677,7 +677,7 @@ section.sec { scroll-margin-top: 70px; }
 
 .design { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
 .design > div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #FFFDF9; }
-.design span { display: block; font-size: 10px; letter-spacing: .1em; color: var(--gray-2); }
+.design > div > span { display: block; font-size: 10px; letter-spacing: .1em; color: var(--gray-2); }
 .design b { font-family: var(--serif); font-size: 15px; color: var(--navy); font-weight: 700; }
 .design b.sp-ok { color: #3F6B4A; }
 .design b.sp-mid { color: #8A6A2E; }
@@ -830,7 +830,7 @@ ol.tl { list-style: none; margin: 6px 0 0; padding: 0; }
 /* 03 로드맵 */
 .road-top { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 14px; }
 .rt { border: 1px solid var(--line); border-radius: 11px; padding: 11px 14px; background: #FFFDF9; }
-.rt span { display: block; font-size: 10px; letter-spacing: .1em; color: var(--gray-2); }
+.rt > span { display: block; font-size: 10px; letter-spacing: .1em; color: var(--gray-2); }
 .rt b { font-family: var(--serif); font-size: 15px; color: var(--navy); }
 .rt i { display: block; font-style: normal; font-size: 10.5px; color: var(--gray-2); margin-top: 1px; }
 .rt.good { border-color: #D7E3D0; background: #F5F8F2; }
@@ -842,7 +842,7 @@ ol.tl { list-style: none; margin: 6px 0 0; padding: 0; }
 .yrc.red { border-left: 3px solid #A6483A; }
 .yr-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px solid var(--line-2); }
 .yr-h b { font-family: var(--serif); font-size: 19px; color: var(--navy); }
-.yr-h span { font-size: 11px; color: var(--gray); }
+.yr-h > span { font-size: 11px; color: var(--gray); }
 .yr-h em { margin-left: auto; font-style: normal; font-size: 10.5px; font-weight: 600; }
 .yrc.green .yr-h em { color: #3F6B45; }
 .yrc.yellow .yr-h em { color: #8A6A2E; }
