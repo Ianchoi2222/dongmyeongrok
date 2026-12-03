@@ -1,0 +1,80 @@
+{
+ "generated_at": "2026-12-03",
+ "before": {
+  "total": 70346,
+  "data_js": 15935,
+  "pool": 46266,
+  "ogdb": 8145,
+  "events_people": 15935,
+  "events_total": 103399,
+  "eight_char": 35,
+  "tiers_1975_male": {
+   "eight_char": 0,
+   "samju": 5,
+   "core": 53,
+   "ilju": 1217,
+   "same_dob": 7
+  }
+ },
+ "after": {
+  "total": 4055263,
+  "sex_dob": 4052590,
+  "events_people": 81655,
+  "events_total": 274788,
+  "eight_char": 9460,
+  "korean": 34057,
+  "tiers_1975_male": {
+   "eight_char": 0,
+   "samju": 86,
+   "core": 3972,
+   "ilju": 50440,
+   "same_dob": 115,
+   "same_dob_male": 86,
+   "same_dob_kr": 3,
+   "same_dob_events": 32,
+   "same_ilju_month_eight_char": 11,
+   "samju_with_events": 28,
+   "core_with_events": 2891
+  }
+ },
+ "by_decade": {
+  "1850": 86538,
+  "1860": 123265,
+  "1870": 152504,
+  "1880": 171680,
+  "1890": 192938,
+  "1900": 216865,
+  "1910": 218398,
+  "1920": 273344,
+  "1930": 269112,
+  "1940": 327303,
+  "1950": 360925,
+  "1960": 377220,
+  "1970": 366005,
+  "1980": 385656,
+  "1990": 361242,
+  "2000": 168798,
+  "2010": 3077
+ },
+ "ogdb_v2": {
+  "rows": 8145,
+  "sex": 5874,
+  "eight_char": 5871,
+  "with_events": 3225,
+  "events": 3272
+ },
+ "shards": {
+  "count": 60,
+  "size_bytes_total": 326000000,
+  "gzip_each_approx": 1550000,
+  "per_shard_rows_min": 66841,
+  "per_shard_rows_max": 68915,
+  "total_bytes": 324780022
+ },
+ "ogdb_v3": {
+  "rows": 14239,
+  "eight_char": 9444,
+  "with_events": 6399,
+  "events": 9782
+ }
+}

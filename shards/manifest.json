@@ -1,0 +1,59 @@
+{
+ "generated": "2026-12-03",
+ "total_people": 4055263,
+ "sex_dob": 4052590,
+ "eight_char": 9460,
+ "events_people": 81655,
+ "events_total": 274788,
+ "shards": {
+  "dir": "shards",
+  "files": 60,
+  "pattern": "ilju_%02d.json",
+  "rows_per_file": [
+   66835,
+   68914
+  ],
+  "total_bytes": 324784140
+ },
+ "time_index": {
+  "dir": "shards/time",
+  "files": 60,
+  "total_bytes": 1135678,
+  "index_file": "shards/time_index.json"
+ },
+ "data_ogdb_v2": {
+  "path": "data-ogdb-v2.js",
+  "bytes": 854210,
+  "rows": 8145,
+  "eight_char": 5871
+ },
+ "data_people_expand": {
+  "path": "data-people-expand.js",
+  "bytes": 22345022,
+  "rows": 81655
+ },
+ "schema": [
+  "name",
+  "sex",
+  "dob",
+  "qid",
+  "field",
+  "events",
+  "img",
+  "time",
+  "yidx",
+  "mb",
+  "didx",
+  "kr"
+ ],
+ "rows_per_file": [
+  66846,
+  68919
+ ],
+ "data_ogdb_v3": {
+  "path": "data-ogdb-v3.js",
+  "bytes": 1576863,
+  "rows": 14239,
+  "eight_char": 9444
+ }
+}
