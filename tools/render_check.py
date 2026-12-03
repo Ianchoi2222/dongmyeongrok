@@ -52,7 +52,7 @@ window.print = function () {};
 window.__files = {};
 window.fetch = function (url) {
   return new Promise(function (res, rej) {
-    var key = String(url);
+    var key = String(url).replace(/[?].*$/, '');   // 실제 서버처럼 ?v= 쿼리는 무시
     var body = window.__files[key];
     if (body === undefined) { rej(new Error('HTTP 404 — ' + url)); return; }
     res({ ok: true, status: 200, json: function () { return Promise.resolve(typeof body === 'string' ? JSON.parse(body) : body); } });
@@ -150,6 +150,11 @@ def main():
     o = html.count('<div'); c = html.count('</div>')
     ck('div 태그 균형', o == c, '%d/%d' % (o, c))
     ck('표지 인물 수', ('4,055,263' in html) or ('4055263' in html))
+    ck('02 안심 코멘트', '예언이 아니라' in html and '갈림길 사례' in html and '무사히 넘겼거나 위기 뒤에 다시 올라섰습니다' in html)
+    ck('리포트 성격 안내', '정해진 운명의 예언이 아니라' in html and '미리 대비하는 도구입니다' in html)
+    idx = open('index.html', encoding='utf-8').read()
+    ck('캐시 버전 v5.8', ('style.css?v=5.8' in idx) and ('fine.js?v=5.8' in idx) and ('app.js?v=5.8' in idx) and
+       re.search(r"VER = '5\.8'", open('app.js', encoding='utf-8').read()) is not None)
 
     ok = True
     for name, res, extra in checks:

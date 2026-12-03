@@ -112,9 +112,13 @@
   function mstemOf(yidx, mb) { return ((yidx % 10) % 5 * 2 + 2 + ((mb - 2 + 12) % 12)) % 10; }
 
   function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
+  // 데이터·스크립트 버전 — 샤드/통계 JSON 이 갱신되면 반드시 올린다(재방문자 캐시 무효화).
+  var VER = '5.8';
+  function bustUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + VER; }
   function fetchJson(url) {
-    return fetch(url, { cache: 'force-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status + ' — ' + url);
+    var u = bustUrl(url);
+    return fetch(u, { cache: 'default' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' — ' + u);
       return r.json();
     });
   }
@@ -1220,6 +1224,9 @@
     h += '<div class="note" style="margin-top:10px">같은 글자는 <b>같은 판</b>, 다른 글자는 <b>다른 결말의 씨앗</b>입니다. 년주는 조상·초년·집안, 월주는 부모·직장, 일주는 나·배우자, 시주는 자녀·말년을 맡습니다. 사주가 같아도 집안과 태어난 시가 다르면, 같은 파도가 다른 배에 부딪힙니다.</div>';
 
     h += subHead('연령대별 시간축 — 같은 나이에 무엇이 왔나', '행 = 인물, 열 = 나이 · 맨 윗줄은 그 나이의 내 대운');
+    h += '<div class="calm" id="calm02"><div class="calm-h">먼저 읽어 주세요 — 이 표를 읽는 법</div>' +
+      '<p>이 기록은 나에게도 똑같이 일어난다는 <b>예언이 아니라</b>, 비슷한 기운을 탄 사람들이 조심했던 <b>갈림길 사례</b>입니다. ' +
+      '같은 표본 안에서도 <b>대부분은 이 시기를 무사히 넘겼거나 위기 뒤에 다시 올라섰습니다.</b></p></div>';
     h += decadeTable(me, people);
     h += '<div class="note" style="margin-top:10px">칸 하나에 그 연령대의 사건을 가장 중요한 것부터 두 개만 담았습니다. 공개 기록은 <b>활동기(20~40대)에 몰려</b> 있어 뒷칸이 비는 사람이 많습니다 — 기록이 없다는 뜻이지, 아무 일도 없었다는 뜻은 아닙니다.</div>';
 
@@ -1445,7 +1452,8 @@
     h += '<div class="actions">' +
       '<button class="btn" id="dlPptx"><span class="ic">⤓</span> PPTX 리포트</button>' +
       '<button class="btn ghost" id="dlPdf"><span class="ic">⎙</span> PDF 저장 / 인쇄</button></div>' +
-      '<div class="build-status" id="buildStatus">PPTX는 9장 슬라이드로 생성됩니다.</div>';
+      '<div class="build-status" id="buildStatus">PPTX는 9장 슬라이드로 생성됩니다.</div>' +
+      '<div class="disc report-disc" id="reportDisc"><b>이 리포트의 성격</b> — 본 리포트는 정해진 운명의 예언이 아니라, 고전 명리학의 흐름 위에서 같은 사주를 탄 사람들의 실제 궤적을 참고해 다가올 시기를 미리 대비하는 도구입니다. 기록에 남은 사건은 그 사람이 지나간 자리이고, 같은 자리를 내가 같은 방식으로 지나야 한다는 뜻은 아닙니다.</div>';
     $('#report').innerHTML = h;
     $('#dlPptx').addEventListener('click', function () { buildPptx(me, m, st); });
     $('#dlPdf').addEventListener('click', function () { window.print(); });
