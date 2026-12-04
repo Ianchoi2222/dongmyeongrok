@@ -1219,7 +1219,7 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   .sub-h span { font-size: 7.4pt; color: var(--gray-2); }
 
   /* ── 카드 · 표 — 잘리지 않게 ─────────────────────────────── */
-  .card, .pb, .mate, .person, .yrc, .chap, .pl, .story, .dng, .ladder,
+  .pb, .mate, .person, .yrc, .chap, .pl, .story, .dng, .ladder,
   .rc, .signal, .rt, .road-top, .calm, .alert, .roster-lead,
   .cohort, .fine-scope, .kpis > div, .design > div, .dm-row, .tli, .advice .row,
   .rx-item, .brief, .sub-alert, .disc.report-disc, footer {
@@ -1229,8 +1229,13 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   thead { display: table-header-group; }
   tfoot { display: table-row-group; }
   table { break-inside: auto; }
-  /* 긴 서사·편지는 한 장을 넘겨도 쪼개져 페이지를 채운다 */
-  .tlp, .rx, .letter, .chapters { break-inside: auto; page-break-inside: auto; }
+  /* 긴 서사·편지·큰 카드는 한 장을 넘겨도 쪼개져 페이지를 채운다 */
+  .tlp, .rx, .letter, .chapters, .card, .mates, .danger-grid { break-inside: auto; page-break-inside: auto; }
+  /* 격자(grid)는 행 단위로만 쪼개지므로, 세로로 긴 묶음은 블록으로 풀어 흐르게 한다 */
+  .tlps { display: block; }
+  .tlp + .tlp { margin-top: 3.4mm; }
+  .grid-2 { display: block; }
+  .grid-2 > * + * { margin-top: 3.4mm; }
   /* 세로로 쌓인 인물 타임라인 카드가 페이지마다 깔끔히 이어지도록 */
   .tlp { border-radius: 2px; }
   /* 인쇄에서 표가 종이 폭을 넘겨 페이지 전체가 축소되지 않게 */
