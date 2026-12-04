@@ -709,10 +709,10 @@
     } else if (byung.tou >= 0.45 || byung.root >= 0.9) {
       if (gu.tou >= 0.45 || gu.root >= 0.7) {
         status = '반성';
-        reason = g.name + ' — 병신 ' + rule.byung.join('·') + '이(가) 있으나 구신 ' + rule.gu.join('·') + '이(가) 살아 구응';
+        reason = g.name + ' — 병신(' + rule.byung.join('·') + ')이 있으나 구신(' + rule.gu.join('·') + ')이 살아 구응';
       } else {
         status = '파격';
-        reason = g.name + ' — 상신 ' + sangTxt + ' 부재, 병신 ' + rule.byung.join('·') + '이(가) 격을 깨고 구신도 없음';
+        reason = g.name + ' — 상신(' + sangTxt + ')이 없는데 병신(' + rule.byung.join('·') + ')이 격을 깨고 구신도 없음';
       }
     } else {
       status = '반성';
@@ -891,15 +891,15 @@
         if (wShare === oShare) yong = extreme ? officer : wealth;
         else yong = wShare < oShare ? wealth : officer;
         why = '일간이 강한데 재성 ' + EL[wealth] + ' ' + pct(wealth) + '% · 관성 ' + EL[officer] +
-          ' ' + pct(officer) + '%로 제어하는 기운이 모두 모자릅니다. 더 적은 ' + EL[yong] +
-          '이(가) 가장 절실해 이를 용신으로 잡습니다.' +
+          ' ' + pct(officer) + '%로 제어하는 기운이 모두 모자릅니다. 그중 가장 적은 ' + EL[yong] +
+          '(' + pct(yong) + '%)를 가장 절실한 기운으로 잡습니다.' +
           (extreme ? ' 극신강이라 일간을 직접 제어하는 관성을 먼저 봅니다.' : '');
       }
     } else {
       var res = GENERATES.indexOf(de), peer = de;
       if (share(res) > 0.10) {
         yong = res;
-        why = '일간이 약해 힘을 보태는 인성 ' + EL[res] + '(' + pct(res) + '%)을 씁니다.';
+        why = '일간이 약해 힘을 보태는 인성 ' + EL[res] + '(' + pct(res) + '%)가 자리해 이를 씁니다.';
       } else {
         yong = peer;
         why = '일간이 약하고 인성도 ' + pct(res) + '%로 얇아, 같은 편인 비겁 ' + EL[peer] + '(' + pct(peer) + '%)으로 힘을 보탭니다.';
