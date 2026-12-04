@@ -1337,8 +1337,8 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   table.mx td, table.mx th, table.dec td, table.dec th,
   table.fdec td, table.fdec th { min-width: 0 !important; }
 
-  .card { padding: 4mm 4.4mm; border-radius: 2px; border: .5pt solid var(--line); background: #FFFDFA; }
-  .grid-2, .grid-3 { gap: 3.4mm; }
+  .card { padding: 3.2mm 4mm; border-radius: 2px; border: .5pt solid var(--line); background: #FFFDFA; }
+  .grid-2, .grid-3 { gap: 2.8mm; }
 
   /* 01 · 일간 핵심 카드 — 웜 골드 테두리 + 네이비 포인트 */
   .card.master {
@@ -1352,12 +1352,12 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   #s1 .pb { background: #FFFCF5; border: .5pt solid var(--gold-pale); border-radius: 2pt; }
   /* v7.4 — 십성·지장간·12운성까지 들어간 만세력식 카드가 인쇄 지면을 넘지 않게 조인다.
      틴트 배경은 전역 print-color-adjust: exact 로 그대로 찍힌다. */
-  #s1 .pb { padding: 6pt 4pt 5pt; }
+  #s1 .pb { padding: 5pt 4pt 4pt; }
   #s1 .pb-l { font-size: 6.4pt; letter-spacing: .08em; }
   #s1 .pb-god { font-size: 6.2pt; padding: 0 3.6pt; border-width: .5pt; }
   #s1 .pb-tiles { gap: 2.4pt; margin-top: 4pt; }
-  #s1 .pb-tiles .tile { width: 70%; padding: 3pt 2pt 2.4pt; border-radius: 4.6pt; border-width: .5pt; }
-  #s1 .pb-tiles .tile-h { font-size: 15pt; }
+  #s1 .pb-tiles .tile { width: 70%; padding: 2.4pt 2pt 1.8pt; border-radius: 4.2pt; border-width: .5pt; }
+  #s1 .pb-tiles .tile-h { font-size: 14pt; }
   #s1 .pb-tiles .tile-k { font-size: 6pt; margin-top: 1pt; }
   #s1 .pb-hid { margin-top: 4pt; padding-top: 3pt; gap: 3pt; }
   #s1 .pb-hid .hid-l { font-size: 5.6pt; }
@@ -1367,7 +1367,7 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   #s1 .pb-bg b, #s1 .pb-s b { font-size: 7.4pt; }
   #s1 .pb-r { font-size: 5.8pt; margin-top: 2pt; }
   #s1 .pb-m { font-size: 6.2pt; margin-top: 3pt; padding-top: 3pt; }
-  #s1 .board-legend { font-size: 6.6pt; margin-top: 3pt; }
+  #s1 .board-legend { font-size: 6.2pt; margin-top: 2pt; }
   #s1 .pb.day { border: .9pt solid var(--gold); background: #FFF8E9; box-shadow: none; }
   #s1 .pb.unknown { background: var(--warm); }
   #s1 .design > div { background: #FFFCF5; border-color: var(--gold-pale); border-radius: 2px; }
