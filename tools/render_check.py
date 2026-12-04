@@ -218,6 +218,9 @@ def main():
         ck('삼주+성별 탭 활성 표시', 'class="scope on" data-mode="samju"' in sim['samju']['counts'])
         ck('탭 전환 시 명부 제목도 바뀜', sim['samju']['domTitle'] == sim['samju']['title'], str(sim['samju']['domTitle']))
         ck('탭에 따라 명부 카드가 바뀜', sim['core']['list'] != sim['samju']['list'])
+        ck('넓힌 범위에 새 인물이 섞임',
+           len(set(re.findall(r'class="mate-name">([^<]+)<', sim['core']['list'])) -
+               set(re.findall(r'class="mate-name">([^<]+)<', sim['samju']['list']))) >= 1)
         ck('탭에 따라 기준 문장이 바뀜', sim['core']['note'] != sim['samju']['note'])
         ck('8자 탭 전환 · 0명이면 안내', sim['t8']['mode'] == 't8' and
            (mn['t8'] > 0 or '8자를 가진 인물이 아직' in sim['t8']['list']),

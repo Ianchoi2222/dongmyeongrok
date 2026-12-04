@@ -1821,7 +1821,11 @@
     var conf = tierLists(m)[mode];
     var list = sortRoster(conf.list, me, m);
     var evN = withEvents(conf.list).length;
-    var shown = list.slice(0, 12);
+    // 넓힌 범위에서는 앞 4명(생일·일주가 같은 대표) 뒤에 이 범위로 새로 들어온 인물을 세운다.
+    var narrower = mode === 'core' ? m.samju : mode === 'ref' ? m.core : [];
+    var keep = [], fresh = [];
+    list.forEach(function (p) { (narrower.indexOf(p) >= 0 ? keep : fresh).push(p); });
+    var shown = narrower.length ? keep.slice(0, 4).concat(fresh).slice(0, 12) : list.slice(0, 12);
     var h = '';
     if (!shown.length) {
       h += '<div class="card"><div class="note">' + (mode === 't8'
@@ -1865,7 +1869,7 @@
     rows.forEach(function (r) {
       out += '<button type="button" class="scope' + (rosterState.mode === r.k ? ' on' : '') + '" data-mode="' + r.k + '"' +
         ' aria-pressed="' + (rosterState.mode === r.k ? 'true' : 'false') + '">' +
-        '<b>' + r.n + '</b><span>' + r.t + '</span><i>' + r.s + '</i></button>';
+        '<b>' + r.n.toLocaleString() + '</b><span>' + r.t + '</span><i>' + r.s + '</i></button>';
     });
     return out;
   }
@@ -1876,7 +1880,8 @@
     var evN = withEvents(conf.list).length;
     var lab = { t8: '8자+성별 일치', samju: '삼주+성별 일치', core: '성별·일주·월지 일치', ref: '같은 일주 전체(참고)' }[rosterState.mode] || '';
     var base = stx && stx.pool ? (' 아래 원국 대조·연령대 표는 리포트 기본 표본(<b>' + stx.poolLabel + ' ' + stx.pool.list.length.toLocaleString() + '명</b>) 기준입니다.') : '';
-    return '명부 기준 — <b>' + lab + '</b> ' + conf.list.length.toLocaleString() + '명 · 사건 기록 <b>' + evN.toLocaleString() + '명</b>. 탭을 눌러 범위를 바꿔 볼 수 있습니다.' + base;
+    var mix = (rosterState.mode === 'core' || rosterState.mode === 'ref') ? ' 앞 4명은 생일·일주가 같은 대표 인물, 뒤에는 이 범위로 새로 포함된 인물을 세웁니다.' : '';
+    return '명부 기준 — <b>' + lab + '</b> ' + conf.list.length.toLocaleString() + '명 · 사건 기록 <b>' + evN.toLocaleString() + '명</b>. 탭을 눌러 범위를 바꿔 볼 수 있습니다.' + mix + base;
   }
 
   // 탭 클릭 → 범위를 저장하고 제목·탭·기준 문장·명부 카드만 다시 그린다(전체 재렌더 없음).
