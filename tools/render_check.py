@@ -31,7 +31,8 @@ function __El(id) {
   this.style = {};
   this.offsetWidth = 1;
   this.classList = { add: function () {}, remove: function () {}, contains: function () { return false; } };
-  this.addEventListener = function () {};
+  this.addEventListener = function (type, fn) { (this.__l = this.__l || {})[type] = fn; };
+  this.removeEventListener = function () {};
   this.appendChild = function () {};
   this.scrollIntoView = function () {};
   this.focus = function () {};
@@ -178,6 +179,60 @@ def main():
     ck('넓혀 보기는 참고 기준으로 밝힘',
        ('참고 기준' in fine_wide) and (('성별·일주·월지' in fine_wide) or ('일주·월지' in fine_wide)), fine_wide[:160])
     ck('넓힌 표본이 기본보다 큼', ('참고 기준' in fine_wide) and fine_wide != fine_narrow)
+
+    # ── v6.3 명부 범위 전환(#rosterScopes) 연결 · 제목 분기 ──
+    mn = json.loads(str(ctx.eval('JSON.stringify(DONG_DEBUG.matchN())')))
+    default_mode = str(ctx.eval('DONG_DEBUG.rosterMode()'))
+    ck('명부 범위 탭 렌더', 'id="rosterScopes"' in html and html.count('data-mode="') >= 4)
+    ck('명부 기본 범위 = 리포트 기본 표본', default_mode in ('t8', 'samju', 'core'), default_mode)
+    ck('명부 탭 기본 활성 표시', ('class="scope on" data-mode="%s"' % default_mode) in html, default_mode)
+    ck('명부 범위 안내 문구', ('명부 기준 —' in html) and ('탭을 눌러 범위를 바꿔 볼 수 있습니다' in html))
+    ck('명부 제목이 범위를 그대로 말함', ('나와 같은 사주를 타고난 사람들' in html) or
+       ('나와 같은 삼주(년·월·일)를 타고난 사람들' in html) or
+       ('나와 일주·월지 결이 같은 사람들' in html), default_mode)
+
+    sim = json.loads(str(ctx.eval(r"""(function(){
+      var sc = __els['#rosterScopes'];
+      if (!sc || !sc.__l || !sc.__l.click) return JSON.stringify({handler:false});
+      function click(mode) {
+        var btn = { getAttribute: function (n) { return n === 'data-mode' ? mode : null; } };
+        sc.__l.click({ target: { closest: function (sel) { return sel === '[data-mode]' ? btn : null; } } });
+        return { mode: DONG_DEBUG.rosterMode(), title: DONG_DEBUG.rosterTitle(), counts: __els['#rosterScopes'].innerHTML,
+                 domTitle: __els['#rosterTitle'] ? __els['#rosterTitle'].textContent : null,
+                 note: __els['#rosterNote'] ? __els['#rosterNote'].innerHTML : '',
+                 list: __els['#rosterList'] ? __els['#rosterList'].innerHTML : '' };
+      }
+      var ref = click('ref');   // 기본값과 겹치지 않는 탭으로 한 번 그린 뒤 측정
+      var core = click('core'), samju = click('samju'), t8 = click('t8');
+      return JSON.stringify({handler:true, ref:ref, core:core, samju:samju, t8:t8});
+    })()""")))
+    ck('명부 탭 클릭 핸들러 연결', sim.get('handler') is True)
+    if sim.get('handler'):
+        ck('최소 기준 탭 → 범위·제목 전환',
+           sim['core']['mode'] == 'core' and sim['core']['title'] == '나와 일주·월지 결이 같은 사람들',
+           sim['core']['title'])
+        ck('최소 기준 탭 활성 표시', 'class="scope on" data-mode="core"' in sim['core']['counts'])
+        ck('삼주+성별 탭 → 범위·제목 전환',
+           sim['samju']['mode'] == 'samju' and sim['samju']['title'] == '나와 같은 삼주(년·월·일)를 타고난 사람들',
+           sim['samju']['title'])
+        ck('삼주+성별 탭 활성 표시', 'class="scope on" data-mode="samju"' in sim['samju']['counts'])
+        ck('탭 전환 시 명부 제목도 바뀜', sim['samju']['domTitle'] == sim['samju']['title'], str(sim['samju']['domTitle']))
+        ck('탭에 따라 명부 카드가 바뀜', sim['core']['list'] != sim['samju']['list'])
+        ck('탭에 따라 기준 문장이 바뀜', sim['core']['note'] != sim['samju']['note'])
+        ck('8자 탭 전환 · 0명이면 안내', sim['t8']['mode'] == 't8' and
+           (mn['t8'] > 0 or '8자를 가진 인물이 아직' in sim['t8']['list']),
+           sim['t8']['list'][:120])
+    ck('금지 표현 없음(명부)', ('일주·격국' not in sim.get('core', {}).get('list', '')) and
+       ('약식' not in sim.get('core', {}).get('list', '')))
+
+    # ── v6.3 브랜드 표기 · 편지 문구 ──
+    ck('표지 슬사생 브랜드 라인', ('class="cover-brand"' in html) and ('assets/seulsasaeng-mark.png' in html))
+    ck('브랜드 마크 파일 존재', os.path.exists('assets/seulsasaeng-mark.png'))
+    ck('상단 헤더 브랜드', ('class="brand-sasaeng"' in idx) and ('@슬사생' in idx) and ('assets/seulsasaeng-mark.png' in idx))
+    ck('푸터 同命錄 v6.3 · 슬기로운 사주생활', ('同命錄 v6.3 · 슬기로운 사주생활' in idx))
+    ck('편지 서명 브랜드', html.count('同命錄 × 슬기로운 사주생활 드림') >= 1)
+    ck('편지 문구 과장 없음', ('당신과 같은 결을 타고난 사람들이 이미 그 길을 걸어갔고' in html) and
+       ('당신의 사주를 함께 탄 사람들이' not in html))
 
     # ── 진태양시·서머타임 보정 엔진 검증 ──
     engine = json.loads(str(ctx.eval(r"""(function(){

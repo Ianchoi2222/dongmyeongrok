@@ -136,7 +136,7 @@
 
   function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
   // 데이터·스크립트 버전 — 샤드/통계 JSON 이 갱신되면 반드시 올린다(재방문자 캐시 무효화).
-  var VER = '6.2';
+  var VER = '6.3';
   function bustUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + VER; }
   function fetchJson(url) {
     var u = bustUrl(url);
@@ -369,6 +369,7 @@
     state.match = doMatch(me);
     state.stats = buildStats(me, state.match);
     fineMode.wide = false;   // 새로 열 때는 정직한 기본 기준(8자·삼주+성별)부터
+    rosterState.mode = defaultRosterMode(state.match);   // 명부도 리포트 기본 표본과 같은 범위부터
     state.signals = seunSignals(me);
     state.summary = buildSummary(me, state.signals);
     render(me, state.match, state.stats);
@@ -777,6 +778,9 @@
     var gz = cols.map(function (x) { return '<span class="cgz-p">' + gzChars(x[0], x[1]) + '</span>'; })
       .join('<i class="cgz-dot">·</i>');
     var h = '<section class="cover">';
+    h += '<div class="cover-brand"><img src="assets/seulsasaeng-mark.png" alt="슬기로운 사주생활">' +
+      '<div class="cb-t"><span>슬기로운 사주생활</span>' +
+      '<a href="https://www.youtube.com/@슬사생" target="_blank" rel="noopener">@슬사생</a></div></div>';
     h += '<div class="cover-top"><div><div class="cover-name">' + esc(name) + '</div>' +
       '<div class="cover-meta">' + birthTxt + ' · ' + sexTxt + ' · 만 ' + me.age + '세</div></div>' +
       '<div class="cover-badge">' + (me.unknown ? '삼주 기준 추정' : '사주 8자 완성') + '</div></div>';
@@ -798,6 +802,8 @@
       '<a href="#s2"><b>02</b>동명인 생애 시간축</a>' +
       '<a href="#s3"><b>03</b>10년 대세운 로드맵</a>' +
       '<a href="#s4"><b>04</b>지나온 길·오늘의 처방</a></nav>';
+    h += '<div class="cover-brand foot"><img src="assets/seulsasaeng-mark.png" alt="">' +
+      '<div class="cb-t"><span>슬기로운 사주생활</span><em>@슬사생</em></div></div>';
     h += '</section>';
     return h;
   }
@@ -1375,7 +1381,7 @@
     var sameBirth = ALL.filter(function (p) { return p.b === bstr && p.s === me.input.sex; }).length;
 
     var h = '<section class="sec main" id="s2">' + secHead('02', '동명인 생애 시간축 비교',
-      '같은 사주를 탄 사람들의 원국 · 나이 · 사건을 한 줄기에 세웁니다');
+      matchScope().desc);
     h += '<div class="kpis">' +
       '<div><b>' + pool.length.toLocaleString() + '</b><span>이 리포트의 표본</span><i>' + stx.poolShort + '</i></div>' +
       '<div><b>' + sameBirth + '</b><span>생일까지 같은 사람</span><i>성별 포함</i></div>' +
@@ -1389,8 +1395,12 @@
     h += '<div class="note" style="margin-top:10px">매칭 사다리 — 생일까지 같으면 <b>삼주+성별 ' + m.samju.length.toLocaleString() + '명</b>, 월지까지 넓히면 <b>최소 기준 ' + m.core.length.toLocaleString() + '명</b>입니다. 사건 기록이 풍부하고 사진이 있는 인물을 먼저 세우고, 위의 표·표·명부는 사건을 남긴 사람만 골라 보여줍니다.</div>';
     h += '<div class="roster-lead">' + rosterSentence(me) + '</div>';
 
-    h += subHead('먼저, 이 사람들입니다', '얼굴과 이름 — 내 사주를 함께 탄 실존 인물');
-    h += matesRow(me, people);
+    // 명부 제목은 실제 보고 있는 범위(8자 / 삼주 / 일주·월지 결)를 그대로 말한다.
+    h += '<div class="sub-h"><h3 id="rosterTitle">' + matchScope().title + '</h3>' +
+      '<span>얼굴과 이름 — 이 범위에서 사건을 남긴 실존 인물 · 탭을 누르면 범위가 바뀝니다</span></div>';
+    h += '<div class="scopes" id="rosterScopes">' + rosterCountsHtml(m) + '</div>';
+    h += '<div class="note scope-note" id="rosterNote">' + rosterNoteHtml(m, stx) + '</div>';
+    h += '<div id="rosterList">' + rosterListHtml(me, m) + '</div>';
 
     h += subHead('원국 대조 — 무엇이 같고 무엇이 다른가', '같은 글자는 금색, 다른 글자는 회색');
     h += matrixTable(me, people);
@@ -1590,8 +1600,8 @@
     h += '<p class="rx-close">운은 크게 오지 않습니다. 작게, 자주, 오래 — 그게 이 사주가 이기는 방법입니다.</p>';
     h += '<div class="rx-letter"><p>오늘 밤, 잠들기 전에 딱 한 가지 만 해보세요. <b>' + rx.habit.split(',')[0] + '</b>. 그 작은 행동 하나가 내일 아침의 나를 조금 다르게 만들고, 그 하루가 쌓여 대운 하나를 바꿉니다.</p>' +
       '<p>지금이 끝이 아니라 <b>다음 장의 첫 줄</b>입니다. ' + (me.current ? '이 ' + SAJU.STEMS[me.current.s] + SAJU.BRANCHES[me.current.br] + ' 대운이 ' + me.current.fromAge + '세부터 ' + me.current.toAge + '세까지 당신을 덮고 있으니, ' : '') + '그 안에서 충분히 천천히 가셔도 됩니다.</p>' +
-      '<p class="rx-last">당신의 사주를 함께 탄 사람들이 이미 그 길을 걸어갔고, 지금도 걸어가고 있습니다. 당신만 늦은 것이 아닙니다.</p></div>';
-    h += '<div class="rx-sign">同命錄 드림</div></div>';
+      '<p class="rx-last">당신과 같은 결을 타고난 사람들이 이미 그 길을 걸어갔고, 지금도 걸어가고 있습니다. 당신만 늦은 것이 아닙니다.</p></div>';
+    h += '<div class="rx-sign">同命錄 × 슬기로운 사주생활 드림</div></div>';
     return h;
   }
 
@@ -1625,10 +1635,20 @@
       '<button class="btn" id="dlPptx"><span class="ic">⤓</span> PPTX 리포트</button>' +
       '<button class="btn ghost" id="dlPdf"><span class="ic">⎙</span> PDF 저장 / 인쇄</button></div>' +
       '<div class="build-status" id="buildStatus">PPTX는 9장 슬라이드로 생성됩니다.</div>' +
-      '<div class="disc report-disc" id="reportDisc"><b>이 리포트의 성격</b> — 본 리포트는 정해진 운명의 예언이 아니라, 고전 명리학의 흐름 위에서 같은 사주를 탄 사람들의 실제 궤적을 참고해 다가올 시기를 미리 대비하는 도구입니다. 기록에 남은 사건은 그 사람이 지나간 자리이고, 같은 자리를 내가 같은 방식으로 지나야 한다는 뜻은 아닙니다.</div>';
+      '<div class="disc report-disc" id="reportDisc"><b>이 리포트의 성격</b> — 본 리포트는 정해진 운명의 예언이 아니라, 고전 명리학의 흐름 위에서 같은 결을 탄 사람들의 실제 궤적을 참고해 다가올 시기를 미리 대비하는 도구입니다. 기록에 남은 사건은 그 사람이 지나간 자리이고, 같은 자리를 내가 같은 방식으로 지나야 한다는 뜻은 아닙니다.</div>';
     $('#report').innerHTML = h;
     $('#dlPptx').addEventListener('click', function () { buildPptx(me, m, st); });
     $('#dlPdf').addEventListener('click', function () { window.print(); });
+    // 명부 범위 전환 — 8자 / 삼주+성별 / 최소 기준 / 참고 탭. 카드 목록만 즉시 다시 그린다.
+    var rs = $('#rosterScopes');
+    if (rs) rs.addEventListener('click', function (ev) {
+      var t = ev.target;
+      var btn = (t && t.closest) ? t.closest('[data-mode]') : null;
+      if (!btn) return;
+      var mode = btn.getAttribute('data-mode');
+      if (mode === rosterState.mode) return;
+      setRosterMode(mode);
+    });
     // 세분류 기준 전환 — 삼주+성별(기본) ↔ 성별·일주·월지(참고용). 카드 안만 다시 그린다.
     var fb = $('#fineBlock');
     if (fb) fb.addEventListener('click', function (ev) {
@@ -1762,6 +1782,27 @@
     return 0;
   }
 
+  // 실제 보고 있는 범위에 맞는 정직한 제목 — 8자 / 삼주 / 그 밖(일주·월지 결).
+  // mode를 생략하면 리포트 기본 표본(state.stats.pool)을 따른다.
+  function matchScope(mode) {
+    var k = mode || (state.stats && state.stats.pool ? state.stats.pool.key : 'core');
+    if (k === 't8') return {
+      key: 't8', label: '8자+성별 일치',
+      title: '나와 같은 사주를 타고난 사람들',
+      desc: '나와 같은 사주를 타고난 사람들의 원국 · 나이 · 사건을 한 줄기에 세웁니다'
+    };
+    if (k === 'samju') return {
+      key: 'samju', label: '삼주+성별 일치',
+      title: '나와 같은 삼주(년·월·일)를 타고난 사람들',
+      desc: '나와 같은 삼주(년·월·일)를 타고난 사람들의 원국 · 나이 · 사건을 한 줄기에 세웁니다'
+    };
+    return {
+      key: k, label: '일주·월지 결',
+      title: '나와 일주·월지 결이 같은 사람들',
+      desc: '나와 일주·월지 결이 같은 사람들의 원국 · 나이 · 사건을 한 줄기에 세웁니다'
+    };
+  }
+
   function sortRoster(list, me, m) {
     // 대표 인물 우선순위: 같은 생일 → 삼주·최소기준 → 사건 기록이 많은 사람 → 사진 보유 → 한국인 → 내 나이 근처
     var myY = me ? me.input.y : 1975;
@@ -1779,15 +1820,23 @@
     var mode = rosterState.mode;
     var conf = tierLists(m)[mode];
     var list = sortRoster(conf.list, me, m);
+    var evN = withEvents(conf.list).length;
     var shown = list.slice(0, 12);
     var h = '';
     if (!shown.length) {
       h += '<div class="card"><div class="note">' + (mode === 't8'
-        ? '시주까지 같은 8자를 가진 인물이 아직 데이터에 없습니다. <b>삼주+성별</b> 탭으로 한 칸 넓혀 보세요.'
+        ? '시주까지 같은 8자를 가진 인물이 아직 데이터에 없습니다.' + (me.unknown ? ' 출생시각을 넣으면 시주까지 같은 사람까지 찾습니다.' : '') + ' <b>삼주+성별</b> 탭으로 한 칸 넓혀 보세요.'
         : mode === 'samju'
-          ? '생년월일(년·월·일)까지 같은 인물이 아직 없습니다. <b>최소 기준</b> 탭으로 넓혀 보세요.'
+          ? '생년월일(년·월·일)까지 같은 인물이 아직 없습니다. <b>최소 기준(성별·일주·월지)</b> 탭으로 넓혀 보세요.'
           : '이 조건에 맞는 인물이 데이터에 없습니다.') + '</div></div>';
     } else {
+      if (evN === 0 && mode !== 'core') {
+        h += '<div class="widen-note">' + (mode === 't8'
+          ? '8자·성별이 모두 같은 인물은 <b>' + conf.list.length + '명</b>이지만, 사건 기록이 남은 사람은 아직 없습니다. <b>삼주+성별</b> 탭으로 한 칸 넓혀 보세요.'
+          : mode === 'samju'
+            ? '생년월일까지 같은 인물은 <b>' + conf.list.length + '명</b>이지만, 사건 기록이 남은 사람은 아직 없습니다. <b>최소 기준</b> 탭으로 넓혀 보세요.'
+            : '같은 일주 전체는 <b>' + conf.list.length.toLocaleString() + '명</b>이지만, 사건 기록이 남은 사람은 아직 없습니다.') + '</div>';
+      }
       h += '<div class="mates">';
       shown.forEach(function (p) { h += mateCard(p, me, conf.badge); });
       h += '</div>';
@@ -1814,10 +1863,45 @@
     ];
     var out = '';
     rows.forEach(function (r) {
-      out += '<button type="button" class="scope' + (rosterState.mode === r.k ? ' on' : '') + '" data-mode="' + r.k + '">' +
+      out += '<button type="button" class="scope' + (rosterState.mode === r.k ? ' on' : '') + '" data-mode="' + r.k + '"' +
+        ' aria-pressed="' + (rosterState.mode === r.k ? 'true' : 'false') + '">' +
         '<b>' + r.n + '</b><span>' + r.t + '</span><i>' + r.s + '</i></button>';
     });
     return out;
+  }
+
+  // 명부 범위 안내 — 지금 보는 기준과, 아래 표가 쓰는 기본 표본을 함께 밝힌다.
+  function rosterNoteHtml(m, stx) {
+    var conf = tierLists(m)[rosterState.mode];
+    var evN = withEvents(conf.list).length;
+    var lab = { t8: '8자+성별 일치', samju: '삼주+성별 일치', core: '성별·일주·월지 일치', ref: '같은 일주 전체(참고)' }[rosterState.mode] || '';
+    var base = stx && stx.pool ? (' 아래 원국 대조·연령대 표는 리포트 기본 표본(<b>' + stx.poolLabel + ' ' + stx.pool.list.length.toLocaleString() + '명</b>) 기준입니다.') : '';
+    return '명부 기준 — <b>' + lab + '</b> ' + conf.list.length.toLocaleString() + '명 · 사건 기록 <b>' + evN.toLocaleString() + '명</b>. 탭을 눌러 범위를 바꿔 볼 수 있습니다.' + base;
+  }
+
+  // 탭 클릭 → 범위를 저장하고 제목·탭·기준 문장·명부 카드만 다시 그린다(전체 재렌더 없음).
+  function setRosterMode(mode) {
+    var m = state.match;
+    if (!m) return false;
+    if (!tierLists(m)[mode]) return false;
+    rosterState.mode = mode;
+    var sc = $('#rosterScopes');
+    if (sc) sc.innerHTML = rosterCountsHtml(m);
+    var ti = $('#rosterTitle');
+    if (ti) ti.textContent = matchScope(mode).title;
+    var nt = $('#rosterNote');
+    if (nt) nt.innerHTML = rosterNoteHtml(m, state.stats);
+    var rl = $('#rosterList');
+    if (rl) rl.innerHTML = rosterListHtml(state.me, m);
+    return true;
+  }
+
+  function defaultRosterMode(m) {
+    var k = state.stats && state.stats.pool ? state.stats.pool.key : null;
+    if (k === 't8' || k === 'samju' || k === 'core') return k;
+    if (m.t8.length) return 't8';
+    if (m.samju.length) return 'samju';
+    return 'core';
   }
 
   function renderRoster(me, m, st) {
@@ -1956,7 +2040,7 @@
         '<div class="pl-note"><b>' + x.age + '세</b> — 지금 내 나이' + (x.age === me.age ? '와 꼭 같은 나이' : (x.age > me.age ? '보다 ' + (x.age - me.age) + '살 위' : '보다 ' + (me.age - x.age) + '살 아래')) + '에 남긴 기록</div></div></article>';
     });
     h += '</div>';
-    h += '<div class="letter pl-letter"><p>같은 사주를 타고난 사람들도 <b>' + me.age + '세 무렵</b>에는 답을 모른 채 선택했습니다. ' +
+    h += '<div class="letter pl-letter"><p>같은 결을 타고난 사람들도 <b>' + me.age + '세 무렵</b>에는 답을 모른 채 선택했습니다. ' +
       '어떤 사람은 그 나이에 처음 이름을 얻었고, 어떤 사람은 가장 큰 것을 잃었습니다. ' +
       '당신의 지금도 그 줄 위에 있습니다. <b>혼자 이상한 길을 가고 있는 것이 아닙니다.</b></p></div>';
     h += '</section>';
@@ -2216,9 +2300,9 @@
       '그 작은 행동 하나가 내일 아침의 나를 조금 다르게 만들고, 그 하루가 쌓여 대운 하나를 바꿉니다.</p>';
     h += '<p>지금이 끝이 아니라 <b>다음 장의 첫 줄</b>입니다. ' + (me.current ? '이 ' + SAJU.STEMS[me.current.s] + SAJU.BRANCHES[me.current.br] + ' 대운이 ' + me.current.fromAge + '세부터 ' + me.current.toAge + '세까지 당신을 덮고 있으니, ' : '') +
       '그 안에서 충분히 천천히 가셔도 됩니다.</p>';
-    h += '<p class="rx-last">당신의 사주를 함께 탄 사람들이 이미 그 길을 걸어갔고, 지금도 걸어가고 있습니다. 당신만 늦은 것이 아닙니다.</p>';
+    h += '<p class="rx-last">당신과 같은 결을 타고난 사람들이 이미 그 길을 걸어갔고, 지금도 걸어가고 있습니다. 당신만 늦은 것이 아닙니다.</p>';
     h += '</div>';
-    h += '<div class="rx-sign">同命錄 드림</div>';
+    h += '<div class="rx-sign">同命錄 × 슬기로운 사주생활 드림</div>';
     h += '</div></section>';
     return h;
   }
@@ -2673,6 +2757,13 @@
     analyze: function (i) { return SAJU.analyze(i); },
     pv: pv, topPeople: topPeople, dom: domainOf, st: function () { return state.stats; },
     fineBlock: function () { return fineBlockInner(state.me, state.stats); },
-    fineSetWide: function (v) { fineMode.wide = !!v; return fineBlockInner(state.me, state.stats); }
+    fineSetWide: function (v) { fineMode.wide = !!v; return fineBlockInner(state.me, state.stats); },
+    rosterMode: function () { return rosterState.mode; },
+    rosterTitle: function () { return matchScope(rosterState.mode).title; },
+    matchN: function () { var m = state.match; return { t8: m.t8.length, samju: m.samju.length, core: m.core.length, ref: m.ref.length }; },
+    rosterSet: function (k) {
+      if (!setRosterMode(k)) return null;
+      return { mode: rosterState.mode, title: matchScope(k).title, counts: rosterCountsHtml(state.match), note: rosterNoteHtml(state.match, state.stats), list: rosterListHtml(state.me, state.match) };
+    }
   };
 })();
