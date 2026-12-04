@@ -982,8 +982,9 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
 .fine-empty { margin-top: 0; }
 @media print {
   .fs-seg { display: none; }
-  .fine-scope { border: 0; background: transparent; padding: 0 0 4px; margin-bottom: 6px; }
+  .fine-scope { border: 0; background: transparent; padding: 0 0 4px; margin-bottom: 6px; break-after: avoid; }
   .fs-now { font-size: 8.5pt; }
+  .sub-h { break-after: avoid; }
 }
 
 @media (max-width: 640px) {
