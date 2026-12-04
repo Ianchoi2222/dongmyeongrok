@@ -557,17 +557,17 @@
       var ge = SAJU.GOD_EL[god];
       var stemEl = SAJU.STEM_EL[s.s], brEl = SAJU.BRANCH_EL[s.b];
       var score = 0, reasons = [];
-      if (stemEl === gi) { score += 2; reasons.push('천간이 기신 ' + SAJU.EL[gi] + ' 기운'); }
-      if (brEl === gi) { score += 2; reasons.push('지지가 기신 ' + SAJU.EL[gi] + ' 기운'); }
-      if (stemEl === yong) { score -= 1; reasons.push('천간이 용신 ' + SAJU.EL[yong] + ' 기운'); }
-      if (brEl === yong) { score -= 1; reasons.push('지지가 용신 ' + SAJU.EL[yong] + ' 기운'); }
+      if (stemEl === gi) { score += 2; reasons.push('천간이 흐름을 누르는 ' + SAJU.EL[gi] + ' 기운'); }
+      if (brEl === gi) { score += 2; reasons.push('지지가 흐름을 누르는 ' + SAJU.EL[gi] + ' 기운'); }
+      if (stemEl === yong) { score -= 1; reasons.push('천간이 흐름을 돕는 ' + SAJU.EL[yong] + ' 기운'); }
+      if (brEl === yong) { score -= 1; reasons.push('지지가 흐름을 돕는 ' + SAJU.EL[yong] + ' 기운'); }
       if (clash(s.b, me.p.db)) { score += 2; reasons.push('일지(배우자·내 자리)와 정면 충돌'); }
       if (s.b === me.p.db) { score += 1; reasons.push('일지와 같은 글자가 겹치는 복음'); }
       if (clash(s.b, me.p.mb)) { score += 1; reasons.push('월지(직장·체력)와 충돌'); }
       if (clash(s.b, me.p.yb)) { score += 1; reasons.push('년지(뿌리·평판)와 충돌'); }
       if (cur && clash(s.b, cur.br)) { score += 2; reasons.push('지금 대운과 부딪히는 해 — 크게 벌이기보다 지키는 편이 좋습니다'); }
       if (cur && s.b === cur.br) { score += 1; reasons.push('지금 대운과 같은 글자가 겹치는 해 — 새 일보다 정리에 어울립니다'); }
-      if (ge === giGod) { score += 1; reasons.push('내 기신인 ' + giGod + ' 기운이 겹침'); }
+      if (ge === giGod) { score += 1; reasons.push('흐름에 불리한 ' + giGod + ' 기운이 겹침'); }
       if (!lg.strong && (god === 6 || god === 4)) { score += 1; reasons.push('신약한 일간을 누르는 ' + SAJU.GODS[god] + ' 기운'); }
       if (brEl === heui) { score -= 1; }
 
@@ -1663,7 +1663,7 @@
       h += '</article>';
     });
     h += '</div>';
-    h += '<div class="note" style="margin-top:12px">신호등 흐름은 <b>억부 용신·기신 오행</b>과 대운·세운의 <b>형충회합</b>, <b>십신</b> 작용을 종합해 산출합니다. ②의 사건은 같은 사주군이 <b>같은 나이 무렵</b> 실제로 남긴 공개 기록이며, 같은 해에 같은 일이 일어난다는 뜻이 아닙니다.</div>';
+    h += '<div class="note" style="margin-top:12px">신호등 흐름은 해마다의 유불리를 <b>억부 규칙</b>(재성·관성의 유무와 글자 무게)과 대운·세운의 <b>형충회합</b>, <b>십신</b> 작용으로 따로 매깁니다. 01의 용신·기신은 세 이론을 통합한 최종 값이므로, 해설과 신호등의 기준 오행이 다를 수 있습니다. ②의 사건은 같은 사주군이 <b>같은 나이 무렵</b> 실제로 남긴 공개 기록이며, 같은 해에 같은 일이 일어난다는 뜻이 아닙니다.</div>';
     h += '</section>';
     return h;
   }
