@@ -401,9 +401,15 @@
   }
   function applyPdfTitle() { document.title = pdfTitle(); return document.title; }
   function restoreTitle() { document.title = BASE_TITLE; return document.title; }
+  // 인쇄가 끝나도 브라우저가 파일명을 읽는 순간이 afterprint 뒤일 수 있어, 곧바로 되돌리지 않고 잠깐 뒤에 복구한다.
+  var titleTimer = null;
+  function restoreTitleSoon() {
+    if (titleTimer) { clearTimeout(titleTimer); titleTimer = null; }
+    titleTimer = setTimeout(function () { titleTimer = null; restoreTitle(); }, 1500);
+  }
   // Ctrl+P 등 브라우저 자체 인쇄도 beforeprint에서 최신 값으로 맞춘다.
   window.addEventListener('beforeprint', applyPdfTitle);
-  window.addEventListener('afterprint', restoreTitle);
+  window.addEventListener('afterprint', restoreTitleSoon);
 
   function setLoadText(t) { var el = $('#loadTitle'); if (el) el.textContent = t; }
   function setLoadBar(pct) { var el = $('#loadBar'); if (el) el.style.width = Math.max(6, Math.min(100, pct)) + '%'; }

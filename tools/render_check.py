@@ -69,6 +69,16 @@ window.__fire = function (type) {
   for (var i = 0; i < ls.length; i++) ls[i]({ type: type });
   return ls.length;
 };
+window.__timers = {};
+window.__tid = 0;
+window.setTimeout = function (fn, ms) { var id = ++window.__tid; window.__timers[id] = fn; return id; };
+window.clearTimeout = function (id) { delete window.__timers[id]; };
+window.__flushTimers = function () {
+  var t = window.__timers;
+  window.__timers = {};
+  for (var k in t) t[k]();
+  return true;
+};
 """
 
 
@@ -692,12 +702,16 @@ def main():
        n_list >= 1 and bp_title == '동명록_최경락_' + ymd, bp_title)
     ctx.eval("window.__fire('afterprint')")
     ap_title = str(ctx.eval('document.title'))
-    ck('afterprint가 원래 제목으로 복구', ap_title == base_title, ap_title)
+    ctx.eval('window.__flushTimers()')
+    ap_title2 = str(ctx.eval('document.title'))
+    ck('afterprint는 바로 되돌리지 않고 잠시 뒤 복구(인쇄 파일명 유지)',
+       ap_title == bp_title and ap_title2 == base_title, str((ap_title, ap_title2)))
     # 이름을 비우면 동명록_{생년월일}
     ctx.eval("__els['#name'].value = ''; DONG_DEBUG.me().input.name = ''; window.__fire('beforeprint')")
     noname_title = str(ctx.eval('document.title'))
     ck('이름 미입력 시 파일명 = 동명록_생년월일', noname_title == '동명록_' + ymd, noname_title)
     ctx.eval("DONG_DEBUG.me().input.name = '검증'; window.__fire('afterprint')")
+    ctx.eval('window.__flushTimers()')
     # PDF 저장/인쇄 버튼 — 누르면 제목을 맞춘 뒤 window.print()를 부른다
     ctx.eval("__els['#name'].value = '검증'")
     dl = json.loads(str(ctx.eval("JSON.stringify({has: !!(__els['#dlPdf'] && __els['#dlPdf'].__l && __els['#dlPdf'].__l.click)})")))
@@ -709,6 +723,8 @@ def main():
         ck('PDF 버튼 → 제목 설정 후 window.print()',
            printed == 1 and btn_title == '동명록_검증_' + ymd, str((printed, btn_title)))
     ctx.eval("window.__fire('afterprint')")
+    ctx.eval('window.__flushTimers()')
+    ck('출력 후 제목 복구', str(ctx.eval('document.title')) == base_title, str(ctx.eval('document.title')))
 
     ok = True
     for name, res, extra in checks:
