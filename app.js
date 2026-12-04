@@ -136,7 +136,7 @@
 
   function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
   // 데이터·스크립트 버전 — 샤드/통계 JSON 이 갱신되면 반드시 올린다(재방문자 캐시 무효화).
-  var VER = '6.3';
+  var VER = '6.4';
   function bustUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + VER; }
   function fetchJson(url) {
     var u = bustUrl(url);
@@ -943,7 +943,7 @@
         '<div class="val">' + pct + '%</div></div>';
     }
     h += '</div><div class="temper">' + dayTemper(me) + '</div></div>';
-    h += '<div class="card"><div class="theory"><div class="src">Day Master · 나를 뜻하는 글자</div>' +
+    h += '<div class="card master"><div class="theory"><div class="src">Day Master · 나를 뜻하는 글자</div>' +
       '<h3>' + SAJU.STEMS[me.p.ds] + ' ' + SAJU.STEMS_KO[me.p.ds] + '일간</h3>' +
       '<div class="sub">' + elCharIdx(SAJU.STEM_EL[me.p.ds]) + ' · ' + (me.p.ds % 2 === 0 ? '양' : '음') + '간</div>' +
       '<p>' + DAY_DESC[me.p.ds] + '</p>' +
@@ -1630,7 +1630,9 @@
 
   // ── 렌더 ─────────────────────────────
   function render(me, m, st) {
-    var h = coverBlock(me) + briefBlock(me) + sec01(me) + sec02(me, m, st) + sec03(me, m, st) + sec04(me, m, st);
+    // 1페이지 = 전용 표지 + 3줄 요약 한 장. 인쇄에서는 이 묶음 뒤에서만 강제로 장을 넘긴다.
+    var h = '<div class="paper-cover">' + coverBlock(me) + briefBlock(me) + '</div>'
+      + sec01(me) + sec02(me, m, st) + sec03(me, m, st) + sec04(me, m, st);
     h += '<div class="actions">' +
       '<button class="btn" id="dlPptx"><span class="ic">⤓</span> PPTX 리포트</button>' +
       '<button class="btn ghost" id="dlPdf"><span class="ic">⎙</span> PDF 저장 / 인쇄</button></div>' +

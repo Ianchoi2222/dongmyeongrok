@@ -232,10 +232,22 @@ def main():
     ck('표지 슬사생 브랜드 라인', ('class="cover-brand"' in html) and ('assets/seulsasaeng-mark.png' in html))
     ck('브랜드 마크 파일 존재', os.path.exists('assets/seulsasaeng-mark.png'))
     ck('상단 헤더 브랜드', ('class="brand-sasaeng"' in idx) and ('@슬사생' in idx) and ('assets/seulsasaeng-mark.png' in idx))
-    ck('푸터 同命錄 v6.3 · 슬기로운 사주생활', ('同命錄 v6.3 · 슬기로운 사주생활' in idx))
+    ck('푸터 同命錄 v%s · 슬기로운 사주생활' % cur_ver,
+       bool(cur_ver) and ('同命錄 v' + cur_ver + ' · 슬기로운 사주생활') in idx)
     ck('편지 서명 브랜드', html.count('同命錄 × 슬기로운 사주생활 드림') >= 1)
     ck('편지 문구 과장 없음', ('당신과 같은 결을 타고난 사람들이 이미 그 길을 걸어갔고' in html) and
        ('당신의 사주를 함께 탄 사람들이' not in html))
+
+    # ── v6.4 인쇄 레이아웃 규칙 ──
+    css = open('style.css', encoding='utf-8').read()
+    ck('인쇄 색 보존(print-color-adjust: exact)', 'print-color-adjust: exact' in css)
+    ck('인쇄 강제 넘김은 표지 한 장만', ('class="paper-cover"' in html) and
+       ('.fine-section { break-before: page' not in css) and
+       ('break-after: page' in css))
+    ck('카드·표 행 잘림 방지', ('break-inside: avoid' in css) and ('thead { display: table-header-group' in css))
+    ck('섹션 머리 제목 뒤 넘김 방지', '.sec-head' in css and 'break-after: avoid' in css)
+    ck('인쇄 전용 러닝 푸터', 'class="print-foot"' in idx and '.print-foot' in css)
+    ck('일간 핵심 카드 강조 클래스', 'class="card master"' in html)
 
     # ── 진태양시·서머타임 보정 엔진 검증 ──
     engine = json.loads(str(ctx.eval(r"""(function(){
