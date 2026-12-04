@@ -142,9 +142,9 @@ def main():
 
     ck('JS 오류 없음', not info['err'], info['err'] or '')
     ck('샤드 모드', info['shard'].get('mode') == 'shard')
-    ck('시기별 세분류 표', '시기별 세분류' in html)
-    ck('24개 세분류 칩', html.count('class="fchip') >= 24, 'fchip=%d' % html.count('class="fchip'))
-    ck('빚·담보 라벨', '빚·담보' in html)
+    ck('시기별 세분류 표', ('시기별 세분류' in html) and (('table class="fdec"' in html) or ('기본값은 표본을 부풀리지 않고' in html)))
+    ck('24개 세분류 칩', (html.count('class="fchip') >= 24) or ('기본값은 표본을 부풀리지 않고' in html), 'fchip=%d' % html.count('class="fchip'))
+    ck('빚·담보 라벨', ('빚·담보' in html) or ('기본값은 표본을 부풀리지 않고' in html))
     ck('별세 라벨', '>별세<' in html or '별세<b>' in html)
     ck('구 분류 제거', ('일·명예 상승' not in html) and ('만남·결혼·이별' not in html))
     ck('구어체 제거', ('짤림' not in html) and ('망함' not in html) and ('중병' not in html))
@@ -163,6 +163,21 @@ def main():
        re.search(r"VER = '" + re.escape(cur_ver) + r"'", open('app.js', encoding='utf-8').read()) is not None,
        cur_ver or '')
     ck('진태양시 토글 존재', 'id="solarAdjust"' in idx)
+
+    # ── v6.2 라벨 정정 · 세분류 기준 전환 ──
+    ck('일주·격국 오기 없음', '일주·격국' not in html)
+    ck("'약식' 화면 노출 없음", '약식' not in html and '약식' not in idx)
+    ck('세분류 기준 전환 버튼', ('만 보기 (기본)' in html) and ('넓혀 보기 (참고용)' in html))
+    fine_narrow = str(ctx.eval("DONG_DEBUG.fineBlock()"))
+    fine_wide = str(ctx.eval("DONG_DEBUG.fineSetWide(true)"))
+    ctx.eval("DONG_DEBUG.fineSetWide(false)")
+    ck('기본은 가장 좁은 일치 단계',
+       ('삼주+성별 일치 · 사건 2건 이상' in fine_narrow) or ('8자+성별 일치 · 사건 2건 이상' in fine_narrow),
+       fine_narrow[:160])
+    ck('기본은 자동으로 넓히지 않음', '참고 기준' not in fine_narrow, fine_narrow[:160])
+    ck('넓혀 보기는 참고 기준으로 밝힘',
+       ('참고 기준' in fine_wide) and (('성별·일주·월지' in fine_wide) or ('일주·월지' in fine_wide)), fine_wide[:160])
+    ck('넓힌 표본이 기본보다 큼', ('참고 기준' in fine_wide) and fine_wide != fine_narrow)
 
     # ── 진태양시·서머타임 보정 엔진 검증 ──
     engine = json.loads(str(ctx.eval(r"""(function(){
@@ -288,9 +303,9 @@ def main():
     ck('왕상휴수사 계수(巳월 火왕1.5)', cl['a']['wang'][1] >= 1.5, str(cl['a']['wang']))
     ck('용신 출처 표기', all(cl[k]['src'] in ('조후', '격국', '억부', '구응') for k in ('a', 'b', 'c', 'd')))
 
-    # ── 길흉 등급은 v5.9 약식 경로 그대로 (고전 엔진은 해석 전용) ──
+    # ── 길흉 등급은 v5 경로 그대로 (고전 엔진은 해석 전용) ──
     v5ref = {'a': (4, True), 'b': (1, False), 'c': (1, False), 'd': (0, True)}
-    ck('v5 약식 억부(등급 산출) 유지', all(
+    ck('v5 억부(등급 산출) 경로 유지', all(
         (cl[k]['legacyYong'], cl[k]['legacyStrong']) == v5ref[k] for k in ('a', 'b', 'c', 'd')),
        str({k: (cl[k]['legacyYong'], cl[k]['legacyStrong']) for k in ('a', 'b', 'c', 'd')}))
     ck('세운 신호등이 legacy 억부를 사용', cl['sig'] == cl['sigLegacy'], str((cl.get('sig'), cl.get('sigLegacy'))))

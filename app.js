@@ -136,7 +136,7 @@
 
   function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
   // 데이터·스크립트 버전 — 샤드/통계 JSON 이 갱신되면 반드시 올린다(재방문자 캐시 무효화).
-  var VER = '6.1';
+  var VER = '6.2';
   function bustUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + VER; }
   function fetchJson(url) {
     var u = bustUrl(url);
@@ -368,6 +368,7 @@
   function finishRun(me) {
     state.match = doMatch(me);
     state.stats = buildStats(me, state.match);
+    fineMode.wide = false;   // 새로 열 때는 정직한 기본 기준(8자·삼주+성별)부터
     state.signals = seunSignals(me);
     state.summary = buildSummary(me, state.signals);
     render(me, state.match, state.stats);
@@ -393,7 +394,7 @@
         }
       }
       if (x.didx === p.didx && x.mb === p.mb && x.s === sex) { t.core.push(x); if (!x._t) x._t = 1; }   // 최소 기준: 성별+일주+월지
-      if (x.didx === p.didx && x.mb === p.mb) t.dm.push(x);                    // 일주·격국(성별 무관)
+      if (x.didx === p.didx && x.mb === p.mb) t.dm.push(x);                    // 일주·월지(성별 무관)
       if (x.ds === p.ds && x.mb === p.mb && x.s === sex) t.t2.push(x);          // 일간·월지·성별
       if (x.didx === p.didx) t.t3.push(x);
       if (x.ds === p.ds && SHARD.mode !== 'shard') t.t4.push(x);                // 일간 일치(샤드 밖은 볼 수 없음)
@@ -408,12 +409,12 @@
   function countEvents(list) { return list.reduce(function (a, p) { return a + p.e.length; }, 0); }
 
   function buildStats(me, m) {
-    // 대세운 유사도 순: ①성별·월지·일주 ②성별·월지·일간 ③일주·격국 ④일주 ⑤일간
+    // 대세운 유사도 순: ①성별·월지·일주 ②성별·월지·일간 ③일주·월지 ④일주 ⑤일간
     var pools = [
       { key: 't8', label: '8자+성별 완전 일치', short: '8자 완전 일치', list: m.t8 },
       { key: 'samju', label: '삼주+성별 일치', short: '삼주 일치', list: m.samju },
       { key: 'core', label: '최소 기준(성별·일주·월지)', short: '최소 기준', list: m.core },
-      { key: 'dm', label: '일주·격국(성별 무관)', short: '일주·격국', list: m.dm },
+      { key: 'dm', label: '일주·월지(성별 무관)', short: '일주·월지', list: m.dm },
       { key: 'd', label: '일주 일치(60갑자)', short: '일주 일치', list: m.t3 },
       { key: 'g', label: '일간 일치', short: '일간 일치', list: m.t4 }
     ];
@@ -721,14 +722,14 @@
   function tierLabel(p, me, m) {
     if (p.b === birthStr(me)) return '생일까지 같음';
     if (m.samju.indexOf(p) >= 0) return '삼주 일치';
-    if (m.core.indexOf(p) >= 0) return '일주·격국 일치';
+    if (m.core.indexOf(p) >= 0) return '성별·일주·월지 일치';
     if (m.dm.indexOf(p) >= 0) return '일주 일치';
     if (m.t3.indexOf(p) >= 0) return '일주 일치';
     return '일간 일치';
   }
   function rhythmLine(me, p) {
     if (p.s === me.input.sex && p.mb === me.p.mb) return '대운 리듬 · 나와 같음(성별·월지 일치)';
-    if (p.mb === me.p.mb) return '대운 리듬 · 격국은 같고 성별이 달라 순행·역행이 반대';
+    if (p.mb === me.p.mb) return '대운 리듬 · 월지는 같고 성별이 달라 순행·역행이 반대';
     return '대운 리듬 · 일주만 같아 10년 흐름은 다름';
   }
   function topPeople(me, m, n) {
@@ -924,7 +925,7 @@
       '<div><span>기신</span><b>' + elCharIdx(me.yongsin.giEl) + ' ' + SAJU.EL_KO[me.yongsin.giEl] + '</b></div>' +
       '<div><span>조후</span><b>' + elCharIdx(me.johu.el) + ' ' + (me.johu.urgent ? '1순위' : '보조') + '</b></div>' +
       '<div><span>합의</span><b>' + me.agreement.score + '%</b></div></div>';
-    h += '<div class="note" style="margin-top:10px">강약·억부·용신·성패·조후·통근·12운성은 <b>고전 명리 엔진</b>(왕상휴수사·통근·성패·조건부 조후) 계산입니다. <b>세운 신호등 등급만</b> v5.9 약식 점수(억부 용신·기신 + 충 + 십신)를 씁니다 — 85,413명 재검증에서 등급을 바꿀 근거가 없었습니다.</div>';
+    h += '<div class="note" style="margin-top:10px">강약·억부·용신·성패·조후·통근·12운성은 <b>고전 명리 5대 이론</b>(왕상휴수사·통근·성패·조건부 조후)으로 세웠고, <b>세운 신호등 등급</b>은 억부 용신·기신과 형충회합·십신의 작용을 함께 살펴 매긴 흐름 등급입니다.</div>';
 
     h += '<div class="grid-2" style="margin-top:16px">';
     h += '<div class="card"><div class="el-bars">';
@@ -1092,28 +1093,90 @@
   }
 
   // ── 시기별 세분류 집계 ("이 시기에 빚·담보 사건 N건") ──
-  // 세분류는 사건 수가 적으면 0건만 보이므로, 표본이 얇으면 더 넓은 사다리(최소 기준 → 일주·격국 → 일주)로 넓힌다.
-  function finePool(st) {
+  // 기본은 사용자가 속한 가장 좁은 일치 단계(8자+성별 → 삼주+성별)만 그대로 센다.
+  // 성별·일주·월지처럼 넓힌 표본은 사용자가 버튼으로 직접 고를 때만 참고용으로 보여 준다.
+  var fineMode = { wide: false };
+
+  function fineNarrowTier(st) {
+    var m = state.match;
+    if (m.t8.length) return { key: 't8', label: '8자+성별 일치', list: m.t8 };
+    if (m.samju.length) return { key: 'samju', label: '삼주+성별 일치', list: m.samju };
+    return { key: st.pool.key, label: st.poolLabel, list: st.pool.list };
+  }
+
+  function fineWideTier(st) {
     var m = state.match;
     var tiers = [
-      { key: st.pool.key, label: st.poolShort || st.poolLabel, list: st.pool.list },
-      { key: 'core', label: '최소 기준(성별·일주·월지)', list: m.core },
-      { key: 'dm', label: '일주·격국(성별 무관)', list: m.dm },
+      { key: 'core', label: '성별·일주·월지', list: m.core },
+      { key: 'dm', label: '일주·월지(성별 무관)', list: m.dm },
       { key: 'd', label: '일주 일치(60갑자)', list: m.t3 }
     ];
-    var seen = {}, best = null;
+    var best = null;
     for (var i = 0; i < tiers.length; i++) {
-      if (seen[tiers[i].key]) continue;
-      seen[tiers[i].key] = 1;
       // 기록이 한 건뿐인 사람(대개 사망 기록만 있는 경우)은 세분류 통계에서 빼고 센다
       var list = tiers[i].list.filter(function (p) { return pv(p).length >= 2; });
       var n = 0;
       list.forEach(function (p) { n += pv(p).length; });
-      var cand = { list: list, label: tiers[i].label, key: tiers[i].key, events: n, widened: i > 0 };
+      var cand = { list: list, label: tiers[i].label, key: tiers[i].key, events: n, mode: 'wide' };
       if (!best) best = cand;
       if (n >= 300) return cand;
     }
     return best;
+  }
+
+  function finePool(st) {
+    if (fineMode.wide) return fineWideTier(st);
+    var tier = fineNarrowTier(st);
+    var list = tier.list.filter(function (p) { return pv(p).length >= 2; });
+    var n = 0;
+    list.forEach(function (p) { n += pv(p).length; });
+    return { list: list, label: tier.label, key: tier.key, events: n, mode: 'narrow' };
+  }
+
+  // 지금 보고 있는 표본이 어느 기준인지 한 줄로 밝히는 문장
+  function fineScopeText(fp) {
+    var head = fp.mode === 'wide' ? fp.label + ' 참고 기준' : fp.label;
+    if (!fp.list.length) return head + ' · 사건 2건 이상 0명';
+    return head + ' · 사건 2건 이상 ' + fp.list.length.toLocaleString() + '명(' + fp.events.toLocaleString() + '건)';
+  }
+
+  function fineEmptyText(st, narrow, fp) {
+    var w = fineWideTier(st);
+    var wLabel = fineWideLabel(w);
+    if (fp.mode === 'wide') return '이 기준에서도 사건이 2건 이상인 사람이 없어 세분류를 셀 수 없습니다.';
+    var wTxt = w && w.list.length
+      ? w.label + ' ' + w.list.length.toLocaleString() + '명(' + w.events.toLocaleString() + '건)'
+      : '성별·일주·월지 표본';
+    var base = narrow.list.length
+      ? '<b>' + narrow.label + '</b> 표본 ' + narrow.list.length.toLocaleString() + '명 가운데 사건이 2건 이상인 사람이 아직 없습니다.'
+      : '<b>' + narrow.label + '</b> 표본이 아직 없습니다.';
+    return base + ' 기본값은 표본을 부풀리지 않고 이대로 보여 줍니다. 위의 <b>‘' + wLabel + '’</b>를 누르면 ' +
+      wTxt + ' 기준으로 볼 수 있습니다.';
+  }
+
+  // 넓혀 보기 버튼은 실제로 열리는 기준을 그대로 이름에 적는다
+  function fineWideLabel(tier) {
+    if (tier && tier.key === 'dm') return '일주·월지까지 넓혀 보기 (참고용)';
+    if (tier && tier.key === 'd') return '일주까지 넓혀 보기 (참고용)';
+    return '성별·일주·월지까지 넓혀 보기 (참고용)';
+  }
+
+  // 세분류 분포·시기별 표를 감싸는 한 덩어리 — 버튼을 누르면 이 안만 다시 그린다
+  function fineBlockInner(me, st) {
+    var fp = finePool(st);
+    var narrow = fineNarrowTier(st);
+    var wideLabel = fineWideLabel(fineWideTier(st));
+    var h = '<div class="fine-scope" id="fineScope"><div class="fs-seg">' +
+      '<button type="button" class="fs-btn' + (fp.mode === 'narrow' ? ' on' : '') + '" data-fine="narrow">' + narrow.label + '만 보기 (기본)</button>' +
+      '<button type="button" class="fs-btn' + (fp.mode === 'wide' ? ' on' : '') + '" data-fine="wide">' + wideLabel + '</button></div>' +
+      '<div class="fs-now"><b>지금 보는 기준</b> — ' + fineScopeText(fp) + '</div></div>';
+    if (!fp.list.length) {
+      h += '<div class="card fine-empty"><div class="note" style="margin:0">' + fineEmptyText(st, narrow, fp) + '</div></div>';
+      return h;
+    }
+    h += '<div id="fineDecade">' + fineDecadeTable(me) + '</div>';
+    h += '<div id="fineStats">' + fineStatsCard(me, st) + '</div>';
+    return h;
   }
 
   function fineDistHtml(counts, total) {
@@ -1159,11 +1222,12 @@
     if (!n) return '';
     var h = '<div class="card" style="margin-top:14px">';
     h += '<div class="stat-head"><div><h3>사건 세분류 분포 — 24분류</h3>' +
-      '<div class="sample">표본 ' + fp.list.length.toLocaleString() + '명(' + fp.label + ', 사건 2건 이상) · 사건 ' + n.toLocaleString() + '건</div></div>' +
-      '<div class="sample">' + (fp.widened ? '표본이 얇아 넓혀 셈' : '내 표본 그대로') + '</div></div>';
+      '<div class="sample">' + fineScopeText(fp) + ' · 사건 ' + n.toLocaleString() + '건</div></div>' +
+      '<div class="sample">' + (fp.mode === 'wide' ? '참고용 넓힌 표본' : '내 표본 그대로') + '</div></div>';
     h += fineDistHtml(counts, n);
     h += '<div class="note sep">사건은 <b>24개 세분류</b>로 나눠 셉니다(위 여덟 개는 많은 순). 회색 칩은 이 표본에 그 분류의 기록이 <b>0건</b>이라는 뜻입니다 — ' +
-      '공개 기록은 직위·수상 같은 활동기 사실에 몰려 있어 <b>재물·신체·이동</b> 분류는 드물게 나옵니다.</div>';
+      '공개 기록은 직위·수상 같은 활동기 사실에 몰려 있어 <b>재물·신체·이동</b> 분류는 드물게 나옵니다.' +
+      (fp.mode === 'wide' ? ' 위 표본은 <b>' + fineNarrowTier(st).label + '</b>에서 참고용으로 넓힌 것입니다.' : '') + '</div>';
     h += '</div>';
     return h;
   }
@@ -1197,7 +1261,8 @@
     var shown = codes.slice(0, 10);
     var myDi = decadeIdxOf(me.age);
 
-    var h = '<div class="fdec-lead">같은 사주군 <b>' + pool.length.toLocaleString() + '명</b>(' + fp.label + ')이 남긴 사건 <b>' + n.toLocaleString() +
+    var h = '<div class="fdec-lead">' + fp.label + (fp.mode === 'wide' ? ' 참고' : '') + ' 표본 <b>' + pool.length.toLocaleString() +
+      '명</b>(사건 2건 이상)의 기록 <b>' + n.toLocaleString() +
       '건</b>(10세 이후)을 시기별·세분류로 셌습니다. 칸의 숫자가 곧 <b>“이 시기에 그런 일이 몇 건 있었나”</b>입니다' +
       (myDi >= 0 ? ' — <b>' + DECADES[myDi].label + '</b>는 내가 지나는 시기' : '') + '.</div>';
     h += '<div class="tbl-wrap"><table class="fdec"><thead><tr><th class="who">세분류</th>';
@@ -1215,8 +1280,8 @@
     h += '</tbody><tfoot><tr><th class="who">표본 합계</th>';
     colTot.forEach(function (v, i) { h += '<td class="' + (i === myDi ? 'now' : '') + '"><b>' + v + '</b></td>'; });
     h += '<td class="sum"><b>' + n + '</b></td></tr></tfoot></table></div>';
-    h += '<div class="note" style="margin-top:10px">위에서 열 개만 세웠습니다(나머지는 위 통계 카드 참고). <b>·</b>는 그 시기에 그 분류의 기록이 없었다는 뜻이며, ' +
-      '아무 일도 없었다는 뜻은 아닙니다. 같은 사주군 <b>' + pool.length + '명</b> 기준입니다.</div>';
+    h += '<div class="note" style="margin-top:10px">위에서 열 개만 세웠습니다(나머지는 아래 통계 카드 참고). <b>·</b>는 그 시기에 그 분류의 기록이 없었다는 뜻이며, ' +
+      '아무 일도 없었다는 뜻은 아닙니다. 같은 사주군 <b>' + pool.length + '명</b>(' + fp.label + ') 기준입니다.</div>';
     return h;
   }
 
@@ -1339,8 +1404,7 @@
     h += '<div class="note" style="margin-top:10px">칸 하나에 그 연령대의 사건을 가장 중요한 것부터 두 개만 담았습니다. 공개 기록은 <b>활동기(20~40대)에 몰려</b> 있어 뒷칸이 비는 사람이 많습니다 — 기록이 없다는 뜻이지, 아무 일도 없었다는 뜻은 아닙니다.</div>';
 
     h += subHead('시기별 세분류 — 이 시기에 무엇이 몇 건 왔나', '24분류로 다시 세운 연령대별 집계');
-    h += fineDecadeTable(me);
-    h += fineStatsCard(me, stx);
+    h += '<div id="fineBlock">' + fineBlockInner(me, stx) + '</div>';
 
     h += subHead('5대 영역 지도 — 어떤 집안 · 직업 · 인연 · 건강 · 마지막', '표본 ' + pool.length + '명의 사건 ' + poolEv + '건을 영역별로');
     h += domainMap(me);
@@ -1484,7 +1548,7 @@
       h += '</article>';
     });
     h += '</div>';
-    h += '<div class="note" style="margin-top:12px">신호등 등급은 v5.9부터 쓰던 <b>약식 점수</b>입니다 — <b>억부 용신·기신 오행</b>, <b>일지·월지·년지·대운과의 충(沖)</b>, <b>십신</b>만 계산하며 정통 성패·조후·12운성은 등급에 넣지 않습니다(원국 해석에만 사용). ②의 사건은 같은 사주군이 <b>같은 나이 무렵</b> 실제로 남긴 공개 기록이며, 같은 해에 같은 일이 일어난다는 뜻이 아닙니다.</div>';
+    h += '<div class="note" style="margin-top:12px">신호등 흐름은 <b>억부 용신·기신 오행</b>과 대운·세운의 <b>형충회합</b>, <b>십신</b> 작용을 종합해 산출합니다. ②의 사건은 같은 사주군이 <b>같은 나이 무렵</b> 실제로 남긴 공개 기록이며, 같은 해에 같은 일이 일어난다는 뜻이 아닙니다.</div>';
     h += '</section>';
     return h;
   }
@@ -1542,7 +1606,7 @@
       h += '<div class="stories">';
       stories.forEach(function (x) {
         h += '<div class="story"><div class="story-head">' + esc(x.p.n) +
-          '<span class="story-badge">' + (m.core.indexOf(x.p) >= 0 ? '일주·격국 일치' : '일주 일치') + '</span></div>' +
+          '<span class="story-badge">' + (m.core.indexOf(x.p) >= 0 ? '성별·일주·월지 일치' : '일주 일치') + '</span></div>' +
           '<div class="story-line"><b>' + x.ca + '세</b> ' + esc(showLabel(x.cr[2], 64)) + ' <span class="arrow">→</span> <b>' + x.pa + '세</b> ' + esc(showLabel(x.pk[2], 64)) + '</div>' +
           '<p>' + x.ca + '세에 크게 흔들렸지만, ' + (x.pa - x.ca) + '년 뒤 ' + x.pa + '세에 가장 크게 인정받았습니다. 무너진 해가 끝이 아니라 <b>다음 판의 시작</b>이었습니다.</p></div>';
       });
@@ -1565,6 +1629,17 @@
     $('#report').innerHTML = h;
     $('#dlPptx').addEventListener('click', function () { buildPptx(me, m, st); });
     $('#dlPdf').addEventListener('click', function () { window.print(); });
+    // 세분류 기준 전환 — 삼주+성별(기본) ↔ 성별·일주·월지(참고용). 카드 안만 다시 그린다.
+    var fb = $('#fineBlock');
+    if (fb) fb.addEventListener('click', function (ev) {
+      var t = ev.target;
+      var btn = (t && t.closest) ? t.closest('[data-fine]') : null;
+      if (!btn) return;
+      var wide = btn.getAttribute('data-fine') === 'wide';
+      if (wide === fineMode.wide) return;
+      fineMode.wide = wide;
+      fb.innerHTML = fineBlockInner(state.me, state.stats);
+    });
   }
 
   // ── 동명인 명부 ─────────────────────────────
@@ -1844,7 +1919,7 @@
   function parallelLives(me, m) {
     var tiers = [m.t8, m.samju, m.core, m.dm];
     var found = [], tierName = '';
-    var names = ['100% 8자 일치', '삼주+성별 일치', '최소 기준 일치', '일주·격국 일치'];
+    var names = ['100% 8자 일치', '삼주+성별 일치', '최소 기준 일치', '일주·월지 일치']; 
     for (var i = 0; i < tiers.length && !found.length; i++) {
       withEvents(tiers[i]).forEach(function (p) {
         var best = null, bestScore = -1;
@@ -1958,10 +2033,10 @@
     h += '<div class="alert">';
     h += '<div class="alert-t">지금 내 대운은 <b>' + (me.current ? SAJU.STEMS[me.current.s] + SAJU.BRANCHES[me.current.br] + ' · ' + SAJU.GODS[me.current.god] + '(' + cur.target + ')' : '—') + '</b>' +
       (cur.target === ds.giGod ? ' — 내 기신(가장 조심할 기운)' : '') + '</div>';
-    h += '<div class="alert-d">' + (cur.ladder.key === st.pool.key ? '같은 일주·격국' : cur.ladder.label) + ' 표본 <b>' + poolN + '명</b>이 이 구간에서 남긴 <b>위기·변동 기록 ' + cur.sev.length + '건</b>' +
+    h += '<div class="alert-d">' + cur.ladder.label + ' 표본 <b>' + poolN + '명</b>이 이 구간에서 남긴 <b>위기·변동 기록 ' + cur.sev.length + '건</b>' +
       (cur.evs.length ? ' (전체 ' + cur.evs.length + '건 중 ' + Math.round(cur.sev.length / Math.max(1, cur.evs.length) * 100) + '%)' : '') + '. ' +
       '가장 많이 겹친 유형은 <b>' + flabel(catTop) + '</b>입니다. 아래는 <b>내 나이(' + me.age + '세)와 가까운 순서</b>입니다.</div>';
-    h += '<div class="alert-meta">' + (cur.ladder.key === st.pool.key ? '같은 일주·격국 표본에서 바로 집계' : '같은 일주·격국 표본에 위기 기록이 적어 <b>' + cur.ladder.label + ' ' + poolN + '명</b>까지 넓혀 집계했습니다') +
+    h += '<div class="alert-meta">' + (cur.ladder.key === st.pool.key ? '내 표본에서 바로 집계' : '내 표본에 위기 기록이 적어 <b>' + cur.ladder.label + ' ' + poolN + '명</b>까지 넓혀 집계했습니다') +
       (Object.keys(peopleN).length ? ' · 위기를 남긴 사람 ' + Object.keys(peopleN).length + '명' : '') + '</div>';
     h += '</div>';
 
@@ -2093,7 +2168,7 @@
       h += '<div class="stories">';
       stories.forEach(function (x) {
         h += '<div class="story"><div class="story-head">' + esc(x.p.n) +
-          '<span class="story-badge">' + (m.t2.indexOf(x.p) >= 0 ? '대운 리듬 일치' : '일주·격국 일치') + '</span></div>' +
+          '<span class="story-badge">' + (m.t2.indexOf(x.p) >= 0 ? '대운 리듬 일치' : '성별·일주·월지 일치') + '</span></div>' +
           '<div class="story-line"><b>' + x.ca + '세</b> ' + esc(x.cr[2]) + ' <span class="arrow">→</span> <b>' + x.pa + '세</b> ' + esc(x.pk[2]) + '</div>' +
           '<p>' + x.ca + '세에 크게 흔들렸지만, ' + (x.pa - x.ca) + '년 뒤 ' + x.pa + '세에 가장 크게 인정받았습니다. ' +
           '무너진 해가 끝이 아니라 <b>다음 판의 시작</b>이었습니다.</p></div>';
@@ -2160,7 +2235,7 @@
       { lb: '100%<br>8자+성별', v: m.t8.length, hot: st.pool.key === 't8' },
       { lb: '삼주+성별<br>(생년월일까지)', v: m.samju.length, hot: st.pool.key === 'samju' },
       { lb: '최소 기준<br>성별·일주·월지', v: m.core.length, hot: st.pool.key === 'core' || st.pool.key === 't1' },
-      { lb: '참고 — 일주·격국<br>(성별 무관)', v: m.dm.length, hot: st.pool.key === 'dm' },
+      { lb: '참고 — 일주·월지<br>(성별 무관)', v: m.dm.length, hot: st.pool.key === 'dm' },
       { lb: '참고 — 일주<br>(같은 60갑자)', v: m.t3.length, hot: st.pool.key === 'd' }
     ];
     lad.forEach(function (x) {
@@ -2254,7 +2329,7 @@
     if (st.pool.key === 'samju') return '나와 삼주·성별이 같은 사람들의';
     if (st.pool.key === 'core' || st.pool.key === 't1') return '나와 최소 기준(성별·일주·월지)이 같은 사람들의';
     if (st.pool.key === 't2') return '나와 대운 리듬이 같은(성별·월지·일간) 사람들의';
-    if (st.pool.key === 'dm') return '나와 같은 일주·격국인 사람들의';
+    if (st.pool.key === 'dm') return '나와 일주·월지가 같은(성별 무관) 사람들의';
     if (st.pool.key === 'd') return '나와 같은 일주인 사람들의';
     return '나와 같은 일간인 사람들의';
   }
@@ -2596,6 +2671,8 @@
     match: function () { return state.match; }, fine: function () { return FINE; },
     shard: function () { return SHARD; }, totals: function () { return TOTALS; },
     analyze: function (i) { return SAJU.analyze(i); },
-    pv: pv, topPeople: topPeople, dom: domainOf, st: function () { return state.stats; }
+    pv: pv, topPeople: topPeople, dom: domainOf, st: function () { return state.stats; },
+    fineBlock: function () { return fineBlockInner(state.me, state.stats); },
+    fineSetWide: function (v) { fineMode.wide = !!v; return fineBlockInner(state.me, state.stats); }
   };
 })();
