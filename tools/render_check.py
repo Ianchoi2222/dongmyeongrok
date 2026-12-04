@@ -266,7 +266,7 @@ def main():
            hook[:220])
     else:
         ck('표지 훅 — 대운 이전 나이 문구', ('만 %d세, 아직 첫 대운의 문턱에' % exp['age']) in hook, hook[:200])
-    ck('표지 훅이 질문으로 설레게 함', ('피할 곳' in hook) and ('밀어붙일 곳' in hook) and ('무엇을 가장 조심했을까요' in hook))
+    ck('표지 훅이 질문으로 설레게 함', ('문이 열리는 때' in hook) and ('잠시 숨을 고를 때' in hook) and ('무엇을 마음에 새겼을까요' in hook))
     ck('표지 숫자 나열은 후퇴(cover-scale quiet)', 'class="cover-scale quiet"' in html)
     app_src = open('app.js', encoding='utf-8').read()
     ck('이름 미입력 시 호칭은 당신', re.search(r"me\.input\.name \|\| '당신'", app_src) is not None)
@@ -282,24 +282,24 @@ def main():
        all(pos[i] < sec_pos[i + 1] for i in range(3)))
     if len(br_plain) == 4:
         ck('01 도입 브리지 문구', ('그릇' in br_plain[0]) and ('기운' in br_plain[0]), br_plain[0][:90])
-        ck('02 도입 브리지 문구(01을 받아)', ('내 원국의 설계도를 보셨다면' in br_plain[1]) and
-           ('실존 인물' in br_plain[1]) and ('내 나이 무렵' in br_plain[1]), br_plain[1][:90])
-        ck('03 도입 브리지 문구(02를 받아)', ('먼저 간 사람들의 궤적' in br_plain[2]) and
-           ('어느 해에 조심하고 어느 해에 치고 나갈지' in br_plain[2]), br_plain[2][:90])
-        ck('04 도입 브리지 문구(03을 받아)', ('앞의 10년 지도' in br_plain[3]) and
-           ('작은 개운 습관' in br_plain[3]), br_plain[3][:90])
+        ck('02 도입 브리지 문구(01을 받아, 10년 로드맵)', ('내 원국의 설계도를 확인했다면' in br_plain[1]) and
+           ('언제 내 문이 크게 열리고' in br_plain[1]) and ('숨을 고를까요' in br_plain[1]), br_plain[1][:110])
+        ck('03 도입 브리지 문구(02를 받아, 선배들의 궤적)', ('앞으로의 10년 지도를 보셨다면' in br_plain[2]) and
+           ('같은 결을 타고난 선배들' in br_plain[2]) and ('고비와 영광' in br_plain[2]), br_plain[2][:110])
+        ck('04 도입 브리지 문구(03을 받아)', ('타고난 기운과 10년의 흐름' in br_plain[3]) and
+           ('오늘의 작은 행동' in br_plain[3]), br_plain[3][:110])
 
     # 마지막 장 재구매·선물 유도 카드
     m_nc = re.search(r'<div class="next-card">(.*?)</section>', html, re.S)
     nct = m_nc.group(1) if m_nc else ''
     succ = json.loads(str(ctx.eval('JSON.stringify(DONG_DEBUG.summary().worst)')))
     ck('마지막 장 재구매 카드 렌더', bool(nct) and nct.count('class="nc-i"') == 3, str(nct.count('class="nc-i"')))
-    ck('재구매 카드 제목 3종', all(t in nct for t in ['배우자 · 연인 · 자녀의 동명록', '동업자 · 핵심 파트너의 동명록',
+    ck('재구매 카드 제목 3종', all(t in nct for t in ['배우자 · 연인 · 자녀의 동명록', '함께 일하는 사람의 동명록',
                                                   '매년 새로 여는 신년 세운 업데이트']))
     ck('재구매 카드 — 가족 흐름 문구', '한 집안의 흐름은 함께 볼 때 비로소 맞물립니다' in nct)
     ck('재구매 카드 — 실제 조심할 해 연결', ('(%d년 ' % succ['year']) in nct,
        'year=%s' % succ['year'])
-    ck('재구매 카드 — 파트너 대비 문구', '함께 일하는 파트너는 치고 나가는 시기일 수 있습니다' in nct)
+    ck('재구매 카드 — 파트너 대비 문구', '함께 일하는 파트너는 문이 열리는 시기일 수 있습니다' in nct)
     ck('재구매 카드 — 슬사생 채널 안내', ('@슬사생' in nct) and ('assets/seulsasaeng-mark.png' in nct))
     ck('재구매 카드는 편지 서명 뒤·면책 앞',
        0 < html.find('rx-sign') < html.find('next-card') < html.find('report-disc'))
@@ -309,6 +309,61 @@ def main():
        ('.cover-hook {' in css) and ('.bridge {' in css) and ('.next-card {' in css))
     ck('인물 타임라인 이름 헤더 뒤 넘김 방지',
        re.search(r'\.tlp-h\s*\{[^}]*break-after:\s*avoid', css) is not None)
+
+    # ── v7.1 설렘 중심 서사 · 미래 10년 전진 배치 · 감성 톤 ──
+    # 섹션 순서: 01 원국 → 02 10년 로드맵 → 03 선배들의 궤적 → 04 처방
+    i1, i2, i3, i4 = [html.find('id="s%d"' % k) for k in (1, 2, 3, 4)]
+    ck('섹션 순서 01→02→03→04', 0 < i1 < i2 < i3 < i4, str((i1, i2, i3, i4)))
+    s2 = html[i2:i3]
+    s3 = html[i3:i4]
+    ck('02 = 앞으로 10년 로드맵', ('앞으로 10년 · 대세운 로드맵' in s2) and ('class="road-top"' in s2))
+    ck('03 = 먼저 간 사람들의 반전과 궤적', ('먼저 간 사람들의 반전과 궤적' in s3) and ('class="roster-lead"' in s3))
+    ck('02가 인물 섹션보다 앞', i2 < i3 and ('동명인 생애 시간축' not in s2))
+    ck('03 앞부분은 반전 스토리', '나와 같은 삼주·결의 선배들이 실제로 겪은 반전과 정점' in s3, s3[:80])
+    i_story = s3.find('무너진 해가 끝이 아니었던')
+    i_app = s3.find('부록 · 실존 인물 상세 통계 데이터')
+    i_tbl = s3.find('연령대별 시간축')
+    ck('반전 스토리 → 부록 → 통계 표 순서', 0 < i_story < i_app < i_tbl, str((i_story, i_app, i_tbl)))
+    ck('부록이 긴 표들을 묶음', ('class="appendix"' in s3) and ('읽지 않아도 괜찮은 참고 자료' in s3))
+    ck('부록 안에 세분류·영역·타임라인', all(t in s3[i_app:] for t in ['시기별 세분류', '5대 영역 지도', '한 사람씩, 나이 순으로']))
+    ck('부록 02 통계를 본문 앞으로 끌어오지 않음', s3.find('class="kpis"') > i_app)
+
+    # 3줄 요약 — ①무기 ②가장 열리는 해 ③비켜갈 변수
+    m_brief = re.search(r'<section class="brief".*?</section>', html, re.S)
+    brief_html = m_brief.group(0) if m_brief else ''
+    brief_txt = re.sub(r'<[^>]+>', '', brief_html)
+    ck('요약 ① 남들은 모르는 내 진짜 무기', ('남들은 모르는 내 진짜 무기' in brief_txt) and ('타고난 결은' in brief_txt))
+    ck('요약 ② 가장 크게 문이 열리는 해', '가장 크게 문이 열리는 해는' in brief_txt)
+    bs = json.loads(str(ctx.eval('JSON.stringify({y:DONG_DEBUG.summary().best.year, a:DONG_DEBUG.summary().best.age, lv:DONG_DEBUG.summary().best.level})')))
+    btxt = brief_txt.replace(' ', '')
+    ck('요약 ② 연도·나이 = summary.best',
+       ('%d년' % bs['y']) in btxt and ('만%d세' % bs['a']) in btxt, str(bs))
+    ck('요약 ③ 그 문을 지키기 위해 비켜갈 변수', '그 문을 지키기 위해 비켜갈 변수는' in brief_txt)
+    ck('요약 ③ 연도 = summary.worst', ('%d년' % succ['year']) in brief_txt, '%d' % succ['year'])
+    ck('요약에서 부정 표현이 뒤로 물러남', ('가장 조심해야 할 해' not in brief_txt) and ('함정' not in brief_txt))
+
+    # 톤 — 전투적 표현 제거, 부드러운 등급어
+    ck("'치고 나갈 해' 제거", '치고 나갈 해' not in html and '치고 나갈' not in app_src)
+    ck("'무조건 조심할 해' 제거", '무조건 조심할 해' not in html and '무조건 조심할' not in app_src)
+    ck("'승부수·판을 바꾼' 제거", ('승부수' not in app_src) and ('판을 바꾼' not in app_src))
+    ck('등급어가 부드러워짐', ('운이 환하게 열리는 해' in html) and ('잠시 숨을 고를 해' in html) and ("'나를 지키는 해'" in app_src))
+    ck('독촉형 문구 제거', ('특히 주의하세요' not in html) and ('손실 대부분을 막습니다' not in html))
+
+    # 관계·귀인·마음 돌봄
+    ck('일간 마음 돌봄 문단', 'class="heart-line"' in html and ('기대는 법이 낯설' in html or '뒤로 미뤄' in html or '받는 데는 서툴' in html or '삼켜 왔' in html or '뒤로 미뤘' in html or '다그쳐' in html or '말하지 못했' in html or '보여주지 못했' in html or '혼자 견딘' in html or '들여다보지 못했' in html))
+    ck('10년 가이드에 사람과 마음 ④', html.count('class="yr-l4"') == 10, 'yr-l4=%d' % html.count('class="yr-l4"'))
+    ck('해마다 귀인 안내', html.count('귀인은') >= 10, '귀인은=%d' % html.count('귀인은'))
+    ck('마음의 경계 안내', ('마음의 경계를 지키는 법' in html) and ('울타리' in html))
+    ck('편지에 경계·귀인 문단', ('부탁을 정중히 거절하는 한마디도' in html) and ('당신을 알아봐 주는 귀인은' in html))
+
+    # 열리는 해 강조 · 로즈골드 포인트 · 인쇄 마감
+    ck('가장 열리는 해 카드 강조', ('class="rt good hero"' in html) and ('rt-flag' in html) and ('.rt.good.hero' in css))
+    ck('로즈골드 토큰', ('--rose-soft: #C48B7B' in css) and ('--rose: #B57263' in css))
+    ck('감성 영역에 로즈 포인트', ('.cover-hook {' in css) and ('var(--rose-soft)' in css) and ('.rx-heart {' in css) and ('.heart-line {' in css))
+    ck('처방 카드 쪼개짐 방지(v7.1)', '.rx.rx-card { break-inside: avoid' in css)
+    ck('반전 카드 쪼개짐 방지(v7.1)', '.story-card { break-inside: avoid' in css)
+    ck('02 첫 블록 페이지 붙임', '#s2 .road-top' in css)
+    ck('부록 스타일', '.appendix {' in css and '.appendix-lead {' in css)
 
     # ── 진태양시·서머타임 보정 엔진 검증 ──
     engine = json.loads(str(ctx.eval(r"""(function(){

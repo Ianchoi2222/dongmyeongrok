@@ -12,6 +12,10 @@
   --line: #E6DFD2;
   --line-2: #EFE9DD;
   --warm: #F3EDE2;
+  --rose: #B57263;
+  --rose-soft: #C48B7B;
+  --rose-pale: #F6E7E1;
+  --rose-deep: #7A4A3F;
   --serif: "Hahmlet", "Nanum Myeongjo", "Noto Serif KR", Georgia, "Times New Roman", serif;
   --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
 }
@@ -860,8 +864,13 @@ ol.tl { list-style: none; margin: 6px 0 0; padding: 0; }
 .rt > span { display: block; font-size: 10px; letter-spacing: .1em; color: var(--gray-2); }
 .rt b { font-family: var(--serif); font-size: 15px; color: var(--navy); }
 .rt i { display: block; font-style: normal; font-size: 10.5px; color: var(--gray-2); margin-top: 1px; }
-.rt.good { border-color: #D7E3D0; background: #F5F8F2; }
+.rt.good { border-color: var(--gold-soft); background: linear-gradient(165deg, #FDF7E8 0%, #F6E8CB 100%); }
 .rt.bad { border-color: #E4BFB4; background: #FCF0EC; }
+/* v7.1 — 가장 열리는 해는 조심할 해 못지않은 무게로: 골드 채움 + 로즈골드 실선 */
+.rt.good.hero { border: 1.5px solid var(--gold); box-shadow: 0 10px 24px -20px rgba(154,116,43,.9), inset 0 0 0 1px rgba(196,139,123,.35); }
+.rt.good.hero > span { color: #8A6A2E; }
+.rt.good.hero b { color: #6E4F17; }
+.rt-flag { display: block; margin-top: 6px; font-style: normal; font-size: 9.5px; letter-spacing: .12em; color: #A2604F; }
 .road { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 14px; }
 .yrc { border: 1px solid var(--line); border-radius: 13px; background: var(--paper); padding: 14px 16px; page-break-inside: avoid; }
 .yrc.green { border-left: 3px solid #3F6B45; }
@@ -1236,7 +1245,9 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   tfoot { display: table-row-group; }
   table { break-inside: auto; }
   /* 긴 서사·편지·큰 카드는 한 장을 넘겨도 쪼개져 페이지를 채운다 */
-  .tlp, .rx, .letter, .chapters, .card, .mates, .danger-grid { break-inside: auto; page-break-inside: auto; }
+  .tlp, .letter, .chapters, .card, .mates, .danger-grid { break-inside: auto; page-break-inside: auto; }
+  .rx.rx-card { break-inside: avoid; page-break-inside: avoid; }
+  .story-card { break-inside: avoid; page-break-inside: avoid; }
   /* 쪼개진 조각도 각자 테두리·배경을 갖게 해 '잘린 카드'가 아니라 '이어지는 카드'로 보이게 */
   .card, .rx, .letter, .chapters, .tlp, .story, .mate, .yrc {
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
@@ -1284,7 +1295,10 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   /* 03 · 로드맵 — 열리는 해는 골드, 가장 조심할 해는 딥네이비 */
   .road-top { gap: 2.6mm; margin-bottom: 4mm; }
   .rt { border-radius: 2px; padding: 2.8mm 3.4mm; background: #FFFCF5; border: .5pt solid var(--gold-pale); }
-  .rt.good { background: #F7F4E6; border: .8pt solid var(--gold-soft); }
+  .rt.good { background: linear-gradient(165deg, #FBF3DE 0%, #F3E3C2 100%); border: 1pt solid var(--gold); }
+  .rt.good b { color: #6E4F17; }
+  .rt.good.hero { border-width: 1.5pt; box-shadow: inset 0 0 0 .5pt var(--gold-soft); }
+  .rt-flag { font-size: 6.4pt; margin-top: 1.2mm; }
   .rt.bad { background: var(--navy); border: .8pt solid var(--navy); }
   .rt.bad > span { color: var(--gold-soft); }
   .rt.bad b { color: #FFFDF8; }
@@ -1429,7 +1443,7 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   .bridge p { font-size: 9.4pt; line-height: 1.7; }
 
   /* 섹션 도입부의 첫 블록과 브리지가 다른 장으로 갈라지지 않게 */
-  #s1 .board, #s2 .kpis, #s4 .sub-h { break-before: avoid; page-break-before: avoid; }
+  #s1 .board, #s2 .road-top, #s3 .stories, #s4 .sub-h { break-before: avoid; page-break-before: avoid; }
 
   /* 처방 카드가 앞 장 끝에 빈 테두리만 남기지 않게 */
   .card.advice { break-inside: avoid; page-break-inside: avoid; }
@@ -1453,4 +1467,101 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   .nc-foot b { font-size: 8.4pt; }
   .nc-foot em { font-size: 7pt; }
   .nc-foot span { font-size: 7.6pt; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   v7.1 — 설렘 중심 서사 개편
+   · 순서 01 원국 → 02 10년 → 03 선배들의 궤적 → 04 처방
+   · 로즈골드/테라코타 포인트는 감성 영역(표지 훅 · 처방 편지 · 열리는 해)에만
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 표지 프로로그 훅 —玫瑰色 한 줄 ── */
+.cover-hook {
+  border-left-color: var(--rose-soft);
+  background: linear-gradient(90deg, #FBF1EC 0%, rgba(251, 241, 236, .32) 62%, rgba(251, 241, 236, 0) 100%);
+}
+.cover-hook .ch-k { color: #A2604F; }
+.cover-hook .ch-lead b { color: #8A4E3E; }
+
+/* ── 3줄 요약: 2번째 줄(문이 열리는 해)을 골드로 ── */
+.brief-row.open .brief-n { background: var(--gold); color: #FFFDF8; }
+.brief-row.open .brief-t { color: #F7E3B8; }
+
+/* ── 01 일간 카드 — 마음 돌봄 한 문단 ── */
+.heart-line {
+  margin: 12px 0 0; padding: 12px 15px 12px 16px;
+  border-left: 2px solid var(--rose-soft); border-radius: 0 10px 10px 0;
+  background: linear-gradient(90deg, #FBF2EE 0%, rgba(251, 242, 238, .25) 75%, rgba(251, 242, 238, 0) 100%);
+  font-size: 12.5px; line-height: 1.8; color: var(--rose-deep);
+}
+
+/* ── 02 로드맵 — 읽는 법 한 줄 + ④ 사람과 마음 ── */
+.road-legend {
+  margin: 0 0 12px; padding: 10px 14px; border-radius: 10px;
+  background: #FBF7EE; border: 1px solid var(--gold-pale);
+  font-size: 11.5px; color: var(--gray); line-height: 1.7;
+}
+.road-legend b { color: var(--gold); font-family: var(--serif); }
+.yr-l4 { display: grid; grid-template-columns: 16px 1fr; gap: 7px; font-size: 11.5px; color: var(--rose-deep); line-height: 1.6; margin-top: 8px; padding-top: 7px; border-top: 1px dashed #EFDCD5; }
+.yr-l4 i { font-style: normal; font-family: var(--serif); font-size: 11px; color: var(--rose-soft); }
+
+/* ── 03 반전 스토리 — 먼저 읽히는 희망 ── */
+.story-card { border-top: 2px solid var(--rose-soft); }
+.story-heart {
+  margin-top: 9px; padding-top: 8px; border-top: 1px dashed #EFDCD5;
+  font-size: 11.5px; line-height: 1.7; color: var(--rose-deep);
+}
+.story-note {
+  margin: 10px 0 4px; padding: 10px 14px; border-radius: 10px;
+  background: #FBF7EE; border: 1px solid var(--gold-pale);
+  font-size: 12px; color: var(--gray); text-align: center;
+}
+
+/* ── 03 부록 — 본문 몰입을 끊지 않는 통계 구역 ── */
+.appendix {
+  margin-top: 30px; padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.appendix .sub-h h3 { color: var(--gray); }
+.appendix-lead {
+  margin: -2px 0 14px; font-size: 11.5px; line-height: 1.7; color: var(--gray-2);
+}
+
+/* ── 04 처방 편지 — 종이 같은 온기 ── */
+.rx.rx-card { border-left: 3px solid var(--rose-soft); }
+.rx-to { color: #6E4438; }
+.rx-heart {
+  margin-top: 10px; padding: 11px 13px; border-radius: 9px;
+  background: #FBF2EE; color: var(--rose-deep);
+  font-size: 12.5px; line-height: 1.7;
+}
+.rx-heart b { color: #6E4438; }
+.rx-letter { border-top-color: #EFDCD5; }
+.rx-last { color: #8A4E3E !important; }
+
+@media (max-width: 760px) {
+  .heart-line { font-size: 12px; padding: 10px 12px; }
+  .yr-l4 { font-size: 11px; }
+  .appendix { margin-top: 22px; padding-top: 16px; }
+}
+
+@media print {
+  /* 표지 훅 — 로즈골드는 종이에서 한 톤만 */
+  .paper-cover .cover-hook { border-left-color: var(--rose-soft); background: linear-gradient(90deg, #FBF0EA 0%, rgba(251, 240, 234, .28) 65%, rgba(251, 240, 234, 0) 100%); }
+  .paper-cover .ch-k { color: #A2604F; }
+  .paper-cover .cover-hook .ch-lead b { color: #8A4E3E; }
+
+  .paper-cover .brief-row.open .brief-n { background: var(--gold); color: #141D2F; }
+  .paper-cover .brief-row.open .brief-t { color: #F6E3BC; }
+
+  .heart-line { margin-top: 3mm; padding: 2.6mm 3.4mm; font-size: 8pt; line-height: 1.65; border-left-width: 1.1mm; background: #FBF1EC; }
+  .road-legend { font-size: 7.4pt; padding: 2mm 3mm; margin-bottom: 3mm; }
+  .yr-l4 { font-size: 7pt; margin-top: 4px; padding-top: 4px; }
+  .yr-l4 i { font-size: 7pt; }
+  .story-heart { font-size: 7.2pt; }
+  .story-note { font-size: 7.4pt; padding: 2mm 3mm; }
+  .appendix { margin-top: 7mm; padding-top: 5mm; }
+  .appendix-lead { font-size: 7.2pt; margin-bottom: 3mm; }
+  .rx.rx-card { border-left: 1.4mm solid var(--rose-soft); }
+  .rx-heart { font-size: 8pt; padding: 2.4mm 3.2mm; }
 }

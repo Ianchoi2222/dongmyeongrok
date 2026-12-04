@@ -1,6 +1,6 @@
-/* 동명록 v2 · 리포트 UI
- * ① 3줄 핵심 요약 → ② 동명인 명부 → ③ 원국 → ④ 세 이론 → ⑤ 대운 → ⑥ 세운 신호등
- * → ⑦ 위험·주의 구간 경보 → ⑧ 동명 통계 → ⑨ 사용법 → PPTX/PDF
+/* 동명록 v7.1 · 리포트 UI
+ * 01 내 원국 & 핵심 설계도 → 02 앞으로 10년 대세운 로드맵 → 03 먼저 간 사람들의 반전과 궤적
+ * → 04 지나온 길 & 오늘의 처방 (부록 · 실존 인물 상세 통계 데이터) → PPTX/PDF
  */
 (function () {
   'use strict';
@@ -20,14 +20,27 @@
     '유연하게 감아 오르는 덩굴. 관계와 적응으로 자기 자리를 만듭니다.',
     '태양처럼 환하게 드러내는 불. 존재 자체가 신호가 됩니다.',
     '촛불처럼 정밀하게 비추는 불. 섬세한 집중과 헌신이 강점입니다.',
-    '큰 산처럼 버티는 흙. 맡은 자리를 지키는 신뢰가 무기입니다.',
-    '기름진 밭의 흙. 사람을 길러내고 실속을 챙깁니다.',
-    '단단한 쇠. 결단과 실행, 정면 승부에 강합니다.',
-    '보석 같은 쇠. 정교함과 완성도로 승부합니다.',
-    '큰 물. 흐름을 읽고 판을 키우는 힘이 있습니다.',
+    '큰 산처럼 버티는 흙. 맡은 자리를 지키는 신뢰가 강점입니다.',
+    '기름진 밭의 흙. 사람을 길러내고 삶을 알차게 가꿉니다.',
+    '단단한 쇠. 결단과 실행으로 길을 열어 나갑니다.',
+    '보석 같은 쇠. 정교함과 완성도로 빛을 냅니다.',
+    '큰 물. 흐름을 읽고 그릇을 넓히는 힘이 있습니다.',
     '이슬비. 스며들어 쌓는 감각과 정보력이 강점입니다.'
   ];
-  var DAY_SHORT = ['큰 나무처럼 밀고 나가는', '덩굴처럼 감아 오르는', '태양처럼 드러내는', '촛불처럼 파고드는',
+  // 일간별 '마음 돌봄' — 왜 그동안 관계에서 혼자 참아왔는지, 무엇을 스스로에게 허락하면 좋은지.
+  var DAY_HEART = [
+    '혼자 서서 앞장서 온 시간이 길어, 기대는 법이 낯설 수 있습니다. 관계에서 지칠 때 건네는 “도와주세요” 한마디는 당신을 약하게 만들지 않습니다.',
+    '상대에게 맞춰 주느라 내 마음을 뒤로 미뤄 온 시간이 있습니다. 경계를 세우는 일은 냉정함이 아니라 오래 함께하기 위한 예의입니다.',
+    '환하게 비추느라 정작 내 그늘은 아무에게도 보여주지 못했습니다. 모두를 웃게 하는 일이 당신 한 사람의 몫은 아닙니다.',
+    '정성껏 챙기면서도 정작 내가 받는 데는 서툴렀습니다. 받는 연습도 사랑의 한쪽입니다.',
+    '버티는 일에 익숙해 아픈 말도 삼켜 왔습니다. 흔들려도 괜찮다는 말을 먼저 나에게 건네 주세요.',
+    '사람을 길러내며 내 몫은 늘 뒤로 미뤘습니다. 챙기는 손길을 나에게도 한 번 돌려 주세요.',
+    '결단으로 앞을 열어 왔지만, 그 과정에서 혼자 견딘 시간이 많습니다. 단단함 뒤에 남은 서운함도 인정해 주세요.',
+    '완벽하고 싶은 마음에 스스로를 가장 많이 다그쳐 왔습니다. “조금 못나도 괜찮다”는 말이 당신에게 필요한 귀인입니다.',
+    '넓게 흐르느라 내 마음의 바닥은 아무도 들여다보지 못했습니다. 멈추어 쉬는 것도 흐름의 한 부분입니다.',
+    '스며들어 챙기느라 정작 필요한 것을 말하지 못했습니다. 조용히 원하는 것을 한 번 소리 내어 말해 보세요.'
+  ];
+  var DAY_SHORT = ['큰 나무처럼 곧게 자라는', '덩굴처럼 감아 오르는', '태양처럼 드러내는', '촛불처럼 파고드는',
     '큰 산처럼 버티는', '밭처럼 길러내는', '쇠처럼 결단하는', '보석처럼 다듬는', '큰물처럼 흐르는', '이슬비처럼 스며드는'];
   var EL_DESC = [
     '목(木)이 많은 편 — 성장·기획·확장의 기운이 앞섭니다.',
@@ -37,49 +50,57 @@
     '수(水)가 많은 편 — 지혜·유연·정보의 기운이 앞섭니다.'
   ];
   var GOD_KEY = {
-    '비견': '자립·경쟁', '겁재': '승부·동업', '식신': '생산·표현', '상관': '재능·돌파',
-    '편재': '이동하는 재물·사업', '정재': '안정된 재물·계약', '편관': '책임·압박',
-    '정관': '직책·평가', '편인': '전문성·변칙', '정인': '배움·보호'
+    '비견': '자립·동료', '겁재': '경쟁·함께', '식신': '생산·표현', '상관': '재능·드러남',
+    '편재': '움직이는 재물·사업', '정재': '안정된 재물·계약', '편관': '책임·무게',
+    '정관': '직책·평가', '편인': '전문성·직관', '정인': '배움·보호'
   };
   var GOD_PLAIN = {
-    '비견': '내 힘으로 서는 시기', '겁재': '경쟁과 승부가 붙는 시기', '식신': '만들고 표현하는 시기',
-    '상관': '재능으로 틀을 깨는 시기', '편재': '돈과 사람이 크게 움직이는 시기', '정재': '한 우물로 실속을 쌓는 시기',
-    '편관': '책임과 압박이 몰리는 시기', '정관': '직책과 평가가 붙는 시기', '편인': '전문성으로 파고드는 시기', '정인': '배우고 회복하는 시기'
+    '비견': '내 힘으로 서는 시기', '겁재': '사람 사이에서 내 자리를 확인하는 시기', '식신': '만들고 표현하는 시기',
+    '상관': '재능이 밖으로 드러나는 시기', '편재': '돈과 사람이 크게 움직이는 시기', '정재': '한 우물로 실속을 쌓는 시기',
+    '편관': '책임이 무거워지는 시기', '정관': '자리와 평가가 따라오는 시기', '편인': '전문성으로 깊어지는 시기', '정인': '배우고 회복하는 시기'
   };
   var GOD_ADVICE = {
-    '비겁': '내 힘으로 밀어붙이는 구간입니다. 동업·보증보다 단독 결단이 낫고, 체력 관리가 성과를 좌우합니다.',
-    '식상': '표현과 생산이 늘어나는 구간입니다. 만들어 둔 것을 세상에 꺼내고, 말과 글로 성과를 남기기 좋습니다.',
-    '재성': '돈과 사람이 오가는 구간입니다. 들어오는 것보다 새는 곳을 먼저 막고, 현금흐름 표를 하나 두세요.',
-    '관성': '책임과 직책이 붙는 구간입니다. 규칙·평판·문서를 깔끔하게 관리하면 평가가 자산이 됩니다.',
-    '인성': '배움과 회복의 구간입니다. 자격·공부·재정비에 쓰면 다음 구간의 판이 커집니다.'
+    '비겁': '스스로 서는 힘이 자라는 구간입니다. 남의 판에 올라타기보다 내 속도를 믿되, 옆 사람에게 기대는 법도 함께 익히면 좋습니다.',
+    '식상': '마음과 재능을 꺼내 보이는 구간입니다. 만들고 쓴 것이 누군가에게 닿을 때 운도 함께 움직입니다.',
+    '재성': '사람과 돈이 오가는 구간입니다. 새는 곳을 막는 만큼, 고마운 사람에게 먼저 베푸는 마음도 함께 두세요.',
+    '관성': '책임과 자리가 붙는 구간입니다. 규칙과 평판을 차분히 챙기면 그 성실함이 오래 신뢰로 남습니다.',
+    '인성': '배우고 회복하는 구간입니다. 공부와 재정비로 마음을 채우면 다음 구간의 그릇이 넓어집니다.'
   };
   var GOD_TRAP = {
-    '비겁': '동업·보증·지인 투자로 돈과 체력을 함께 잃는 것',
-    '식상': '말과 계약서를 가볍게 넘겨 구설·소송으로 번지는 것',
-    '재성': '새는 곳을 확인하기 전에 돈부터 지르는 것',
-    '관성': '책임을 혼자 떠안고 몸을 갈아 넣는 것',
-    '인성': '공부와 준비만 늘리고 실행을 미루는 것'
+    '비겁': '옆 사람 몫까지 떠안아 내가 먼저 지치는 것',
+    '식상': '하고 싶은 말을 다 쏟아 마음과 다르게 전해지는 것',
+    '재성': '서두르는 마음에 사람과 돈의 경계가 흐려지는 것',
+    '관성': '책임을 혼자 떠안고 몸과 마음을 갈아 넣는 것',
+    '인성': '준비만 쌓다 마음속 생각을 세상에 못 꺼내는 것'
   };
   var GOD_WEAPON = {
-    '비겁': ['내 힘으로 끝까지 밀어붙이는 추진력', '남의 판에 올라타기보다 내 판을 만듭니다'],
-    '식상': ['만들어서 세상에 꺼내는 힘', '말·글·기술로 결과물을 남깁니다'],
-    '재성': ['돈과 사람의 흐름을 읽는 감각', '기회를 현금흐름으로 바꾸는 재주'],
-    '관성': ['책임을 맡을수록 커지는 신뢰', '조직과 규칙을 내 편으로 만듭니다'],
-    '인성': ['오래 쌓아 전문성으로 바꾸는 힘', '배운 것을 끝까지 남기는 사람']
+    '비겁': ['혼자서도 끝까지 해내는 단단함', '기댈 곳이 없을 때 오히려 내 힘이 또렷해집니다'],
+    '식상': ['마음을 말과 결과물로 꺼내는 힘', '당신이 표현할 때 비로소 사람들이 당신을 알아봅니다'],
+    '재성': ['사람과 흐름을 읽는 섬세한 감각', '기회를 실속 있는 일상으로 바꾸는 재주'],
+    '관성': ['맡은 자리를 지켜내는 신뢰', '책임을 다할수록 사람들이 먼저 당신을 찾습니다'],
+    '인성': ['오래 쌓아 자기 것으로 만드는 힘', '배운 것을 조용히 익혀 끝까지 남기는 사람']
   };
   var WATCH = {
-    '비겁': ['동업·보증', '체력·부상'],
-    '식상': ['말·구설', '계약서·SNS'],
-    '재성': ['금전·투자', '보증·대출'],
-    '관성': ['직장·계약', '평판·문서'],
+    '비겁': ['관계의 경계', '체력·수면'],
+    '식상': ['말과 약속', '휴대폰·SNS'],
+    '재성': ['지출·투자', '보증·대출'],
+    '관성': ['일과 건강', '평판·문서'],
     '인성': ['건강·휴식', '서류·학업']
   };
   var WATCH_LONG = {
-    '비겁': '동업·보증·경쟁에 돈과 체력이 함께 나가는 일',
-    '식상': '말실수·구설, 대충 넘긴 계약서가 문제가 되는 일',
-    '재성': '투자·보증·대출로 새는 돈, 욕심이 앞선 결제',
-    '관성': '직장·계약·평판에서 책임이 몰리고 과로가 겹치는 일',
-    '인성': '건강이 처지고 서류·학업이 밀리는 일'
+    '비겁': '옆 사람의 부탁을 다 들어주다 내 체력과 마음이 먼저 지치는 일',
+    '식상': '서두른 말이 오해로 번지고, 대충 넘긴 약속이 마음을 상하게 하는 일',
+    '재성': '조급한 마음에 지출이 새고, 사람과 돈의 경계가 흐려지는 일',
+    '관성': '책임이 한꺼번에 몰려 잠과 마음의 여유를 잃는 일',
+    '인성': '생각이 길어져 몸이 처지고 결정이 미뤄지는 일'
+  };
+  // 그해의 십신 기운에 맞춘 '사람과 마음' 안내 — 귀인은 어디서 오고, 경계는 어떻게 지킬지.
+  var HEART = {
+    '비겁': '귀인은 나와 비슷한 자리에 서 있는 동료입니다 — 먼저 손을 내미는 쪽이 인연을 얻습니다. 마음의 경계는 “내가 감당할 만큼만”으로 정해 두세요.',
+    '식상': '귀인은 내 이야기를 끝까지 들어 주는 사람입니다 — 표현할수록 인연이 가까워집니다. 말이 앞설 때는 한 박자 쉬어 가세요.',
+    '재성': '귀인은 일과 돈 사이에서 만납니다 — 베푸는 사람에게 사람이 모입니다. 나눠 줄 때와 지킬 때를 구분하면 관계가 오래갑니다.',
+    '관성': '귀인은 나를 알아봐 주는 윗사람과 조직입니다 — 성실함이 눈에 띄는 해입니다. 혼자 다 짊어지지 말고 도움을 청하세요.',
+    '인성': '귀인은 스승이나 선배처럼 나를 아껴 주는 사람입니다 — 배움의 자리에 나가면 인연이 따라옵니다. 생각이 길어질 때는 몸을 먼저 움직이세요.'
   };
 
   var $ = function (s) { return document.querySelector(s); };
@@ -118,6 +139,8 @@
     var bat = HAN_BAT[ch] !== undefined ? !!HAN_BAT[ch] : (code >= 0 && code <= 11171 ? (code % 28 !== 0) : /[0-9]/.test(ch));
     if (kind === 'eun') return bat ? '은' : '는';
     if (kind === 'i') return bat ? '이' : '가';
+    if (kind === 'eul') return bat ? '을' : '를';
+    if (kind === 'gwa') return bat ? '과' : '와';
     return '';
   };
 
@@ -136,7 +159,7 @@
 
   function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
   // 데이터·스크립트 버전 — 샤드/통계 JSON 이 갱신되면 반드시 올린다(재방문자 캐시 무효화).
-  var VER = '7.0';
+  var VER = '7.1';
   function bustUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + VER; }
   function fetchJson(url) {
     var u = bustUrl(url);
@@ -476,7 +499,7 @@
     },
     '합': {
       year: '바깥 인연이 맺어집니다 — 새 소속, 협력 제안, 평판 상승',
-      month: '일과 사람이 연결됩니다 — 계약 성사, 동업, 부서 이동의 기회',
+      month: '일과 사람이 연결됩니다 — 새로운 인연, 함께하는 일, 자리 이동의 기회',
       day: '배우자·파트너십에 결실 — 혼인·동거·공동 계약, 몸의 회복',
       hour: '자녀·후배와의 결실 — 새 식구, 작품 완성, 말년 설계'
     },
@@ -541,8 +564,8 @@
       if (s.b === me.p.db) { score += 1; reasons.push('일지와 같은 글자가 겹치는 복음'); }
       if (clash(s.b, me.p.mb)) { score += 1; reasons.push('월지(직장·체력)와 충돌'); }
       if (clash(s.b, me.p.yb)) { score += 1; reasons.push('년지(뿌리·평판)와 충돌'); }
-      if (cur && clash(s.b, cur.br)) { score += 2; reasons.push('지금 대운의 지지와 충돌 — 판이 통째로 흔들림'); }
-      if (cur && s.b === cur.br) { score += 1; reasons.push('지금 대운과 같은 글자가 겹치는 해 — 큰일을 벌이기보다 정리'); }
+      if (cur && clash(s.b, cur.br)) { score += 2; reasons.push('지금 대운과 부딪히는 해 — 크게 벌이기보다 지키는 편이 좋습니다'); }
+      if (cur && s.b === cur.br) { score += 1; reasons.push('지금 대운과 같은 글자가 겹치는 해 — 새 일보다 정리에 어울립니다'); }
       if (ge === giGod) { score += 1; reasons.push('내 기신인 ' + giGod + ' 기운이 겹침'); }
       if (!lg.strong && (god === 6 || god === 4)) { score += 1; reasons.push('신약한 일간을 누르는 ' + SAJU.GODS[god] + ' 기운'); }
       if (brEl === heui) { score -= 1; }
@@ -563,7 +586,8 @@
     return out;
   }
 
-  function levelWord(l) { return l === 'red' ? '무조건 조심할 해' : l === 'yellow' ? '신중할 해' : '치고 나갈 해'; }
+  // 해의 온도 — 경고보다 '어떻게 지나면 좋은지'가 먼저 읽히도록.
+  function levelWord(l) { return l === 'red' ? '나를 지키는 해' : l === 'yellow' ? '잠시 숨을 고를 해' : '운이 환하게 열리는 해'; }
   function levelIcon(l) { return l === 'red' ? '🔴' : l === 'yellow' ? '🟡' : '🟢'; }
 
   // ── 3줄 요약 ───────────────────────────────
@@ -639,13 +663,13 @@
     { label: '60대+', from: 60, to: 130, mid: 65 }
   ];
   var PREP = {
-    '비겁': '동업·보증보다 단독 결단, 체력 관리를 먼저 챙기세요.',
-    '식상': '만들어 둔 것을 꺼내 말과 글로 남기기 좋은 해입니다.',
-    '재성': '들어오는 돈보다 새는 곳을 먼저 막는 것이 순서입니다.',
-    '관성': '규칙·평판·문서를 깔끔하게 — 평가가 자산이 됩니다.',
-    '인성': '자격·공부·재정비로 다음 판을 준비하기 좋습니다.'
+    '비겁': '옆 사람의 부탁까지 다 떠안지 말고, 내 체력과 마음의 경계를 먼저 챙기세요. 혼자 정할 일은 혼자 정해도 좋습니다.',
+    '식상': '만들어 둔 것을 꺼내 말과 글로 남기기 좋은 해입니다. 표현이 사람을 부르는 때이니, 하고 싶던 이야기를 미루지 마세요.',
+    '재성': '들어오는 것보다 새는 곳을 먼저 살피되, 아끼는 만큼 나를 위한 쓰임도 남겨 두세요.',
+    '관성': '맡은 일과 문서를 차분히 정리하세요. 그 성실함을 알아보는 사람이 이 해에 나타납니다.',
+    '인성': '공부와 재정비, 충분한 휴식으로 마음을 채우기 좋은 해입니다. 스승과 선배에게 배울 것이 생깁니다.'
   };
-  var PALACE_CAUTION = { year: '소속·평판·대외 환경', month: '직장·부모·체력', day: '배우자·주거·계약', hour: '자녀·후배·말년 계획' };
+  var PALACE_CAUTION = { year: '소속·평판·대외 환경', month: '직장·부모·건강', day: '배우자·주거·약속', hour: '자녀·후배·말년 계획' };
 
   function evText(t) { return String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); }
   // 사건 배열 [연도, 기존분류, 원문, 위기] 끝의 5번째 칸이 세분류 코드. 없으면 그 자리에서 계산해 채운다.
@@ -782,8 +806,8 @@
     } else {
       h += '<p class="ch-lead">만 ' + me.age + '세, 아직 첫 대운의 문턱에 서 계십니다.</p>';
     }
-    h += '<p class="ch-q">나와 같은 결을 타고난 선배들은 이 시기에 무엇을 얻고, 무엇을 가장 조심했을까요? ' +
-      '지금 내 앞의 10년 — <b>피할 곳</b>과 <b>밀어붙일 곳</b>을 미리 짚어봅니다.</p>';
+    h += '<p class="ch-q">나와 같은 결을 타고난 선배들은 이 시기에 무엇을 얻고, 무엇을 마음에 새겼을까요? ' +
+      '지금 내 앞의 10년 — <b>문이 열리는 때</b>와 <b>잠시 숨을 고를 때</b>를 미리 짚어봅니다.</p>';
     h += '</div>';
     return h;
   }
@@ -820,8 +844,8 @@
     h += '</div>';
     h += '<nav class="cover-nav">' +
       '<a href="#s1"><b>01</b>내 원국·설계도</a>' +
-      '<a href="#s2"><b>02</b>동명인 생애 시간축</a>' +
-      '<a href="#s3"><b>03</b>10년 대세운 로드맵</a>' +
+      '<a href="#s2"><b>02</b>10년 대세운 로드맵</a>' +
+      '<a href="#s3"><b>03</b>먼저 간 사람들의 궤적</a>' +
       '<a href="#s4"><b>04</b>지나온 길·오늘의 처방</a></nav>';
     h += '<div class="cover-brand foot"><img src="assets/seulsasaeng-mark.png" alt="">' +
       '<div class="cb-t"><span>슬기로운 사주생활</span><em>@슬사생</em></div></div>';
@@ -830,24 +854,43 @@
   }
 
   // ── 3줄 요약 ─────────────────────────
+  // ①남들은 모르는 내 진짜 무기 ②가장 크게 문이 열리는 해 ③그 기회를 지키기 위해 비켜갈 변수
+  // — 경고보다 기대가 먼저 읽히고, 위험은 '지킬 수 있는 것'으로 전한다.
+  var OPEN_LINE = {
+    '비겁': '내 힘이 또렷해지고, 나와 같은 편이 되어 줄 사람이 곁에 옵니다',
+    '식상': '내 재능이 사람에게 닿고, 표현이 좋은 인연을 데려옵니다',
+    '재성': '사람과 돈이 함께 움직이고, 베푼 자리에서 기회가 돌아옵니다',
+    '관성': '그동안의 성실함을 알아봐 주는 사람과 자리가 따라옵니다',
+    '인성': '배움과 회복의 자리에서 나를 아껴 주는 귀인을 만납니다'
+  };
+
   function briefBlock(me) {
     var sm = state.summary, cur = me.current;
-    var h = '<section class="brief" id="brief">';
-    h += '<div class="brief-head"><span class="brief-k">내 사주 3줄 요약</span><span class="brief-sub">여기만 읽어도 됩니다</span></div>';
-    h += '<div class="brief-row"><div class="brief-n">1</div><div class="brief-body"><div class="brief-t">' +
-      esc(sm.weapon.title) + '</div><div class="brief-d">내 사주에서 <b>' + sm.weapon.need + '</b> 기운은 <b>' + sm.weapon.god +
-      '</b>입니다. ' + esc(sm.weapon.body) + '.</div></div></div>';
-    h += '<div class="brief-row"><div class="brief-n">2</div><div class="brief-body"><div class="brief-t">' +
-      (sm.trap.isGi ? '지금이 특히 조심할 구간 — ' : '지금 대운의 함정 — ') + esc(sm.trap.title) + '</div>' +
-      '<div class="brief-d">' + (sm.trap.gz ? '<b>' + gzChars(cur.s, cur.br, true) + ' ' + sm.trap.godName + ' 대운</b>(' + (cur ? cur.fromAge + '–' + cur.toAge + '세' : '') + ')에서 ' : '') +
-      (sm.trap.isGi ? '내 기신 기운이 대운으로 들어와 있습니다. ' : '') +
-      '이 하나만 피하면 이 10년의 손실 대부분을 막습니다.</div></div></div>';
+    var best = sm.best, worst = sm.worst;
     var allCalm = state.signals.every(function (x) { return x.level === 'green'; });
+    var yongKo = SAJU.EL_KO[me.yongsin ? me.yongsin.el : me.eokbu.yong];
+    var openWhy = '';
+    (best.reasons || []).forEach(function (r) { if (/용신/.test(r) && !openWhy) openWhy = r; });
+    var h = '<section class="brief" id="brief">';
+    h += '<div class="brief-head"><span class="brief-k">내 사주 3줄 요약</span><span class="brief-sub">이 세 줄에 이 리포트의 마음을 담았습니다</span></div>';
+    // ① 무기 — 그릇과 버팀의 방식
+    h += '<div class="brief-row"><div class="brief-n">1</div><div class="brief-body"><div class="brief-t">' +
+      esc(sm.weapon.title) + ' — 남들은 모르는 내 진짜 무기</div><div class="brief-d">' +
+      '타고난 결은 <b>' + DAY_SHORT[me.p.ds] + ' 사람</b>입니다. 내 사주에서 <b>' + sm.weapon.need + '</b> 기운은 <b>' + sm.weapon.god +
+      '</b> — ' + esc(sm.weapon.body) + '. 그동안 힘들 때마다 이 방식으로 버텨오셨고, 그래서 늘 혼자 감당해 온 시간이 많았습니다.</div></div></div>';
+    // ② 가장 크게 문이 열리는 해
+    h += '<div class="brief-row open"><div class="brief-n">2</div><div class="brief-body"><div class="brief-t">' +
+      '앞으로 10년 중 가장 크게 문이 열리는 해는 ' + best.year + '년 ' + gzChars(best.stem, best.branch, true) + ' ' + levelIcon(best.level) + '</div>' +
+      '<div class="brief-d">만 <b>' + best.age + '세</b>의 해입니다. ' +
+      (openWhy ? '내게 부족했던 <b>' + yongKo + ' 기운</b>이 들어오는 때라, ' : '') +
+      (OPEN_LINE[best.godEl] || '흐름이 부드러워지는 때입니다') + '. 미뤄 둔 신청·이사·새로운 인연은 이 해에 시작하면 힘이 덜 듭니다.</div></div></div>';
+    // ③ 그 기회를 지키기 위해 비켜갈 변수
     h += '<div class="brief-row warn"><div class="brief-n">3</div><div class="brief-body"><div class="brief-t">' +
-      (allCalm ? '앞으로 10년, 크게 부딪히는 해는 없습니다 ' + levelIcon('green')
-        : '가장 조심해야 할 해는 ' + sm.worst.year + '년 ' + gzChars(sm.worst.stem, sm.worst.branch, true) + ' ' + levelIcon(sm.worst.level)) + '</div>' +
-      '<div class="brief-d">' + (allCalm ? '그래도 굳이 꼽으면 ' + sm.worst.year + '년(' + sm.worst.age + '세)입니다. ' : sm.worst.age + '세 · ' + sm.worst.godName + ' 기운 · <b>' + levelWord(sm.worst.level) + '</b>. ') +
-      (allCalm ? '' : esc(sm.worst.reasons[0] || '기운이 겹치는 해입니다') + '. ') + '조심할 분야는 ' + sm.worst.watch.join(' · ') + '.</div></div></div>';
+      (allCalm ? '그 문을 지키는 열쇠는 평범한 하루입니다 ' + levelIcon('green')
+        : '그 문을 지키기 위해 비켜갈 변수는 ' + worst.year + '년 ' + gzChars(worst.stem, worst.branch, true) + ' ' + levelIcon(worst.level)) + '</div>' +
+      '<div class="brief-d">' + (allCalm ? '굳이 꼽으면 ' + worst.year + '년(' + worst.age + '세)입니다. ' : worst.age + '세 · ' + worst.godName + ' 기운 · <b>' + levelWord(worst.level) + '</b>. ') +
+      (allCalm ? '' : esc(worst.reasons[0] || '기운이 겹치는 해입니다') + '. ') +
+      '<b>' + worst.watch.join(' · ') + '</b>' + josa(worst.watch[worst.watch.length - 1], 'eul') + ' 살피며 지나면, 이 10년의 문은 지켜집니다.</div></div></div>';
     h += '</section>';
     return h;
   }
@@ -935,7 +978,7 @@
     var pl = me.pillars;
     var h = '<section class="sec" id="s1">' + secHead('01', '내 사주 원국 &amp; 핵심 설계도',
       '여덟 글자, 일간의 힘, 세 이론이 같은 곳을 가리키는지');
-    h += bridge('먼저, 내가 어떤 <b>그릇</b>과 <b>기운</b>을 타고났는지부터 펼칩니다. 이 여덟 글자가 뒤에 나올 모든 이야기의 출발점입니다.');
+    h += bridge('먼저, 내가 어떤 <b>그릇</b>과 <b>기운</b>을 타고났는지 천천히 펼쳐 봅니다. 이 여덟 글자가 뒤에 이어질 모든 이야기의 출발점입니다.');
     h += '<div class="board">' +
       pillarBlock('年', '년주', '조상 · 초년 · 집안', pl.year, false) +
       pillarBlock('月', '월주', '부모 · 직장 · 사회', pl.month, false) +
@@ -970,7 +1013,8 @@
       '<div class="sub">' + elCharIdx(SAJU.STEM_EL[me.p.ds]) + ' · ' + (me.p.ds % 2 === 0 ? '양' : '음') + '간</div>' +
       '<p>' + DAY_DESC[me.p.ds] + '</p>' +
       '<div class="big">' + (me.eokbu.strong ? '신강(身强) · 힘이 센 편' : '신약(身弱) · 힘을 보태야 하는 편') + ' · 지지 ' + Math.round(me.eokbu.score * 100) + '%</div>' +
-      '<p>' + strengthText(me) + '</p></div></div>';
+      '<p>' + strengthText(me) + '</p>' +
+      '<p class="heart-line">' + DAY_HEART[me.p.ds] + '</p></div></div>';
     h += '</div>';
 
     h += '<div class="grid-3" style="margin-top:16px">';
@@ -1394,17 +1438,53 @@
     return h + '</div>';
   }
 
-  function sec02(me, m, stx) {
+  function secPeople(me, m, stx) {
     var people = topPeople(me, m, 5);
     var pool = stx.pool.list;
     var poolEv = 0;
     pool.forEach(function (p) { poolEv += pv(p).length; });
     var bstr = birthStr(me);
     var sameBirth = ALL.filter(function (p) { return p.b === bstr && p.s === me.input.sex; }).length;
+    var stories = storyCards(me, m);
 
-    var h = '<section class="sec main" id="s2">' + secHead('02', '동명인 생애 시간축 비교',
-      matchScope().desc);
-    h += bridge('내 원국의 설계도를 보셨다면, 이제 나와 <b>같은 결을 타고난 실존 인물</b>들이 내 나이 무렵 실제로 무엇을 겪었는지 따라가 봅니다.');
+    var h = '<section class="sec main" id="s3">' + secHead('03', '먼저 간 사람들의 반전과 궤적',
+      '나와 같은 결을 타고난 선배들이 고비와 영광을 지나온 기록');
+    h += bridge('앞으로의 10년 지도를 보셨다면, 이제 실제로 나와 같은 결을 타고난 선배들이 인생의 고비와 영광을 어떻게 통과했는지 확인해 봅니다.');
+
+    // ① 반전 스토리 먼저 — 희망과 대리 경험
+    h += subHead('나와 같은 삼주·결의 선배들이 실제로 겪은 반전과 정점', '무너진 해가 끝이 아니었던 사람들');
+    if (stories.length) {
+      h += '<div class="stories">';
+      stories.forEach(function (x) {
+        h += '<div class="story story-card"><div class="story-head">' + esc(x.p.n) +
+          '<span class="story-badge">' + (m.core.indexOf(x.p) >= 0 ? '성별·일주·월지 일치' : '일주 일치') + '</span></div>' +
+          '<div class="story-line"><b>' + x.ca + '세</b> ' + esc(showLabel(x.cr[2], 64)) + ' <span class="arrow">→</span> <b>' + x.pa + '세</b> ' + esc(showLabel(x.pk[2], 64)) + '</div>' +
+          '<p>' + x.ca + '세에 크게 흔들렸지만, ' + (x.pa - x.ca) + '년 뒤 ' + x.pa + '세에 가장 크게 인정받았습니다. 무너진 해가 끝이 아니라 <b>다음 장의 시작</b>이었습니다.</p>' +
+          '<div class="story-heart">그 사람도 그때는 답을 몰랐을 것입니다. 버티는 동안 쌓인 것이 결국 다음 문을 열었습니다.</div></div>';
+      });
+      h += '</div>';
+      h += '<div class="story-note">흔들린 해와 빛난 해는 같은 사람 안에서 이어집니다. 지금의 흔들림이 마지막 장은 아닙니다.</div>';
+    } else {
+      h += '<div class="note">같은 사주 표본 중 <b>위기 뒤에 정점을 찍은 기록</b>이 아직 잡히지 않았습니다. 통계가 얇은 구간이라 단정하지 않습니다.</div>';
+    }
+
+    // ② 얼굴과 이름 — 대표 인물 명부
+    h += '<p class="roster-lead">' + rosterSentence(me) + '</p>';
+    h += '<div class="sub-h"><h3 id="rosterTitle">' + matchScope().title + '</h3>' +
+      '<span>얼굴과 이름 — 이 범위에서 사건을 남긴 실존 인물 · 탭을 누르면 범위가 바뀝니다</span></div>';
+    h += '<div class="scopes" id="rosterScopes">' + rosterCountsHtml(m) + '</div>';
+    h += '<div class="note scope-note" id="rosterNote">' + rosterNoteHtml(m, stx) + '</div>';
+    h += '<div id="rosterList">' + rosterListHtml(me, m) + '</div>';
+
+    // ③ 원국 대조 — 짧고 바로 읽히는 표
+    h += subHead('원국 대조 — 무엇이 같고 무엇이 다른가', '같은 글자는 금색, 다른 글자는 회색');
+    h += matrixTable(me, people);
+    h += '<div class="note" style="margin-top:10px">같은 글자는 <b>같은 판</b>, 다른 글자는 <b>다른 결말의 씨앗</b>입니다. 년주는 조상·초년·집안, 월주는 부모·직장, 일주는 나·배우자, 시주는 자녀·말년을 맡습니다. 사주가 같아도 집안과 태어난 시가 다르면, 같은 파도가 다른 배에 부딪힙니다.</div>';
+
+    // ④ 부록 — 몰입을 끊지 않게 통계는 뒤로 모은다
+    h += '<div class="appendix">';
+    h += subHead('부록 · 실존 인물 상세 통계 데이터', '읽지 않아도 괜찮은 참고 자료 · 궁금할 때 펼쳐 보세요');
+    h += '<div class="appendix-lead">본문의 결론은 위에서 이미 다 드렸습니다. 아래는 그 결론을 만든 숫자들입니다 — 표본의 크기, 연령대별 기록, 사건의 종류.</div>';
     h += '<div class="kpis">' +
       '<div><b>' + pool.length.toLocaleString() + '</b><span>이 리포트의 표본</span><i>' + stx.poolShort + '</i></div>' +
       '<div><b>' + sameBirth + '</b><span>생일까지 같은 사람</span><i>성별 포함</i></div>' +
@@ -1415,22 +1495,10 @@
       '<div class="cohort-sub">사건 기록 <b>' + TOTALS.eventPeople.toLocaleString() + '명 · ' + TOTALS.events.toLocaleString() + '건</b> · 8자(출생시각) <b>' + TOTALS.eight.toLocaleString() + '명</b> · 이 일주 샤드 <b>' + ALL.length.toLocaleString() + '명</b> 전수 대조</div>' +
       '<div class="cohort-src">' + (SHARD.mode === 'shard' ? '내 일주 샤드만 내려받아 계산' : '내장 대조군') + '</div></div>';
     h += ladderHtml(m, stx);
-    h += '<div class="note" style="margin-top:10px">매칭 사다리 — 생일까지 같으면 <b>삼주+성별 ' + m.samju.length.toLocaleString() + '명</b>, 월지까지 넓히면 <b>최소 기준 ' + m.core.length.toLocaleString() + '명</b>입니다. 사건 기록이 풍부하고 사진이 있는 인물을 먼저 세우고, 위의 표·표·명부는 사건을 남긴 사람만 골라 보여줍니다.</div>';
-    h += '<div class="roster-lead">' + rosterSentence(me) + '</div>';
-
-    // 명부 제목은 실제 보고 있는 범위(8자 / 삼주 / 일주·월지 결)를 그대로 말한다.
-    h += '<div class="sub-h"><h3 id="rosterTitle">' + matchScope().title + '</h3>' +
-      '<span>얼굴과 이름 — 이 범위에서 사건을 남긴 실존 인물 · 탭을 누르면 범위가 바뀝니다</span></div>';
-    h += '<div class="scopes" id="rosterScopes">' + rosterCountsHtml(m) + '</div>';
-    h += '<div class="note scope-note" id="rosterNote">' + rosterNoteHtml(m, stx) + '</div>';
-    h += '<div id="rosterList">' + rosterListHtml(me, m) + '</div>';
-
-    h += subHead('원국 대조 — 무엇이 같고 무엇이 다른가', '같은 글자는 금색, 다른 글자는 회색');
-    h += matrixTable(me, people);
-    h += '<div class="note" style="margin-top:10px">같은 글자는 <b>같은 판</b>, 다른 글자는 <b>다른 결말의 씨앗</b>입니다. 년주는 조상·초년·집안, 월주는 부모·직장, 일주는 나·배우자, 시주는 자녀·말년을 맡습니다. 사주가 같아도 집안과 태어난 시가 다르면, 같은 파도가 다른 배에 부딪힙니다.</div>';
+    h += '<div class="note" style="margin-top:10px">매칭 사다리 — 생일까지 같으면 <b>삼주+성별 ' + m.samju.length.toLocaleString() + '명</b>, 월지까지 넓히면 <b>최소 기준 ' + m.core.length.toLocaleString() + '명</b>입니다. 사건 기록이 풍부하고 사진이 있는 인물을 먼저 세우고, 아래 표·명부는 사건을 남긴 사람만 골라 보여줍니다.</div>';
 
     h += subHead('연령대별 시간축 — 같은 나이에 무엇이 왔나', '행 = 인물, 열 = 나이 · 맨 윗줄은 그 나이의 내 대운');
-    h += '<div class="calm" id="calm02"><div class="calm-h">먼저 읽어 주세요 — 이 표를 읽는 법</div>' +
+    h += '<div class="calm" id="calm03"><div class="calm-h">먼저 읽어 주세요 — 이 표를 읽는 법</div>' +
       '<p>이 기록은 나에게도 똑같이 일어난다는 <b>예언이 아니라</b>, 비슷한 기운을 탄 사람들이 조심했던 <b>갈림길 사례</b>입니다. ' +
       '같은 표본 안에서도 <b>대부분은 이 시기를 무사히 넘겼거나 위기 뒤에 다시 올라섰습니다.</b></p></div>';
     h += decadeTable(me, people);
@@ -1446,6 +1514,8 @@
     h += subHead('한 사람씩, 나이 순으로', '각 인물의 사건을 5개 영역 배지로 분류해 시간 순으로');
     h += '<div class="tlps">' + people.slice(0, 3).map(function (p) { return timelineCard(me, p); }).join('') + '</div>';
     h += '<div class="note" style="margin-top:10px">사건 옆의 <b>干支 십신</b>은 그 나이에 그 사람이 지나던 대운입니다. <b>내 나이</b> 표시는 지금 내 나이 ±2년 안의 기록 — 같은 시기를 어떻게 통과했는지 바로 견줄 수 있습니다.</div>';
+    h += '</div>';
+
     h += '</section>';
     return h;
   }
@@ -1518,18 +1588,19 @@
     return t;
   }
 
-  function sec03(me, m, stx) {
+  function secRoadmap(me, m, stx) {
     state._roadUsed = {};
     var cur = me.current;
     var sig = state.signals;
     var worst = sig.slice().sort(function (a, b) { return b.score - a.score; })[0];
     var best = sig.slice().sort(function (a, b) { return a.score - b.score; })[0];
-    var h = '<section class="sec" id="s3">' + secHead('03', '앞으로 10년 · 대세운 로드맵',
-      '내 사주 변화 · 같은 사주군의 실제 사건 · 준비할 점을 한 해씩');
-    h += bridge('먼저 간 사람들의 궤적을 확인했다면, 이제 지금부터 내 앞의 10년 — <b>어느 해에 조심하고 어느 해에 치고 나갈지</b> 연도별로 짚어봅니다.');
+    var h = '<section class="sec" id="s2">' + secHead('02', '앞으로 10년 · 대세운 로드맵',
+      '한 해씩 — 문이 열리는 때와 잠시 숨을 고를 때');
+    h += bridge('내 원국의 설계도를 확인했다면, 이제 가장 궁금한 질문으로 넘어갑니다 — 앞으로 10년, 언제 내 문이 크게 열리고 언제 숨을 고를까요?');
+    h += '<div class="road-legend">한 해마다 네 줄로 읽습니다 — <b>①</b> 그해의 기운 · <b>②</b> 같은 사주군이 그 나이에 남긴 실제 기록 · <b>③</b> 미리 준비할 점 · <b>④</b> 사람과 마음.</div>';
     h += '<div class="road-top">' +
-      (cur ? '<div class="rt"><span>지금 대운</span><b>' + gzChars(cur.s, cur.br) + ' ' + SAJU.GODS[cur.god] + '</b><i>' + cur.fromAge + '–' + cur.toAge + '세</i></div>' : '') +
-      '<div class="rt good"><span>가장 열리는 해</span><b>' + best.year + ' ' + gzChars(best.stem, best.branch) + '</b><i>' + levelWord(best.level) + '</i></div>' +
+      (cur ? '<div class="rt"><span>지금 대운</span><b>' + gzChars(cur.s, cur.br) + ' ' + SAJU.GODS[cur.god] + '</b><i>' + cur.fromAge + '–' + cur.toAge + '세 · 지금 서 계신 자리</i></div>' : '') +
+      '<div class="rt good hero"><span>가장 열리는 해</span><b>' + best.year + ' ' + gzChars(best.stem, best.branch) + '</b><i>' + levelWord(best.level) + '</i><em class="rt-flag">✦ 문이 열리는 때</em></div>' +
       '<div class="rt bad"><span>가장 조심할 해</span><b>' + worst.year + ' ' + gzChars(worst.stem, worst.branch) + '</b><i>' + levelWord(worst.level) + '</i></div>' +
       '<div class="rt"><span>다음 대운</span><b>' + (function () {
         var nx = me.daewoon.list.filter(function (d) { return d.fromAge > me.age; })[0];
@@ -1569,8 +1640,8 @@
         });
       } else {
         h += '<div class="yv none">' + (ev.dwAll
-          ? '이 대운 ' + ev.dwAll.gz + ' ' + ev.dwAll.god + ' ' + ev.dwAll.lo + '–' + ev.dwAll.hi + '세에 남은 표본 기록 ' + ev.dwAll.n + '건(위기 ' + ev.dwAll.sev + ')은 앞선 해에서 모두 소개했습니다 — 이 해는 세운 신호로 판단하세요.'
-          : '이 나이 무렵 표본 기록이 남아 있지 않습니다 — 세운 신호로 판단하세요.') + '</div>';
+          ? '이 대운 ' + ev.dwAll.gz + ' ' + ev.dwAll.god + ' ' + ev.dwAll.lo + '–' + ev.dwAll.hi + '세에 남은 표본 기록 ' + ev.dwAll.n + '건(위기 ' + ev.dwAll.sev + ')은 앞선 해에서 모두 소개했습니다 — 이 해는 세운의 흐름으로 판단하세요.'
+          : '이 나이 무렵 표본 기록이 남아 있지 않습니다 — 세운의 흐름으로 판단하세요.') + '</div>';
       }
       if (ev.scope !== 'none') {
         h += '<div class="yv-src">' + (ev.scope === 'dw'
@@ -1579,6 +1650,7 @@
       }
       h += '</div></div>';
       h += '<div class="yr-l3"><i>③</i><div>' + yearPrep(me, s) + '</div></div>';
+      h += '<div class="yr-l4"><i>④</i><div>' + HEART[s.godEl] + '</div></div>';
       h += '</article>';
     });
     h += '</div>';
@@ -1614,16 +1686,18 @@
     var rx = RX[y];
     var gi = me.yongsin ? me.yongsin.giEl : SAJU.CONTROLS[y];
     var name = me.input.name ? me.input.name + '님' : '당신';
-    var h = '<div class="rx">';
+    var h = '<div class="rx rx-card">';
     h += '<div class="rx-to">' + esc(name) + '께</div>';
-    h += '<p class="rx-intro">사주는 정해진 운명이 아니라 <b>기울어진 저울</b>입니다. 지금의 저울은 ' + SAJU.EL[y] + '(' + SAJU.EL_KO[y] + ') 쪽으로 무게를 옮겨 주면 균형이 잡힙니다. 거창할 필요 없습니다. 아래 세 가지만, 오늘부터.</p>';
+    h += '<p class="rx-intro">사주는 정해진 운명이 아니라 <b>기울어진 저울</b>입니다. 그 저울은 거창한 결심이 아니라 오늘의 작은 선택으로 조금씩 내 쪽으로 옮겨집니다. 지금의 저울은 ' + SAJU.EL[y] + '(' + SAJU.EL_KO[y] + ') 쪽으로 무게를 옮겨 주면 균형이 잡힙니다. 아래 세 가지만, 오늘부터 천천히.</p>';
     h += '<div class="rx-item"><div class="rx-n">1</div><div><b>색과 방향</b> — ' + rx.color + ' 계열을 옷이나 소품에 곁들이고, 앉을 때 ' + rx.dir + '을 등지게 하세요.</div></div>';
     h += '<div class="rx-item"><div class="rx-n">2</div><div><b>매일의 루틴</b> — ' + rx.habit + '.</div></div>';
     h += '<div class="rx-item"><div class="rx-n">3</div><div><b>사람을 대하는 태도</b> — ' + rx.rel + '.</div></div>';
+    h += '<div class="rx-heart"><b>마음의 경계를 지키는 법</b> — 지금까지 관계에서 혼자 참아온 시간이 있다면, 이제는 조금 달라져도 됩니다. 내 마음의 경계는 사람을 밀어내는 벽이 아니라, 오래 함께하기 위해 세우는 울타리입니다. 부탁을 정중히 거절하는 한마디도, 도움을 청하는 한마디도 관계를 망치지 않습니다.</div>';
     h += '<div class="rx-avoid">피하면 좋은 것 — ' + rx.avoid + '. 그리고 기신 ' + SAJU.EL[gi] + '(' + SAJU.EL_KO[gi] + ') 기운이 강한 사람·일에는 <b>한 박자 늦게</b> 반응하세요.</div>';
-    h += '<p class="rx-close">운은 크게 오지 않습니다. 작게, 자주, 오래 — 그게 이 사주가 이기는 방법입니다.</p>';
+    h += '<p class="rx-close">운은 크게 오지 않습니다. 작게, 자주, 오래 — 그게 이 사주가 사람과 운을 오래 곁에 두는 방법입니다.</p>';
     h += '<div class="rx-letter"><p>오늘 밤, 잠들기 전에 딱 한 가지 만 해보세요. <b>' + rx.habit.split(',')[0] + '</b>. 그 작은 행동 하나가 내일 아침의 나를 조금 다르게 만들고, 그 하루가 쌓여 대운 하나를 바꿉니다.</p>' +
-      '<p>지금이 끝이 아니라 <b>다음 장의 첫 줄</b>입니다. ' + (me.current ? '이 ' + SAJU.STEMS[me.current.s] + SAJU.BRANCHES[me.current.br] + ' 대운이 ' + me.current.fromAge + '세부터 ' + me.current.toAge + '세까지 당신을 덮고 있으니, ' : '') + '그 안에서 충분히 천천히 가셔도 됩니다.</p>' +
+      '<p>당신을 알아봐 주는 귀인은 화려한 자리보다, 당신의 말을 끝까지 들어 주는 사람의 얼굴로 옵니다. 이 편지를 덮고 나서 문득 떠오르는 사람 한 명에게 안부를 전해 보세요. 인연은 그렇게 다시 이어집니다.</p>' +
+      '<p>지금이 끝이 아니라 <b>다음 장의 첫 줄</b>입니다. ' + (me.current ? '이 ' + SAJU.STEMS[me.current.s] + SAJU.BRANCHES[me.current.br] + ' 대운이 ' + me.current.fromAge + '세부터 ' + me.current.toAge + '세까지 당신을 감싸고 있으니, ' : '') + '그 안에서 충분히 천천히 가셔도 됩니다.</p>' +
       '<p class="rx-last">당신과 같은 결을 타고난 사람들이 이미 그 길을 걸어갔고, 지금도 걸어가고 있습니다. 당신만 늦은 것이 아닙니다.</p></div>';
     h += '<div class="rx-sign">同命錄 × 슬기로운 사주생활 드림</div></div>';
     return h;
@@ -1632,15 +1706,15 @@
   // ── 마지막 장 — 함께 맞춰보면 더 선명해지는 다음 동명록 ──
   function nextCard(me) {
     var w = state.summary.worst;
-    var wWord = w.level === 'red' ? '무조건 조심할 해' : w.level === 'yellow' ? '신중할 해' : '한숨 돌리는 해';
+    var wWord = levelWord(w.level);
     var h = '<div class="next-card">';
     h += '<div class="nc-k">함께 맞춰보면 더 선명해지는 다음 동명록</div>';
     h += '<h3>한 사람의 사주는, 옆 사람의 사주와 맞물려야 온전히 보입니다</h3>';
     h += '<div class="nc-grid">';
     h += '<div class="nc-i"><div class="nc-t">배우자 · 연인 · 자녀의 동명록</div>' +
       '<p>내 대운의 파도가 밀려올 때, 내 옆 사람의 대운은 어디를 향하고 있을까요? 한 집안의 흐름은 함께 볼 때 비로소 맞물립니다.</p></div>';
-    h += '<div class="nc-i"><div class="nc-t">동업자 · 핵심 파트너의 동명록</div>' +
-      '<p>내가 <b>' + wWord + '</b>(' + w.year + '년 ' + gzChars(w.stem, w.branch) + ')를 지날 때, 함께 일하는 파트너는 치고 나가는 시기일 수 있습니다.</p></div>';
+    h += '<div class="nc-i"><div class="nc-t">함께 일하는 사람의 동명록</div>' +
+      '<p>내가 <b>' + wWord + '</b>(' + w.year + '년 ' + gzChars(w.stem, w.branch) + ')를 지날 때, 함께 일하는 파트너는 문이 열리는 시기일 수 있습니다.</p></div>';
     h += '<div class="nc-i"><div class="nc-t">매년 새로 여는 신년 세운 업데이트</div>' +
       '<p>10년 대운 위에서도 해마다 세운의 결은 바뀝니다. 새로운 해가 열릴 때마다 올해의 지도를 다시 꺼내 보세요.</p></div>';
     h += '</div>';
@@ -1652,23 +1726,11 @@
   }
 
   function sec04(me, m, stx) {
-    var stories = storyCards(me, m);
     var h = '<section class="sec" id="s4">' + secHead('04', '지나온 길 &amp; 오늘의 처방',
       '버텨온 시간을 짚고, 오늘 할 세 가지로 닫습니다');
-    h += bridge('앞의 10년 지도를 손에 쥐었다면, 마지막으로 <b>지나온 시간</b>을 돌아보고 오늘 당장 시작할 수 있는 <b>작은 개운 습관</b>으로 닫습니다.');
-    h += subHead('지나온 길 — 한 편으로 읽는 내 인생', '지나온 대운을 옆으로 넘겨 읽습니다');
+    h += bridge('타고난 기운과 10년의 흐름, 선배들의 궤적까지 모두 보셨습니다. 이제 이 운을 내 편으로 만드는 오늘의 작은 행동으로 닫습니다.');
+    h += subHead('지나온 길 — 한 편으로 읽는 내 인생', '지나온 대운을 천천히 되짚어 읽습니다');
     h += renderChapters(me);
-    if (stories.length) {
-      h += subHead('무너진 해가 끝이 아니었던 사람들', '같은 사주로 위기를 지나 정점을 찍은 기록');
-      h += '<div class="stories">';
-      stories.forEach(function (x) {
-        h += '<div class="story"><div class="story-head">' + esc(x.p.n) +
-          '<span class="story-badge">' + (m.core.indexOf(x.p) >= 0 ? '성별·일주·월지 일치' : '일주 일치') + '</span></div>' +
-          '<div class="story-line"><b>' + x.ca + '세</b> ' + esc(showLabel(x.cr[2], 64)) + ' <span class="arrow">→</span> <b>' + x.pa + '세</b> ' + esc(showLabel(x.pk[2], 64)) + '</div>' +
-          '<p>' + x.ca + '세에 크게 흔들렸지만, ' + (x.pa - x.ca) + '년 뒤 ' + x.pa + '세에 가장 크게 인정받았습니다. 무너진 해가 끝이 아니라 <b>다음 판의 시작</b>이었습니다.</p></div>';
-      });
-      h += '</div>';
-    }
     h += '<div class="card advice" style="margin-top:14px">' + adviceRows(me, stx) + '</div>';
     h += rxBlock(me);
     h += nextCard(me);
@@ -1679,8 +1741,9 @@
   // ── 렌더 ─────────────────────────────
   function render(me, m, st) {
     // 1페이지 = 전용 표지 + 3줄 요약 한 장. 인쇄에서는 이 묶음 뒤에서만 강제로 장을 넘긴다.
+    // v7.1 순서 — 원국을 본 직후에 가장 궁금한 10년을 먼저, 사람 이야기는 그 다음, 처방으로 닫는다.
     var h = '<div class="paper-cover">' + coverBlock(me) + briefBlock(me) + '</div>'
-      + sec01(me) + sec02(me, m, st) + sec03(me, m, st) + sec04(me, m, st);
+      + sec01(me) + secRoadmap(me, m, st) + secPeople(me, m, st) + sec04(me, m, st);
     h += '<div class="actions">' +
       '<button class="btn" id="dlPptx"><span class="ic">⤓</span> PPTX 리포트</button>' +
       '<button class="btn ghost" id="dlPdf"><span class="ic">⎙</span> PDF 저장 / 인쇄</button></div>' +
@@ -1986,7 +2049,7 @@
     var ds = me.p.ds;
     var g = me.gyeokguk.name;
     var trait = {
-      '건록격': '내 힘으로 서는 자립형', '양인격': '승부처에서 힘이 나는 추진형',
+      '건록격': '내 힘으로 서는 자립형', '양인격': '고비에서 힘이 솟는 추진형',
       '식신격': '만들어서 먹고사는 생산형', '상관격': '틀을 깨는 재능형',
       '편재격': '사람과 돈을 크게 굴리는 사업형', '정재격': '한 우물에서 실속을 챙기는 관리형',
       '편관격': '압박을 견디며 단련되는 책임형', '정관격': '질서와 직책으로 인정받는 조직형',
@@ -1998,7 +2061,7 @@
   }
 
   // ── 인생 서사(대운을 한 편의 글로) ─────────
-  var PHASE_WORD = { 0: '뿌리를 내리던 때', 1: '세상에 이름을 알리기 시작한 때', 2: '무게가 실리던 때', 3: '판을 바꾸기 시작한 때', 4: '남은 것을 추스르는 때' };
+  var PHASE_WORD = { 0: '뿌리를 내리던 때', 1: '세상에 이름을 알리기 시작한 때', 2: '무게가 실리던 때', 3: '삶의 방향이 바뀌기 시작한 때', 4: '남은 것을 추스르는 때' };
   function phaseWord(age) {
     if (age < 16) return PHASE_WORD[0];
     if (age < 31) return PHASE_WORD[1];
@@ -2329,7 +2392,7 @@
     { color: '노랑·베이지', dir: '중앙(집·사무실)', habit: '정해진 시간에 먹고 자기, 책상 위를 비우기',
       rel: '약속을 지키고 중간에서 조율하기 — 신뢰가 자산이 됩니다', avoid: '혼자 다 떠안고 버티는 습관' },
     { color: '흰색·금속', dir: '서쪽', habit: '하루 10분 정리정돈, 결정할 일은 오전에 끝내기',
-      rel: '선을 분명히 긋기 — 미련한 관계를 정리하면 자리가 납니다', avoid: '날카로운 말로 사람을 베는 것' },
+      rel: '내 마음의 경계를 다정하게 말하기 — 건강한 거리가 관계를 오래 지켜 줍니다', avoid: '서운함을 쌓아 두다 한 번에 터뜨리는 것' },
     { color: '검정·남색', dir: '북쪽', habit: '7시간 수면, 잠들기 전 책 10분, 물 자주 마시기',
       rel: '끝까지 듣기 — 경청이 정보와 사람을 데려옵니다', avoid: '생각만 많아져 밤새 뒤척이는 것' }
   ];
@@ -2493,8 +2556,8 @@
   }
   function strengthText(me) {
     return me.eokbu.strong
-      ? '월령과 지지의 힘이 일간에 실려 있습니다. 힘이 넘칠 때는 새 일을 벌이기보다 이미 벌인 일을 수확하는 편이 이득입니다.'
-      : '월령의 힘이 일간을 누르는 구조입니다. 혼자 밀어붙이기보다 배움·동료·시스템에 기대는 편이 성과가 큽니다.';
+      ? '월령과 지지의 힘이 일간에 실려 있습니다. 힘이 남을 때는 새 일을 벌이기보다, 이미 곁에 둔 사람과 일을 돌보는 편이 마음을 편하게 합니다.'
+      : '월령의 힘이 일간을 누르는 구조입니다. 그래서 혼자 밀어붙일 때보다 배움과 동료, 좋은 시스템에 기대는 편이 훨씬 편안하고 성과도 큽니다. 기대는 것은 부족함이 아닙니다.';
   }
 
   function adviceRows(me, st) {
@@ -2518,9 +2581,9 @@
     }
     var w = state.summary.worst;
     rows.push(['三', w.year + '년 ' + w.gz + josa(w.gz, 'eun') + ' 신호등이 <b>' + levelIcon(w.level) + ' ' + levelWord(w.level) + '</b>입니다. ' +
-      (w.level === 'green' ? '큰 충돌은 없지만, ' : '그해에는 ') + w.watchLong + '에 특히 주의하세요.']);
+      (w.level === 'green' ? '큰 흔들림은 없지만, ' : '그해에는 ') + w.watchLong + ' — 이 한 가지만 살피면 흐름이 한결 가벼워집니다.']);
     var b = state.summary.best;
-    if (b && b !== w) rows.push(['四', '반대로 ' + b.year + '년 ' + b.gz + josa(b.gz, 'eun') + ' <b>' + levelIcon(b.level) + ' ' + levelWord(b.level) + '</b>입니다. 미뤄 둔 신청·계약·이동은 이 해에 밀면 힘이 덜 듭니다.']);
+    if (b && b !== w) rows.push(['四', '반대로 ' + b.year + '년 ' + b.gz + josa(b.gz, 'eun') + ' <b>' + levelIcon(b.level) + ' ' + levelWord(b.level) + '</b>입니다. 미뤄 둔 신청·새로운 인연·이사는 이 해에 시작하면 힘이 덜 듭니다.']);
     rows.push(['五', '이론 합의 지수 ' + me.agreement.score + '% — ' + me.agreement.note + '. 합의가 낮을수록 해석이 갈리는 사주이므로 단정하지 말고 두 흐름을 함께 보세요.']);
     return rows.map(function (r) { return '<div class="row"><div class="k">' + r[0] + '</div><div>' + r[1] + '</div></div>'; }).join('');
   }
