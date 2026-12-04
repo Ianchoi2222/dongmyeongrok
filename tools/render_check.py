@@ -684,47 +684,48 @@ def main():
     ck('6개 격 파격 탐지 경로 복구', any(sp['g'].get(k, 0) > 0 for k in six),
        str((sp['n'], sp['g'])))
 
-    # ── v7.5 PDF 저장 파일명 — 인쇄 시 document.title = 동명록_{이름}_{생년월일} ──
-    by, bm, bd2 = [int(x) for x in bdate.split('-')]
-    ymd = '%d%02d%02d' % (by, bm, bd2)
+    # ── v7.6 PDF 저장 파일명 — 리포트가 열려 있는 동안 document.title = 동명록_{이름}_나와 결이 같은 사람들 ──
+    # 모바일 브라우저는 인쇄 미리보기에서 '저장'을 누르기까지 몇 초가 걸려 afterprint 뒤에 파일명을 읽는다.
+    # 그래서 v7.6은 인쇄가 끝나도 제목을 되돌리지 않고, 리포트 화면 내내 PDF 파일명을 유지한다.
+    tail = '나와 결이 같은 사람들'
     base_title = '동명록 | 나와 같은 사주를 타고난 사람들'
     opened_title = str(ctx.eval('document.title'))
-    ck('리포트를 열면 탭 제목 = 동명록_이름_생년월일',
-       opened_title == '동명록_검증_' + ymd, opened_title)
-    ck('beforeprint·afterprint 리스너 등록',
-       int(str(ctx.eval('(window.__listeners["beforeprint"]||[]).length'))) >= 1 and
-       int(str(ctx.eval('(window.__listeners["afterprint"]||[]).length'))) >= 1)
+    ck('1. 리포트를 열면 탭 제목 = 동명록_이름_나와 결이 같은 사람들',
+       opened_title == '동명록_검증_' + tail, opened_title)
+    ap_list = int(str(ctx.eval('(window.__listeners["afterprint"]||[]).length')))
+    ck('2. beforeprint는 등록 · afterprint 제목 복구는 없음',
+       int(str(ctx.eval('(window.__listeners["beforeprint"]||[]).length'))) >= 1 and ap_list == 0,
+       str(ap_list))
     # 인쇄 직전 이름 칸을 고치고 금지 문자를 섞어도 파일명으로 쓸 수 있게 정리되는지
     ctx.eval("__els['#name'].value = '최/경*락:?'")
     n_list = int(str(ctx.eval("window.__fire('beforeprint')")))
     bp_title = str(ctx.eval('document.title'))
-    ck('beforeprint가 최신 입력값·금지 문자 정리 반영',
-       n_list >= 1 and bp_title == '동명록_최경락_' + ymd, bp_title)
+    ck('3. beforeprint가 최신 입력값·금지 문자 정리 반영',
+       n_list >= 1 and bp_title == '동명록_최경락_' + tail, bp_title)
+    # afterprint가 늦게 와도(=모바일이 저장 직후 제목을 읽어도) 제목이 그대로여야 한다
     ctx.eval("window.__fire('afterprint')")
-    ap_title = str(ctx.eval('document.title'))
     ctx.eval('window.__flushTimers()')
-    ap_title2 = str(ctx.eval('document.title'))
-    ck('afterprint는 바로 되돌리지 않고 잠시 뒤 복구(인쇄 파일명 유지)',
-       ap_title == bp_title and ap_title2 == base_title, str((ap_title, ap_title2)))
-    # 이름을 비우면 동명록_{생년월일}
+    ap_title = str(ctx.eval('document.title'))
+    ck('4. afterprint 뒤에도 제목 유지 (모바일 저장 파일명)', ap_title == bp_title, ap_title)
+    # 이름을 비우면 동명록_나와 결이 같은 사람들
     ctx.eval("__els['#name'].value = ''; DONG_DEBUG.me().input.name = ''; window.__fire('beforeprint')")
     noname_title = str(ctx.eval('document.title'))
-    ck('이름 미입력 시 파일명 = 동명록_생년월일', noname_title == '동명록_' + ymd, noname_title)
-    ctx.eval("DONG_DEBUG.me().input.name = '검증'; window.__fire('afterprint')")
-    ctx.eval('window.__flushTimers()')
-    # PDF 저장/인쇄 버튼 — 누르면 제목을 맞춘 뒤 window.print()를 부른다
-    ctx.eval("__els['#name'].value = '검증'")
+    ck('5. 이름 미입력 시 파일명 = 동명록_나와 결이 같은 사람들',
+       noname_title == '동명록_' + tail, noname_title)
+    # PDF 저장/인쇄 버튼 — 누르면 최신 이름으로 제목을 맞춘 뒤 window.print()를 부른다
+    ctx.eval("__els['#name'].value = '검증'; DONG_DEBUG.me().input.name = '검증'")
     dl = json.loads(str(ctx.eval("JSON.stringify({has: !!(__els['#dlPdf'] && __els['#dlPdf'].__l && __els['#dlPdf'].__l.click)})")))
-    ck('PDF 저장 버튼 핸들러 연결', dl['has'] is True)
+    printed = -1
     if dl['has']:
         ctx.eval("window.__printed = 0; __els['#dlPdf'].__l.click()")
-        btn_title = str(ctx.eval('document.title'))
         printed = int(str(ctx.eval('window.__printed')))
-        ck('PDF 버튼 → 제목 설정 후 window.print()',
-           printed == 1 and btn_title == '동명록_검증_' + ymd, str((printed, btn_title)))
-    ctx.eval("window.__fire('afterprint')")
+    after_btn = str(ctx.eval('document.title'))
     ctx.eval('window.__flushTimers()')
-    ck('출력 후 제목 복구', str(ctx.eval('document.title')) == base_title, str(ctx.eval('document.title')))
+    after_btn2 = str(ctx.eval('document.title'))
+    ck('6. PDF 버튼 → 최신 제목 설정 + window.print(), 출력 후에도 유지',
+       dl['has'] is True and printed == 1 and
+       after_btn == '동명록_검증_' + tail and after_btn2 == after_btn,
+       str((dl['has'], printed, after_btn, after_btn2)))
 
     ok = True
     for name, res, extra in checks:

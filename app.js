@@ -178,7 +178,7 @@
 
   function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
   // 데이터·스크립트 버전 — 샤드/통계 JSON 이 갱신되면 반드시 올린다(재방문자 캐시 무효화).
-  var VER = '7.5';
+  var VER = '7.6';
   function bustUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + VER; }
   function fetchJson(url) {
     var u = bustUrl(url);
@@ -351,6 +351,10 @@
     }
     unk.addEventListener('change', sync); sync();
 
+    // 리포트를 연 뒤 이름을 고치면 탭 제목(=PDF 파일명)도 바로 따라간다.
+    var nameEl = $('#name');
+    if (nameEl) nameEl.addEventListener('input', function () { if (state.me) applyPdfTitle(); });
+
     $('#form').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var bd = $('#birth').value;
@@ -379,9 +383,14 @@
   }
   // ── PDF 저장 파일명 ─────────────────────────
   // 브라우저는 'PDF로 저장'할 때 문서 제목(document.title)을 기본 파일명으로 쓴다.
-  // 그래서 리포트를 열 때·인쇄 직전(beforeprint·Ctrl+P)마다 제목을
-  // '동명록_{이름}_{생년월일}'로 맞춰 두고, 인쇄가 끝나면 원래 제목으로 되돌린다.
+  // v7.6: 모바일 브라우저(삼성 인터넷 등)는 인쇄 미리보기에서 사용자가 '저장'을 누르기까지
+  // 몇 초가 걸리고 afterprint 시점도 제각각이라, 인쇄 뒤 제목을 되돌리면(v7.5) 그 원래 제목이
+  // 파일명으로 저장됐다. 그래서 리포트가 열려 있는 동안에는
+  // document.title 을 '동명록_{이름}_나와 결이 같은 사람들'로 계속 유지하고,
+  // 인쇄 직전(beforeprint·PDF 버튼)과 이름 수정 때마다 최신 입력값으로 다시 맞춘다.
+  // (입력 화면으로 되돌아가는 경로가 생기면 그때만 BASE_TITLE 로 복구하면 된다.)
   var BASE_TITLE = '동명록 | 나와 같은 사주를 타고난 사람들';
+  var PDF_TAIL = '나와 결이 같은 사람들';
   // 파일명에 쓸 수 없는 문자(/:*?"<>|\ 와 제어문자)는 지우고, 길이도 줄인다.
   function fileSafe(s) {
     return String(s == null ? '' : s)
@@ -397,19 +406,12 @@
     // 인쇄 직전에 이름 칸을 고쳤다면 그 최신 입력값을 먼저 쓴다.
     var el = $('#name');
     var nm = fileSafe(el && el.value !== undefined && el.value !== '' ? el.value : (me.input.name || ''));
-    return '동명록' + (nm ? '_' + nm : '') + '_' + me.input.y + p2(me.input.m) + p2(me.input.d);
+    return '동명록_' + (nm ? nm + '_' : '') + PDF_TAIL;
   }
   function applyPdfTitle() { document.title = pdfTitle(); return document.title; }
-  function restoreTitle() { document.title = BASE_TITLE; return document.title; }
-  // 인쇄가 끝나도 브라우저가 파일명을 읽는 순간이 afterprint 뒤일 수 있어, 곧바로 되돌리지 않고 잠깐 뒤에 복구한다.
-  var titleTimer = null;
-  function restoreTitleSoon() {
-    if (titleTimer) { clearTimeout(titleTimer); titleTimer = null; }
-    titleTimer = setTimeout(function () { titleTimer = null; restoreTitle(); }, 1500);
-  }
-  // Ctrl+P 등 브라우저 자체 인쇄도 beforeprint에서 최신 값으로 맞춘다.
+  // Ctrl+P·브라우저 메뉴 인쇄도 beforeprint에서 최신 값으로 맞춘다.
+  // afterprint 복구는 없다 — 모바일에서 저장이 끝날 때까지 제목을 그대로 둬야 파일명이 맞는다.
   window.addEventListener('beforeprint', applyPdfTitle);
-  window.addEventListener('afterprint', restoreTitleSoon);
 
   function setLoadText(t) { var el = $('#loadTitle'); if (el) el.textContent = t; }
   function setLoadBar(pct) { var el = $('#loadBar'); if (el) el.style.width = Math.max(6, Math.min(100, pct)) + '%'; }
