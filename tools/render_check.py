@@ -255,7 +255,7 @@ def main():
     exp = json.loads(str(ctx.eval(
         "(function(){var a=SAJU.analyze({sex:'%s',y:%d,m:%d,d:%d,h:%d,mi:%d,unknown:%s});"
         "return JSON.stringify({age:a.age, cur:a.current ? {s:SAJU.STEMS[a.current.s], b:SAJU.BRANCHES[a.current.br],"
-        "god:SAJU.GODS[a.current.god], from:a.current.fromAge, to:a.current.toAge} : null});})()"
+        "god:SAJU.GODS[a.current.god]+' \u00b7 '+SAJU.GODS[a.current.bGod], from:a.current.fromAge, to:a.current.toAge} : null});})()"
         % (sex, y, m, d, h, mi, 'false' if hhmm else 'true'))))
     ck('표지 개인화 훅 존재', bool(hook) and ('PROLOGUE' in hook) and ('무엇을 얻고' in hook), hook[:120])
     if exp['cur']:
@@ -495,6 +495,60 @@ def main():
     ck('1978 신강(火 60%대)', cl['a']['strong'] is True, str(cl['a']['strong']))
     ck('왕상휴수사 계수(巳월 火왕1.5)', cl['a']['wang'][1] >= 1.5, str(cl['a']['wang']))
     ck('용신 출처 표기', all(cl[k]['src'] in ('조후', '격국', '억부', '구응') for k in ('a', 'b', 'c', 'd')))
+
+    # ── v7.3 원국 카드 · 대운 블록에 천간·지지 십성 모두 ──
+    gg = json.loads(str(ctx.eval(r"""(function(){
+      var a = SAJU.analyze({sex:'%s',y:%d,m:%d,d:%d,h:%d,mi:%d,unknown:%s});
+      var P = a.pillars, keys = ['year','month','day','hour'];
+      var pil = {};
+      keys.forEach(function(k){ var p = P[k];
+        pil[k] = p ? {s:SAJU.STEMS[p.s]+SAJU.BRANCHES[p.b], stem:SAJU.GODS[p.god], br:SAJU.GODS[p.bGod],
+                      brMain:SAJU.JIJANGAN[p.b][SAJU.JIJANGAN[p.b].length-1]} : null; });
+      return JSON.stringify({pil: pil, cur: a.current ? a.current.i : null,
+        dw: a.daewoon.list.map(function(x){ return {gz:SAJU.STEMS[x.s]+SAJU.BRANCHES[x.br],
+          stem:SAJU.GODS[x.god], br:SAJU.GODS[x.bGod],
+          brMain:SAJU.JIJANGAN[x.br][SAJU.JIJANGAN[x.br].length-1]}; }),
+        past: a.daewoon.list.slice(0, (a.current ? a.current.i : 0) + 1).map(function(x){
+          return SAJU.STEMS[x.s]+SAJU.BRANCHES[x.br]+' '+SAJU.GODS[x.god]+' · '+SAJU.GODS[x.bGod]; })});
+    })()""" % (sex, y, m, d, h, mi, 'false' if hhmm else 'true'))))
+    pbs = re.findall(r'<div class="pb( day)?"><div class="pb-l">', html)
+    ck('원국 카드 4개 렌더', len(pbs) == (3 if not hhmm else 4), str(len(pbs)))
+    for k, order in (('year', 0), ('month', 1), ('day', 2), ('hour', 3)):
+        exp_p = gg['pil'][k]
+        if exp_p is None:
+            ck('원국 %s주 — 시각 미상 처리' % k, '시주 제외' in html)
+            continue
+        pat = ('<div class="pb-g"><span>' + ('일간 <b>나</b>' if k == 'day' else '천간 <b>' + exp_p['stem'] + '</b>') +
+               '</span><span>지지 <b>' + exp_p['br'] + '</b></span></div>')
+        ck('원국 %s주 %s — 천간·지지 십성(%s · %s)' % (k, exp_p['s'], exp_p['stem'], exp_p['br']), pat in html, pat)
+    godos = re.findall(r'<div class="godo">([^<]+)</div>', html)
+    want = [d['stem'] + ' · ' + d['br'] for d in gg['dw']]
+    ck('대운 10칸 — 천간·지지 십성 모두', godos == want, str(godos[:3]))
+    for d in gg['dw'][:2]:
+        ck('대운 %s 지지 십성 = %s 본기' % (d['gz'], d['brMain']), (d['stem'] + ' · ' + d['br']) in html)
+    ck('02 대운 표기 순서 안내', '대운 칸의 십성은 <b>천간 · 지지 본기</b> 차례' in html)
+    # 손검산 — 계획서에 적힌 실제 원국·대운 값과 대조한다(엔진을 다시 부르지 않는 독립 확인)
+    known = {('1975-01-02', 'M'): {'year': '편관', 'month': '정재', 'day': '식신'},
+             ('1979-02-19', 'F'): {'year': '식신', 'month': '정인', 'day': '겁재', 'hour': '비견'}}
+    if (bdate, sex) in known:
+        want_p = known[(bdate, sex)]
+        badp = [k for k, v in want_p.items() if not gg['pil'].get(k) or gg['pil'][k]['br'] != v]
+        ck('지지 십성 손검산 %s %s' % (bdate, '남' if sex == 'M' else '여'),
+           not badp, str([(k, gg['pil'].get(k)) for k in want_p]))
+    if (bdate, sex) == ('1975-01-02', 'M'):
+        ck('1975 대운 壬午 = 편재 · 정인',
+           any(d['gz'] == '壬午' and d['stem'] == '편재' and d['br'] == '정인' for d in gg['dw']),
+           str([d for d in gg['dw'] if d['gz'] == '壬午']))
+    chs = re.findall(r'<div class="chap-gz">.*?<small>([^<]+)</small></div>', html, re.S)
+    upto = (gg['cur'] + 1) if gg['cur'] is not None else 1
+    want_small = [d['stem'] + ' · ' + d['br'] for d in gg['dw'][:upto]]
+    ck('04 지나온 길 — 대운 카드마다 천간·지지 십성',
+       bool(chs) and len(chs) == len(want_small) and all(' · ' in c for c in chs), str(chs[:2]))
+    ck('04 지나온 길 대운 카드 값 정확', chs == want_small, str((chs[:3], want_small[:3])))
+    if gg['cur'] is not None:
+        cd = gg['dw'][gg['cur']]
+        ck('표지 현재 대운 칩 — 천간·지지 십성',
+           ('현재 대운 ' + cd['gz'] + ' · ' + cd['stem'] + ' · ' + cd['br']) in html, cd['gz'])
 
     # ── 길흉 등급은 v5 경로 그대로 (고전 엔진은 해석 전용) ──
     v5ref = {'a': (4, True), 'b': (1, False), 'c': (1, False), 'd': (0, True)}

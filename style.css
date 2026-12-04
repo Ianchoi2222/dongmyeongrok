@@ -699,7 +699,10 @@ section.sec { scroll-margin-top: 70px; }
 .pb-h { font-family: var(--serif); font-size: 34px; color: var(--navy); line-height: 1.2; margin-top: 6px; letter-spacing: .04em; }
 .pb.unknown .pb-h { color: var(--gray-2); }
 .pb-k { font-size: 12px; color: var(--gray); margin-top: 2px; }
-.pb-g { display: inline-block; margin-top: 9px; font-size: 11px; color: var(--gold); border-top: 1px solid var(--line-2); padding-top: 7px; width: 100%; }
+.pb-g { display: block; margin-top: 8px; font-size: 10.5px; color: var(--gold); border-top: 1px solid var(--line-2); padding-top: 6px; width: 100%; line-height: 1.45; }
+.pb-g span { display: block; white-space: nowrap; }
+.pb-g span + span { margin-top: 1px; }
+.pb-g b { font-family: var(--serif); font-size: 11.5px; font-weight: 600; color: inherit; }
 .pb-m { font-size: 10px; color: var(--gray-2); margin-top: 3px; }
 .pb.day .pb-g { color: #8A6A2E; }
 .pb-s { margin-top: 7px; font-size: 10px; color: var(--navy-2); letter-spacing: .02em; }
@@ -1279,6 +1282,10 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
 
   /* 01 · 원국 보드 — 정갈한 웜 크림 프레임 */
   #s1 .pb { background: #FFFCF5; border: .5pt solid var(--gold-pale); border-radius: 2px; }
+  /* v7.3 — 천간·지지 십성 두 줄이 들어가도 원국 카드 높이가 인쇄 지면을 넘지 않게 조인다 */
+  #s1 .pb { padding: 6pt 4pt 5pt; }
+  #s1 .pb-g { margin-top: 4pt; padding-top: 3pt; font-size: 6.8pt; line-height: 1.28; }
+  #s1 .pb-g b { font-size: 7.4pt; }
   #s1 .pb.day { border: .9pt solid var(--gold); background: #FFF8E9; box-shadow: none; }
   #s1 .pb.unknown { background: var(--warm); }
   #s1 .design > div { background: #FFFCF5; border-color: var(--gold-pale); border-radius: 2px; }

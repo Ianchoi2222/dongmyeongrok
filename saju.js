@@ -602,6 +602,9 @@
         i: i, s: s, br: br, fromAge: fromAge, toAge: fromAge + 10,
         fromYear: b.y + fromAge, toYear: b.y + fromAge + 9,
         god: tenGod(p.ds, s), godEl: GOD_EL[tenGod(p.ds, s)],
+        // v7.3: 대운 지지 본기(정기)의 십성 — 천간 십성과 함께 표기한다
+        bGod: tenGod(p.ds, STEMS.indexOf(ROOT_STEMS[br][ROOT_STEMS[br].length - 1][0])),
+        bGodEl: GOD_EL[tenGod(p.ds, STEMS.indexOf(ROOT_STEMS[br][ROOT_STEMS[br].length - 1][0]))],
         stage: stage ? stage.name : null, stageI: stage ? stage.i : null
       });
     }
@@ -1025,6 +1028,8 @@
       for (var i = 0; i < ch.stems.length; i++) if (ch.stems[i].key === key) stx = ch.stems[i];
       return {
         s: s, b: br, god: god,
+        // v7.3: 지지 본기(정기 천간)의 십성 — 예: 1975-01-02 년지 寅 → 甲 → 편관
+        bGod: tenGod(p.ds, STEMS.indexOf(ROOT_STEMS[br][ROOT_STEMS[br].length - 1][0])),
         el: STEM_EL[s], elBr: BRANCH_EL[br],
         stage: stage ? stage.name : null, stageI: stage ? stage.i : null,
         root: stx ? stemBadge(s, stx.root) : null,
