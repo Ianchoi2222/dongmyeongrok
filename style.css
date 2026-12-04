@@ -1077,10 +1077,12 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   .cgz-dot { margin: 0 .38em; }
 }
 
-/* 인쇄에서 배경 인쇄가 꺼지면 막대가 비어 보이므로, 인쇄에서는 이름·비율 두 칸으로 정리한다 */
+/* v6.4 — 배경색이 그대로 인쇄되므로 오행 막대를 살린다(색 = 오행, 굵기 = 음양) */
 @media print {
-  .el-row { grid-template-columns: 1fr auto; gap: 6px; }
-  .el-track { display: none; }
+  .el-row { grid-template-columns: 9mm 1fr 10mm; gap: 2.4mm; font-size: 8.4pt; }
+  .el-track { display: block; height: 2.2mm; background: #EFE7D6; border-radius: 99px; }
+  .el-fill { height: 100%; border-radius: 99px; }
+  .el-row .val { font-size: 8pt; }
 }
 
 /* 좁은 화면에서는 표지 배지를 다음 줄로 내려 이름·생년월일이 한 줄에 읽히게 */
@@ -1193,6 +1195,7 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
     border: 0; border-top: 1.1pt solid var(--navy);
     padding: 2.8mm 0 0; margin: 0 0 4.6mm;
     position: relative; break-after: avoid; page-break-after: avoid;
+    break-inside: avoid; page-break-inside: avoid;
   }
   .sec-head:before {
     content: ""; position: absolute; top: -1.1pt; left: 0; width: 27mm; height: 1.1pt; background: var(--gold);
@@ -1210,6 +1213,7 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
     margin: 6.6mm 0 3mm; padding-bottom: 1.7mm;
     border-bottom: .5pt solid var(--gold-pale);
     break-after: avoid; page-break-after: avoid;
+    break-inside: avoid; page-break-inside: avoid;
   }
   .sub-h h3 { font-size: 10.5pt; display: flex; align-items: baseline; }
   .sub-h h3:before {
@@ -1231,6 +1235,10 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   table { break-inside: auto; }
   /* 긴 서사·편지·큰 카드는 한 장을 넘겨도 쪼개져 페이지를 채운다 */
   .tlp, .rx, .letter, .chapters, .card, .mates, .danger-grid { break-inside: auto; page-break-inside: auto; }
+  /* 쪼개진 조각도 각자 테두리·배경을 갖게 해 '잘린 카드'가 아니라 '이어지는 카드'로 보이게 */
+  .card, .rx, .letter, .chapters, .tlp, .story, .mate, .yrc {
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
   /* 격자(grid)는 행 단위로만 쪼개지므로, 세로로 긴 묶음은 블록으로 풀어 흐르게 한다 */
   .tlps { display: block; }
   .tlp + .tlp { margin-top: 3.4mm; }
