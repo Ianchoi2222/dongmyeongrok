@@ -249,6 +249,67 @@ def main():
     ck('인쇄 페이지 번호(@bottom-right)', '@bottom-right' in css and 'counter(page)' in css)
     ck('일간 핵심 카드 강조 클래스', 'class="card master"' in html)
 
+    # ── v7.0 표지 훅 · 기승전결 브리지 · 마지막 장 재구매 카드 ──
+    m_hook = re.search(r'<div class="cover-hook">(.*?)</div><div class="cover-gz">', html, re.S)
+    hook = m_hook.group(1) if m_hook else ''
+    exp = json.loads(str(ctx.eval(
+        "(function(){var a=SAJU.analyze({sex:'%s',y:%d,m:%d,d:%d,h:%d,mi:%d,unknown:%s});"
+        "return JSON.stringify({age:a.age, cur:a.current ? {s:SAJU.STEMS[a.current.s], b:SAJU.BRANCHES[a.current.br],"
+        "god:SAJU.GODS[a.current.god], from:a.current.fromAge, to:a.current.toAge} : null});})()"
+        % (sex, y, m, d, h, mi, 'false' if hhmm else 'true'))))
+    ck('표지 개인화 훅 존재', bool(hook) and ('PROLOGUE' in hook) and ('무엇을 얻고' in hook), hook[:120])
+    if exp['cur']:
+        c = exp['cur']
+        ck('표지 훅 — 현재 대운·구간·나이 정확',
+           ((' ' + c['god'] + ' 대운</b>(' + str(c['from']) + '–' + str(c['to']) + '세)') in hook) and
+           (('만 %d세의 문 앞에' % exp['age']) in hook) and (c['s'] in hook) and (c['b'] in hook),
+           hook[:220])
+    else:
+        ck('표지 훅 — 대운 이전 나이 문구', ('만 %d세, 아직 첫 대운의 문턱에' % exp['age']) in hook, hook[:200])
+    ck('표지 훅이 질문으로 설레게 함', ('피할 곳' in hook) and ('밀어붙일 곳' in hook) and ('무엇을 가장 조심했을까요' in hook))
+    ck('표지 숫자 나열은 후퇴(cover-scale quiet)', 'class="cover-scale quiet"' in html)
+    app_src = open('app.js', encoding='utf-8').read()
+    ck('이름 미입력 시 호칭은 당신', re.search(r"me\.input\.name \|\| '당신'", app_src) is not None)
+
+    # 기·승·전·결 브리지 — 네 섹션 도입부에 하나씩, 순서대로
+    br = re.findall(r'<div class="bridge">.*?</div>', html, re.S)
+    br_plain = [re.sub(r'<[^>]+>', '', b) for b in br]
+    ck('기승전결 브리지 4개', len(br) == 4, str(len(br)))
+    pos = [html.find(b) for b in br]
+    sec_pos = [html.find('id="s1"'), html.find('id="s2"'), html.find('id="s3"'), html.find('id="s4"')]
+    ck('브리지 순서가 01→02→03→04', all(p > 0 for p in pos) and pos == sorted(pos))
+    ck('브리지가 각 섹션 머리 직후·다음 섹션 앞', all(sec_pos[i] < pos[i] for i in range(4)) and
+       all(pos[i] < sec_pos[i + 1] for i in range(3)))
+    if len(br_plain) == 4:
+        ck('01 도입 브리지 문구', ('그릇' in br_plain[0]) and ('기운' in br_plain[0]), br_plain[0][:90])
+        ck('02 도입 브리지 문구(01을 받아)', ('내 원국의 설계도를 보셨다면' in br_plain[1]) and
+           ('실존 인물' in br_plain[1]) and ('내 나이 무렵' in br_plain[1]), br_plain[1][:90])
+        ck('03 도입 브리지 문구(02를 받아)', ('먼저 간 사람들의 궤적' in br_plain[2]) and
+           ('어느 해에 조심하고 어느 해에 치고 나갈지' in br_plain[2]), br_plain[2][:90])
+        ck('04 도입 브리지 문구(03을 받아)', ('앞의 10년 지도' in br_plain[3]) and
+           ('작은 개운 습관' in br_plain[3]), br_plain[3][:90])
+
+    # 마지막 장 재구매·선물 유도 카드
+    m_nc = re.search(r'<div class="next-card">(.*?)</section>', html, re.S)
+    nct = m_nc.group(1) if m_nc else ''
+    succ = json.loads(str(ctx.eval('JSON.stringify(DONG_DEBUG.summary().worst)')))
+    ck('마지막 장 재구매 카드 렌더', bool(nct) and nct.count('class="nc-i"') == 3, str(nct.count('class="nc-i"')))
+    ck('재구매 카드 제목 3종', all(t in nct for t in ['배우자 · 연인 · 자녀의 동명록', '동업자 · 핵심 파트너의 동명록',
+                                                  '매년 새로 여는 신년 세운 업데이트']))
+    ck('재구매 카드 — 가족 흐름 문구', '한 집안의 흐름은 함께 볼 때 비로소 맞물립니다' in nct)
+    ck('재구매 카드 — 실제 조심할 해 연결', ('(%d년 ' % succ['year']) in nct,
+       'year=%s' % succ['year'])
+    ck('재구매 카드 — 파트너 대비 문구', '함께 일하는 파트너는 치고 나가는 시기일 수 있습니다' in nct)
+    ck('재구매 카드 — 슬사생 채널 안내', ('@슬사생' in nct) and ('assets/seulsasaeng-mark.png' in nct))
+    ck('재구매 카드는 편지 서명 뒤·면책 앞',
+       0 < html.find('rx-sign') < html.find('next-card') < html.find('report-disc'))
+    ck('재구매 카드에 과장·예언 표현 없음',
+       all(x not in nct for x in ['반드시 산다', '무조건 사야', '지금 구매', '할인', '품절', '예언합니다']))
+    ck('v7.0 스타일(표지 훅·브리지·재구매 카드)',
+       ('.cover-hook {' in css) and ('.bridge {' in css) and ('.next-card {' in css))
+    ck('인물 타임라인 이름 헤더 뒤 넘김 방지',
+       re.search(r'\.tlp-h\s*\{[^}]*break-after:\s*avoid', css) is not None)
+
     # ── 진태양시·서머타임 보정 엔진 검증 ──
     engine = json.loads(str(ctx.eval(r"""(function(){
       function gz(a){ return SAJU.STEMS[a.p.ys]+SAJU.BRANCHES[a.p.yb]+' '+SAJU.STEMS[a.p.ms]+SAJU.BRANCHES[a.p.mb]+' '+

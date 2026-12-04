@@ -136,7 +136,7 @@
 
   function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
   // 데이터·스크립트 버전 — 샤드/통계 JSON 이 갱신되면 반드시 올린다(재방문자 캐시 무효화).
-  var VER = '6.4';
+  var VER = '7.0';
   function bustUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + VER; }
   function fetchJson(url) {
     var u = bustUrl(url);
@@ -757,6 +757,10 @@
     return '<div class="sec-head"><span class="sec-num">' + num + '</span><h2>' + title + '</h2>' +
       (desc ? '<div class="desc">' + desc + '</div>' : '') + '</div>';
   }
+  // 기·승·전·결 — 앞 장의 결론을 받아 다음 장을 여는 한 줄. 읽는 흐름만 잇고 예언은 하지 않는다.
+  function bridge(text) {
+    return '<div class="bridge"><span class="br-ic">↓</span><p>' + text + '</p></div>';
+  }
   function subHead(t, d) {
     return '<div class="sub-h"><h3>' + t + '</h3>' + (d ? '<span>' + d + '</span>' : '') + '</div>';
   }
@@ -767,8 +771,24 @@
   }
 
   // ── 표지 ─────────────────────────────
+  // 표지 첫 문장 — 연구 보고서가 아니라 '나를 향한 질문'으로 연다.
+  function coverHook(me) {
+    var cur = me.current;
+    var h = '<div class="cover-hook">';
+    h += '<div class="ch-k">PROLOGUE · 당신의 다음 10년</div>';
+    if (cur) {
+      h += '<p class="ch-lead">지금 <b>' + gzChars(cur.s, cur.br, true) + ' ' + SAJU.GODS[cur.god] +
+        ' 대운</b>(' + cur.fromAge + '–' + cur.toAge + '세)의 한가운데, 만 ' + me.age + '세의 문 앞에 서 계십니다.</p>';
+    } else {
+      h += '<p class="ch-lead">만 ' + me.age + '세, 아직 첫 대운의 문턱에 서 계십니다.</p>';
+    }
+    h += '<p class="ch-q">나와 같은 결을 타고난 선배들은 이 시기에 무엇을 얻고, 무엇을 가장 조심했을까요? ' +
+      '지금 내 앞의 10년 — <b>피할 곳</b>과 <b>밀어붙일 곳</b>을 미리 짚어봅니다.</p>';
+    h += '</div>';
+    return h;
+  }
   function coverBlock(me) {
-    var name = me.input.name || '이름 미입력';
+    var name = me.input.name || '당신';
     var sexTxt = me.input.sex === 'M' ? '남성' : '여성';
     var birthTxt = me.input.y + '.' + p2(me.input.m) + '.' + p2(me.input.d) +
       (me.unknown ? ' · 시각 미상' : ' · ' + p2(me.input.h) + ':' + p2(me.input.mi));
@@ -784,9 +804,10 @@
     h += '<div class="cover-top"><div><div class="cover-name">' + esc(name) + '</div>' +
       '<div class="cover-meta">' + birthTxt + ' · ' + sexTxt + ' · 만 ' + me.age + '세</div></div>' +
       '<div class="cover-badge">' + (me.unknown ? '삼주 기준 추정' : '사주 8자 완성') + '</div></div>';
+    h += coverHook(me);
     h += '<div class="cover-gz"><div class="cgz-row">' + gz + '</div>' +
       '<small>' + (me.unknown ? '년 · 월 · 일 — 시주는 미상' : '년 · 월 · 일 · 시') + '</small></div>';
-    h += '<div class="cover-scale">' +
+    h += '<div class="cover-scale quiet">' +
       '<span><b>' + TOTALS.people.toLocaleString() + '</b>명 전수 대조</span>' +
       '<span><b>' + TOTALS.eight.toLocaleString() + '</b>명 8자(출생시각) 보유</span>' +
       '<span><b>' + TOTALS.events.toLocaleString() + '</b>건 공개 사건</span></div>';
@@ -913,7 +934,8 @@
   function sec01(me) {
     var pl = me.pillars;
     var h = '<section class="sec" id="s1">' + secHead('01', '내 사주 원국 &amp; 핵심 설계도',
-      '여덟 글자, 일간의 힘, 세 이론이 같은 곳을 가리키는지') ;
+      '여덟 글자, 일간의 힘, 세 이론이 같은 곳을 가리키는지');
+    h += bridge('먼저, 내가 어떤 <b>그릇</b>과 <b>기운</b>을 타고났는지부터 펼칩니다. 이 여덟 글자가 뒤에 나올 모든 이야기의 출발점입니다.');
     h += '<div class="board">' +
       pillarBlock('年', '년주', '조상 · 초년 · 집안', pl.year, false) +
       pillarBlock('月', '월주', '부모 · 직장 · 사회', pl.month, false) +
@@ -1382,6 +1404,7 @@
 
     var h = '<section class="sec main" id="s2">' + secHead('02', '동명인 생애 시간축 비교',
       matchScope().desc);
+    h += bridge('내 원국의 설계도를 보셨다면, 이제 나와 <b>같은 결을 타고난 실존 인물</b>들이 내 나이 무렵 실제로 무엇을 겪었는지 따라가 봅니다.');
     h += '<div class="kpis">' +
       '<div><b>' + pool.length.toLocaleString() + '</b><span>이 리포트의 표본</span><i>' + stx.poolShort + '</i></div>' +
       '<div><b>' + sameBirth + '</b><span>생일까지 같은 사람</span><i>성별 포함</i></div>' +
@@ -1503,6 +1526,7 @@
     var best = sig.slice().sort(function (a, b) { return a.score - b.score; })[0];
     var h = '<section class="sec" id="s3">' + secHead('03', '앞으로 10년 · 대세운 로드맵',
       '내 사주 변화 · 같은 사주군의 실제 사건 · 준비할 점을 한 해씩');
+    h += bridge('먼저 간 사람들의 궤적을 확인했다면, 이제 지금부터 내 앞의 10년 — <b>어느 해에 조심하고 어느 해에 치고 나갈지</b> 연도별로 짚어봅니다.');
     h += '<div class="road-top">' +
       (cur ? '<div class="rt"><span>지금 대운</span><b>' + gzChars(cur.s, cur.br) + ' ' + SAJU.GODS[cur.god] + '</b><i>' + cur.fromAge + '–' + cur.toAge + '세</i></div>' : '') +
       '<div class="rt good"><span>가장 열리는 해</span><b>' + best.year + ' ' + gzChars(best.stem, best.branch) + '</b><i>' + levelWord(best.level) + '</i></div>' +
@@ -1605,10 +1629,33 @@
     return h;
   }
 
+  // ── 마지막 장 — 함께 맞춰보면 더 선명해지는 다음 동명록 ──
+  function nextCard(me) {
+    var w = state.summary.worst;
+    var wWord = w.level === 'red' ? '무조건 조심할 해' : w.level === 'yellow' ? '신중할 해' : '한숨 돌리는 해';
+    var h = '<div class="next-card">';
+    h += '<div class="nc-k">함께 맞춰보면 더 선명해지는 다음 동명록</div>';
+    h += '<h3>한 사람의 사주는, 옆 사람의 사주와 맞물려야 온전히 보입니다</h3>';
+    h += '<div class="nc-grid">';
+    h += '<div class="nc-i"><div class="nc-t">배우자 · 연인 · 자녀의 동명록</div>' +
+      '<p>내 대운의 파도가 밀려올 때, 내 옆 사람의 대운은 어디를 향하고 있을까요? 한 집안의 흐름은 함께 볼 때 비로소 맞물립니다.</p></div>';
+    h += '<div class="nc-i"><div class="nc-t">동업자 · 핵심 파트너의 동명록</div>' +
+      '<p>내가 <b>' + wWord + '</b>(' + w.year + '년 ' + gzChars(w.stem, w.branch) + ')를 지날 때, 함께 일하는 파트너는 치고 나가는 시기일 수 있습니다.</p></div>';
+    h += '<div class="nc-i"><div class="nc-t">매년 새로 여는 신년 세운 업데이트</div>' +
+      '<p>10년 대운 위에서도 해마다 세운의 결은 바뀝니다. 새로운 해가 열릴 때마다 올해의 지도를 다시 꺼내 보세요.</p></div>';
+    h += '</div>';
+    h += '<div class="nc-foot"><img src="assets/seulsasaeng-mark.png" alt="슬기로운 사주생활">' +
+      '<div><b>슬기로운 사주생활</b> <em>@슬사생</em>' +
+      '<span>가족·지인의 동명록도 같은 방법으로 열립니다 — 이름과 생년월일만 있으면 됩니다.</span></div></div>';
+    h += '</div>';
+    return h;
+  }
+
   function sec04(me, m, stx) {
     var stories = storyCards(me, m);
     var h = '<section class="sec" id="s4">' + secHead('04', '지나온 길 &amp; 오늘의 처방',
       '버텨온 시간을 짚고, 오늘 할 세 가지로 닫습니다');
+    h += bridge('앞의 10년 지도를 손에 쥐었다면, 마지막으로 <b>지나온 시간</b>을 돌아보고 오늘 당장 시작할 수 있는 <b>작은 개운 습관</b>으로 닫습니다.');
     h += subHead('지나온 길 — 한 편으로 읽는 내 인생', '지나온 대운을 옆으로 넘겨 읽습니다');
     h += renderChapters(me);
     if (stories.length) {
@@ -1624,6 +1671,7 @@
     }
     h += '<div class="card advice" style="margin-top:14px">' + adviceRows(me, stx) + '</div>';
     h += rxBlock(me);
+    h += nextCard(me);
     h += '</section>';
     return h;
   }
@@ -2763,6 +2811,7 @@
     shard: function () { return SHARD; }, totals: function () { return TOTALS; },
     analyze: function (i) { return SAJU.analyze(i); },
     pv: pv, topPeople: topPeople, dom: domainOf, st: function () { return state.stats; },
+    summary: function () { return state.summary; },
     fineBlock: function () { return fineBlockInner(state.me, state.stats); },
     fineSetWide: function (v) { fineMode.wide = !!v; return fineBlockInner(state.me, state.stats); },
     rosterMode: function () { return rosterState.mode; },
