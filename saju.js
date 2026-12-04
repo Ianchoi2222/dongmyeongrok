@@ -601,6 +601,7 @@
       list.push({
         i: i, s: s, br: br, fromAge: fromAge, toAge: fromAge + 10,
         fromYear: b.y + fromAge, toYear: b.y + fromAge + 9,
+        el: STEM_EL[s], elBr: BRANCH_EL[br],
         god: tenGod(p.ds, s), godEl: GOD_EL[tenGod(p.ds, s)],
         // v7.3: 대운 지지 본기(정기)의 십성 — 천간 십성과 함께 표기한다
         bGod: tenGod(p.ds, STEMS.indexOf(ROOT_STEMS[br][ROOT_STEMS[br].length - 1][0])),
@@ -1033,7 +1034,13 @@
         el: STEM_EL[s], elBr: BRANCH_EL[br],
         stage: stage ? stage.name : null, stageI: stage ? stage.i : null,
         root: stx ? stemBadge(s, stx.root) : null,
-        hidden: ROOT_STEMS[br],
+        // v7.4: 지장간 목록 — 화면에서 여기·중기·정기(본기)를 그대로 나열한다.
+        //   [{s:'戊', ko:'무', el:2, w:0.3, main:false}, …] — 마지막 원소가 本氣(정기).
+        hidden: ROOT_STEMS[br].map(function (h, hi, arr) {
+          var si = STEMS.indexOf(h[0]);
+          return { s: h[0], ko: STEMS_KO[si], el: STEM_EL[si], w: h[1], main: hi === arr.length - 1 };
+        }),
+        hiddenKo: ROOT_STEMS[br].map(function (h) { return STEMS_KO[STEMS.indexOf(h[0])]; }).join(' '),
         wang: wangKo(ch.wang[BRANCH_EL[br]])
       };
     }

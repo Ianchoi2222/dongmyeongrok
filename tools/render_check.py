@@ -496,37 +496,100 @@ def main():
     ck('왕상휴수사 계수(巳월 火왕1.5)', cl['a']['wang'][1] >= 1.5, str(cl['a']['wang']))
     ck('용신 출처 표기', all(cl[k]['src'] in ('조후', '격국', '억부', '구응') for k in ('a', 'b', 'c', 'd')))
 
-    # ── v7.3 원국 카드 · 대운 블록에 천간·지지 십성 모두 ──
+    # ── v7.4 만세력식 표기 — 원국 4기둥·대운 10칸·세운 카드 머리에 십성·지장간·12운성 ──
     gg = json.loads(str(ctx.eval(r"""(function(){
+      var EK = ['mu','hwa','to','geum','su'];
       var a = SAJU.analyze({sex:'%s',y:%d,m:%d,d:%d,h:%d,mi:%d,unknown:%s});
       var P = a.pillars, keys = ['year','month','day','hour'];
       var pil = {};
       keys.forEach(function(k){ var p = P[k];
         pil[k] = p ? {s:SAJU.STEMS[p.s]+SAJU.BRANCHES[p.b], stem:SAJU.GODS[p.god], br:SAJU.GODS[p.bGod],
-                      brMain:SAJU.JIJANGAN[p.b][SAJU.JIJANGAN[p.b].length-1]} : null; });
+                      brMain:SAJU.JIJANGAN[p.b][SAJU.JIJANGAN[p.b].length-1],
+                      sHan:SAJU.STEMS[p.s], sKo:SAJU.STEMS_KO[p.s], sEl:EK[SAJU.STEM_EL[p.s]],
+                      bHan:SAJU.BRANCHES[p.b], bKo:SAJU.BRANCHES_KO[p.b], bEl:EK[SAJU.BRANCH_EL[p.b]],
+                      stage:p.stage,
+                      hidden:p.hidden.map(function(h){ return {han:h.s, ko:h.ko, el:EK[h.el], main:!!h.main}; }),
+                      hiddenOk: p.hidden.length === SAJU.ROOT_STEMS[p.b].length &&
+                                p.hidden[p.hidden.length-1].main === true &&
+                                p.hidden.map(function(h){return h.s;}).join('') === SAJU.JIJANGAN[p.b].join('') &&
+                                p.hidden.map(function(h){return h.w;}).join(',') === SAJU.ROOT_STEMS[p.b].map(function(x){return x[1];}).join(','),
+                      hiddenKo: p.hiddenKo} : null; });
+      function tone(n){ return SAJU.STAGE_GOOD.indexOf(n) >= 0 ? 'st-good' : (SAJU.STAGE_BAD.indexOf(n) >= 0 ? 'st-bad' : 'st-mid'); }
       return JSON.stringify({pil: pil, cur: a.current ? a.current.i : null,
         dw: a.daewoon.list.map(function(x){ return {gz:SAJU.STEMS[x.s]+SAJU.BRANCHES[x.br],
-          stem:SAJU.GODS[x.god], br:SAJU.GODS[x.bGod],
-          brMain:SAJU.JIJANGAN[x.br][SAJU.JIJANGAN[x.br].length-1]}; }),
+          stem:SAJU.GODS[x.god], br:SAJU.GODS[x.bGod], brMain:SAJU.JIJANGAN[x.br][SAJU.JIJANGAN[x.br].length-1],
+          stage:x.stage, tone:tone(x.stage),
+          sHan:SAJU.STEMS[x.s], sKo:SAJU.STEMS_KO[x.s], sEl:EK[x.el],
+          bHan:SAJU.BRANCHES[x.br], bKo:SAJU.BRANCHES_KO[x.br], bEl:EK[x.elBr]}; }),
+        sig: DONG_DEBUG.seunSignals(DONG_DEBUG.me()).map(function(x){ return {year:x.year, god:x.godName, bGod:x.bGodName,
+          stage:x.stage, tone:tone(x.stage), sHan:SAJU.STEMS[x.stem], sKo:SAJU.STEMS_KO[x.stem], sEl:EK[SAJU.STEM_EL[x.stem]],
+          bHan:SAJU.BRANCHES[x.branch], bKo:SAJU.BRANCHES_KO[x.branch], bEl:EK[SAJU.BRANCH_EL[x.branch]]}; }),
+        stages: a.daewoon.list.map(function(x){ return x.stage; }),
         past: a.daewoon.list.slice(0, (a.current ? a.current.i : 0) + 1).map(function(x){
           return SAJU.STEMS[x.s]+SAJU.BRANCHES[x.br]+' '+SAJU.GODS[x.god]+' · '+SAJU.GODS[x.bGod]; })});
     })()""" % (sex, y, m, d, h, mi, 'false' if hhmm else 'true'))))
-    pbs = re.findall(r'<div class="pb( day)?"><div class="pb-l">', html)
+    pbs = re.findall(r'<div class="pb( day)?"><div class="pb-top">', html)
     ck('원국 카드 4개 렌더', len(pbs) == (3 if not hhmm else 4), str(len(pbs)))
-    for k, order in (('year', 0), ('month', 1), ('day', 2), ('hour', 3)):
+    for k in ('year', 'month', 'day', 'hour'):
         exp_p = gg['pil'][k]
         if exp_p is None:
-            ck('원국 %s주 — 시각 미상 처리' % k, '시주 제외' in html)
+            ck('원국 %s주 — 시각 미상 처리' % k,
+               '시주 제외' in html and 'tile ghost' in html and '출생시각 미상' in html)
             continue
-        pat = ('<div class="pb-g"><span>' + ('일간 <b>나</b>' if k == 'day' else '천간 <b>' + exp_p['stem'] + '</b>') +
-               '</span><span>지지 <b>' + exp_p['br'] + '</b></span></div>')
-        ck('원국 %s주 %s — 천간·지지 십성(%s · %s)' % (k, exp_p['s'], exp_p['stem'], exp_p['br']), pat in html, pat)
-    godos = re.findall(r'<div class="godo">([^<]+)</div>', html)
-    want = [d['stem'] + ' · ' + d['br'] for d in gg['dw']]
-    ck('대운 10칸 — 천간·지지 십성 모두', godos == want, str(godos[:3]))
-    for d in gg['dw'][:2]:
-        ck('대운 %s 지지 십성 = %s 본기' % (d['gz'], d['brMain']), (d['stem'] + ' · ' + d['br']) in html)
-    ck('02 대운 표기 순서 안내', '대운 칸의 십성은 <b>천간 · 지지 본기</b> 차례' in html)
+        god_pat = ('<span class="pb-god me">일간 · 나</span>' if k == 'day'
+                   else '<span class="pb-god el-%s">%s</span>' % (exp_p['sEl'], exp_p['stem']))
+        tiles = ('<span class="tile el-%s"><em class="tile-h">%s</em><em class="tile-k">%s</em></span>'
+                 '<span class="tile el-%s"><em class="tile-h">%s</em><em class="tile-k">%s</em></span>'
+                 % (exp_p['sEl'], exp_p['sHan'], exp_p['sKo'], exp_p['bEl'], exp_p['bHan'], exp_p['bKo']))
+        hid = ''.join('<span class="hid el-%s%s" title="%s">%s</span>'
+                      % (x['el'], ' main' if x['main'] else '', x['han'], x['ko']) for x in exp_p['hidden'])
+        ck('원국 %s주 %s — 상단 천간 십성 %s · 지지 %s' % (k, exp_p['s'], exp_p['stem'], exp_p['br']),
+           god_pat in html, god_pat)
+        ck('원국 %s주 — 천간·지지 파스텔 틴트 배지' % k, tiles in html, tiles)
+        ck('원국 %s주 — 지장간 %s (본기 밑줄)' % (k, exp_p['hiddenKo']), hid in html, hid)
+        ck('원국 %s주 — 지지 십성 %s · 12운성 %s' % (k, exp_p['br'], exp_p['stage']),
+           ('<span class="pb-bg">지지 <b>%s</b></span>' % exp_p['br']) in html and
+           ('<span class="pb-s">12운성 <b class="%s">%s</b></span>' % (
+               'st-good' if exp_p['stage'] in ('장생', '관대', '건록', '제왕') else
+               'st-bad' if exp_p['stage'] in ('병', '사', '묘', '절') else 'st-mid', exp_p['stage'])) in html)
+    ck('지장간 엔진 값 = ROOT_STEMS(한자·계수·본기)',
+       all((gg['pil'][k] is None) or gg['pil'][k]['hiddenOk'] for k in gg['pil']))
+    ck('원국 읽는 순서 안내', ('위에서부터 <b>천간 십성</b>' in html) and ('<b>지장간</b>(본기에 밑줄)' in html)
+       and ('<b>12운성</b> 순서로 읽습니다' in html))
+    dwg = re.findall(r'<div class="dw-god el-[a-z]+">([^<]+)</div>', html)
+    ck('대운 10칸 — 천간 십성', dwg == [d['stem'] for d in gg['dw']], str(dwg[:3]))
+    for d in gg['dw']:
+        seg = ('<div class="dw-god el-%s">%s</div><div class="dw-tiles">'
+               '<span class="tile el-%s"><em class="tile-h">%s</em><em class="tile-k">%s</em></span>'
+               '<span class="tile el-%s"><em class="tile-h">%s</em><em class="tile-k">%s</em></span></div>'
+               '<div class="dw-meta"><span>지지 <b>%s</b></span><span>12운성 <b class="%s">%s</b></span></div>'
+               % (d['sEl'], d['stem'], d['sEl'], d['sHan'], d['sKo'], d['bEl'], d['bHan'], d['bKo'],
+                  d['br'], d['tone'], d['stage']))
+        ck('대운 %s — 간지 배지·지지 십성 %s·12운성 %s' % (d['gz'], d['br'], d['stage']), seg in html, seg)
+    ck('02 대운 읽는 순서 안내',
+       '대운 칸은 위에서부터 <b>나이 · 천간 십성 · 간지 배지 · 지지 십성 · 12운성</b>' in html)
+    # 세운 카드 머리 — 세운 간지 배지 + 천간·지지 십성 + 12운성
+    for sg in gg['sig'][:3]:
+        seg = ('<span class="yr-gz"><span class="tile el-%s sm"><em class="tile-h">%s</em><em class="tile-k">%s</em></span>'
+               '<span class="tile el-%s sm"><em class="tile-h">%s</em><em class="tile-k">%s</em></span></span>'
+               '<span class="yr-age">' % (sg['sEl'], sg['sHan'], sg['sKo'], sg['bEl'], sg['bHan'], sg['bKo']))
+        meta = ('<span class="yr-meta">천간 <b>%s</b> · 지지 <b>%s</b> · 12운성 <b class="%s">%s</b></span>'
+                % (sg['god'], sg['bGod'], sg['tone'], sg['stage']))
+        ck('세운 %d — 간지 배지·천간 %s·지지 %s·12운성 %s' % (sg['year'], sg['god'], sg['bGod'], sg['stage']),
+           seg in html and meta in html, meta)
+    # 12운성 손검산 — 戊 일간: 午 제왕 · 寅 장생 · 申 병 · 丑 양 · 未 쇠
+    if (bdate, sex) == ('1975-01-02', 'M'):
+        ck('1975 대운 12운성 손검산(壬午=제왕·丁丑=양)',
+           any(d['gz'] == '壬午' and d['stage'] == '제왕' for d in gg['dw']) and
+           any(d['gz'] == '丁丑' and d['stage'] == '양' for d in gg['dw']),
+           str([(d['gz'], d['stage']) for d in gg['dw'][:2]]))
+    ck('v7.4 파스텔 틴트 토큰', all(x in css for x in [
+        '.tile.el-mu', '--el-tint: #EDF0E9', '--el-edge: #D3DCCC', '--el-tint: #F8EBE5', '--el-tint: #E9EDF2']))
+    ck('v7.4 지장간 본기 밑줄 스타일', '.hid.main {' in css and 'border-bottom: 1.5px solid currentColor' in css)
+    ck('v7.4 인쇄에서 틴트 배지 유지', ('#s1 .pb-tiles .tile' in css) and ('#s2 .dw-tiles .tile' in css)
+       and ('print-color-adjust: exact' in css))
+    ck('v7.4 현재 대운 네이비 대비', '.dw.now .tile-h { color: #FBF7ED; }' in css and
+       '.dw.now .dw-god { background: rgba(255,255,255,.12)' in css)
     # 손검산 — 계획서에 적힌 실제 원국·대운 값과 대조한다(엔진을 다시 부르지 않는 독립 확인)
     known = {('1975-01-02', 'M'): {'year': '편관', 'month': '정재', 'day': '식신'},
              ('1979-02-19', 'F'): {'year': '식신', 'month': '정인', 'day': '겁재', 'hour': '비견'}}

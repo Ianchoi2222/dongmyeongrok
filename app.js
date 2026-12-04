@@ -130,6 +130,25 @@
     return '<span class="el el-' + EL_KEY[i] + (dark ? ' el-dark' : '') + '">' + SAJU.EL[i] + '</span>';
   }
   function gzChars(s, b, dark) { return elChar(SAJU.STEMS[s], dark) + elChar(SAJU.BRANCHES[b], dark); }
+
+  // ── v7.4 만세력식 표기 — 은은한 오행 파스텔 틴트 배지 ─────────────
+  // 만세력 앱 캡처처럼 '십성(위) → 간지 배지(가운데) → 지장간·지지 십성·12운성(아래)' 순서로 읽게 한다.
+  // 배경은 원색 형광이 아니라 오행 5색을 12~15%만 섞은 틴트 + 1px 은은한 테두리(색 정의는 style.css 한 곳).
+  function tintTile(han, ko, el, extra) {
+    return '<span class="tile el-' + EL_KEY[el] + (extra ? ' ' + extra : '') + '">' +
+      '<em class="tile-h">' + han + '</em><em class="tile-k">' + ko + '</em></span>';
+  }
+  function stageTone(name) {
+    if (SAJU.STAGE_GOOD.indexOf(name) >= 0) return 'st-good';
+    if (SAJU.STAGE_BAD.indexOf(name) >= 0) return 'st-bad';
+    return 'st-mid';
+  }
+  function hiddenStrip(p) {
+    return '<div class="pb-hid"><span class="hid-l">지장간</span><span class="hid-c">' +
+      p.hidden.map(function (h) {
+        return '<span class="hid el-' + EL_KEY[h.el] + (h.main ? ' main' : '') + '" title="' + h.s + '">' + h.ko + '</span>';
+      }).join('') + '</span></div>';
+  }
   var HAN_BAT = { '甲': 1, '乙': 1, '丙': 1, '丁': 1, '戊': 0, '己': 0, '庚': 1, '辛': 1, '壬': 1, '癸': 0,
     '子': 0, '丑': 1, '寅': 1, '卯': 0, '辰': 1, '巳': 0, '午': 0, '未': 0, '申': 1, '酉': 0, '戌': 1, '亥': 0 };
   var josa = function (word, kind) {
@@ -159,7 +178,7 @@
 
   function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
   // 데이터·스크립트 버전 — 샤드/통계 JSON 이 갱신되면 반드시 올린다(재방문자 캐시 무효화).
-  var VER = '7.3';
+  var VER = '7.4';
   function bustUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + VER; }
   function fetchJson(url) {
     var u = bustUrl(url);
@@ -576,9 +595,13 @@
 
       var level = score >= 5 ? 'red' : score >= 2 ? 'yellow' : 'green';
       var stage = SAJU.twelveStage(me.p.ds, s.b);
+      // v7.4: 세운 지지의 십성도 원국·대운과 같은 기준(지지 본기=정기)으로 읽는다
+      var bMain = SAJU.JIJANGAN[s.b][SAJU.JIJANGAN[s.b].length - 1];
+      var bGod = SAJU.tenGod(me.p.ds, SAJU.STEMS.indexOf(bMain));
       out.push({
         year: y, gz: SAJU.STEMS[s.s] + SAJU.BRANCHES[s.b], stem: s.s, branch: s.b,
         god: god, godName: SAJU.GODS[god], godEl: ge, age: y - me.input.y,
+        bGod: bGod, bGodName: SAJU.GODS[bGod],
         stage: stage ? stage.name : null,   // 표시용(점수 미반영)
         score: score, level: level, reasons: reasons, palaces: palaces,
         watch: WATCH[ge].slice(), watchLong: WATCH_LONG[ge]
@@ -912,16 +935,27 @@
   }
   function pillarBlock(han, label, mean, p, day) {
     if (!p) {
-      return '<div class="pb unknown"><div class="pb-l">' + han + ' ' + label + '</div>' +
-        '<div class="pb-h">··</div><div class="pb-k">출생시각 미상</div><div class="pb-g"><span>시주 제외</span></div><div class="pb-m">' + mean + '</div></div>';
+      return '<div class="pb unknown"><div class="pb-top"><span class="pb-l">' + han + ' ' + label + '</span>' +
+        '<span class="pb-god none">시주 제외</span></div>' +
+        '<div class="pb-tiles"><span class="tile ghost"><em class="tile-h">·</em><em class="tile-k">·</em></span>' +
+        '<span class="tile ghost"><em class="tile-h">·</em><em class="tile-k">·</em></span></div>' +
+        '<div class="pb-hid"><span class="hid-l">지장간</span><span class="hid-c"><span class="hid none">—</span></span></div>' +
+        '<div class="pb-meta"><span class="pb-bg">지지 <b>—</b></span><span class="pb-s">12운성 <b>—</b></span></div>' +
+        '<div class="pb-r">출생시각 미상 · 삼주 기준</div>' +
+        '<div class="pb-m">' + mean + '</div></div>';
     }
-    return '<div class="pb' + (day ? ' day' : '') + '"><div class="pb-l">' + han + ' ' + label + '</div>' +
-      '<div class="pb-h">' + gzChars(p.s, p.b) + '</div>' +
-      '<div class="pb-k">' + SAJU.STEMS_KO[p.s] + SAJU.BRANCHES_KO[p.b] + '</div>' +
-      (p.stage ? '<div class="pb-s">12운성 <b>' + p.stage + '</b></div>' : '') +
+    var bGod = (p.bGod === null || p.bGod === undefined) ? '—' : SAJU.GODS[p.bGod];
+    return '<div class="pb' + (day ? ' day' : '') + '">' +
+      '<div class="pb-top"><span class="pb-l">' + han + ' ' + label + '</span>' +
+        '<span class="pb-god' + (day ? ' me' : ' el-' + EL_KEY[p.el]) + '">' +
+        (day ? '일간 · 나' : SAJU.GODS[p.god]) + '</span></div>' +
+      '<div class="pb-tiles">' +
+        tintTile(SAJU.STEMS[p.s], SAJU.STEMS_KO[p.s], p.el) +
+        tintTile(SAJU.BRANCHES[p.b], SAJU.BRANCHES_KO[p.b], p.elBr) + '</div>' +
+      hiddenStrip(p) +
+      '<div class="pb-meta"><span class="pb-bg">지지 <b>' + bGod + '</b></span>' +
+        '<span class="pb-s">12운성 <b class="' + stageTone(p.stage) + '">' + p.stage + '</b></span></div>' +
       '<div class="pb-r">' + (day ? '일간' : '천간') + ' 통근 <b>' + rootWord(p.root) + '</b></div>' +
-      '<div class="pb-g"><span>' + (day ? '일간 <b>나</b>' : '천간 <b>' + SAJU.GODS[p.god] + '</b>') + '</span>' +
-      '<span>지지 <b>' + (p.bGod === null || p.bGod === undefined ? '—' : SAJU.GODS[p.bGod]) + '</b></span></div>' +
       '<div class="pb-m">' + mean + '</div></div>';
   }
 
@@ -994,6 +1028,7 @@
       pillarBlock('日', '일주', '나 · 배우자 · 기반', pl.day, true) +
       pillarBlock('時', '시주', '자녀 · 결실 · 말년', pl.hour, me.unknown) +
       '</div>';
+    h += '<div class="board-legend">위에서부터 <b>천간 십성</b> · <b>천간</b> · <b>지지</b> · <b>지장간</b>(본기에 밑줄) · <b>지지 십성</b> · <b>12운성</b> 순서로 읽습니다.</div>';
     h += solarNote(me);
     var spCls = me.seongpae.status === '성격' ? 'sp-ok' : me.seongpae.status === '파격' ? 'sp-bad' : 'sp-mid';
     h += '<div class="design">' +
@@ -1614,7 +1649,7 @@
     var h = '<section class="sec" id="s2">' + secHead('02', '앞으로 10년 · 대세운 로드맵',
       '한 해씩 — 문이 열리는 때와 잠시 숨을 고를 때');
     h += bridge('내 원국의 설계도를 확인했다면, 이제 가장 궁금한 질문으로 넘어갑니다 — 앞으로 10년, 언제 내 문이 크게 열리고 언제 숨을 고를까요?');
-    h += '<div class="road-legend">한 해마다 네 줄로 읽습니다 — <b>①</b> 그해의 기운 · <b>②</b> 같은 사주군이 그 나이에 남긴 실제 기록 · <b>③</b> 미리 준비할 점 · <b>④</b> 사람과 마음. 대운 칸의 십성은 <b>천간 · 지지 본기</b> 차례로 적습니다.</div>';
+    h += '<div class="road-legend">한 해마다 네 줄로 읽습니다 — <b>①</b> 그해의 기운 · <b>②</b> 같은 사주군이 그 나이에 남긴 실제 기록 · <b>③</b> 미리 준비할 점 · <b>④</b> 사람과 마음. 대운 칸은 위에서부터 <b>나이 · 천간 십성 · 간지 배지 · 지지 십성 · 12운성</b> 순서입니다.</div>';
     h += '<div class="road-top">' +
       (cur ? '<div class="rt"><span>지금 대운</span><b>' + gzChars(cur.s, cur.br) + ' ' + gods2(cur) + '</b><i>' + cur.fromAge + '–' + cur.toAge + '세 · 지금 서 계신 자리</i></div>' : '') +
       '<div class="rt good hero"><span>가장 열리는 해</span><b>' + best.year + ' ' + gzChars(best.stem, best.branch) + '</b><i>' + levelWord(best.level) + '</i><em class="rt-flag">✦ 문이 열리는 때</em></div>' +
@@ -1632,8 +1667,12 @@
       var now = cur && cur.i === d.i;
       h += '<div class="dw' + (now ? ' now' : '') + '">' +
         '<div class="age">' + d.fromAge + '–' + d.toAge + '세</div>' +
-        '<div class="gz">' + gzChars(d.s, d.br, now) + '</div>' +
-        '<div class="godo">' + gods2(d) + '</div>' +
+        '<div class="dw-god el-' + EL_KEY[d.el] + '">' + SAJU.GODS[d.god] + '</div>' +
+        '<div class="dw-tiles">' +
+          tintTile(SAJU.STEMS[d.s], SAJU.STEMS_KO[d.s], d.el) +
+          tintTile(SAJU.BRANCHES[d.br], SAJU.BRANCHES_KO[d.br], d.elBr) + '</div>' +
+        '<div class="dw-meta"><span>지지 <b>' + SAJU.GODS[d.bGod] + '</b></span>' +
+          '<span>12운성 <b class="' + stageTone(d.stage) + '">' + d.stage + '</b></span></div>' +
         '<div class="yr">' + d.fromYear + '–' + d.toYear + '</div></div>';
     });
     h += '</div>';
@@ -1643,7 +1682,12 @@
       var dw = myDwAt(me, s.age);
       var ev = yearEvidence(me, s.age);
       h += '<article class="yrc ' + s.level + '">';
-      h += '<div class="yr-h"><b>' + s.year + '</b><span>' + gzChars(s.stem, s.branch) + ' · ' + s.age + '세</span><em>' + levelIcon(s.level) + ' ' + levelWord(s.level) + '</em></div>';
+      h += '<div class="yr-h"><b>' + s.year + '</b>' +
+        '<span class="yr-gz">' + tintTile(SAJU.STEMS[s.stem], SAJU.STEMS_KO[s.stem], SAJU.STEM_EL[s.stem], 'sm') +
+          tintTile(SAJU.BRANCHES[s.branch], SAJU.BRANCHES_KO[s.branch], SAJU.BRANCH_EL[s.branch], 'sm') + '</span>' +
+        '<span class="yr-age">' + s.age + '세</span>' +
+        '<span class="yr-meta">천간 <b>' + SAJU.GODS[s.god] + '</b> · 지지 <b>' + SAJU.GODS[s.bGod] + '</b> · 12운성 <b class="' + stageTone(s.stage) + '">' + s.stage + '</b></span>' +
+        '<em>' + levelIcon(s.level) + ' ' + levelWord(s.level) + '</em></div>';
       h += '<div class="yr-l1"><i>①</i><div>' + s.godName + '(' + SAJU.STEMS[s.stem] + ') · ' + GOD_PLAIN[s.godName] +
         (dw ? ' · 대운 ' + SAJU.STEMS[dw.s] + SAJU.BRANCHES[dw.br] + ' ' + gods2(dw) : '') +
         (s.reasons.length ? '<br><span class="yr-why">' + s.reasons.slice(0, 2).map(esc).join(' · ') + '</span>' : '') + '</div></div>';
