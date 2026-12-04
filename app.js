@@ -2089,8 +2089,10 @@
       h += '<div class="chap' + (isNow ? ' now' : '') + (hardest ? ' hard' : '') + '">' +
         '<div class="chap-age">' + d.fromAge + '–' + d.toAge + '세</div>' +
         '<div class="chap-gz">' + gzChars(d.s, d.br) + ' <small>' + SAJU.GODS[d.god] + '</small></div>' +
-        '<div class="chap-txt">' + (hardest ? '<b>가장 무거웠던 시기</b> — ' : '') + phaseWord((d.fromAge + d.toAge) / 2) +
-        ' · ' + GOD_PLAIN[SAJU.GODS[d.god]] + (isNow ? ' <b>지금 여기</b>' : '') + '</div></div>';
+        '<div class="chap-txt">' + (hardest
+          ? '<b>가장 무거웠던 시기</b> — 그래도 이 문을 지나 여기까지 오셨습니다'
+          : phaseWord((d.fromAge + d.toAge) / 2) + ' · ' + GOD_PLAIN[SAJU.GODS[d.god]]) +
+        (isNow ? ' <b>지금 여기</b>' : '') + '</div></div>';
     });
     h += '</div>';
 
@@ -2571,9 +2573,9 @@
     }
     if (st.total) {
       if (crisisCat >= 0 && crisisN >= 2) {
-        rows.push(['二', '같은 표본에서 가장 많이 겹친 <b>위기 유형은 ' + flabel(crisisCat) + '</b>(' + crisisN + '건, ' +
-          Math.round(crisisN / st.total * 100) + '%)입니다. 이 구간에는 ' + fhint(crisisCat) +
-          ' 같은 일이 겹칠 수 있으니 미리 확인해 두세요.']);
+        rows.push(['二', '같은 결을 탄 선배들에게 가장 자주 찾아온 변화는 <b>' + flabel(crisisCat) + '</b>(' + crisisN + '건, ' +
+          Math.round(crisisN / st.total * 100) + '%)이었습니다. ' + fhint(crisisCat) +
+          ' 같은 일이 겹칠 수 있으니, 곁에 있는 사람과 미리 마음을 나눠 두면 한결 가벼워집니다.']);
       } else {
         rows.push(['二', '같은 표본에서 가장 많이 나타난 사건은 <b>' + flabel(topCat) + '</b>(' +
           Math.round(st.counts[topCat] / st.total * 100) + '%)입니다.']);
