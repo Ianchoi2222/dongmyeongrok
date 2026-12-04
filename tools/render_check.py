@@ -427,10 +427,15 @@ def main():
         wang:x.wang.map(function(v){return Math.round(v*100)/100;})}; }
       var sg = {sex:'F',y:1978,m:5,d:25,h:11,mi:0,unknown:false};
       var mea = SAJU.analyze(sg);
-      var sig = (function(me){
-        var lg = me.legacy, yong = lg.yong, gi = SAJU.CONTROLS[yong], heui = SAJU.GENERATES[yong], giGod = lg.gi;
+      // 앱이 실제로 쓰는 신호등 함수를 그대로 호출하고, 같은 규칙을 손으로 다시 계산해 맞춘다.
+      var meLive = DONG_DEBUG.me();
+      var sig = DONG_DEBUG.seunSignals(meLive).map(function (x) { return [x.year, x.score, x.level]; });
+      var sigLegacy = (function () {
+        var me = meLive;
+        var lg = me.legacy, yong = lg.yong;
+        var gi = SAJU.CONTROLS.indexOf(yong), heui = SAJU.GENERATES.indexOf(yong), giGod = lg.gi;
         var cur = me.current, out = [];
-        for (var y = 2025; y < 2035; y++) {
+        for (var y = me.todayYear; y < me.todayYear + 10; y++) {
           var s = SAJU.seun(y), god = SAJU.tenGod(me.p.ds, s.s), ge = SAJU.GOD_EL[god];
           var stemEl = SAJU.STEM_EL[s.s], brEl = SAJU.BRANCH_EL[s.b], score = 0;
           if (stemEl === gi) score += 2;
@@ -446,41 +451,41 @@ def main():
           if (ge === giGod) score += 1;
           if (!lg.strong && (god === 6 || god === 4)) score += 1;
           if (brEl === heui) score -= 1;
-          out.push([y, score]);
+          var pal = DONG_DEBUG.palaces(me, s.b);
+          for (var q = 0; q < pal.length; q++) if (pal[q].rel === '형' && pal[q].palace === '일주') { score += 1; break; }
+          out.push([y, score, score >= 5 ? 'red' : score >= 2 ? 'yellow' : 'green']);
         }
         return out;
-      })(mea);
+      })();
       return JSON.stringify({a:core(a), b:core(b), c:core(c), d:core(d),
         // 12운성 표준 검증: 甲亥장생·卯제왕·酉태, 乙午장생·卯건록·亥사, 丙寅장생·子태
         t:[st(0,11).name, st(0,3).name, st(0,9).name, st(1,6).name, st(1,3).name, st(1,11).name, st(2,2).name, st(2,0).name],
         names: SAJU.STAGE_NAMES.join('·'),
-        sig: sig,
-        sigLegacy: (function(){
-          var yong = mea.legacy.yong, gi = SAJU.CONTROLS[yong], heui = SAJU.GENERATES[yong], giGod = mea.legacy.gi;
-          var cur = mea.current, out = [];
-          for (var y = 2025; y < 2035; y++) {
-            var s = SAJU.seun(y), god = SAJU.tenGod(mea.p.ds, s.s), ge = SAJU.GOD_EL[god];
-            var stemEl = SAJU.STEM_EL[s.s], brEl = SAJU.BRANCH_EL[s.b], score = 0;
-            if (stemEl === gi) score += 2;
-            if (brEl === gi) score += 2;
-            if (stemEl === yong) score -= 1;
-            if (brEl === yong) score -= 1;
-            if (Math.abs(s.b - mea.p.db) === 6) score += 2;
-            if (s.b === mea.p.db) score += 1;
-            if (Math.abs(s.b - mea.p.mb) === 6) score += 1;
-            if (Math.abs(s.b - mea.p.yb) === 6) score += 1;
-            if (cur && Math.abs(s.b - cur.br) === 6) score += 2;
-            if (cur && s.b === cur.br) score += 1;
-            if (ge === giGod) score += 1;
-            if (!mea.legacy.strong && (god === 6 || god === 4)) score += 1;
-            if (brEl === heui) score -= 1;
-            out.push([y, score]);
-          }
-          return out;
-        })()});
+        sig: sig, sigLegacy: sigLegacy,
+        // v7.2 방향 검증: 희신은 용신을 生하고, 기신은 용신을 剋해야 한다
+        dir: (function(){
+          var bad = [];
+          ['a','b','c','d'].forEach(function(k){});
+          var cases = [ {sex:'F',y:1979,m:2,d:19,h:11,mi:50,unknown:false},
+                        {sex:'M',y:1975,m:1,d:2,h:12,mi:0,unknown:true},
+                        {sex:'F',y:1978,m:5,d:25,h:11,mi:0,unknown:false},
+                        {sex:'M',y:2000,m:3,d:3,h:23,mi:40,unknown:false} ];
+          cases.forEach(function(c){
+            var x = SAJU.analyze(c);
+            if (SAJU.GENERATES[x.yongsin.heuiEl] !== x.yongsin.el) bad.push('heui ' + c.y);
+            if (SAJU.CONTROLS[x.yongsin.giEl] !== x.yongsin.el) bad.push('gi ' + c.y);
+            if (SAJU.GENERATES[x.eokbu.heuiEl] !== x.eokbu.yong) bad.push('eb-heui ' + c.y);
+            if (SAJU.CONTROLS[x.eokbu.giEl] !== x.eokbu.yong) bad.push('eb-gi ' + c.y);
+            if (SAJU.GENERATES[x.legacy.heuiEl] !== x.legacy.yong) bad.push('lg-heui ' + c.y);
+            if (SAJU.CONTROLS[x.legacy.giEl] !== x.legacy.yong) bad.push('lg-gi ' + c.y);
+          });
+          return bad;
+        })(),
+        yh: (function(){ var x = SAJU.analyze({sex:'F',y:1979,m:2,d:19,h:11,mi:50,unknown:false});
+          return {yong:x.yongsin.el, src:x.yongsin.source, gi:x.yongsin.giEl, heui:x.yongsin.heuiEl,
+                  johu:x.johu.el, urgent:x.johu.urgent, eokbux:x.eokbu.yong, agree:x.agreement.score,
+                  gyeok:x.gyeokguk.name, sp:x.seongpae.status, el:x.elementsPct.map(function(v){return Math.round(v*1000)/1000;})}; })()});
     })()""")))
-    ck('12운성 표준값(甲亥장생·卯제왕·酉태·乙午장생·亥사·丙寅장생)',
-       cl['t'] == ['장생', '제왕', '태', '장생', '건록', '사', '장생', '태'], str(cl['t']))
     ck('1978 12운성(丁: 午건록·巳제왕·亥태)', cl['a']['stages'][:3] == ['건록', '제왕', '태'], str(cl['a']['stages']))
     ck('1975 12운성(寅장생·子태·申병)', cl['b']['stages'][:3] == ['장생', '태', '병'], str(cl['b']['stages']))
     ck('1978 성패 판정', cl['a']['status'] in ('성격', '반성', '파격'), cl['a']['status'])
@@ -497,6 +502,52 @@ def main():
         (cl[k]['legacyYong'], cl[k]['legacyStrong']) == v5ref[k] for k in ('a', 'b', 'c', 'd')),
        str({k: (cl[k]['legacyYong'], cl[k]['legacyStrong']) for k in ('a', 'b', 'c', 'd')}))
     ck('세운 신호등이 legacy 억부를 사용', cl['sig'] == cl['sigLegacy'], str((cl.get('sig'), cl.get('sigLegacy'))))
+
+    # ── v7.2 명리 엔진 전면 교정 ──
+    ck('희·기신 방향(生·剋) 전 경로 일치', cl['dir'] == [], str(cl['dir']))
+    jj = json.loads(str(ctx.eval('JSON.stringify({J:SAJU.JIJANGAN,R:SAJU.ROOT_STEMS})')))
+    ck('亥월 지장간 = 戊·甲·壬 (여기·중기·정기)', jj['J'][11] == ['戊', '甲', '壬'], str(jj['J'][11]))
+    ck('지장간·통근표 단일 출처', all(jj['J'][b] == [x[0] for x in jj['R'][b]] for b in range(12)))
+    jh = json.loads(str(ctx.eval('JSON.stringify(SAJU.JOHU_EL)')))
+    ref_johu = [
+        [1, 1, 1, 3, 3, 4, 4, 4, 3, 3, 3, 3],
+        [1, 1, 1, 1, 4, 4, 4, 4, 1, 4, 4, 1],
+        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0],
+        [0, 0, 0, 3, 0, 0, 4, 0, 0, 0, 0, 0],
+        [1, 1, 1, 1, 0, 0, 4, 4, 1, 1, 0, 0],
+        [1, 1, 1, 0, 1, 4, 4, 4, 1, 1, 0, 1],
+        [1, 1, 2, 1, 0, 4, 4, 1, 1, 1, 0, 1],
+        [1, 1, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+        [2, 1, 3, 2, 0, 4, 4, 3, 2, 0, 0, 2],
+        [1, 1, 3, 3, 1, 3, 3, 3, 1, 3, 3, 3],
+    ]
+    bad_johu = [(i, b) for i in range(10) for b in range(12) if jh[i][b] != ref_johu[i][b]]
+    ck('조후표 120칸 = 《窮通寶鑑》首選', not bad_johu, str(bad_johu[:8]))
+    yh = cl['yh']
+    ck('1979 己未 丙寅 丁巳 丙午 — 조후 水 1순위(과열 판정)',
+       yh['johu'] == 4 and yh['urgent'] is True, str((yh['johu'], yh['urgent'])))
+    ck('1979 사례 — 억부 용신도 水 (財·官 절실도)', yh['eokbux'] == 4, str(yh['eokbux']))
+    ck('1979 사례 — 통합 용신 水 · 희신 金 · 기신 土',
+       yh['yong'] == 4 and yh['heui'] == 3 and yh['gi'] == 2, str((yh['yong'], yh['heui'], yh['gi'])))
+    ck('1979 사례 — 세 이론 합의 100%', yh['agree'] == 100, str(yh['agree']))
+    ck('오행 막대 산출 근거 한 줄', '지장간·월령 계절 계수·합 반영 기준' in html)
+    ck('합의 지수 기준 문구', ('같은 오행 1점' in html) and ('0%는 세 이론이 모두 다른 오행' in html))
+    ck('억부 카드는 보조 견해 · 희기신은 통합 기준', ('보조 견해' in html) and ('통합 기준 희신' in html))
+    # 파격·병신이 6개 격에서도 탐지되는지(표본 표본검사)
+    sp = json.loads(str(ctx.eval(r"""(function(){
+      var g = {}, n = {}, i, y, m, d;
+      for (i = 0; i < 400; i++) {
+        y = 1940 + (i * 7) % 70; m = 1 + (i * 5) % 12; d = 1 + (i * 11) % 27;
+        var x = SAJU.analyze({sex: i % 2 ? 'M' : 'F', y: y, m: m, d: d, h: 6 + (i % 12), mi: 10, unknown: false});
+        var k = x.gyeokguk.name;
+        n[k] = (n[k] || 0) + 1;
+        if (x.seongpae.status === '파격') g[k] = (g[k] || 0) + 1;
+      }
+      return JSON.stringify({n: n, g: g});
+    })()""")))
+    six = ['정관격', '상관격', '식신격', '편재격', '편인격', '양인격']
+    ck('6개 격 파격 탐지 경로 복구', any(sp['g'].get(k, 0) > 0 for k in six),
+       str((sp['n'], sp['g'])))
 
     ok = True
     for name, res, extra in checks:

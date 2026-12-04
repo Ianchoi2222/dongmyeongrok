@@ -1,4 +1,4 @@
-/* 동명록 · 만세력 계산 엔진 (순수 JS) v6.0 — 고전 명리 5대 이론
+/* 동명록 · 만세력 계산 엔진 (순수 JS) v7.2 — 고전 명리 5대 이론
  * - 24절기 절입시(분 단위) 기반 년주·월주, 60갑자 일주, 시주
  * - 순행/역행 대운수 1~10, 10년 대운 10개, 연도별 세운
  * - 고전 명리 엔진:
@@ -27,18 +27,11 @@
   var GODS = ['비견', '겁재', '식신', '상관', '편재', '정재', '편관', '정관', '편인', '정인'];
   var GOD_EL = ['비겁', '비겁', '식상', '식상', '재성', '재성', '관성', '관성', '인성', '인성'];
 
-  // 지장간 (여기 → 중기 → 정기) — 격국 투출 판정용
-  var JIJANGAN = [
-    ['壬', '癸'], ['癸', '辛', '己'], ['戊', '丙', '甲'], ['甲', '乙'],
-    ['乙', '癸', '戊'], ['戊', '庚', '丙'], ['丁', '己'], ['丁', '乙', '己'],
-    ['戊', '壬', '庚'], ['辛'], ['辛', '丁', '戊'], ['壬', '甲']
-  ];
-  var JIJANGAN_W = [
-    [0.3, 1], [0.2, 0.3, 0.5], [0.2, 0.3, 0.5], [0.4, 0.6],
-    [0.3, 0.3, 0.4], [0.2, 0.3, 0.5], [0.4, 0.6], [0.2, 0.2, 0.6],
-    [0.1, 0.3, 0.6], [1], [0.2, 0.3, 0.5], [0.3, 0.7]
-  ];
   // 지장간 역할별 계수 — 여기 0.3 · 중기 0.55 · 정기(본기) 1.0 (통근·투간 계산용)
+  // 만세력·자평진전 표준 지장간을 그대로 적고, JIJANGAN·JIJANGAN_W 는 여기서 파생한다.
+  //   ※ v7.2: 亥를 ['壬','甲']로 적어 本氣를 甲으로 읽던 오류를 고쳤다(亥 = 戊 여기 · 甲 중기 · 壬 정기).
+  //   ※ 두 표를 따로 적으면 또 어긋나므로 한 곳에서만 정의한다(순서·계수 단일 출처).
+  //   ※ 子·卯의 여기(壬·甲)와 午 ROOT_STEMS의 丙 여기를 걷어냈다 — 표준 지장간(癸 / 乙 / 丁·己)과 맞춘다.
   var ROOT_STEMS = [
     [['癸', 1.0]],                                        // 子
     [['癸', 0.3], ['辛', 0.55], ['己', 1.0]],             // 丑
@@ -46,13 +39,20 @@
     [['乙', 1.0]],                                        // 卯
     [['乙', 0.3], ['癸', 0.55], ['戊', 1.0]],             // 辰
     [['戊', 0.3], ['庚', 0.55], ['丙', 1.0]],             // 巳
-    [['丙', 0.3], ['己', 0.55], ['丁', 1.0]],             // 午
+    [['己', 0.55], ['丁', 1.0]],                          // 午
     [['丁', 0.3], ['乙', 0.55], ['己', 1.0]],             // 未
     [['戊', 0.3], ['壬', 0.55], ['庚', 1.0]],             // 申
     [['辛', 1.0]],                                        // 酉
     [['辛', 0.3], ['丁', 0.55], ['戊', 1.0]],             // 戌
     [['戊', 0.3], ['甲', 0.55], ['壬', 1.0]]              // 亥
   ];
+  // 지장간 (여기 → 중기 → 정기) — 격국 투출 판정·화면 표시용. 마지막 원소가 本氣(정기).
+  var JIJANGAN = ROOT_STEMS.map(function (list) {
+    return list.map(function (h) { return h[0]; });
+  });
+  var JIJANGAN_W = ROOT_STEMS.map(function (list) {
+    return list.map(function (h) { return h[1]; });
+  });
 
   // ── ① 왕상휴수사 — 월지 계절별 오행 계수 (木火土金水) ──
   // 왕 1.5 · 상 1.25 · 휴 1.0 · 수(囚) 0.75 · 사 0.55
@@ -111,6 +111,11 @@
   };
   // ── ④ 자평진전 격국별 상신·병신·구신 ──
   // 상신: 격을 살리는 신 / 병신: 격을 깨는 신 / 구신: 병을 구하는 신
+  // 값은 십신 이름(상관·편관·편재…)과 오행 그룹명(식상·관성·재성…)을 모두 쓸 수 있다.
+  //   ※ v7.2: 판정 함수가 그룹명만 비교해 개별 십신명이 적힌 6개 격(정관·상관·식신·편재·편인·양인)의
+  //     병신이 한 건도 잡히지 않던 문제를 relPresence()에서 함께 비교하도록 고쳤다.
+  //   ※ 편인격은 財를 상신에 두고 그 부분집합인 偏財를 병신에 두던 자기모순을 걷어냈다
+  //     (身强 偏印格은 比劫이 겹치면 太過가 병, 財星이 구신).
   var SANG_TABLE = {
     '정관격': { sang: ['재성', '인성'], byung: ['상관', '편관'], gu: ['인성', '비겁'] },
     '편관격': { sang: ['식상', '인성'], byung: ['재성', '정관'], gu: ['식상', '인성'] },
@@ -119,27 +124,36 @@
     '정재격': { sang: ['관성', '식상'], byung: ['비겁'], gu: ['관성'] },
     '편재격': { sang: ['관성', '식상'], byung: ['겁재'], gu: ['관성'] },
     '정인격': { sang: ['관성'], byung: ['재성'], gu: ['비겁'] },
-    '편인격': { sang: ['관성', '재성'], byung: ['편재'], gu: ['비겁'] },
+    '편인격': { sang: ['관성', '재성'], byung: ['비겁'], gu: ['재성'] },
     '건록격': { sang: ['재성', '관성'], byung: ['비겁'], gu: ['관성'] },
     '양인격': { sang: ['관성'], byung: ['겁재'], gu: ['재성', '식상'] }
   };
   // 궁통보감 조후용신 (천간 10 × 월지 12, 참조용 주 용신 오행 인덱스)
   // 월지 순서: 子丑寅卯辰巳午未申酉戌亥
+  //   ※ v7.2: 《窮通寶鑑·造化元鑰》 十干十二月 喜用提要의 首選과 120칸 전수 대조해 다시 적었다.
+  //     (v6.1 표는 62칸이 달랐다 — 특히 壬·戊·庚 일간이 사실상 무작위였다.)
+  //     표값은 "그 달 출생자의 평균적 방향"일 뿐이라, 아래 johu()가 원국의 火·水 비중으로 다시 판정한다.
   var JOHU_EL = [
-    [1, 1, 1, 1, 4, 4, 4, 4, 3, 3, 3, 1],  // 甲 木
-    [1, 1, 1, 4, 4, 4, 4, 4, 1, 4, 4, 1],  // 乙 木
-    [4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 4, 4],  // 丙 火
-    [0, 3, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0],  // 丁 火
-    [1, 1, 0, 0, 4, 4, 1, 1, 0, 0, 1, 1],  // 戊 土
-    [1, 0, 1, 4, 4, 4, 1, 1, 1, 1, 1, 1],  // 己 土
-    [1, 3, 0, 4, 4, 3, 3, 3, 0, 3, 3, 1],  // 庚 金
-    [2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 1],  // 辛 金
-    [3, 2, 0, 4, 4, 3, 2, 0, 0, 2, 2, 1],  // 壬 水
-    [3, 3, 1, 3, 3, 3, 3, 3, 3, 3, 1, 1]   // 癸 水
+    [1, 1, 1, 3, 3, 4, 4, 4, 3, 3, 3, 3],  // 甲 木 — 丁·丁·丙·庚·庚·癸·癸·癸·庚·庚·庚·庚
+    [1, 1, 1, 1, 4, 4, 4, 4, 1, 4, 4, 1],  // 乙 木 — 丙·丙·丙·丙·癸·癸·癸·癸·丙·癸·癸·丙
+    [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0],  // 丙 火 — 壬(子~酉)·甲(戌·亥)
+    [0, 0, 0, 3, 0, 0, 4, 0, 0, 0, 0, 0],  // 丁 火 — 甲·甲·甲·庚·甲·甲·壬·甲·甲·甲·甲·甲
+    [1, 1, 1, 1, 0, 0, 4, 4, 1, 1, 0, 0],  // 戊 土 — 丙·丙·丙·丙·甲·甲·壬·癸·丙·丙·甲·甲
+    [1, 1, 1, 0, 1, 4, 4, 4, 1, 1, 0, 1],  // 己 土 — 丙·丙·丙·甲·丙·癸·癸·癸·丙·丙·甲·丙
+    [1, 1, 2, 1, 0, 4, 4, 1, 1, 1, 0, 1],  // 庚 金 — 丁·丙·戊·丁·甲·壬·壬·丁·丁·丁·甲·丁
+    [1, 1, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4],  // 辛 金 — 丙·丙·己·壬…
+    [2, 1, 3, 2, 0, 4, 4, 3, 2, 0, 0, 2],  // 壬 水 — 戊·丙·庚·戊·甲·壬·癸·辛·戊·甲·甲·戊
+    [1, 1, 3, 3, 1, 3, 3, 3, 1, 3, 3, 3]   // 癸 水 — 丙·丙·辛·庚·丙·辛·庚·庚·丁·辛·辛·庚
   ];
-  var JOHU_NOTE = ['겨울·봄 초의 한기를 데우는 불', '찬 기운을 덥히는 불', '여름의 열을 식히는 물',
-    '메마른 금을 윤내는 물', '물을 막고 흙을 다지는 기운', '마른 흙에 물을 대는 기운',
-    '봄의 목을 다듬는 불', '찬 금을 녹이는 불', '물을 담는 흙', '얼어붙은 물을 푸는 불'];
+  // 조후 문구 — 오행 인덱스(0木~4水)로 찾는다. (v7.2: 이전에는 일간 순서 배열을 오행 인덱스로
+  // 참조해 水가 급한 사주에 土 설명이 나갔다.)
+  var JOHU_NOTE = [
+    '봄기운을 들여 기운을 틔우는 나무',
+    '한기를 데우는 불',
+    '물을 막고 뿌리를 다지는 흙',
+    '메마른 기운을 윤내고 물을 여는 쇠',
+    '조열을 식히는 물'
+  ];
 
   // ── 절기 테이블 ─────────────────────────────
   var TERMS = {};
@@ -640,21 +654,29 @@
   // ── ④ 자평진전 성패·구응 ────────────────────
   // 상신이 천간에 투출했거나 월령에 있으면 成格, 지지에만 통근하면 半成,
   // 상신이 없고 병신이 있으면 破格(단, 구신이 살아 있으면 半成으로 구응).
-  function relPresence(ch, p, rels) {
+  // 십신 이름('상관')과 오행 그룹명('식상') 둘 다 매칭한다 — SANG_TABLE에는 두 표기가 섞여 있다.
+  function relMatch(godIdx, rels) {
+    return rels.indexOf(GOD_EL[godIdx]) >= 0 || rels.indexOf(GODS[godIdx]) >= 0;
+  }
+  // opts.skipMonthMainOf: 이 천간이 월지 本氣일 때는 집계에서 뺀다.
+  //   건록·양인격은 월지 本氣(비견·겁재)가 곧 격이라, 그것을 병신으로 세면 스스로 파격이 된다.
+  function relPresence(ch, p, rels, opts) {
     var tou = 0, touList = [], root = 0, rootList = [], monthHit = false;
+    var skip = (opts && opts.skipMonthMainOf) || null;
     ch.stems.forEach(function (x) {
       if (x.key === 'day') return;
       var g = tenGod(p.ds, x.s);
-      if (rels.indexOf(GOD_EL[g]) < 0) return;
+      if (!relMatch(g, rels)) return;
       var rooted = x.root.score >= 0.45;
       var w = rooted ? Math.min(1.2, x.root.score) : 0.45;
       tou += w;
       touList.push({ stem: STEMS[x.s], key: x.key, god: GODS[g], root: x.root.score, rooted: rooted });
     });
     ch.branches.forEach(function (b) {
-      b.hidden.forEach(function (hh) {
+      b.hidden.forEach(function (hh, hi) {
         var g = tenGod(p.ds, STEMS.indexOf(hh.s));
-        if (rels.indexOf(GOD_EL[g]) < 0) return;
+        if (!relMatch(g, rels)) return;
+        if (skip && b.key === 'month' && hh.s === skip && hi === b.hidden.length - 1) return;
         var v = hh.w * b.w * b.scale * 0.5;
         root += v;
         rootList.push({ pos: b.key, br: BRANCHES[b.b], stem: hh.s, w: Math.round(hh.w * 100) / 100 });
@@ -670,7 +692,7 @@
   function seongpae(p, g, ch) {
     var rule = SANG_TABLE[g.name] || { sang: ['재성'], byung: ['비겁'], gu: ['관성'] };
     var sang = relPresence(ch, p, rule.sang);
-    var byung = relPresence(ch, p, rule.byung);
+    var byung = relPresence(ch, p, rule.byung, { skipMonthMainOf: g.stem });
     var gu = relPresence(ch, p, rule.gu);
     var rootedTou = sang.touList.filter(function (x) { return x.rooted; });
     var sangTxt = rule.sang.join('·');
@@ -711,49 +733,73 @@
   }
 
   // ── ⑤ 궁통보감 조건부 조후 ──────────────────
+  //   v7.2: 월지 하나로 '춥다/덥다'를 정하고 寅卯申酉월을 통째로 건너뛰던 방식을 걷어냈다.
+  //   ① 원국 전체의 火·水 비중과 통근을 먼저 보고, ② 월지 계절은 가중치로만 쓰고,
+  //   ③ 과열·과냉이면 반대 오행(水·火)을 1순위로 잡고, ④ 그래도 아니면 표값을 보조로 둔다.
+  var pct1 = function (v) { return Math.round(v * 1000) / 10; };
   function johu(p, ch) {
     var shares = elShares(ch);
     var fire = shares[1], water = shares[4];
     var fireRoot = ch.elRoot[1], waterRoot = ch.elRoot[4];
-    var b = p.mb;
+    var b = p.mb, brName = BRANCHES[b];
     var tableEl = JOHU_EL[p.ds][b];
-    var cold = (b === 11 || b === 0 || b === 1);   // 亥子丑 겨울
-    var hot = (b === 5 || b === 6 || b === 7);     // 巳午未 여름
-    var dry = (b === 4 || b === 10);               // 辰戌 燥土
-    var urgent = false, el2 = tableEl, basis = '', need = null;
+    var cold = (b === 11 || b === 0 || b === 1);          // 亥子丑 겨울
+    var earlySpring = (b === 2);                          // 寅 초봄(한기 남음)
+    var summer = (b === 5 || b === 6 || b === 7);         // 巳午未 여름
+    var autumn = (b === 8 || b === 9);                    // 申酉 가을(燥凉)
+    var drySoil = (b === 7 || b === 10);                 // 未·戌 마른 흙 (辰은 濕土라 제외)
+    var heat = fire - water;
+    // 火가 원국을 덮고 있거나, 火가 많고 水가 뿌리 없이 없는 경우
+    var overheat = (fire >= 0.55) || (heat >= 0.40) ||
+      (fire >= 0.42 && water < 0.08 && waterRoot < 0.30);
+    var overcold = (water >= 0.55) || (-heat >= 0.40) ||
+      (water >= 0.42 && fire < 0.08 && fireRoot < 0.30);
+    var urgent = false, el2 = tableEl, need = null, basis = '';
 
-    var fireOk = (fire >= 0.12 || fireRoot >= 0.45);
-    var waterOk = (water >= 0.12 || waterRoot >= 0.45);
-    if (cold) {
-      if (!fireOk) {
-        urgent = true; el2 = 1; need = '火';
-        basis = '겨울 원국(' + BRANCHES[b] + '월)에 火가 ' + (fireRoot < 0.25 ? '뿌리 없이 거의 없어' : '약해') + ' 한기를 데울 조후가 급함';
-      } else {
-        basis = '겨울 원국이지만 火가 ' + (fireRoot >= 0.45 ? '통근해' : '일정 비중으로') + ' 있어 조후가 갖춰짐';
-      }
-    } else if (hot) {
-      if (!waterOk) {
-        urgent = true; el2 = 4; need = '水';
-        basis = '여름 원국(' + BRANCHES[b] + '월)에 水가 ' + (waterRoot < 0.25 ? '뿌리 없이 거의 없어' : '약해') + ' 조열을 식힐 조후가 급함';
-      } else {
-        basis = '여름 원국이지만 水가 ' + (waterRoot >= 0.45 ? '통근해' : '일정 비중으로') + ' 있어 조후가 갖춰짐';
-      }
-    } else if (dry) {
-      if (!waterOk && waterRoot < 0.3) {
-        urgent = true; el2 = 4; need = '水';
-        basis = '마른 흙의 달(' + BRANCHES[b] + '월)에 水가 부족해 윤기를 보태는 조후가 급함';
-      } else {
-        basis = '흙의 달이지만 水가 있어 조후가 갖춰짐';
-      }
+    if (overheat && !overcold) {
+      urgent = true; el2 = 4; need = '水';
+      basis = '원국에 火가 ' + pct1(fire) + '%·水가 ' + pct1(water) + '%' +
+        (summer ? ' (' + brName + '월 조열)' : '') +
+        '로 조열이 지배해, 水로 열을 식히는 조후가 가장 급함';
+    } else if (overcold) {
+      urgent = true; el2 = 1; need = '火';
+      basis = '원국에 水가 ' + pct1(water) + '%·火가 ' + pct1(fire) + '%' +
+        (cold ? ' (' + brName + '월 한랭)' : '') +
+        '로 한습이 지배해, 火로 한기를 데우는 조후가 가장 급함';
+    } else if (cold && fire < 0.12) {
+      urgent = true; el2 = 1; need = '火';
+      basis = '겨울 원국(' + brName + '월)에 火가 ' + pct1(fire) + '%' +
+        (fireRoot < 0.25 ? '로 뿌리 없이 거의 없어' : '로 약해') + ' 한기를 데울 조후가 급함';
+    } else if (earlySpring && fire < 0.15) {
+      urgent = true; el2 = 1; need = '火';
+      basis = '寅월 초봄이라 한기가 남았는데 火가 ' + pct1(fire) + '%로 적어, 火로 얼린 기운을 풀 조후가 급함';
+    } else if (summer && water < 0.12) {
+      urgent = true; el2 = 4; need = '水';
+      basis = '여름 원국(' + brName + '월)에 水가 ' + pct1(water) + '%' +
+        (waterRoot < 0.25 ? '로 뿌리 없이 거의 없어' : '로 약해') + ' 조열을 식힐 조후가 급함';
+    } else if (autumn && fire >= 0.30 && water < 0.12) {
+      urgent = true; el2 = 4; need = '水';
+      basis = '가을 원국(' + brName + '월)에 火가 ' + pct1(fire) + '%로 마르고 水가 ' + pct1(water) +
+        '%로 적어, 水로 윤기를 보태는 조후가 급함';
+    } else if (drySoil && water < 0.10) {
+      urgent = true; el2 = 4; need = '水';
+      basis = '마른 흙의 달(' + brName + '월)에 水가 ' + pct1(water) + '%로 부족해 윤기를 보태는 조후가 급함';
     } else {
-      basis = '계절이 온화해 조후보다 격국·억부가 우선';
+      el2 = tableEl;
+      basis = brName + '월은 계절 온도가 극단이 아니어서(火 ' + pct1(fire) + '%·水 ' + pct1(water) +
+        '%) 조후는 표값을 보조로 두고 격국·억부를 먼저 봄';
+    }
+    // 표값(또는 보조값)이 이미 원국에서 가장 넘치는 오행이면 그대로 1순위로 쓰지 않는다.
+    var note = urgent ? JOHU_NOTE[el2] : '조후가 갖춰져 격국·억부를 먼저 보는 구조';
+    if (!urgent && shares[el2] >= 0.35) {
+      note = '표값은 ' + EL[el2] + '이지만 이미 ' + pct1(shares[el2]) + '%로 넘치는 기운이라 보조로만 봄';
     }
     return {
       el: el2, tableEl: tableEl, urgent: urgent, need: need,
       basis: basis,
       rank: urgent ? 1 : 3,
       god: elementGod(p.ds, el2),
-      note: urgent ? JOHU_NOTE[el2] : '조후가 이미 갖춰져 격국·억부를 먼저 보는 구조',
+      note: note,
       fire: Math.round(fire * 1000) / 1000, water: Math.round(water * 1000) / 1000,
       fireRoot: fireRoot, waterRoot: waterRoot,
       label: '궁통보감 ' + STEMS[p.ds] + '일간 · ' + BRANCHES[p.mb] + '월 조건부 조후'
@@ -813,31 +859,57 @@
     return {
       score: st.score, strong: st.strong,
       yong: yong, god: elementGod(p.ds, yong),
-      heuiEl: GENERATES[yong], heui: elementGod(p.ds, GENERATES[yong]),
-      giEl: CONTROLS[yong], gi: elementGod(p.ds, CONTROLS[yong])
+      heuiEl: GENERATES.indexOf(yong), heui: elementGod(p.ds, GENERATES.indexOf(yong)),
+      giEl: CONTROLS.indexOf(yong), gi: elementGod(p.ds, CONTROLS.indexOf(yong))
     };
   }
 
   // ── 억부 (힘의 균형) ────────────────────────
+  //   v7.2: 재성·관성 10% 미만이면 무조건 식상으로 넘어가, 극신강 火局에서 水 0%·金 3%인데도
+  //   가장 필요한 水·金을 버리고 土를 잡던 문제를 고쳤다. 財·官·食傷이 모두 모자르면
+  //   '없는 것이 곧 절실한 것'으로 보고, 그중 원국 비중이 가장 작은 오행을 용신으로 잡는다.
   function eokbu(p, ch, st) {
     var cnt = ch.elScore;
     var total = ch.total || 1;
     var de = STEM_EL[p.ds];
     var share = function (e) { return cnt[e] / total; };
-    var yong;
+    var pct = function (e) { return Math.round(share(e) * 1000) / 10; };
+    var yong, why;
     if (st.strong) {
       var wealth = CONTROLS[de], officer = CONTROLS.indexOf(de), output = GENERATES[de];
-      if (share(wealth) > 0.10) yong = wealth;
-      else if (share(officer) > 0.10) yong = officer;
-      else yong = output;
+      var wShare = share(wealth), oShare = share(officer);
+      if (wShare > 0.10) {
+        yong = wealth;
+        why = '일간이 강해 힘을 빼는 재성 ' + EL[wealth] + '(' + pct(wealth) + '%)이 자리해 이를 씁니다.';
+      } else if (oShare > 0.10) {
+        yong = officer;
+        why = '일간이 강해 직접 제어하는 관성 ' + EL[officer] + '(' + pct(officer) + '%)이 자리해 이를 씁니다.';
+      } else {
+        // 財·官 모두 10% 미만 — '없는 것이 곧 절실한 것'. 둘 중 더 적은 오행을 용신으로 잡는다.
+        // 동률이면 극신강은 일간을 직접 제어하는 관성, 그렇지 않으면 재성을 먼저 본다.
+        var extreme = st.score >= 0.80;
+        if (wShare === oShare) yong = extreme ? officer : wealth;
+        else yong = wShare < oShare ? wealth : officer;
+        why = '일간이 강한데 재성 ' + EL[wealth] + ' ' + pct(wealth) + '% · 관성 ' + EL[officer] +
+          ' ' + pct(officer) + '%로 제어하는 기운이 모두 모자릅니다. 더 적은 ' + EL[yong] +
+          '이(가) 가장 절실해 이를 용신으로 잡습니다.' +
+          (extreme ? ' 극신강이라 일간을 직접 제어하는 관성을 먼저 봅니다.' : '');
+      }
     } else {
       var res = GENERATES.indexOf(de), peer = de;
-      if (share(res) > 0.10) yong = res; else yong = peer;
+      if (share(res) > 0.10) {
+        yong = res;
+        why = '일간이 약해 힘을 보태는 인성 ' + EL[res] + '(' + pct(res) + '%)을 씁니다.';
+      } else {
+        yong = peer;
+        why = '일간이 약하고 인성도 ' + pct(res) + '%로 얇아, 같은 편인 비겁 ' + EL[peer] + '(' + pct(peer) + '%)으로 힘을 보탭니다.';
+      }
     }
-    var heui = GENERATES[yong], gi = CONTROLS[yong];
+    // 희신 = 용신을 生하는 오행, 기신 = 용신을 剋하는 오행 (표준 정의)
+    var heui = GENERATES.indexOf(yong), gi = CONTROLS.indexOf(yong);
     return {
       score: st.score, strong: st.strong,
-      yong: yong, god: elementGod(p.ds, yong),
+      yong: yong, god: elementGod(p.ds, yong), why: why,
       heuiEl: heui, heui: elementGod(p.ds, heui),
       giEl: gi, gi: elementGod(p.ds, gi),
       deuk: st
@@ -869,24 +941,41 @@
     return {
       el: first.el, source: first.source, rank: ranked,
       god: elementGod(p.ds, first.el),
-      giEl: CONTROLS[first.el], gi: elementGod(p.ds, CONTROLS[first.el]),
-      heuiEl: GENERATES[first.el], heui: elementGod(p.ds, GENERATES[first.el]),
+      giEl: CONTROLS.indexOf(first.el), gi: elementGod(p.ds, CONTROLS.indexOf(first.el)),
+      heuiEl: GENERATES.indexOf(first.el), heui: elementGod(p.ds, GENERATES.indexOf(first.el)),
       summary: ranked.map(function (x) { return x.rank + '순위 ' + EL[x.el] + '(' + x.source + ')'; }).join(' · ')
     };
   }
 
+  // 이론 합의 지수 — 세 이론(격국·조후·억부)을 두 개씩 짝지어 비교한다.
+  //   같은 오행 1점 · 서로 生하는 오행 0.5점 · 그 밖(剋·무관) 0점. 세 쌍 평균이 지수.
+  //   v7.2: 완전 일치만 세어 33/67/100% 셋으로만 나오던 구조를 부분점수로 바꿨다.
+  function elAffinity(a, b) {
+    if (a === b) return 1;
+    if (GENERATES[a] === b || GENERATES[b] === a) return 0.5;
+    return 0;
+  }
   function agreement(p, g, j, e, sp) {
-    var els = [gyeokYong(p, g, sp), j.el, e.yong];
-    var tally = {};
-    els.forEach(function (x) { tally[x] = (tally[x] || 0) + 1; });
-    var best = 0, bestCount = 0;
-    Object.keys(tally).forEach(function (k) { if (tally[k] > bestCount) { bestCount = tally[k]; best = +k; } });
+    var gy = gyeokYong(p, g, sp);
+    var els = [gy, j.el, e.yong];
+    var pairs = [[0, 1], [0, 2], [1, 2]];
+    var sum = 0, same = 0, saeng = 0;
+    pairs.forEach(function (pr) {
+      var v = elAffinity(els[pr[0]], els[pr[1]]);
+      sum += v;
+      if (v === 1) same++;
+      else if (v === 0.5) saeng++;
+    });
+    var note = same === 3 ? '세 이론이 같은 오행을 지목합니다'
+      : same >= 1 ? '두 이론이 같은 오행을 지목합니다'
+        : saeng === 3 ? '셋 다 서로 生하는 오행으로 이어집니다'
+          : saeng >= 1 ? '오행은 다르지만 서로 生하는 관계로 이어집니다'
+            : '세 이론이 서로 다른 오행을 지목합니다';
     return {
-      score: Math.round(bestCount / 3 * 100),
-      majority: best,
-      els: els,
-      note: bestCount === 3 ? '세 이론이 같은 오행을 지목합니다'
-        : bestCount === 2 ? '두 이론이 같은 오행을 지목합니다' : '세 이론이 서로 다른 오행을 지목합니다'
+      score: Math.round(sum / 3 * 100),
+      majority: same === 3 ? els[0] : (els[0] === els[1] ? els[0] : (els[0] === els[2] ? els[0] : (els[1] === els[2] ? els[1] : els[0]))),
+      els: els, same: same, saeng: saeng, note: note,
+      basis: '같은 오행 1점 · 서로 生하는 오행 0.5점 · 剋은 0점으로 세 쌍을 평균'
     };
   }
 

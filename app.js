@@ -159,7 +159,7 @@
 
   function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
   // 데이터·스크립트 버전 — 샤드/통계 JSON 이 갱신되면 반드시 올린다(재방문자 캐시 무효화).
-  var VER = '7.1';
+  var VER = '7.2';
   function bustUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + VER; }
   function fetchJson(url) {
     var u = bustUrl(url);
@@ -545,8 +545,9 @@
   function seunSignals(me) {
     var lg = me.legacy || { yong: me.eokbu.yong, gi: me.eokbu.gi, strong: me.eokbu.strong };
     var yong = lg.yong;
-    var gi = SAJU.CONTROLS[yong];
-    var heui = SAJU.GENERATES[yong];
+    // v7.2: 기신은 '용신을 剋하는 오행', 희신은 '용신을 生하는 오행' — 방향을 바로잡았다.
+    var gi = SAJU.CONTROLS.indexOf(yong);
+    var heui = SAJU.GENERATES.indexOf(yong);
     var giGod = lg.gi;
     var cur = me.current;
     var out = [];
@@ -1007,7 +1008,10 @@
         '<div class="el-track"><div class="el-fill" style="width:' + Math.max(3, pct) + '%;background:' + SAJU.EL_COLOR[i] + '"></div></div>' +
         '<div class="val">' + pct + '%</div></div>';
     }
-    h += '</div></div>';
+    h += '</div>';
+    // 겉글자 개수와 막대가 달라 보이는 이유를 바로 알 수 있게 한 줄 안내(v7.2)
+    h += '<div class="el-note">지장간·월령 계절 계수·합 반영 기준 — 겉글자 개수를 그대로 센 것이 아니라, 월지 계절의 세기(왕상휴수사)와 지장간의 무게, 삼합·반합·방합·육합의 영향을 반영한 비중입니다.</div>';
+    h += '</div>';
     // 기운의 온도는 따로 한 장의 카드로 — 인쇄에서 오행 막대 카드가 페이지 경계에 걸려도 빈 테두리만 남지 않게
     h += '<div class="card temper-card"><div class="el-k">기운의 온도 — 넘치는 기운과 모자란 기운</div><div class="temper">' + dayTemper(me) + '</div></div>';
     h += '<div class="card master"><div class="theory"><div class="src">Day Master · 나를 뜻하는 글자</div>' +
@@ -1029,10 +1033,12 @@
       '<div class="sub">' + me.johu.label + ' · ' + me.johu.god + '</div>' +
       '<p>' + me.johu.basis + '. ' + me.johu.note + '.</p>' +
       '<div class="big">' + (me.johu.urgent ? '조후가 급해 용신 1순위로 씁니다' : '조후는 갖춰져 격국·억부를 먼저 봅니다') + '</div></div>';
-    h += '<div class="card theory"><div class="src">억부 · 힘의 균형</div><h3>억부 용신 ' + elCharIdx(me.eokbu.yong) + ' ' + SAJU.EL_KO[me.eokbu.yong] + '</h3>' +
+    h += '<div class="card theory"><div class="src">억부 · 힘의 균형</div><h3>억부 용신 ' + elCharIdx(me.eokbu.yong) + ' ' + SAJU.EL_KO[me.eokbu.yong] +
+      ' <em class="rank">보조 견해</em></h3>' +
       '<div class="sub">' + (me.eokbu.strong ? '신강' : '신약') + ' · 일간 지지 ' + Math.round(me.eokbu.score * 100) + '%</div>' +
-      '<p>' + (me.eokbu.strong ? '일간이 강해 식상·재성·관성으로 힘을 빼는 쪽이 균형입니다.' : '일간이 약해 인성·비겁으로 힘을 보태는 쪽이 균형입니다.') + '</p>' +
-      '<div class="big">희신 ' + elCharIdx(me.eokbu.heuiEl) + ' · 기신 ' + elCharIdx(me.eokbu.giEl) + '</div></div>';
+      '<p>' + (me.eokbu.why || (me.eokbu.strong ? '일간이 강해 식상·재성·관성으로 힘을 빼는 쪽이 균형입니다.' : '일간이 약해 인성·비겁으로 힘을 보태는 쪽이 균형입니다.')) + '</p>' +
+      '<div class="big">통합 기준 희신 ' + elCharIdx(me.yongsin.heuiEl) + ' · 기신 ' + elCharIdx(me.yongsin.giEl) + '</div>' +
+      '<div class="sub" style="margin-top:4px">희신·기신은 최종(통합) 용신 ' + elCharIdx(me.yongsin.el) + ' 기준입니다 — 이 카드의 억부 용신은 보조 견해로만 봅니다.</div></div>';
     h += '</div>';
     h += '<div class="card" style="margin-top:14px"><div class="src" style="font-size:10.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase">통근 · 형층회합 · 투간</div>' +
       classicalChips(me) + '</div>';
@@ -1041,7 +1047,8 @@
       '<div class="agree-head"><span class="t">이론 합의 지수 — 세 이론이 같은 결론을 내는 정도</span><span class="v">' + me.agreement.score + '%</span></div>' +
       '<div class="agree-track"><div class="agree-fill" style="width:' + me.agreement.score + '%"></div></div>' +
       '<div class="agree-note">' + me.agreement.note + ' — 격국 ' + elCharIdx(me.agreement.els[0]) +
-      ' · 조후 ' + elCharIdx(me.agreement.els[1]) + ' · 억부 ' + elCharIdx(me.agreement.els[2]) + '</div></div></div>';
+      ' · 조후 ' + elCharIdx(me.agreement.els[1]) + ' · 억부 ' + elCharIdx(me.agreement.els[2]) + '</div>' +
+      '<div class="agree-note" style="opacity:.75">' + me.agreement.basis + ' — 0%는 세 이론이 모두 다른 오행을 지목한 경우입니다.</div></div></div>';
     if (me.unknown) {
       h += '<div class="note" style="margin-top:12px">출생시각을 모르므로 <b>낮 12시 기준 대표 일주 ' + SAJU.STEMS[pl.day.s] + SAJU.BRANCHES[pl.day.b] + '</b>로 계산했습니다. 본문 해석은 <b>삼주(년·월·일) 기준 추정</b>입니다. 월주 기준 절입: ' + (me.p.lastTerm ? '<b>' + me.p.lastTerm.label + '</b> (KST)' : '계산 범위 밖') + '.</div>';
     } else {
@@ -1686,7 +1693,7 @@
   function rxBlock(me) {
     var y = me.yongsin ? me.yongsin.el : me.eokbu.yong;
     var rx = RX[y];
-    var gi = me.yongsin ? me.yongsin.giEl : SAJU.CONTROLS[y];
+    var gi = me.yongsin ? me.yongsin.giEl : SAJU.CONTROLS.indexOf(y);
     var name = me.input.name ? me.input.name + '님' : '당신';
     var h = '<div class="rx rx-card">';
     h += '<div class="rx-to">' + esc(name) + '께</div>';
@@ -2404,7 +2411,7 @@
   function renderPrescription(me) {
     var y = me.yongsin ? me.yongsin.el : me.eokbu.yong;
     var rx = RX[y];
-    var gi = me.yongsin ? me.yongsin.giEl : SAJU.CONTROLS[y];
+    var gi = me.yongsin ? me.yongsin.giEl : SAJU.CONTROLS.indexOf(y);
     var name = me.input.name ? me.input.name + '님' : '당신';
     var h = '<section class="sec rxsec"><div class="sec-head"><span class="sec-num">10</span><h2>동명록이 건네는 처방전</h2>' +
       '<div class="desc">용신 ' + SAJU.EL[y] + ' ' + SAJU.EL_KO[y] + ' 기운을 살리는 현실적인 세 가지.</div></div>';
@@ -2695,8 +2702,8 @@
       var theories = [
         ['자평진전 · 성패', me.gyeokguk.name + ' ' + me.seongpae.status, me.gyeokguk.basis + ' · ' + me.gyeokguk.stem + ' ' + me.gyeokguk.god, trunc(me.seongpae.reason, 90)],
         ['궁통보감 · 조후', '조후용신 ' + SAJU.EL[me.johu.el] + (me.johu.urgent ? ' 1순위' : ' 보조'), me.johu.label + ' · ' + me.johu.god, trunc(me.johu.basis, 90)],
-        ['억부 · 균형', '억부 용신 ' + SAJU.EL[me.eokbu.yong], (me.eokbu.strong ? '신강' : '신약') + ' · 지지 ' + Math.round(me.eokbu.score * 100) + '%',
-          '희신 ' + SAJU.EL[me.eokbu.heuiEl] + ' · 기신 ' + SAJU.EL[me.eokbu.giEl]]
+        ['억부 · 균형', '억부 용신 ' + SAJU.EL[me.eokbu.yong] + ' (보조)', (me.eokbu.strong ? '신강' : '신약') + ' · 지지 ' + Math.round(me.eokbu.score * 100) + '%',
+          '통합 기준 희신 ' + SAJU.EL[me.yongsin.heuiEl] + ' · 기신 ' + SAJU.EL[me.yongsin.giEl]]
       ];
       theories.forEach(function (c, k) {
         var x3 = 4.5 + k * 1.75;
@@ -2876,7 +2883,8 @@
     pool: function () { return ALL; }, wd: function () { return WD; }, og: function () { return OG; },
     match: function () { return state.match; }, fine: function () { return FINE; },
     shard: function () { return SHARD; }, totals: function () { return TOTALS; },
-    analyze: function (i) { return SAJU.analyze(i); },
+    analyze: function (i) { return SAJU.analyze(i); }, me: function () { return state.me; },
+    palaces: palaceHits,
     pv: pv, topPeople: topPeople, dom: domainOf, st: function () { return state.stats; },
     summary: function () { return state.summary; },
     fineBlock: function () { return fineBlockInner(state.me, state.stats); },
