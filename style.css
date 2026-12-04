@@ -1150,9 +1150,10 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
     break-inside: avoid;
   }
   .paper-cover .cover {
-    min-height: 183mm;
-    flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-start;
-    padding: 11mm 11mm 9mm; border: 1px solid var(--gold-soft); border-radius: 2px;
+    /* v7.1 — 3줄 요약이 표지와 같은 장에 남도록 표지 높이를 고정하고 내용을 압축한다 */
+    min-height: 172mm;
+    flex: 0 0 auto; display: flex; flex-direction: column; justify-content: flex-start;
+    padding: 9mm 10mm 7mm; border: 1px solid var(--gold-soft); border-radius: 2px;
     background: linear-gradient(180deg, #FFFDF9 0%, #FFFBF3 100%);
     box-shadow: none; position: relative; overflow: hidden;
     page-break-after: avoid;
@@ -1170,8 +1171,8 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   .paper-cover .cover-name { font-size: 21pt; letter-spacing: .01em; }
   .paper-cover .cover-meta { font-size: 9pt; margin-top: 2.4mm; }
   .paper-cover .cover-badge { font-size: 8pt; padding: 1.6mm 3.6mm; background: #FBF3E3; }
-  .paper-cover .cover-gz { margin: 10mm 0 auto; text-align: center; }
-  .paper-cover .cgz-row { justify-content: center; font-size: 30pt; }
+  .paper-cover .cover-gz { margin: 7mm 0 5mm; text-align: center; }
+  .paper-cover .cgz-row { justify-content: center; font-size: 27pt; }
   .paper-cover .cgz-dot { color: var(--gold-soft); margin: 0 .52em; }
   .paper-cover .cover-gz small { text-align: center; font-size: 7.6pt; letter-spacing: .22em; margin-top: 4mm; }
   .paper-cover .cover-scale {
@@ -1182,16 +1183,16 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   .paper-cover .cover-foot { justify-content: center; margin-top: 4mm; padding-top: 0; border-top: 0; }
   .paper-cover .chip { font-size: 7.6pt; padding: 1.5mm 3.2mm; background: #FFFDF8; border-color: var(--gold-pale); color: var(--navy-2); }
   .paper-cover .chip.gold { background: #FBF3E3; border-color: var(--gold-soft); color: #7E5E20; }
-  .paper-cover .cover-brand.foot { margin: 5mm 0 0; padding-top: 3.4mm; border-top: .5pt solid var(--line-2); border-bottom: 0; }
+  .paper-cover .cover-brand.foot { display: none; }
   .paper-cover .cover-brand.foot .cb-t span { font-size: 7.6pt; letter-spacing: .14em; }
 
   .paper-cover .brief {
-    flex: 0 0 auto; margin-top: 6mm; padding: 5.4mm 6.4mm 4.6mm; border-radius: 3px;
+    flex: 0 0 auto; margin-top: 4.6mm; padding: 4.6mm 5.6mm 4mm; border-radius: 3px;
   }
   .paper-cover .brief-head { margin-bottom: 3.2mm; }
   .paper-cover .brief-k { font-size: 7.8pt; letter-spacing: .24em; }
   .paper-cover .brief-sub { font-size: 7.2pt; color: #9AA4B6; }
-  .paper-cover .brief-row { grid-template-columns: 5.6mm 1fr; gap: 3.4mm; padding: 3.2mm 0; }
+  .paper-cover .brief-row { grid-template-columns: 5.6mm 1fr; gap: 3.4mm; padding: 2.6mm 0; }
   .paper-cover .brief-n { width: 5.4mm; height: 5.4mm; font-size: 8.4pt; }
   .paper-cover .brief-t { font-size: 11pt; line-height: 1.4; }
   .paper-cover .brief-d { font-size: 8pt; line-height: 1.55; margin-top: 1.4mm; }

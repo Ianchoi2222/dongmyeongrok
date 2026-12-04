@@ -364,6 +364,8 @@ def main():
     ck('반전 카드 쪼개짐 방지(v7.1)', '.story-card { break-inside: avoid' in css)
     ck('02 첫 블록 페이지 붙임', '#s2 .road-top' in css)
     ck('부록 스타일', '.appendix {' in css and '.appendix-lead {' in css)
+    ck('표지와 3줄 요약이 한 장에', '.paper-cover .cover {' in css and 'min-height: 172mm' in css and
+       '.paper-cover .cover-brand.foot { display: none; }' in css)
 
     # ── 진태양시·서머타임 보정 엔진 검증 ──
     engine = json.loads(str(ctx.eval(r"""(function(){
