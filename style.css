@@ -226,7 +226,7 @@ input:focus, select:focus { border-color: var(--gold-soft); box-shadow: 0 0 0 3p
 /* 지금 대운 — 딥네이비 바탕에서도 틴트·글자가 선명하게 읽히도록 */
 .dw.now { background: var(--navy); border-color: var(--navy); box-shadow: 0 10px 22px -18px rgba(22,34,56,.9); }
 .dw.now .age, .dw.now .yr { color: var(--gold-soft); }
-.dw.now .dw-god { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.36); color: #FBF7ED; }
+.dw.now .dw-god { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.36); color: #FBF7ED !important; }
 .dw.now .tile { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.24); }
 .dw.now .tile-h { color: #FBF7ED; }
 .dw.now .tile-k { color: var(--el-light, var(--gold-soft)); opacity: 1; }
