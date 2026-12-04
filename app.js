@@ -1403,8 +1403,8 @@
     h += decadeTable(me, people);
     h += '<div class="note" style="margin-top:10px">칸 하나에 그 연령대의 사건을 가장 중요한 것부터 두 개만 담았습니다. 공개 기록은 <b>활동기(20~40대)에 몰려</b> 있어 뒷칸이 비는 사람이 많습니다 — 기록이 없다는 뜻이지, 아무 일도 없었다는 뜻은 아닙니다.</div>';
 
-    h += subHead('시기별 세분류 — 이 시기에 무엇이 몇 건 왔나', '24분류로 다시 세운 연령대별 집계');
-    h += '<div id="fineBlock">' + fineBlockInner(me, stx) + '</div>';
+    h += '<div class="fine-section">' + subHead('시기별 세분류 — 이 시기에 무엇이 몇 건 왔나', '24분류로 다시 세운 연령대별 집계');
+    h += '<div id="fineBlock">' + fineBlockInner(me, stx) + '</div></div>';
 
     h += subHead('5대 영역 지도 — 어떤 집안 · 직업 · 인연 · 건강 · 마지막', '표본 ' + pool.length + '명의 사건 ' + poolEv + '건을 영역별로');
     h += domainMap(me);

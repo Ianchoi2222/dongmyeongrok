@@ -982,9 +982,10 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
 .fine-empty { margin-top: 0; }
 @media print {
   .fs-seg { display: none; }
-  .fine-scope { border: 0; background: transparent; padding: 0 0 4px; margin-bottom: 6px; break-after: avoid; }
+  .fine-scope { border: 0; background: transparent; padding: 0 0 4px; margin-bottom: 6px; }
   .fs-now { font-size: 8.5pt; }
-  .sub-h { break-after: avoid; }
+  /* 세분류 제목·기준 문장·표가 페이지 경계에서 갈라지지 않게 새 장에서 시작한다 */
+  .fine-section { break-before: page; }
 }
 
 @media (max-width: 640px) {
