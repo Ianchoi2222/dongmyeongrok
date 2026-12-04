@@ -211,7 +211,7 @@ input:focus, select:focus { border-color: var(--gold-soft); box-shadow: 0 0 0 3p
 }
 .dw .age { font-size: 10.5px; color: var(--gray-2); letter-spacing: .03em; }
 .dw-god {
-  display: inline-block; margin-top: 3px; font-size: 10px; font-weight: 600; letter-spacing: .02em;
+  display: inline-block; margin-top: 3px; font-size: 10.5px; font-weight: 700; letter-spacing: .02em;
   padding: 1px 7px; border-radius: 999px;
   color: var(--el-deep, var(--gold)); background: var(--el-tint, #F7F1E4); border: 1px solid var(--el-edge, var(--gold-pale));
 }
@@ -226,7 +226,7 @@ input:focus, select:focus { border-color: var(--gold-soft); box-shadow: 0 0 0 3p
 /* 지금 대운 — 딥네이비 바탕에서도 틴트·글자가 선명하게 읽히도록 */
 .dw.now { background: var(--navy); border-color: var(--navy); box-shadow: 0 10px 22px -18px rgba(22,34,56,.9); }
 .dw.now .age, .dw.now .yr { color: var(--gold-soft); }
-.dw.now .dw-god { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.26); color: var(--el-light, var(--gold-soft)); }
+.dw.now .dw-god { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.36); color: #FBF7ED; }
 .dw.now .tile { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.24); }
 .dw.now .tile-h { color: #FBF7ED; }
 .dw.now .tile-k { color: var(--el-light, var(--gold-soft)); opacity: 1; }
@@ -746,12 +746,12 @@ section.sec { scroll-margin-top: 70px; }
   background: var(--el-tint); border: 1px solid var(--el-edge);
 }
 .tile-h { font-family: var(--serif); font-style: normal; font-size: 27px; font-weight: 700; letter-spacing: .02em; color: var(--el-deep); }
-.tile-k { font-style: normal; font-size: 10px; letter-spacing: .08em; color: var(--el-deep); opacity: .82; margin-top: 3px; }
+.tile-k { font-style: normal; font-size: 10.5px; letter-spacing: .08em; color: var(--el-deep); opacity: .9; margin-top: 3px; }
 .tile.ghost { background: #F7F3EA; border-style: dashed; border-color: var(--line); }
 .tile.ghost .tile-h, .tile.ghost .tile-k { color: #C9C2B4; }
 
 .pb-tiles { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-top: 9px; }
-.pb-tiles .tile { width: 76%; min-width: 0; }
+.pb-tiles .tile { width: 70%; min-width: 0; }
 
 .pb-hid { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin-top: 9px; padding-top: 7px; border-top: 1px dashed var(--line); }
 .hid-l { font-size: 9px; letter-spacing: .08em; color: var(--gray-2); }
@@ -760,7 +760,8 @@ section.sec { scroll-margin-top: 70px; }
 .hid.main { font-weight: 700; border-bottom: 1.5px solid currentColor; padding-bottom: 1px; }
 .hid.none { color: #C9C2B4; }
 
-.pb-meta { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 7px; }
+.pb-meta { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0; margin-top: 7px; }
+.pb-meta > span + span::before { content: "·"; color: #C9C2B4; margin: 0 7px 0 3px; }
 .pb-bg, .pb-s { font-size: 10px; color: var(--gray); letter-spacing: .01em; }
 .pb-bg b, .pb-s b { font-family: var(--serif); font-size: 12px; font-weight: 600; color: var(--navy-2); }
 .pb-r { font-size: 9.5px; color: var(--gray-2); margin-top: 4px; }
@@ -1355,7 +1356,7 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   #s1 .pb-l { font-size: 6.4pt; letter-spacing: .08em; }
   #s1 .pb-god { font-size: 6.2pt; padding: 0 3.6pt; border-width: .5pt; }
   #s1 .pb-tiles { gap: 2.4pt; margin-top: 4pt; }
-  #s1 .pb-tiles .tile { width: 76%; padding: 3pt 2pt 2.4pt; border-radius: 4.6pt; border-width: .5pt; }
+  #s1 .pb-tiles .tile { width: 70%; padding: 3pt 2pt 2.4pt; border-radius: 4.6pt; border-width: .5pt; }
   #s1 .pb-tiles .tile-h { font-size: 15pt; }
   #s1 .pb-tiles .tile-k { font-size: 6pt; margin-top: 1pt; }
   #s1 .pb-hid { margin-top: 4pt; padding-top: 3pt; gap: 3pt; }
@@ -1383,7 +1384,7 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   #s2 .dw-meta b { font-size: 6.8pt; }
   #s2 .dw .yr { font-size: 5.8pt; margin-top: 1.6pt; }
   #s2 .yr-h { gap: 5pt; }
-  #s2 .yr-gz .tile.sm { padding: 1pt 3pt .6pt; border-radius: 2.6pt; border-width: .5pt; }
+  #s2 .yr-gz .tile.sm { padding: 1.6pt 3pt 1.2pt; border-radius: 2.6pt; border-width: .5pt; }
   #s2 .yr-gz .tile.sm .tile-h { font-size: 9pt; }
   #s2 .yr-gz .tile.sm .tile-k { font-size: 5.4pt; }
   #s2 .yr-age { font-size: 6.8pt; }

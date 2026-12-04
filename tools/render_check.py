@@ -589,7 +589,7 @@ def main():
     ck('v7.4 인쇄에서 틴트 배지 유지', ('#s1 .pb-tiles .tile' in css) and ('#s2 .dw-tiles .tile' in css)
        and ('print-color-adjust: exact' in css))
     ck('v7.4 현재 대운 네이비 대비', '.dw.now .tile-h { color: #FBF7ED; }' in css and
-       '.dw.now .dw-god { background: rgba(255,255,255,.12)' in css)
+       '.dw.now .dw-god { background: rgba(255,255,255,.16)' in css)
     # 손검산 — 계획서에 적힌 실제 원국·대운 값과 대조한다(엔진을 다시 부르지 않는 독립 확인)
     known = {('1975-01-02', 'M'): {'year': '편관', 'month': '정재', 'day': '식신'},
              ('1979-02-19', 'F'): {'year': '식신', 'month': '정인', 'day': '겁재', 'hour': '비견'}}
