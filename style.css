@@ -1346,7 +1346,7 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
 /* ── 기·승·전·결 브리지 ── */
 .bridge {
   display: flex; align-items: flex-start; gap: 10px;
-  margin: 0 0 16px; padding: 11px 16px 11px 14px;
+  margin: 0 0 16px; padding: 11px 16px 11px 16px;
   border-left: 2px solid var(--gold-soft);
   background: linear-gradient(90deg, #FFFAF0 0%, rgba(255,250,240,.25) 70%, rgba(255,250,240,0) 100%);
   border-radius: 0 10px 10px 0;
@@ -1421,29 +1421,36 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
 
   /* 기·승·전·결 브리지 — 섹션 머리 바로 아래, 넘김 없이 붙인다 */
   .bridge {
-    margin: 0 0 4.4mm; padding: 2.6mm 4mm 2.6mm 3.4mm;
+    margin: 0 0 4.4mm; padding: 2.6mm 4mm 2.6mm 3.6mm;
     border-left: 1.1mm solid var(--gold-soft); border-radius: 0;
     break-inside: avoid; break-before: avoid; page-break-before: avoid;
+    break-after: avoid; page-break-after: avoid;
   }
-  .bridge .br-ic { font-size: 7.6pt; line-height: 1.7; }
   .bridge p { font-size: 9.4pt; line-height: 1.7; }
+
+  /* 섹션 도입부의 첫 블록과 브리지가 다른 장으로 갈라지지 않게 */
+  #s1 .board, #s2 .kpis, #s4 .sub-h { break-before: avoid; page-break-before: avoid; }
+
+  /* 처방 카드가 앞 장 끝에 빈 테두리만 남기지 않게 */
+  .card.advice { break-inside: avoid; page-break-inside: avoid; }
 
   /* 마지막 장 재구매 카드 — 편지 아래 여백을 품격 있게 채운다 */
   .next-card {
-    margin-top: 6mm; padding: 6.4mm 6.6mm 5mm;
+    margin-top: 6mm; padding: 7mm 7.2mm 5.6mm;
     border: .6pt solid var(--gold-soft); border-radius: 2px;
     background: linear-gradient(180deg, #FFFDF8 0%, #FBF4E6 100%);
     box-shadow: none; break-inside: avoid;
+    min-height: 128mm; display: flex; flex-direction: column; justify-content: center;
   }
-  .next-card .nc-k { font-size: 6.8pt; letter-spacing: .22em; margin-bottom: 2.4mm; }
-  .next-card h3 { font-size: 13pt; line-height: 1.45; margin-bottom: 4mm; }
-  .nc-grid { gap: 3mm; }
-  .nc-i { padding: 3.2mm 3.6mm 3mm; border-top-width: .9mm; }
-  .nc-t { font-size: 9.4pt; margin-bottom: 1.8mm; }
-  .nc-i p { font-size: 8pt; line-height: 1.62; }
-  .nc-foot { margin-top: 4mm; padding-top: 3mm; border-top: .5pt dashed var(--gold-pale); }
-  .nc-foot img { width: 5mm; height: 5mm; }
-  .nc-foot b { font-size: 8pt; }
+  .next-card .nc-k { font-size: 7pt; letter-spacing: .22em; margin-bottom: 3mm; }
+  .next-card h3 { font-size: 14pt; line-height: 1.45; margin-bottom: 5mm; }
+  .nc-grid { gap: 3.6mm; }
+  .nc-i { padding: 4.2mm 4.4mm 3.8mm; border-top-width: .9mm; }
+  .nc-t { font-size: 10pt; margin-bottom: 2.2mm; }
+  .nc-i p { font-size: 8.6pt; line-height: 1.65; }
+  .nc-foot { margin-top: 5mm; padding-top: 3.4mm; border-top: .5pt dashed var(--gold-pale); }
+  .nc-foot img { width: 5.4mm; height: 5.4mm; }
+  .nc-foot b { font-size: 8.4pt; }
   .nc-foot em { font-size: 7pt; }
-  .nc-foot span { font-size: 7.4pt; }
+  .nc-foot span { font-size: 7.6pt; }
 }

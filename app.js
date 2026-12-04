@@ -759,7 +759,7 @@
   }
   // 기·승·전·결 — 앞 장의 결론을 받아 다음 장을 여는 한 줄. 읽는 흐름만 잇고 예언은 하지 않는다.
   function bridge(text) {
-    return '<div class="bridge"><span class="br-ic">↓</span><p>' + text + '</p></div>';
+    return '<div class="bridge"><p>' + text + '</p></div>';
   }
   function subHead(t, d) {
     return '<div class="sub-h"><h3>' + t + '</h3>' + (d ? '<span>' + d + '</span>' : '') + '</div>';
