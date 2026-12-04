@@ -1566,3 +1566,14 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   .rx.rx-card { border-left: 1.4mm solid var(--rose-soft); }
   .rx-heart { font-size: 8pt; padding: 2.4mm 3.2mm; }
 }
+
+/* v7.1 — 01 오행 카드 분리(인쇄 페이지 경계에서 빈 테두리 방지) */
+.el-k {
+  font-family: var(--sans); font-size: 10px; letter-spacing: .14em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
+}
+.temper-card .temper { margin-top: 0; }
+@media print {
+  .elcard, .temper-card { break-inside: avoid; page-break-inside: avoid; }
+  .el-k { font-size: 6.8pt; margin-bottom: 2.2mm; }
+}

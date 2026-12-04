@@ -999,7 +999,7 @@
     h += '<div class="note" style="margin-top:10px">강약·억부·용신·성패·조후·통근·12운성은 <b>고전 명리 5대 이론</b>(왕상휴수사·통근·성패·조건부 조후)으로 세웠고, <b>세운 신호등 등급</b>은 억부 용신·기신과 형충회합·십신의 작용을 함께 살펴 매긴 흐름 등급입니다.</div>';
 
     h += '<div class="grid-2" style="margin-top:16px">';
-    h += '<div class="card"><div class="el-bars">';
+    h += '<div class="card elcard"><div class="el-k">오행의 균형</div><div class="el-bars">';
     var elTot = me.elements.reduce(function (a, b) { return a + b; }, 0);
     for (var i = 0; i < 5; i++) {
       var pct = Math.round(me.elements[i] / elTot * 100);
@@ -1007,7 +1007,9 @@
         '<div class="el-track"><div class="el-fill" style="width:' + Math.max(3, pct) + '%;background:' + SAJU.EL_COLOR[i] + '"></div></div>' +
         '<div class="val">' + pct + '%</div></div>';
     }
-    h += '</div><div class="temper">' + dayTemper(me) + '</div></div>';
+    h += '</div></div>';
+    // 기운의 온도는 따로 한 장의 카드로 — 인쇄에서 오행 막대 카드가 페이지 경계에 걸려도 빈 테두리만 남지 않게
+    h += '<div class="card temper-card"><div class="el-k">기운의 온도 — 넘치는 기운과 모자란 기운</div><div class="temper">' + dayTemper(me) + '</div></div>';
     h += '<div class="card master"><div class="theory"><div class="src">Day Master · 나를 뜻하는 글자</div>' +
       '<h3>' + SAJU.STEMS[me.p.ds] + ' ' + SAJU.STEMS_KO[me.p.ds] + '일간</h3>' +
       '<div class="sub">' + elCharIdx(SAJU.STEM_EL[me.p.ds]) + ' · ' + (me.p.ds % 2 === 0 ? '양' : '음') + '간</div>' +
