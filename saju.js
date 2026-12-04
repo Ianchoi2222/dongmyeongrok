@@ -700,11 +700,11 @@
     if (rootedTou.length || sang.monthHit) {
       status = '성격';
       reason = g.name + ' — 상신 ' + sangTxt + ' 중 ' +
-        (rootedTou.length ? rootedTou.map(function (x) { return x.stem; }).join('·') + '이(가) 뿌리를 두고 천간에 떠' : '월령의 지장간에 자리해') +
+        (rootedTou.length ? rootedTou.map(function (x) { return x.stem; }).join('·') + '이 뿌리를 두고 천간에 떠' : '월령의 지장간에 자리해') +
         ' 격이 성립';
     } else if (sang.tou > 0 || sang.root >= 0.45) {
       status = '반성';
-      reason = g.name + ' — 상신 ' + sangTxt + '이(가) ' +
+      reason = g.name + ' — 상신 ' + sangTxt + '이 ' +
         (sang.touList.length ? '천간에 떠 있으나 뿌리가 약하고' : '천간에 드러나지 않고 지지에만 통근해') + ' 격이 반쯤 성립';
     } else if (byung.tou >= 0.45 || byung.root >= 0.9) {
       if (gu.tou >= 0.45 || gu.root >= 0.7) {
