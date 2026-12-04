@@ -1126,19 +1126,18 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   @page { size: A4; margin: 15mm 13mm 17mm; }
   /* Chromium은 @top-left/@bottom-right 같은 페이지 여백 상자를 지원하지 않는다.
      페이지 번호는 아래 고정 러닝 푸터 + 브라우저 인쇄 대화상자의 머리글/바닥글로 대신한다. */
-  @page {
-    @top-left { content: "同命錄 · 슬기로운 사주생활"; }
-    @bottom-right { content: counter(page); }
-  }
+  @page { @bottom-right { content: counter(page); } }
   p { orphans: 2; widows: 2; }
 
   /* ── 1장: 전용 표지 + 3줄 요약 ─────────────────────────────── */
+  .wrap { padding-left: 0; padding-right: 0; max-width: none; }
   .paper-cover {
-    height: 258mm; display: flex; flex-direction: column;
+    display: flex; flex-direction: column;
     break-after: page; page-break-after: always;
     break-inside: avoid;
   }
   .paper-cover .cover {
+    min-height: 183mm;
     flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-start;
     padding: 11mm 11mm 9mm; border: 1px solid var(--gold-soft); border-radius: 2px;
     background: linear-gradient(180deg, #FFFDF9 0%, #FFFBF3 100%);
@@ -1154,11 +1153,11 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   }
   .paper-cover .cover-brand { justify-content: center; margin: 2mm 0 0; padding-bottom: 4mm; border-bottom: .5pt solid var(--line-2); }
   .paper-cover .cover-brand .cb-t span { font-size: 10pt; letter-spacing: .2em; }
-  .paper-cover .cover-top { margin-top: 13mm; }
+  .paper-cover .cover-top { margin-top: auto; }
   .paper-cover .cover-name { font-size: 21pt; letter-spacing: .01em; }
   .paper-cover .cover-meta { font-size: 9pt; margin-top: 2.4mm; }
   .paper-cover .cover-badge { font-size: 8pt; padding: 1.6mm 3.6mm; background: #FBF3E3; }
-  .paper-cover .cover-gz { margin-top: 11mm; text-align: center; }
+  .paper-cover .cover-gz { margin: 10mm 0 auto; text-align: center; }
   .paper-cover .cgz-row { justify-content: center; font-size: 30pt; }
   .paper-cover .cgz-dot { color: var(--gold-soft); margin: 0 .52em; }
   .paper-cover .cover-gz small { text-align: center; font-size: 7.6pt; letter-spacing: .22em; margin-top: 4mm; }
@@ -1189,7 +1188,7 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   .sec#s1 { margin-top: 0; }
   .sec#s1 .sec-head { page-break-before: avoid; }
   .sec-head {
-    display: grid; grid-template-columns: auto auto 1fr auto; align-items: center;
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center;
     column-gap: 3.6mm; row-gap: 0;
     border: 0; border-top: 1.1pt solid var(--navy);
     padding: 2.8mm 0 0; margin: 0 0 4.6mm;
@@ -1205,7 +1204,7 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
     font-family: var(--serif); font-size: 10pt; letter-spacing: .02em;
   }
   .sec-head h2 { font-size: 14pt; line-height: 1.25; letter-spacing: -.01em; }
-  .sec-head .desc { margin-left: 0; font-size: 7.4pt; line-height: 1.45; color: var(--gray-2); max-width: 74mm; text-align: right; }
+  .sec-head .desc { margin-left: auto; font-size: 7.4pt; line-height: 1.45; color: var(--gray-2); max-width: 74mm; text-align: right; }
 
   .sub-h {
     margin: 6.6mm 0 3mm; padding-bottom: 1.7mm;
@@ -1220,16 +1219,23 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   .sub-h span { font-size: 7.4pt; color: var(--gray-2); }
 
   /* ── 카드 · 표 — 잘리지 않게 ─────────────────────────────── */
-  .card, .pb, .mate, .person, .yrc, .tlp, .chap, .pl, .story, .dng, .ladder,
-  .rc, .signal, .rt, .rx, .letter, .chapters, .calm, .alert, .roster-lead,
+  .card, .pb, .mate, .person, .yrc, .chap, .pl, .story, .dng, .ladder,
+  .rc, .signal, .rt, .road-top, .calm, .alert, .roster-lead,
   .cohort, .fine-scope, .kpis > div, .design > div, .dm-row, .tli, .advice .row,
-  .brief, .sub-alert, .disc.report-disc, footer {
+  .rx-item, .brief, .sub-alert, .disc.report-disc, footer {
     break-inside: avoid; page-break-inside: avoid;
   }
   tr { break-inside: avoid; page-break-inside: avoid; }
   thead { display: table-header-group; }
   tfoot { display: table-row-group; }
   table { break-inside: auto; }
+  /* 긴 서사·편지는 한 장을 넘겨도 쪼개져 페이지를 채운다 */
+  .tlp, .rx, .letter, .chapters { break-inside: auto; page-break-inside: auto; }
+  /* 세로로 쌓인 인물 타임라인 카드가 페이지마다 깔끔히 이어지도록 */
+  .tlp { border-radius: 2px; }
+  /* 인쇄에서 표가 종이 폭을 넘겨 페이지 전체가 축소되지 않게 */
+  table.mx td, table.mx th, table.dec td, table.dec th,
+  table.fdec td, table.fdec th { min-width: 0 !important; }
 
   .card { padding: 4mm 4.4mm; border-radius: 2px; border: .5pt solid var(--line); background: #FFFDFA; }
   .grid-2, .grid-3 { gap: 3.4mm; }
@@ -1282,6 +1288,13 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
   .rx-to { font-size: 15pt; }
   .letter-h { font-size: 13pt; }
   .story { border-radius: 2px; background: #FFFDFA; border: .5pt solid var(--line); }
+  .chap-flow {
+    display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 3mm;
+    overflow: visible !important; padding-bottom: 0; scrollbar-width: none;
+    mask-image: none !important; -webkit-mask-image: none !important;
+  }
+  .chap-flow::-webkit-scrollbar { display: none; }
+  .chap { flex: none; min-width: 0; }
 
   /* 안심 문구 · 고지 */
   .calm { background: #FBF6EA !important; border: .5pt solid var(--gold-pale); border-left: 1.2mm solid var(--gold-soft); }
@@ -1289,14 +1302,4 @@ table.fdec tfoot td b { font-family: var(--serif); font-size: 13px; color: var(-
 
   /* ── 하단 — 마지막 장에 자연스럽게 이어 붙인다 ───────────── */
   footer { border-top: .6pt solid var(--line); margin-top: 8mm; padding-top: 4mm; }
-
-  /* ── 러닝 푸터 (모든 장 하단) ───────────────────────────── */
-  .print-foot {
-    display: flex; justify-content: space-between; align-items: baseline;
-    position: fixed; left: 13mm; right: 13mm; bottom: -13mm;
-    padding-top: 1.8mm; border-top: .4pt solid var(--gold-soft);
-    font-size: 6.6pt; letter-spacing: .1em; color: var(--gray-2);
-    background: transparent;
-  }
-  .print-foot .pf-r { color: #A9A395; letter-spacing: .04em; }
 }

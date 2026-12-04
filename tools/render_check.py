@@ -246,7 +246,7 @@ def main():
        ('break-after: page' in css))
     ck('카드·표 행 잘림 방지', ('break-inside: avoid' in css) and ('thead { display: table-header-group' in css))
     ck('섹션 머리 제목 뒤 넘김 방지', '.sec-head' in css and 'break-after: avoid' in css)
-    ck('인쇄 전용 러닝 푸터', 'class="print-foot"' in idx and '.print-foot' in css)
+    ck('인쇄 페이지 번호(@bottom-right)', '@bottom-right' in css and 'counter(page)' in css)
     ck('일간 핵심 카드 강조 클래스', 'class="card master"' in html)
 
     # ── 진태양시·서머타임 보정 엔진 검증 ──
