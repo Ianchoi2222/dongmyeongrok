@@ -38,6 +38,7 @@ function __El(id) {
   this.focus = function () {};
 }
 var __doc = {
+  title: '동명록 | 나와 같은 사주를 타고난 사람들',
   readyState: 'loading',
   querySelector: function (sel) { if (!__els[sel]) __els[sel] = new __El(sel); return __els[sel]; },
   querySelectorAll: function () { return []; },
@@ -49,7 +50,8 @@ var __doc = {
 var document = __doc;
 var window = globalThis;
 window.document = __doc;
-window.print = function () {};
+window.__printed = 0;
+window.print = function () { window.__printed++; };
 window.__files = {};
 window.fetch = function (url) {
   return new Promise(function (res, rej) {
@@ -60,7 +62,13 @@ window.fetch = function (url) {
   });
 };
 window.__errors = [];
-window.addEventListener = function () {};
+window.__listeners = {};
+window.addEventListener = function (type, fn) { (window.__listeners[type] = window.__listeners[type] || []).push(fn); };
+window.__fire = function (type) {
+  var ls = window.__listeners[type] || [];
+  for (var i = 0; i < ls.length; i++) ls[i]({ type: type });
+  return ls.length;
+};
 """
 
 
@@ -665,6 +673,42 @@ def main():
     six = ['정관격', '상관격', '식신격', '편재격', '편인격', '양인격']
     ck('6개 격 파격 탐지 경로 복구', any(sp['g'].get(k, 0) > 0 for k in six),
        str((sp['n'], sp['g'])))
+
+    # ── v7.5 PDF 저장 파일명 — 인쇄 시 document.title = 동명록_{이름}_{생년월일} ──
+    by, bm, bd2 = [int(x) for x in bdate.split('-')]
+    ymd = '%d%02d%02d' % (by, bm, bd2)
+    base_title = '동명록 | 나와 같은 사주를 타고난 사람들'
+    opened_title = str(ctx.eval('document.title'))
+    ck('리포트를 열면 탭 제목 = 동명록_이름_생년월일',
+       opened_title == '동명록_검증_' + ymd, opened_title)
+    ck('beforeprint·afterprint 리스너 등록',
+       int(str(ctx.eval('(window.__listeners["beforeprint"]||[]).length'))) >= 1 and
+       int(str(ctx.eval('(window.__listeners["afterprint"]||[]).length'))) >= 1)
+    # 인쇄 직전 이름 칸을 고치고 금지 문자를 섞어도 파일명으로 쓸 수 있게 정리되는지
+    ctx.eval("__els['#name'].value = '최/경*락:?'")
+    n_list = int(str(ctx.eval("window.__fire('beforeprint')")))
+    bp_title = str(ctx.eval('document.title'))
+    ck('beforeprint가 최신 입력값·금지 문자 정리 반영',
+       n_list >= 1 and bp_title == '동명록_최경락_' + ymd, bp_title)
+    ctx.eval("window.__fire('afterprint')")
+    ap_title = str(ctx.eval('document.title'))
+    ck('afterprint가 원래 제목으로 복구', ap_title == base_title, ap_title)
+    # 이름을 비우면 동명록_{생년월일}
+    ctx.eval("__els['#name'].value = ''; DONG_DEBUG.me().input.name = ''; window.__fire('beforeprint')")
+    noname_title = str(ctx.eval('document.title'))
+    ck('이름 미입력 시 파일명 = 동명록_생년월일', noname_title == '동명록_' + ymd, noname_title)
+    ctx.eval("DONG_DEBUG.me().input.name = '검증'; window.__fire('afterprint')")
+    # PDF 저장/인쇄 버튼 — 누르면 제목을 맞춘 뒤 window.print()를 부른다
+    ctx.eval("__els['#name'].value = '검증'")
+    dl = json.loads(str(ctx.eval("JSON.stringify({has: !!(__els['#dlPdf'] && __els['#dlPdf'].__l && __els['#dlPdf'].__l.click)})")))
+    ck('PDF 저장 버튼 핸들러 연결', dl['has'] is True)
+    if dl['has']:
+        ctx.eval("window.__printed = 0; __els['#dlPdf'].__l.click()")
+        btn_title = str(ctx.eval('document.title'))
+        printed = int(str(ctx.eval('window.__printed')))
+        ck('PDF 버튼 → 제목 설정 후 window.print()',
+           printed == 1 and btn_title == '동명록_검증_' + ymd, str((printed, btn_title)))
+    ctx.eval("window.__fire('afterprint')")
 
     ok = True
     for name, res, extra in checks:

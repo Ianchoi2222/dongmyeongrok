@@ -178,7 +178,7 @@
 
   function shardFile(idx) { return 'ilju_' + (idx < 10 ? '0' : '') + idx + '.json'; }
   // 데이터·스크립트 버전 — 샤드/통계 JSON 이 갱신되면 반드시 올린다(재방문자 캐시 무효화).
-  var VER = '7.4';
+  var VER = '7.5';
   function bustUrl(url) { return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + VER; }
   function fetchJson(url) {
     var u = bustUrl(url);
@@ -377,6 +377,34 @@
       '<div class="load-d" id="loadDesc">' + gz + '일주 · 전체 4,055,263명 중 이 일주 샤드 1개만 받습니다. 첫 방문에만 약 5MB(압축 약 1.5MB)를 내려받고, 다음부터는 브라우저 캐시에서 바로 엽니다.</div>' +
       '<div class="load-bar"><i id="loadBar"></i></div></section>';
   }
+  // ── PDF 저장 파일명 ─────────────────────────
+  // 브라우저는 'PDF로 저장'할 때 문서 제목(document.title)을 기본 파일명으로 쓴다.
+  // 그래서 리포트를 열 때·인쇄 직전(beforeprint·Ctrl+P)마다 제목을
+  // '동명록_{이름}_{생년월일}'로 맞춰 두고, 인쇄가 끝나면 원래 제목으로 되돌린다.
+  var BASE_TITLE = '동명록 | 나와 같은 사주를 타고난 사람들';
+  // 파일명에 쓸 수 없는 문자(/:*?"<>|\ 와 제어문자)는 지우고, 길이도 줄인다.
+  function fileSafe(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\/\\:*?"<>|]/g, '')
+      .replace(/[\u0000-\u001f\u007f]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 20);
+  }
+  function pdfTitle() {
+    var me = state.me;
+    if (!me || !me.input) return BASE_TITLE;
+    // 인쇄 직전에 이름 칸을 고쳤다면 그 최신 입력값을 먼저 쓴다.
+    var el = $('#name');
+    var nm = fileSafe(el && el.value !== undefined && el.value !== '' ? el.value : (me.input.name || ''));
+    return '동명록' + (nm ? '_' + nm : '') + '_' + me.input.y + p2(me.input.m) + p2(me.input.d);
+  }
+  function applyPdfTitle() { document.title = pdfTitle(); return document.title; }
+  function restoreTitle() { document.title = BASE_TITLE; return document.title; }
+  // Ctrl+P 등 브라우저 자체 인쇄도 beforeprint에서 최신 값으로 맞춘다.
+  window.addEventListener('beforeprint', applyPdfTitle);
+  window.addEventListener('afterprint', restoreTitle);
+
   function setLoadText(t) { var el = $('#loadTitle'); if (el) el.textContent = t; }
   function setLoadBar(pct) { var el = $('#loadBar'); if (el) el.style.width = Math.max(6, Math.min(100, pct)) + '%'; }
 
@@ -415,6 +443,7 @@
     state.signals = seunSignals(me);
     state.summary = buildSummary(me, state.signals);
     render(me, state.match, state.stats);
+    applyPdfTitle();   // 리포트를 연 동안 탭 제목도 PDF 파일명과 같게
     var status = $('#buildStatus');
     if (status) {
       status.textContent = SHARD.mode === 'shard'
@@ -1812,7 +1841,7 @@
       '<div class="disc report-disc" id="reportDisc"><b>이 리포트의 성격</b> — 본 리포트는 정해진 운명의 예언이 아니라, 고전 명리학의 흐름 위에서 같은 결을 탄 사람들의 실제 궤적을 참고해 다가올 시기를 미리 대비하는 도구입니다. 기록에 남은 사건은 그 사람이 지나간 자리이고, 같은 자리를 내가 같은 방식으로 지나야 한다는 뜻은 아닙니다.</div>';
     $('#report').innerHTML = h;
     $('#dlPptx').addEventListener('click', function () { buildPptx(me, m, st); });
-    $('#dlPdf').addEventListener('click', function () { window.print(); });
+    $('#dlPdf').addEventListener('click', function () { applyPdfTitle(); window.print(); });
     // 명부 범위 전환 — 8자 / 삼주+성별 / 최소 기준 / 참고 탭. 카드 목록만 즉시 다시 그린다.
     var rs = $('#rosterScopes');
     if (rs) rs.addEventListener('click', function (ev) {
