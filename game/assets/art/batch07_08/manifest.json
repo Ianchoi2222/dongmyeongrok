@@ -1,0 +1,1887 @@
+{
+  "batch": "07-08",
+  "count": 64,
+  "previous_unpacked": 20,
+  "new_candidates": 44,
+  "prior_reported_total": 467,
+  "provisional_total": 511,
+  "remaining": 289,
+  "mapping_complete": false,
+  "cross_batch_visual_dedup_complete": false,
+  "records": [
+    {
+      "id": "candidate_0448",
+      "file": "art/candidate_0448.webp",
+      "title": "농가 출산",
+      "sex": "any",
+      "age_range": [
+        0,
+        0
+      ],
+      "year_range": [
+        1950,
+        1970
+      ],
+      "category": "출생",
+      "people": "신생아·부모·고령 여성",
+      "action": "출산 직후",
+      "source": "1960년대_농가의_첫_만남.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "bfa0cf5ee461d4cfe6d5cbfed03e23466bcf8c270fee5edb068ec22800dd671b",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0449",
+      "file": "art/candidate_0449.webp",
+      "title": "남아 입학",
+      "sex": "M",
+      "age_range": [
+        6,
+        8
+      ],
+      "year_range": [
+        1965,
+        1980
+      ],
+      "category": "학업",
+      "people": "남아·부모",
+      "action": "등교",
+      "source": "1970년대_봄_첫_등굣길.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "fc6c0cafa731dc5d597109ac3891c5ac0ba236a7043df02c82d5f87b92c7210e",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0450",
+      "file": "art/candidate_0450.webp",
+      "title": "노동자 가족 저녁",
+      "sex": "any",
+      "age_range": [
+        25,
+        45
+      ],
+      "year_range": [
+        1975,
+        1990
+      ],
+      "category": "가족",
+      "people": "부부·남아·여아",
+      "action": "귀가 및 식사",
+      "source": "1980년대_서울의_따뜻한_저녁_식사.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "dcc99d37ee77da96d591ffc8499a55ca3071893223a12e43a830fa56a7f32f55",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0451",
+      "file": "art/candidate_0451.webp",
+      "title": "직장 축하",
+      "sex": "M",
+      "age_range": [
+        35,
+        55
+      ],
+      "year_range": [
+        1985,
+        2000
+      ],
+      "category": "직장",
+      "people": "남성 직장인·동료",
+      "action": "성과 축하",
+      "source": "1990년대_뉴스룸의_승진_축하연.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "fd92a4c10ac545d026264b0b52eeb3756bda22fe2b6c434896e8f5ab22240718",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0452",
+      "file": "art/candidate_0452.webp",
+      "title": "서양식 혼례",
+      "sex": "any",
+      "age_range": [
+        23,
+        39
+      ],
+      "year_range": [
+        1980,
+        2026
+      ],
+      "category": "결혼",
+      "people": "신랑·신부·하객",
+      "action": "혼례 완료",
+      "source": "따뜻한_가족의_결혼식_순간.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "4ef493ac3a9bbfead495a8f356737aa6bc2024a422f85a69be37077a74dbb742",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0453",
+      "file": "art/candidate_0453.webp",
+      "title": "병원 출산",
+      "sex": "any",
+      "age_range": [
+        23,
+        40
+      ],
+      "year_range": [
+        1990,
+        2026
+      ],
+      "category": "출산",
+      "people": "부모·신생아·의료진",
+      "action": "출산 직후",
+      "source": "새_생명을_품은_따뜻한_순간.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "a30530b1c7cf86ddb94b4deb068c7b6bfe87d99f6f4f2574abe71e80330e4b1b",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0454",
+      "file": "art/candidate_0454.webp",
+      "title": "현대 입영 배웅",
+      "sex": "M",
+      "age_range": [
+        18,
+        28
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "군대",
+      "people": "청년·부모·젊은 여성",
+      "action": "입영 전 배웅",
+      "source": "황금빛_입영길_가족의_포옹.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "90d4761ec8df2d10a79398e5a03912b878005e3d5dd6b0b1ab70fac983ebfca1",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0455",
+      "file": "art/candidate_0455.webp",
+      "title": "청년 공항 포옹",
+      "sex": "M",
+      "age_range": [
+        18,
+        32
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "이동",
+      "people": "청년·부모 추정·젊은 여성",
+      "action": "공항 포옹",
+      "source": "공항에서_나누는_따뜻한_가족_포옹.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "fcca0be22be015d45ee4d27b2f3b7bbcba93969bf55a1ce61bd9ed96d9aaa037",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0456",
+      "file": "art/candidate_0456.webp",
+      "title": "가계 위기",
+      "sex": "M",
+      "age_range": [
+        35,
+        55
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "경제",
+      "people": "부부·남아·여아",
+      "action": "재정 서류 확인",
+      "source": "눈물_속_가족의_연대감.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "308e112ece85d92dc6f905ebccd088d29cebbff9070b639e76404c2606fae68d",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0457",
+      "file": "art/candidate_0457.webp",
+      "title": "남성 임종",
+      "sex": "M",
+      "age_range": [
+        70,
+        100
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "임종",
+      "people": "노년 남성·노년 여성·성인 남녀 4명",
+      "action": "병상 작별",
+      "source": "마지막_순간_가족의_따뜻한_작별.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "8cb6257380cf8f58052aec8001a4d6d01113162af621617ce286efe92b4246d1",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0458",
+      "file": "art/candidate_0458.webp",
+      "title": "가족 이사",
+      "sex": "any",
+      "age_range": [
+        25,
+        40
+      ],
+      "year_range": [
+        1968,
+        1980
+      ],
+      "category": "주거",
+      "people": "부부·남아",
+      "action": "짐 옮기기",
+      "source": "1974년_서울_새_보금자리로.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "a700d727c3d592ac4c7b780f2202c9b8acb755289491bf405feeac956ac42c61",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0459",
+      "file": "art/candidate_0459.webp",
+      "title": "급여와 가계부",
+      "sex": "any",
+      "age_range": [
+        25,
+        40
+      ],
+      "year_range": [
+        1978,
+        1988
+      ],
+      "category": "가계",
+      "people": "부부·어린 딸",
+      "action": "급여 전달 및 기록",
+      "source": "1983년_한국의_따뜻한_월급날.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "b67a4cbdcb8867aa3c10766e7de7f3aa434f4d80a4db7f6bbbe3668858294b71",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0460",
+      "file": "art/candidate_0460.webp",
+      "title": "1991년 입영",
+      "sex": "M",
+      "age_range": [
+        18,
+        28
+      ],
+      "year_range": [
+        1991,
+        1991
+      ],
+      "category": "군대",
+      "people": "청년·부모·젊은 여성",
+      "action": "입영 배웅",
+      "source": "1991년_입영길_가족의_작별_인사.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "58caa7573328a7b163070703be1041e43c81bbc9d9c876825e42b26f620be918",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0461",
+      "file": "art/candidate_0461.webp",
+      "title": "1998년 실직",
+      "sex": "M",
+      "age_range": [
+        35,
+        55
+      ],
+      "year_range": [
+        1998,
+        1998
+      ],
+      "category": "위기",
+      "people": "부부·청소년 남녀",
+      "action": "실직 후 귀가",
+      "source": "1998년_무너진_가장의_귀가.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "ef8a82677744bd9c8e48932ffa40ba1d5bcda3a0c2a8024a7e965fcdb7ee3225",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0462",
+      "file": "art/candidate_0462.webp",
+      "title": "딸 유학 배웅",
+      "sex": "F",
+      "age_range": [
+        18,
+        28
+      ],
+      "year_range": [
+        2001,
+        2026
+      ],
+      "category": "유학",
+      "people": "청년 여성·부모",
+      "action": "공항 출국 배웅",
+      "source": "인천공항의_아련한_작별_인사.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "dbcef6c6aed85eaf663efcc8c1f79b5220333ad9d42234790e302999124860e9",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0463",
+      "file": "art/candidate_0463.webp",
+      "title": "부부 금융상담",
+      "sex": "any",
+      "age_range": [
+        40,
+        60
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "경제",
+      "people": "중년 부부·상담원",
+      "action": "상담 중",
+      "source": "은행_상담실의_무거운_현실.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "963571bc3fae0c828231c2177b86dafad1dbf22990228e50f9626847073e4766",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0464",
+      "file": "art/candidate_0464.webp",
+      "title": "가족법원 갈등",
+      "sex": "any",
+      "age_range": [
+        30,
+        50
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "이혼",
+      "people": "중년 남녀·남아",
+      "action": "법원 방문",
+      "source": "가족법원_복도_갈라진_가족.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "c21ee9ed88509fac913dd0dacafcffd06af6aef5bde12934607c1e97ddf34ebd",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0465",
+      "file": "art/candidate_0465.webp",
+      "title": "여성 병상",
+      "sex": "F",
+      "age_range": [
+        60,
+        85
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "질병",
+      "people": "고령 여성·고령 남성·성인 여성",
+      "action": "병문안",
+      "source": "병실의_따뜻한_가족애.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "783777da4e93884b09e537037ff14ce01cb40f2466686dc183f54ede2311e91b",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0466",
+      "file": "art/candidate_0466.webp",
+      "title": "성인 가족 식사",
+      "sex": "any",
+      "age_range": [
+        50,
+        70
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "가족",
+      "people": "중노년 부부 추정·성인 남녀 다수",
+      "action": "식사",
+      "source": "서울의_첫_재혼_가족_만찬.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "bdb3c26983dc9d572e58c9428f007a4bc21740257bc84b880fe21eecbb68c3d3",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0467",
+      "file": "art/candidate_0467.webp",
+      "title": "삼대 명절",
+      "sex": "any",
+      "age_range": [
+        65,
+        85
+      ],
+      "year_range": [
+        1990,
+        2026
+      ],
+      "category": "가족",
+      "people": "노부부·성인 남녀·남녀 아동",
+      "action": "명절 모임",
+      "source": "따뜻한_추석_가족의_정.png",
+      "crop": null,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "sha256": "c8738b174218b2f7a381c43e40395aec74d639fb0ffb958fcc430c5bac2a24c3",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0468",
+      "file": "art/candidate_0468.webp",
+      "title": "부유층 저택 정원",
+      "sex": "any",
+      "age_range": [
+        30,
+        80
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "주거",
+      "people": "노부부·성인 남녀·남녀 아동·고용인·개",
+      "action": "정원 휴식",
+      "source": "a_detailed_realistic_digital_illustration_of_an_a.png",
+      "crop": null,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "sha256": "b05e8ad925c578bd95480c0b397e2f0671c489a0be8b661f11e0e47abad7be87",
+      "status": "candidate_pending_event_mapping",
+      "note": "고급 주택·고용인·반려견과 가족 조건 모두 확인 필요"
+    },
+    {
+      "id": "candidate_0469",
+      "file": "art/candidate_0469.webp",
+      "title": "건설현장 노동",
+      "sex": "M",
+      "age_range": [
+        40,
+        60
+      ],
+      "year_range": [
+        1990,
+        2026
+      ],
+      "category": "직업",
+      "people": "현장 동료",
+      "action": "현장 근무",
+      "source": "a_detailed_illustration_collage_a_large_grid_like.png",
+      "crop": [
+        0,
+        0,
+        303,
+        499
+      ],
+      "pixels": [
+        303,
+        499
+      ],
+      "sha256": "5b292a945a22883aa1c5b163da27d7e5d242f15dc80c59373fd4b9623f419169",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0470",
+      "file": "art/candidate_0470.webp",
+      "title": "시장 채소 판매",
+      "sex": "F",
+      "age_range": [
+        45,
+        65
+      ],
+      "year_range": [
+        1980,
+        2026
+      ],
+      "category": "직업",
+      "people": "고객",
+      "action": "판매",
+      "source": "a_detailed_illustration_collage_a_large_grid_like.png",
+      "crop": [
+        308,
+        0,
+        610,
+        499
+      ],
+      "pixels": [
+        302,
+        499
+      ],
+      "sha256": "1530255cbb98d7c7e50546d8ff2ac656da9b7891829a77faa98f4ed7f2f5647a",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0471",
+      "file": "art/candidate_0471.webp",
+      "title": "사무실 중년 관리자",
+      "sex": "M",
+      "age_range": [
+        45,
+        65
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "직업",
+      "people": "단독",
+      "action": "업무 숙고",
+      "source": "a_detailed_illustration_collage_a_large_grid_like.png",
+      "crop": [
+        615,
+        0,
+        921,
+        499
+      ],
+      "pixels": [
+        306,
+        499
+      ],
+      "sha256": "450ab4800c314911f17fcf8fab4fbfb5c1105c5f4dff613320d0f8d038caa59c",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0472",
+      "file": "art/candidate_0472.webp",
+      "title": "여성 의료인 상담",
+      "sex": "F",
+      "age_range": [
+        40,
+        60
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "직업",
+      "people": "고령 환자",
+      "action": "의료 상담",
+      "source": "a_detailed_illustration_collage_a_large_grid_like.png",
+      "crop": [
+        927,
+        0,
+        1228,
+        499
+      ],
+      "pixels": [
+        301,
+        499
+      ],
+      "sha256": "08f01f8abc547e5d9ccdf043944f7042c0bfb1ba90446c082b433882fae28ab0",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0473",
+      "file": "art/candidate_0473.webp",
+      "title": "중노년 남녀 등산",
+      "sex": "any",
+      "age_range": [
+        55,
+        75
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "여가",
+      "people": "남녀 두 명",
+      "action": "등산",
+      "source": "a_detailed_illustration_collage_a_large_grid_like.png",
+      "crop": [
+        1233,
+        0,
+        1536,
+        499
+      ],
+      "pixels": [
+        303,
+        499
+      ],
+      "sha256": "2029ff57be156f058e34308820ccdcf82e62c2fabfa771219659219ca4534a1e",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0474",
+      "file": "art/candidate_0474.webp",
+      "title": "빈 지갑과 채무",
+      "sex": "M",
+      "age_range": [
+        45,
+        65
+      ],
+      "year_range": [
+        1990,
+        2026
+      ],
+      "category": "경제",
+      "people": "단독",
+      "action": "재정 고민",
+      "source": "a_detailed_illustration_collage_a_large_grid_like.png",
+      "crop": [
+        0,
+        505,
+        303,
+        1024
+      ],
+      "pixels": [
+        303,
+        519
+      ],
+      "sha256": "baa560ac109ea05462e56e3d15c49761a0290e96f68c2faea817430591857359",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0475",
+      "file": "art/candidate_0475.webp",
+      "title": "중년 학위 취득",
+      "sex": "M",
+      "age_range": [
+        45,
+        65
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "학업",
+      "people": "성인 축하객 3명",
+      "action": "졸업",
+      "source": "a_detailed_illustration_collage_a_large_grid_like.png",
+      "crop": [
+        308,
+        505,
+        610,
+        1024
+      ],
+      "pixels": [
+        302,
+        519
+      ],
+      "sha256": "a7f737509f4b6ab83436fe2e5e00be4e3c3b2bafac6b66449d06a8c1bfac0f64",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0476",
+      "file": "art/candidate_0476.webp",
+      "title": "군인과 중년 여성 포옹",
+      "sex": "F",
+      "age_range": [
+        45,
+        65
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "재회",
+      "people": "중년 여성·청년 군인",
+      "action": "포옹",
+      "source": "a_detailed_illustration_collage_a_large_grid_like.png",
+      "crop": [
+        615,
+        505,
+        921,
+        1024
+      ],
+      "pixels": [
+        306,
+        519
+      ],
+      "sha256": "9f002a7c557cdd5f1007289aaafb6ee338f34da2aac7cf980d7d823bb356276b",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0477",
+      "file": "art/candidate_0477.webp",
+      "title": "노년 남성과 어린 여아",
+      "sex": "M",
+      "age_range": [
+        70,
+        95
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "가족",
+      "people": "고령 남성·여아",
+      "action": "그림 감상",
+      "source": "a_detailed_illustration_collage_a_large_grid_like.png",
+      "crop": [
+        927,
+        505,
+        1228,
+        1024
+      ],
+      "pixels": [
+        301,
+        519
+      ],
+      "sha256": "e0c3cc913bef7a48929e11c0a3b7f314ff205ff48bed58cbf901e2f394cf5c17",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0478",
+      "file": "art/candidate_0478.webp",
+      "title": "한강 노년 여성",
+      "sex": "F",
+      "age_range": [
+        65,
+        90
+      ],
+      "year_range": [
+        1990,
+        2026
+      ],
+      "category": "노년",
+      "people": "단독",
+      "action": "회고",
+      "source": "a_detailed_illustration_collage_a_large_grid_like.png",
+      "crop": [
+        1233,
+        505,
+        1536,
+        1024
+      ],
+      "pixels": [
+        303,
+        519
+      ],
+      "sha256": "3b17ffb86337a8682285155cd85320bc814c483055038b29f8cbe168949ca87f",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0479",
+      "file": "art/candidate_0479.webp",
+      "title": "농촌 남아",
+      "sex": "M",
+      "age_range": [
+        7,
+        12
+      ],
+      "year_range": [
+        1950,
+        1975
+      ],
+      "category": "유년",
+      "people": "마을 주민",
+      "action": "야외 생활",
+      "source": "a_detailed_realistic_digital_illustration_korean.png",
+      "crop": [
+        0,
+        0,
+        305,
+        506
+      ],
+      "pixels": [
+        305,
+        506
+      ],
+      "sha256": "eee7b1b67b5aa53273113f2406f9dadb8470009e4b6b1dff08f2c3ccdc632486",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0480",
+      "file": "art/candidate_0480.webp",
+      "title": "남학생 등교",
+      "sex": "M",
+      "age_range": [
+        13,
+        18
+      ],
+      "year_range": [
+        1960,
+        1985
+      ],
+      "category": "학업",
+      "people": "학생들",
+      "action": "등교",
+      "source": "a_detailed_realistic_digital_illustration_korean.png",
+      "crop": [
+        312,
+        0,
+        609,
+        506
+      ],
+      "pixels": [
+        297,
+        506
+      ],
+      "sha256": "59568cb97fb326d58e74eb49588aa7d083493d6c54a4f80939380a7c08d4c8b7",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0481",
+      "file": "art/candidate_0481.webp",
+      "title": "군인 휴식",
+      "sex": "M",
+      "age_range": [
+        19,
+        28
+      ],
+      "year_range": [
+        1970,
+        1995
+      ],
+      "category": "군대",
+      "people": "군인 동료",
+      "action": "복무 중 휴식",
+      "source": "a_detailed_realistic_digital_illustration_korean.png",
+      "crop": [
+        615,
+        0,
+        923,
+        506
+      ],
+      "pixels": [
+        308,
+        506
+      ],
+      "sha256": "97fedf7b29eb1ba76f98682da9e7f2ab197de330e065f5a92b78fe3ef099cfd3",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0482",
+      "file": "art/candidate_0482.webp",
+      "title": "남성 사무직 근무",
+      "sex": "M",
+      "age_range": [
+        23,
+        40
+      ],
+      "year_range": [
+        1985,
+        2000
+      ],
+      "category": "직장",
+      "people": "동료",
+      "action": "서류 작성",
+      "source": "a_detailed_realistic_digital_illustration_korean.png",
+      "crop": [
+        929,
+        0,
+        1227,
+        506
+      ],
+      "pixels": [
+        298,
+        506
+      ],
+      "sha256": "2cd4789cb289f1a354972c01a1f6020ffc3870a53e71b76f0279de41ba26fd7f",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0483",
+      "file": "art/candidate_0483.webp",
+      "title": "남성 식당 식사",
+      "sex": "M",
+      "age_range": [
+        30,
+        45
+      ],
+      "year_range": [
+        1990,
+        2026
+      ],
+      "category": "여가",
+      "people": "손님",
+      "action": "식사",
+      "source": "a_detailed_realistic_digital_illustration_korean.png",
+      "crop": [
+        1233,
+        0,
+        1536,
+        506
+      ],
+      "pixels": [
+        303,
+        506
+      ],
+      "sha256": "5b4e408e1742e46bb31602c6ed48401749eb8d24411c49d687065fe93aeea7f0",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0484",
+      "file": "art/candidate_0484.webp",
+      "title": "남성 투자 손실",
+      "sex": "M",
+      "age_range": [
+        35,
+        55
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "투자",
+      "people": "단독",
+      "action": "하락 차트와 서류 확인",
+      "source": "a_detailed_realistic_digital_illustration_korean.png",
+      "crop": [
+        0,
+        512,
+        305,
+        1024
+      ],
+      "pixels": [
+        305,
+        512
+      ],
+      "sha256": "aa029c22db623193b42f4b9b5ec42d49f4f1a91f8baa7a96e2c21edaf4e22bdd",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0485",
+      "file": "art/candidate_0485.webp",
+      "title": "중년 남성 달리기",
+      "sex": "M",
+      "age_range": [
+        40,
+        55
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "건강",
+      "people": "행인",
+      "action": "운동",
+      "source": "a_detailed_realistic_digital_illustration_korean.png",
+      "crop": [
+        312,
+        512,
+        609,
+        1024
+      ],
+      "pixels": [
+        297,
+        512
+      ],
+      "sha256": "48297085250ead0cd8a017a93c89161210b5d8fc7a07d051d9c6d7e090828e95",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0486",
+      "file": "art/candidate_0486.webp",
+      "title": "남성 혼자 저녁",
+      "sex": "M",
+      "age_range": [
+        40,
+        60
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "일상",
+      "people": "단독",
+      "action": "식사",
+      "source": "a_detailed_realistic_digital_illustration_korean.png",
+      "crop": [
+        615,
+        512,
+        923,
+        1024
+      ],
+      "pixels": [
+        308,
+        512
+      ],
+      "sha256": "b6dcda89c558e6b23eb359a55e42078a751b83d389f961365487eb937773c4bc",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0487",
+      "file": "art/candidate_0487.webp",
+      "title": "남성 등산",
+      "sex": "M",
+      "age_range": [
+        50,
+        65
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "여가",
+      "people": "단독",
+      "action": "등산",
+      "source": "a_detailed_realistic_digital_illustration_korean.png",
+      "crop": [
+        929,
+        512,
+        1227,
+        1024
+      ],
+      "pixels": [
+        298,
+        512
+      ],
+      "sha256": "1a0235583e539af8c1aab305958351ffc94f45cc2a79eea84108fd73ea10189e",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0488",
+      "file": "art/candidate_0488.webp",
+      "title": "노년 남성 한강 휴식",
+      "sex": "M",
+      "age_range": [
+        65,
+        85
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "노년",
+      "people": "단독",
+      "action": "회고",
+      "source": "a_detailed_realistic_digital_illustration_korean.png",
+      "crop": [
+        1233,
+        512,
+        1536,
+        1024
+      ],
+      "pixels": [
+        303,
+        512
+      ],
+      "sha256": "1b70dfca739e768f4cd35b79564ac06c278e7b8f83051b4543509dcd79a8b761",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0489",
+      "file": "art/candidate_0489.webp",
+      "title": "농촌 여아 장작",
+      "sex": "F",
+      "age_range": [
+        7,
+        12
+      ],
+      "year_range": [
+        1950,
+        1975
+      ],
+      "category": "유년",
+      "people": "성인 여성",
+      "action": "장작 나르기",
+      "source": "a_detailed_realistic_digital_illustration_of_a_ko.png",
+      "crop": [
+        0,
+        0,
+        384,
+        335
+      ],
+      "pixels": [
+        384,
+        335
+      ],
+      "sha256": "1d64d23e354ee0d7598aa0b1faedef3d8c9d0edfe0ae0d2ea96024d7ee288137",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0490",
+      "file": "art/candidate_0490.webp",
+      "title": "여학생 교실",
+      "sex": "F",
+      "age_range": [
+        13,
+        18
+      ],
+      "year_range": [
+        1965,
+        1985
+      ],
+      "category": "학업",
+      "people": "학생",
+      "action": "수업",
+      "source": "a_detailed_realistic_digital_illustration_of_a_ko.png",
+      "crop": [
+        387,
+        0,
+        768,
+        335
+      ],
+      "pixels": [
+        381,
+        335
+      ],
+      "sha256": "d7516fd9cbc3885aff377e46a432df5a7dae5ae8497d5bd8641d15d4cf4eff9a",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0491",
+      "file": "art/candidate_0491.webp",
+      "title": "여성 타자기 사무",
+      "sex": "F",
+      "age_range": [
+        19,
+        34
+      ],
+      "year_range": [
+        1975,
+        1990
+      ],
+      "category": "직장",
+      "people": "동료",
+      "action": "타자",
+      "source": "a_detailed_realistic_digital_illustration_of_a_ko.png",
+      "crop": [
+        771,
+        0,
+        1162,
+        335
+      ],
+      "pixels": [
+        391,
+        335
+      ],
+      "sha256": "94bda22d61b215935442ab34f1cb525f523bf6fbab42cce4897e9e533df77559",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0492",
+      "file": "art/candidate_0492.webp",
+      "title": "여성 도시 출근",
+      "sex": "F",
+      "age_range": [
+        25,
+        40
+      ],
+      "year_range": [
+        1985,
+        2000
+      ],
+      "category": "직장",
+      "people": "행인",
+      "action": "도시 보행",
+      "source": "a_detailed_realistic_digital_illustration_of_a_ko.png",
+      "crop": [
+        1165,
+        0,
+        1536,
+        335
+      ],
+      "pixels": [
+        371,
+        335
+      ],
+      "sha256": "264b8155d569faac7f9d2db750bbe87954aab8a40d0cd743238976d95ff61ab0",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0493",
+      "file": "art/candidate_0493.webp",
+      "title": "여성 직장 위기",
+      "sex": "F",
+      "age_range": [
+        35,
+        50
+      ],
+      "year_range": [
+        1995,
+        2026
+      ],
+      "category": "직장",
+      "people": "동료",
+      "action": "서류 확인과 고민",
+      "source": "a_detailed_realistic_digital_illustration_of_a_ko.png",
+      "crop": [
+        0,
+        339,
+        390,
+        651
+      ],
+      "pixels": [
+        390,
+        312
+      ],
+      "sha256": "a6ff39fb07139b354d2e5afe9e32c2c8987165f5ef37c53aeea0eae2e40da70a",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0494",
+      "file": "art/candidate_0494.webp",
+      "title": "중년 여성 사무실",
+      "sex": "F",
+      "age_range": [
+        40,
+        55
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "직장",
+      "people": "단독",
+      "action": "업무 중 휴식",
+      "source": "a_detailed_realistic_digital_illustration_of_a_ko.png",
+      "crop": [
+        393,
+        339,
+        768,
+        651
+      ],
+      "pixels": [
+        375,
+        312
+      ],
+      "sha256": "86bbf9dcb345de25624ba4c323461e6293c73ff1b0d4b60c073f74e036424e1d",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0495",
+      "file": "art/candidate_0495.webp",
+      "title": "여성 집에서 고양이와 휴식",
+      "sex": "F",
+      "age_range": [
+        40,
+        60
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "일상",
+      "people": "단독·고양이",
+      "action": "휴식",
+      "source": "a_detailed_realistic_digital_illustration_of_a_ko.png",
+      "crop": [
+        771,
+        339,
+        1169,
+        651
+      ],
+      "pixels": [
+        398,
+        312
+      ],
+      "sha256": "d59d12dad43abec2532876f028a0b8df2a663a019c43e9ef5354f4f5d4e396ed",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0496",
+      "file": "art/candidate_0496.webp",
+      "title": "여성 해외 여행",
+      "sex": "F",
+      "age_range": [
+        45,
+        65
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "여행",
+      "people": "단독",
+      "action": "관광",
+      "source": "a_detailed_realistic_digital_illustration_of_a_ko.png",
+      "crop": [
+        1172,
+        339,
+        1536,
+        651
+      ],
+      "pixels": [
+        364,
+        312
+      ],
+      "sha256": "fe7126922395ab5e9fe29ece9aacf07325d25f7693923725a38eb76ff7ee3963",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0497",
+      "file": "art/candidate_0497.webp",
+      "title": "여성 봉사활동",
+      "sex": "F",
+      "age_range": [
+        45,
+        65
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "봉사",
+      "people": "고령 여성·봉사자",
+      "action": "급식 봉사",
+      "source": "a_detailed_realistic_digital_illustration_of_a_ko.png",
+      "crop": [
+        0,
+        654,
+        393,
+        1024
+      ],
+      "pixels": [
+        393,
+        370
+      ],
+      "sha256": "c66ed9f7f1516777a73599d78528f7de190623248e742e23f5302ffffd4003fd",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0498",
+      "file": "art/candidate_0498.webp",
+      "title": "여성 병상",
+      "sex": "F",
+      "age_range": [
+        50,
+        70
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "질병",
+      "people": "단독",
+      "action": "입원",
+      "source": "a_detailed_realistic_digital_illustration_of_a_ko.png",
+      "crop": [
+        397,
+        654,
+        768,
+        1024
+      ],
+      "pixels": [
+        371,
+        370
+      ],
+      "sha256": "76ef9252ee8d33fa78276906bab7546f1fe212f661e7a6bc634116838ac57da1",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0499",
+      "file": "art/candidate_0499.webp",
+      "title": "노년 여성 그림 그리기",
+      "sex": "F",
+      "age_range": [
+        65,
+        85
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "여가",
+      "people": "단독",
+      "action": "회화",
+      "source": "a_detailed_realistic_digital_illustration_of_a_ko.png",
+      "crop": [
+        771,
+        654,
+        1175,
+        1024
+      ],
+      "pixels": [
+        404,
+        370
+      ],
+      "sha256": "ade093d53dd1580ae90edc14e542b930a9b9084608dede8ff7631ceb62a86444",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0500",
+      "file": "art/candidate_0500.webp",
+      "title": "노년 여성 강변 회고",
+      "sex": "F",
+      "age_range": [
+        70,
+        90
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "노년",
+      "people": "단독",
+      "action": "휴식",
+      "source": "a_detailed_realistic_digital_illustration_of_a_ko.png",
+      "crop": [
+        1178,
+        654,
+        1536,
+        1024
+      ],
+      "pixels": [
+        358,
+        370
+      ],
+      "sha256": "c66ce4e5fb900ac368137219f86ebaff17c56fdc568c52fe2419bc8af8d67947",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0501",
+      "file": "art/candidate_0501.webp",
+      "title": "달동네 가족 저녁",
+      "sex": "any",
+      "age_range": [
+        25,
+        45
+      ],
+      "year_range": [
+        1970,
+        1980
+      ],
+      "category": "주거",
+      "people": "부부·남아·여아",
+      "action": "식사",
+      "source": "a_detailed_realistic_painted_illustration_of_a_po.png",
+      "crop": null,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "sha256": "0cbd337e99ee36c0d181fcfe6cf381a975d10c8f1943ba37663565b6cb604f01",
+      "status": "candidate_pending_event_mapping",
+      "note": "저소득 달동네, 남녀 아동 동거 조건 필요"
+    },
+    {
+      "id": "candidate_0502",
+      "file": "art/candidate_0502.webp",
+      "title": "농촌 남아와 여성",
+      "sex": "M",
+      "age_range": [
+        6,
+        12
+      ],
+      "year_range": [
+        1900,
+        1965
+      ],
+      "category": "유년",
+      "people": "아동·성인 여성",
+      "action": "장작 나르기",
+      "source": "a_detailed_comic_style_illustration_collage_wide.png",
+      "crop": [
+        0,
+        0,
+        301,
+        488
+      ],
+      "pixels": [
+        301,
+        488
+      ],
+      "sha256": "e1c777832735e14591632364ea498fbabf8d43fa789495f6ee4af6ab174992a4",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0503",
+      "file": "art/candidate_0503.webp",
+      "title": "교복 남학생",
+      "sex": "M",
+      "age_range": [
+        13,
+        18
+      ],
+      "year_range": [
+        1955,
+        1985
+      ],
+      "category": "학업",
+      "people": "학생",
+      "action": "등교",
+      "source": "a_detailed_comic_style_illustration_collage_wide.png",
+      "crop": [
+        306,
+        0,
+        612,
+        488
+      ],
+      "pixels": [
+        306,
+        488
+      ],
+      "sha256": "4ea06383fc85cec18c4993660869e7c8b2ba16519342b5c9016fe6041e4ba7ae",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0504",
+      "file": "art/candidate_0504.webp",
+      "title": "공장 남성 작업",
+      "sex": "M",
+      "age_range": [
+        25,
+        45
+      ],
+      "year_range": [
+        1965,
+        1990
+      ],
+      "category": "직업",
+      "people": "동료",
+      "action": "기계 작업",
+      "source": "a_detailed_comic_style_illustration_collage_wide.png",
+      "crop": [
+        617,
+        0,
+        916,
+        488
+      ],
+      "pixels": [
+        299,
+        488
+      ],
+      "sha256": "866baf25b054bdc570cc7b48d71c127e123f5219707c865e8637410790c50595",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0505",
+      "file": "art/candidate_0505.webp",
+      "title": "남성 직장 성과",
+      "sex": "M",
+      "age_range": [
+        30,
+        50
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "직장",
+      "people": "동료",
+      "action": "성공 축하",
+      "source": "a_detailed_comic_style_illustration_collage_wide.png",
+      "crop": [
+        921,
+        0,
+        1226,
+        488
+      ],
+      "pixels": [
+        305,
+        488
+      ],
+      "sha256": "f2aabba2689deb0d618e793587e279f0a6d38dc69fbbc38b2e279c9b0277b8ec",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0506",
+      "file": "art/candidate_0506.webp",
+      "title": "남성 투자 위기",
+      "sex": "M",
+      "age_range": [
+        40,
+        60
+      ],
+      "year_range": [
+        1990,
+        2026
+      ],
+      "category": "투자",
+      "people": "단독",
+      "action": "하락과 손실 고민",
+      "source": "a_detailed_comic_style_illustration_collage_wide.png",
+      "crop": [
+        1231,
+        0,
+        1536,
+        488
+      ],
+      "pixels": [
+        305,
+        488
+      ],
+      "sha256": "a5cf6313fe82394e64766770fd4bf7b60f9100341ebb8cd6947a53a877ed4c21",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0507",
+      "file": "art/candidate_0507.webp",
+      "title": "남녀 야외 혼례",
+      "sex": "any",
+      "age_range": [
+        23,
+        39
+      ],
+      "year_range": [
+        1990,
+        2026
+      ],
+      "category": "결혼",
+      "people": "신랑·신부·하객",
+      "action": "혼례 완료",
+      "source": "a_detailed_comic_style_illustration_collage_wide.png",
+      "crop": [
+        0,
+        493,
+        301,
+        1024
+      ],
+      "pixels": [
+        301,
+        531
+      ],
+      "sha256": "5437f99d068ab22abfb1f1ea37ad748dde5c38d54e872ef6fe5e2cba94789f9a",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0508",
+      "file": "art/candidate_0508.webp",
+      "title": "부부 신생아 돌봄",
+      "sex": "any",
+      "age_range": [
+        23,
+        40
+      ],
+      "year_range": [
+        1990,
+        2026
+      ],
+      "category": "출산",
+      "people": "부부·신생아",
+      "action": "출산 후 돌봄",
+      "source": "a_detailed_comic_style_illustration_collage_wide.png",
+      "crop": [
+        306,
+        493,
+        612,
+        1024
+      ],
+      "pixels": [
+        306,
+        531
+      ],
+      "sha256": "249910daf641952425cad4bca7f4af962cbbaedd74c92c297fd8e147cfe4c075",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0509",
+      "file": "art/candidate_0509.webp",
+      "title": "겨울 피란 여성과 아동",
+      "sex": "F",
+      "age_range": [
+        25,
+        45
+      ],
+      "year_range": [
+        1950,
+        1953
+      ],
+      "category": "역사",
+      "people": "성인 여성·남아·피란민",
+      "action": "피란 이동",
+      "source": "a_detailed_comic_style_illustration_collage_wide.png",
+      "crop": [
+        617,
+        493,
+        916,
+        1024
+      ],
+      "pixels": [
+        299,
+        531
+      ],
+      "sha256": "1f6da81728099e7048457ce1e16c0e7e516699c98413e4e6bacac4be8db92b04",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0510",
+      "file": "art/candidate_0510.webp",
+      "title": "여성 의사와 고령 남성",
+      "sex": "F",
+      "age_range": [
+        25,
+        40
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "직업",
+      "people": "고령 환자",
+      "action": "진료",
+      "source": "a_detailed_comic_style_illustration_collage_wide.png",
+      "crop": [
+        921,
+        493,
+        1226,
+        1024
+      ],
+      "pixels": [
+        305,
+        531
+      ],
+      "sha256": "fc7e0d66d6df35ea0d2de796351284230b361df2687f13f847fefcb90ef35cc4",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    },
+    {
+      "id": "candidate_0511",
+      "file": "art/candidate_0511.webp",
+      "title": "노부부 강변 휴식",
+      "sex": "any",
+      "age_range": [
+        65,
+        90
+      ],
+      "year_range": [
+        2000,
+        2026
+      ],
+      "category": "노년",
+      "people": "노년 남녀",
+      "action": "휴식",
+      "source": "a_detailed_comic_style_illustration_collage_wide.png",
+      "crop": [
+        1231,
+        493,
+        1536,
+        1024
+      ],
+      "pixels": [
+        305,
+        531
+      ],
+      "sha256": "aa732fd3e73e5910e993f1aa10f8a68739e9f63f9c205476f3a68da9c490b28b",
+      "status": "candidate_pending_event_mapping",
+      "note": "시대·연령은 묘사에 따른 잠정값. 등장인물 관계와 실제 사건 조건 확인 후 사용."
+    }
+  ]
+}

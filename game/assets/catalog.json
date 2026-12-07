@@ -1,0 +1,10038 @@
+{
+ "game": "동명록 인생극장 (game/index.html)",
+ "version": "v4.9.5-cinema49",
+ "generated": "2026-12-07",
+ "entry": "game/index.html",
+ "notes": [
+  "base/ · batch01~04/ 는 game/index.html 안의 ART30 배열에서 추출한 원화이며 파일명의 숫자가 곧 ART30 인덱스(또는 art id)다.",
+  "index.html 은 base64를 모두 ./assets/art/... 상대 경로로 바꿔 1.2MB 로 경량화했다.",
+  "batch07_08/ 은 후보 64장이며 게임 ART30 에 아직 등록되지 않았다(hold)."
+ ],
+ "id_space": {
+  "base": "ART30[0..119] (ART30 16 + NEW33 16 + NEW34 16 + NEW41 16 + NEW42 16 + NEW43 16 + NEW46 16 + newArt48 8)",
+  "crop49": "ART30[4096..4106] — V49_CROPS 부분 크롭 9장",
+  "portrait42": "PORTRAIT42 객체 (키 m0..f19) — 42계열 인물 초상 10장",
+  "portrait49": "PORTRAIT49 객체 (키 child_m..historic_young_f) — 49계열 인물 초상 14장",
+  "batch01": "ART30[5000..5057] — ART50_BATCH",
+  "batch02": "ART30[6000..6078] — ART502_BATCH",
+  "batch03": "ART30[7000..7021] — ART503_BATCH",
+  "batch04": "ART30[8000..8111] — ART504_BATCH",
+  "batch07_08": "ID 미부여 후보 64장 (candidate_0448 … candidate_0511)"
+ },
+ "folders": {
+  "base": {
+   "files": 153,
+   "active": 153,
+   "hold": 0,
+   "id_range": [
+    0,
+    4106
+   ],
+   "bytes": 3362038
+  },
+  "batch01": {
+   "files": 58,
+   "active": 44,
+   "hold": 14,
+   "id_range": [
+    5000,
+    5057
+   ],
+   "bytes": 1539390
+  },
+  "batch02": {
+   "files": 79,
+   "active": 46,
+   "hold": 33,
+   "id_range": [
+    6000,
+    6078
+   ],
+   "bytes": 1901082
+  },
+  "batch03": {
+   "files": 22,
+   "active": 17,
+   "hold": 5,
+   "id_range": [
+    7000,
+    7021
+   ],
+   "bytes": 1878050
+  },
+  "batch04": {
+   "files": 112,
+   "active": 42,
+   "hold": 70,
+   "id_range": [
+    8000,
+    8111
+   ],
+   "bytes": 3253696
+  },
+  "batch07_08": {
+   "files": 64,
+   "ext": "webp",
+   "pixels": [
+    [
+     297,
+     506
+    ],
+    [
+     297,
+     512
+    ],
+    [
+     298,
+     506
+    ],
+    [
+     298,
+     512
+    ],
+    [
+     299,
+     488
+    ],
+    [
+     299,
+     531
+    ],
+    [
+     301,
+     488
+    ],
+    [
+     301,
+     499
+    ],
+    [
+     301,
+     519
+    ],
+    [
+     301,
+     531
+    ],
+    [
+     302,
+     499
+    ],
+    [
+     302,
+     519
+    ],
+    [
+     303,
+     499
+    ],
+    [
+     303,
+     506
+    ],
+    [
+     303,
+     512
+    ],
+    [
+     303,
+     519
+    ],
+    [
+     305,
+     488
+    ],
+    [
+     305,
+     506
+    ],
+    [
+     305,
+     512
+    ],
+    [
+     305,
+     531
+    ],
+    [
+     306,
+     488
+    ],
+    [
+     306,
+     499
+    ],
+    [
+     306,
+     519
+    ],
+    [
+     306,
+     531
+    ],
+    [
+     308,
+     506
+    ],
+    [
+     308,
+     512
+    ],
+    [
+     358,
+     370
+    ],
+    [
+     364,
+     312
+    ],
+    [
+     371,
+     335
+    ],
+    [
+     371,
+     370
+    ],
+    [
+     375,
+     312
+    ],
+    [
+     381,
+     335
+    ],
+    [
+     384,
+     335
+    ],
+    [
+     390,
+     312
+    ],
+    [
+     391,
+     335
+    ],
+    [
+     393,
+     370
+    ],
+    [
+     398,
+     312
+    ],
+    [
+     404,
+     370
+    ],
+    [
+     1448,
+     1086
+    ],
+    [
+     1536,
+     1024
+    ]
+   ],
+   "status": {
+    "candidate_pending_event_mapping": 64
+   },
+   "bytes": 9919290,
+   "note": "batch07·08 후보 64장. 이벤트 매핑 전(candidate_pending_event_mapping) · ID 미부여"
+  }
+ },
+ "totals": {
+  "files": 488,
+  "registered_in_game": 424,
+  "pending_candidates": 64,
+  "bytes_registered": 11934256,
+  "bytes_pending": 9919290
+ },
+ "resolution": {
+  "registered": {
+   "416x233": 36,
+   "414x231": 24,
+   "302x302": 20,
+   "301x302": 20,
+   "302x301": 20,
+   "301x301": 20,
+   "640x478": 16,
+   "376x248": 16,
+   "350x260": 16,
+   "350x259": 16,
+   "104x120": 14,
+   "416x234": 12,
+   "414x232": 8,
+   "186x154": 8,
+   "186x158": 8,
+   "186x156": 8,
+   "186x139": 8,
+   "186x125": 8,
+   "186x115": 8,
+   "1100x733": 6,
+   "273x137": 4,
+   "180x180": 4,
+   "412x306": 4,
+   "1100x825": 4,
+   "356x264": 4,
+   "356x266": 4,
+   "356x265": 4,
+   "356x267": 4,
+   "273x127": 3,
+   "178x178": 3,
+   "328x228": 3,
+   "328x234": 3,
+   "328x225": 3,
+   "328x230": 3,
+   "273x142": 2,
+   "272x137": 2,
+   "272x127": 2,
+   "272x133": 2,
+   "157x157": 2,
+   "412x305": 2,
+   "411x306": 2,
+   "405x306": 2,
+   "273x155": 2,
+   "329x228": 2,
+   "329x234": 2,
+   "329x225": 2,
+   "329x230": 2,
+   "272x142": 1,
+   "292x141": 1,
+   "291x141": 1,
+   "288x141": 1,
+   "291x139": 1,
+   "290x139": 1,
+   "288x139": 1,
+   "292x127": 1,
+   "291x127": 1,
+   "237x131": 1,
+   "237x127": 1,
+   "232x127": 1,
+   "236x121": 1,
+   "237x94": 1,
+   "231x94": 1,
+   "238x94": 1,
+   "235x101": 1,
+   "234x101": 1,
+   "98x98": 1,
+   "411x305": 1,
+   "405x305": 1,
+   "302x204": 1,
+   "301x204": 1,
+   "255x204": 1,
+   "243x204": 1,
+   "257x204": 1,
+   "266x204": 1,
+   "291x199": 1,
+   "267x199": 1,
+   "273x199": 1,
+   "271x199": 1,
+   "254x199": 1,
+   "268x199": 1,
+   "269x168": 1,
+   "250x168": 1,
+   "289x168": 1,
+   "290x168": 1,
+   "267x168": 1,
+   "259x168": 1,
+   "279x155": 1,
+   "263x155": 1,
+   "269x155": 1,
+   "267x155": 1,
+   "246x175": 1,
+   "286x175": 1,
+   "231x175": 1,
+   "311x175": 1,
+   "305x175": 1,
+   "245x175": 1,
+   "189x135": 1,
+   "222x135": 1,
+   "196x135": 1,
+   "198x135": 1,
+   "215x135": 1,
+   "212x135": 1,
+   "262x135": 1
+  },
+  "candidates_07_08": {
+   "1448x1086": 20,
+   "1536x1024": 2,
+   "303x499": 2,
+   "303x519": 2,
+   "305x488": 2,
+   "305x531": 2,
+   "302x499": 1,
+   "306x499": 1,
+   "301x499": 1,
+   "302x519": 1,
+   "306x519": 1,
+   "301x519": 1,
+   "305x506": 1,
+   "297x506": 1,
+   "308x506": 1,
+   "298x506": 1,
+   "303x506": 1,
+   "305x512": 1,
+   "297x512": 1,
+   "308x512": 1,
+   "298x512": 1,
+   "303x512": 1,
+   "384x335": 1,
+   "381x335": 1,
+   "391x335": 1,
+   "371x335": 1,
+   "390x312": 1,
+   "375x312": 1,
+   "398x312": 1,
+   "364x312": 1,
+   "393x370": 1,
+   "371x370": 1,
+   "404x370": 1,
+   "358x370": 1,
+   "301x488": 1,
+   "306x488": 1,
+   "299x488": 1,
+   "301x531": 1,
+   "306x531": 1,
+   "299x531": 1
+  },
+  "bytes_per_file": {
+   "min": 4062,
+   "max": 272648,
+   "avg": 28147
+  },
+  "format": "WebP (VP8/VP8L), 그대로 <img src> 로 사용. 투명도 없음."
+ },
+ "active_hold": {
+  "registered_active": 302,
+  "registered_hold": 122,
+  "pending_all_hold": 64,
+  "by_batch": {
+   "base": {
+    "active": 153,
+    "hold": 0
+   },
+   "batch01": {
+    "active": 44,
+    "hold": 14
+   },
+   "batch02": {
+    "active": 46,
+    "hold": 33
+   },
+   "batch03": {
+    "active": 17,
+    "hold": 5
+   },
+   "batch04": {
+    "active": 42,
+    "hold": 70
+   }
+  }
+ },
+ "attach_guide": {
+  "remaining_from_manifest": 289,
+  "manifest_flag": {
+   "previous_unpacked": 20,
+   "new_candidates": 44,
+   "prior_reported_total": 467,
+   "provisional_total": 511,
+   "mapping_complete": false,
+   "cross_batch_visual_dedup_complete": false
+  },
+  "next_batch_block": "9000-9xxx (5000/6000/7000/8000 블록은 모두 사용 중)",
+  "steps": [
+   "1) 후보 이미지를 batch05/ (또는 09000.png 그리드 크롭)로 정리하고 9000번대 id 부여",
+   "2) index.html 안에 const ART505_BATCH=[{n:9000,src:\"./assets/art/batch05/art_9000.webp\"},…] 추가 + for(const v of ART505_BATCH){ART30[v.n]=v.src;imgs30[v.n]=new Image();}",
+   "3) const ART505_META=[{n,tags:[…],sex,lo,hi,fromYear,toYear,hold?,job?,level?,text?}] 추가 후 ART505_RULES=new Map(ART505_META.filter(r=>!r.hold).map(r=>[r.n,r])) 와 add49 등록",
+   "4) resolve49 후킹에서 v.context.artDescription=r.name 만 남기고 화면 본문에는 삽화 메타를 붙이지 않는다(본 배포에서 제거됨)",
+   "5) 같은 sha256/같은 그림 중복은 배치 간 dedup 후 hold 처리"
+  ]
+ },
+ "items": [
+  {
+   "id": "0",
+   "file": "assets/art/base/art_000.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 0,
+   "width": 416,
+   "height": 233,
+   "bytes": 21122,
+   "hold": false
+  },
+  {
+   "id": "1",
+   "file": "assets/art/base/art_001.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 1,
+   "width": 416,
+   "height": 233,
+   "bytes": 21224,
+   "hold": false
+  },
+  {
+   "id": "2",
+   "file": "assets/art/base/art_002.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 2,
+   "width": 416,
+   "height": 233,
+   "bytes": 18156,
+   "hold": false
+  },
+  {
+   "id": "3",
+   "file": "assets/art/base/art_003.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 3,
+   "width": 416,
+   "height": 233,
+   "bytes": 20644,
+   "hold": false
+  },
+  {
+   "id": "4",
+   "file": "assets/art/base/art_004.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 4,
+   "width": 416,
+   "height": 233,
+   "bytes": 21320,
+   "hold": false
+  },
+  {
+   "id": "5",
+   "file": "assets/art/base/art_005.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 5,
+   "width": 416,
+   "height": 233,
+   "bytes": 24298,
+   "hold": false
+  },
+  {
+   "id": "6",
+   "file": "assets/art/base/art_006.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 6,
+   "width": 416,
+   "height": 233,
+   "bytes": 20042,
+   "hold": false
+  },
+  {
+   "id": "7",
+   "file": "assets/art/base/art_007.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 7,
+   "width": 416,
+   "height": 233,
+   "bytes": 19518,
+   "hold": false
+  },
+  {
+   "id": "8",
+   "file": "assets/art/base/art_008.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 8,
+   "width": 416,
+   "height": 234,
+   "bytes": 23846,
+   "hold": false
+  },
+  {
+   "id": "9",
+   "file": "assets/art/base/art_009.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 9,
+   "width": 416,
+   "height": 234,
+   "bytes": 23432,
+   "hold": false
+  },
+  {
+   "id": "10",
+   "file": "assets/art/base/art_010.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 10,
+   "width": 416,
+   "height": 234,
+   "bytes": 25080,
+   "hold": false
+  },
+  {
+   "id": "11",
+   "file": "assets/art/base/art_011.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 11,
+   "width": 416,
+   "height": 234,
+   "bytes": 25510,
+   "hold": false
+  },
+  {
+   "id": "12",
+   "file": "assets/art/base/art_012.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 12,
+   "width": 416,
+   "height": 233,
+   "bytes": 18694,
+   "hold": false
+  },
+  {
+   "id": "13",
+   "file": "assets/art/base/art_013.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 13,
+   "width": 416,
+   "height": 233,
+   "bytes": 17650,
+   "hold": false
+  },
+  {
+   "id": "14",
+   "file": "assets/art/base/art_014.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 14,
+   "width": 416,
+   "height": 233,
+   "bytes": 31196,
+   "hold": false
+  },
+  {
+   "id": "15",
+   "file": "assets/art/base/art_015.webp",
+   "folder": "base",
+   "group": "const ART30=[",
+   "index": 15,
+   "width": 416,
+   "height": 233,
+   "bytes": 31034,
+   "hold": false
+  },
+  {
+   "id": "16",
+   "file": "assets/art/base/art_016.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 16,
+   "width": 416,
+   "height": 233,
+   "bytes": 18408,
+   "hold": false
+  },
+  {
+   "id": "17",
+   "file": "assets/art/base/art_017.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 17,
+   "width": 416,
+   "height": 233,
+   "bytes": 25578,
+   "hold": false
+  },
+  {
+   "id": "18",
+   "file": "assets/art/base/art_018.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 18,
+   "width": 416,
+   "height": 233,
+   "bytes": 20068,
+   "hold": false
+  },
+  {
+   "id": "19",
+   "file": "assets/art/base/art_019.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 19,
+   "width": 416,
+   "height": 233,
+   "bytes": 17166,
+   "hold": false
+  },
+  {
+   "id": "20",
+   "file": "assets/art/base/art_020.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 20,
+   "width": 416,
+   "height": 233,
+   "bytes": 18166,
+   "hold": false
+  },
+  {
+   "id": "21",
+   "file": "assets/art/base/art_021.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 21,
+   "width": 416,
+   "height": 233,
+   "bytes": 27072,
+   "hold": false
+  },
+  {
+   "id": "22",
+   "file": "assets/art/base/art_022.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 22,
+   "width": 416,
+   "height": 233,
+   "bytes": 19766,
+   "hold": false
+  },
+  {
+   "id": "23",
+   "file": "assets/art/base/art_023.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 23,
+   "width": 416,
+   "height": 233,
+   "bytes": 16616,
+   "hold": false
+  },
+  {
+   "id": "24",
+   "file": "assets/art/base/art_024.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 24,
+   "width": 416,
+   "height": 234,
+   "bytes": 22358,
+   "hold": false
+  },
+  {
+   "id": "25",
+   "file": "assets/art/base/art_025.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 25,
+   "width": 416,
+   "height": 234,
+   "bytes": 22734,
+   "hold": false
+  },
+  {
+   "id": "26",
+   "file": "assets/art/base/art_026.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 26,
+   "width": 416,
+   "height": 234,
+   "bytes": 27888,
+   "hold": false
+  },
+  {
+   "id": "27",
+   "file": "assets/art/base/art_027.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 27,
+   "width": 416,
+   "height": 234,
+   "bytes": 23246,
+   "hold": false
+  },
+  {
+   "id": "28",
+   "file": "assets/art/base/art_028.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 28,
+   "width": 416,
+   "height": 233,
+   "bytes": 21572,
+   "hold": false
+  },
+  {
+   "id": "29",
+   "file": "assets/art/base/art_029.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 29,
+   "width": 416,
+   "height": 233,
+   "bytes": 21686,
+   "hold": false
+  },
+  {
+   "id": "30",
+   "file": "assets/art/base/art_030.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 30,
+   "width": 416,
+   "height": 233,
+   "bytes": 25774,
+   "hold": false
+  },
+  {
+   "id": "31",
+   "file": "assets/art/base/art_031.webp",
+   "folder": "base",
+   "group": "const NEW33=[",
+   "index": 31,
+   "width": 416,
+   "height": 233,
+   "bytes": 21872,
+   "hold": false
+  },
+  {
+   "id": "32",
+   "file": "assets/art/base/art_032.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 32,
+   "width": 416,
+   "height": 233,
+   "bytes": 22410,
+   "hold": false
+  },
+  {
+   "id": "33",
+   "file": "assets/art/base/art_033.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 33,
+   "width": 416,
+   "height": 233,
+   "bytes": 19510,
+   "hold": false
+  },
+  {
+   "id": "34",
+   "file": "assets/art/base/art_034.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 34,
+   "width": 416,
+   "height": 233,
+   "bytes": 23948,
+   "hold": false
+  },
+  {
+   "id": "35",
+   "file": "assets/art/base/art_035.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 35,
+   "width": 416,
+   "height": 233,
+   "bytes": 23822,
+   "hold": false
+  },
+  {
+   "id": "36",
+   "file": "assets/art/base/art_036.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 36,
+   "width": 416,
+   "height": 233,
+   "bytes": 15566,
+   "hold": false
+  },
+  {
+   "id": "37",
+   "file": "assets/art/base/art_037.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 37,
+   "width": 416,
+   "height": 233,
+   "bytes": 15750,
+   "hold": false
+  },
+  {
+   "id": "38",
+   "file": "assets/art/base/art_038.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 38,
+   "width": 416,
+   "height": 233,
+   "bytes": 19350,
+   "hold": false
+  },
+  {
+   "id": "39",
+   "file": "assets/art/base/art_039.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 39,
+   "width": 416,
+   "height": 233,
+   "bytes": 18580,
+   "hold": false
+  },
+  {
+   "id": "40",
+   "file": "assets/art/base/art_040.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 40,
+   "width": 416,
+   "height": 234,
+   "bytes": 20908,
+   "hold": false
+  },
+  {
+   "id": "41",
+   "file": "assets/art/base/art_041.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 41,
+   "width": 416,
+   "height": 234,
+   "bytes": 23100,
+   "hold": false
+  },
+  {
+   "id": "42",
+   "file": "assets/art/base/art_042.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 42,
+   "width": 416,
+   "height": 234,
+   "bytes": 21708,
+   "hold": false
+  },
+  {
+   "id": "43",
+   "file": "assets/art/base/art_043.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 43,
+   "width": 416,
+   "height": 234,
+   "bytes": 18382,
+   "hold": false
+  },
+  {
+   "id": "44",
+   "file": "assets/art/base/art_044.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 44,
+   "width": 416,
+   "height": 233,
+   "bytes": 22476,
+   "hold": false
+  },
+  {
+   "id": "45",
+   "file": "assets/art/base/art_045.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 45,
+   "width": 416,
+   "height": 233,
+   "bytes": 23626,
+   "hold": false
+  },
+  {
+   "id": "46",
+   "file": "assets/art/base/art_046.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 46,
+   "width": 416,
+   "height": 233,
+   "bytes": 23344,
+   "hold": false
+  },
+  {
+   "id": "47",
+   "file": "assets/art/base/art_047.webp",
+   "folder": "base",
+   "group": "const NEW34=[",
+   "index": 47,
+   "width": 416,
+   "height": 233,
+   "bytes": 25752,
+   "hold": false
+  },
+  {
+   "id": "48",
+   "file": "assets/art/base/art_048.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 48,
+   "width": 414,
+   "height": 231,
+   "bytes": 33314,
+   "hold": false
+  },
+  {
+   "id": "49",
+   "file": "assets/art/base/art_049.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 49,
+   "width": 414,
+   "height": 231,
+   "bytes": 28724,
+   "hold": false
+  },
+  {
+   "id": "50",
+   "file": "assets/art/base/art_050.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 50,
+   "width": 414,
+   "height": 231,
+   "bytes": 29226,
+   "hold": false
+  },
+  {
+   "id": "51",
+   "file": "assets/art/base/art_051.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 51,
+   "width": 414,
+   "height": 231,
+   "bytes": 26704,
+   "hold": false
+  },
+  {
+   "id": "52",
+   "file": "assets/art/base/art_052.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 52,
+   "width": 414,
+   "height": 231,
+   "bytes": 20490,
+   "hold": false
+  },
+  {
+   "id": "53",
+   "file": "assets/art/base/art_053.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 53,
+   "width": 414,
+   "height": 231,
+   "bytes": 29024,
+   "hold": false
+  },
+  {
+   "id": "54",
+   "file": "assets/art/base/art_054.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 54,
+   "width": 414,
+   "height": 231,
+   "bytes": 15296,
+   "hold": false
+  },
+  {
+   "id": "55",
+   "file": "assets/art/base/art_055.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 55,
+   "width": 414,
+   "height": 231,
+   "bytes": 31464,
+   "hold": false
+  },
+  {
+   "id": "56",
+   "file": "assets/art/base/art_056.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 56,
+   "width": 414,
+   "height": 232,
+   "bytes": 24814,
+   "hold": false
+  },
+  {
+   "id": "57",
+   "file": "assets/art/base/art_057.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 57,
+   "width": 414,
+   "height": 232,
+   "bytes": 29566,
+   "hold": false
+  },
+  {
+   "id": "58",
+   "file": "assets/art/base/art_058.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 58,
+   "width": 414,
+   "height": 232,
+   "bytes": 31056,
+   "hold": false
+  },
+  {
+   "id": "59",
+   "file": "assets/art/base/art_059.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 59,
+   "width": 414,
+   "height": 232,
+   "bytes": 28828,
+   "hold": false
+  },
+  {
+   "id": "60",
+   "file": "assets/art/base/art_060.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 60,
+   "width": 414,
+   "height": 231,
+   "bytes": 29580,
+   "hold": false
+  },
+  {
+   "id": "61",
+   "file": "assets/art/base/art_061.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 61,
+   "width": 414,
+   "height": 231,
+   "bytes": 30134,
+   "hold": false
+  },
+  {
+   "id": "62",
+   "file": "assets/art/base/art_062.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 62,
+   "width": 414,
+   "height": 231,
+   "bytes": 17132,
+   "hold": false
+  },
+  {
+   "id": "63",
+   "file": "assets/art/base/art_063.webp",
+   "folder": "base",
+   "group": "const NEW41=[",
+   "index": 63,
+   "width": 414,
+   "height": 231,
+   "bytes": 30086,
+   "hold": false
+  },
+  {
+   "id": "64",
+   "file": "assets/art/base/art_064.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 64,
+   "width": 640,
+   "height": 478,
+   "bytes": 52902,
+   "hold": false
+  },
+  {
+   "id": "65",
+   "file": "assets/art/base/art_065.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 65,
+   "width": 640,
+   "height": 478,
+   "bytes": 61554,
+   "hold": false
+  },
+  {
+   "id": "66",
+   "file": "assets/art/base/art_066.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 66,
+   "width": 640,
+   "height": 478,
+   "bytes": 55980,
+   "hold": false
+  },
+  {
+   "id": "67",
+   "file": "assets/art/base/art_067.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 67,
+   "width": 640,
+   "height": 478,
+   "bytes": 60898,
+   "hold": false
+  },
+  {
+   "id": "68",
+   "file": "assets/art/base/art_068.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 68,
+   "width": 640,
+   "height": 478,
+   "bytes": 54688,
+   "hold": false
+  },
+  {
+   "id": "69",
+   "file": "assets/art/base/art_069.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 69,
+   "width": 640,
+   "height": 478,
+   "bytes": 55512,
+   "hold": false
+  },
+  {
+   "id": "70",
+   "file": "assets/art/base/art_070.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 70,
+   "width": 640,
+   "height": 478,
+   "bytes": 55154,
+   "hold": false
+  },
+  {
+   "id": "71",
+   "file": "assets/art/base/art_071.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 71,
+   "width": 640,
+   "height": 478,
+   "bytes": 52686,
+   "hold": false
+  },
+  {
+   "id": "72",
+   "file": "assets/art/base/art_072.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 72,
+   "width": 640,
+   "height": 478,
+   "bytes": 59490,
+   "hold": false
+  },
+  {
+   "id": "73",
+   "file": "assets/art/base/art_073.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 73,
+   "width": 640,
+   "height": 478,
+   "bytes": 56428,
+   "hold": false
+  },
+  {
+   "id": "74",
+   "file": "assets/art/base/art_074.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 74,
+   "width": 640,
+   "height": 478,
+   "bytes": 55252,
+   "hold": false
+  },
+  {
+   "id": "75",
+   "file": "assets/art/base/art_075.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 75,
+   "width": 640,
+   "height": 478,
+   "bytes": 55676,
+   "hold": false
+  },
+  {
+   "id": "76",
+   "file": "assets/art/base/art_076.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 76,
+   "width": 640,
+   "height": 478,
+   "bytes": 54654,
+   "hold": false
+  },
+  {
+   "id": "77",
+   "file": "assets/art/base/art_077.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 77,
+   "width": 640,
+   "height": 478,
+   "bytes": 53706,
+   "hold": false
+  },
+  {
+   "id": "78",
+   "file": "assets/art/base/art_078.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 78,
+   "width": 640,
+   "height": 478,
+   "bytes": 61132,
+   "hold": false
+  },
+  {
+   "id": "79",
+   "file": "assets/art/base/art_079.webp",
+   "folder": "base",
+   "group": "const NEW42=[",
+   "index": 79,
+   "width": 640,
+   "height": 478,
+   "bytes": 48658,
+   "hold": false
+  },
+  {
+   "id": "80",
+   "file": "assets/art/base/art_080.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 80,
+   "width": 273,
+   "height": 142,
+   "bytes": 16814,
+   "hold": false
+  },
+  {
+   "id": "81",
+   "file": "assets/art/base/art_081.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 81,
+   "width": 272,
+   "height": 142,
+   "bytes": 12942,
+   "hold": false
+  },
+  {
+   "id": "82",
+   "file": "assets/art/base/art_082.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 82,
+   "width": 273,
+   "height": 142,
+   "bytes": 16352,
+   "hold": false
+  },
+  {
+   "id": "83",
+   "file": "assets/art/base/art_083.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 83,
+   "width": 273,
+   "height": 137,
+   "bytes": 13236,
+   "hold": false
+  },
+  {
+   "id": "84",
+   "file": "assets/art/base/art_084.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 84,
+   "width": 272,
+   "height": 137,
+   "bytes": 14284,
+   "hold": false
+  },
+  {
+   "id": "85",
+   "file": "assets/art/base/art_085.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 85,
+   "width": 273,
+   "height": 137,
+   "bytes": 12396,
+   "hold": false
+  },
+  {
+   "id": "86",
+   "file": "assets/art/base/art_086.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 86,
+   "width": 273,
+   "height": 137,
+   "bytes": 12388,
+   "hold": false
+  },
+  {
+   "id": "87",
+   "file": "assets/art/base/art_087.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 87,
+   "width": 272,
+   "height": 137,
+   "bytes": 12032,
+   "hold": false
+  },
+  {
+   "id": "88",
+   "file": "assets/art/base/art_088.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 88,
+   "width": 273,
+   "height": 127,
+   "bytes": 12600,
+   "hold": false
+  },
+  {
+   "id": "89",
+   "file": "assets/art/base/art_089.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 89,
+   "width": 272,
+   "height": 127,
+   "bytes": 12038,
+   "hold": false
+  },
+  {
+   "id": "90",
+   "file": "assets/art/base/art_090.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 90,
+   "width": 273,
+   "height": 137,
+   "bytes": 13512,
+   "hold": false
+  },
+  {
+   "id": "91",
+   "file": "assets/art/base/art_091.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 91,
+   "width": 273,
+   "height": 127,
+   "bytes": 12354,
+   "hold": false
+  },
+  {
+   "id": "92",
+   "file": "assets/art/base/art_092.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 92,
+   "width": 273,
+   "height": 127,
+   "bytes": 15528,
+   "hold": false
+  },
+  {
+   "id": "93",
+   "file": "assets/art/base/art_093.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 93,
+   "width": 272,
+   "height": 127,
+   "bytes": 14446,
+   "hold": false
+  },
+  {
+   "id": "94",
+   "file": "assets/art/base/art_094.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 94,
+   "width": 272,
+   "height": 133,
+   "bytes": 15294,
+   "hold": false
+  },
+  {
+   "id": "95",
+   "file": "assets/art/base/art_095.webp",
+   "folder": "base",
+   "group": "const NEW43=[",
+   "index": 95,
+   "width": 272,
+   "height": 133,
+   "bytes": 13668,
+   "hold": false
+  },
+  {
+   "id": "96",
+   "file": "assets/art/base/art_096.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 96,
+   "width": 414,
+   "height": 231,
+   "bytes": 22528,
+   "hold": false
+  },
+  {
+   "id": "97",
+   "file": "assets/art/base/art_097.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 97,
+   "width": 414,
+   "height": 231,
+   "bytes": 25568,
+   "hold": false
+  },
+  {
+   "id": "98",
+   "file": "assets/art/base/art_098.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 98,
+   "width": 414,
+   "height": 231,
+   "bytes": 20746,
+   "hold": false
+  },
+  {
+   "id": "99",
+   "file": "assets/art/base/art_099.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 99,
+   "width": 414,
+   "height": 231,
+   "bytes": 21122,
+   "hold": false
+  },
+  {
+   "id": "100",
+   "file": "assets/art/base/art_100.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 100,
+   "width": 414,
+   "height": 231,
+   "bytes": 30084,
+   "hold": false
+  },
+  {
+   "id": "101",
+   "file": "assets/art/base/art_101.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 101,
+   "width": 414,
+   "height": 231,
+   "bytes": 31574,
+   "hold": false
+  },
+  {
+   "id": "102",
+   "file": "assets/art/base/art_102.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 102,
+   "width": 414,
+   "height": 231,
+   "bytes": 22586,
+   "hold": false
+  },
+  {
+   "id": "103",
+   "file": "assets/art/base/art_103.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 103,
+   "width": 414,
+   "height": 231,
+   "bytes": 24482,
+   "hold": false
+  },
+  {
+   "id": "104",
+   "file": "assets/art/base/art_104.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 104,
+   "width": 414,
+   "height": 232,
+   "bytes": 22924,
+   "hold": false
+  },
+  {
+   "id": "105",
+   "file": "assets/art/base/art_105.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 105,
+   "width": 414,
+   "height": 232,
+   "bytes": 25288,
+   "hold": false
+  },
+  {
+   "id": "106",
+   "file": "assets/art/base/art_106.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 106,
+   "width": 414,
+   "height": 232,
+   "bytes": 27212,
+   "hold": false
+  },
+  {
+   "id": "107",
+   "file": "assets/art/base/art_107.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 107,
+   "width": 414,
+   "height": 232,
+   "bytes": 23094,
+   "hold": false
+  },
+  {
+   "id": "108",
+   "file": "assets/art/base/art_108.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 108,
+   "width": 414,
+   "height": 231,
+   "bytes": 24820,
+   "hold": false
+  },
+  {
+   "id": "109",
+   "file": "assets/art/base/art_109.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 109,
+   "width": 414,
+   "height": 231,
+   "bytes": 25732,
+   "hold": false
+  },
+  {
+   "id": "110",
+   "file": "assets/art/base/art_110.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 110,
+   "width": 414,
+   "height": 231,
+   "bytes": 15856,
+   "hold": false
+  },
+  {
+   "id": "111",
+   "file": "assets/art/base/art_111.webp",
+   "folder": "base",
+   "group": "const NEW46=[",
+   "index": 111,
+   "width": 414,
+   "height": 231,
+   "bytes": 15872,
+   "hold": false
+  },
+  {
+   "id": "112",
+   "file": "assets/art/base/art_112.webp",
+   "folder": "base",
+   "group": "const newArt48=[",
+   "index": 112,
+   "width": 292,
+   "height": 141,
+   "bytes": 16078,
+   "hold": false
+  },
+  {
+   "id": "113",
+   "file": "assets/art/base/art_113.webp",
+   "folder": "base",
+   "group": "const newArt48=[",
+   "index": 113,
+   "width": 291,
+   "height": 141,
+   "bytes": 14742,
+   "hold": false
+  },
+  {
+   "id": "114",
+   "file": "assets/art/base/art_114.webp",
+   "folder": "base",
+   "group": "const newArt48=[",
+   "index": 114,
+   "width": 288,
+   "height": 141,
+   "bytes": 16678,
+   "hold": false
+  },
+  {
+   "id": "115",
+   "file": "assets/art/base/art_115.webp",
+   "folder": "base",
+   "group": "const newArt48=[",
+   "index": 115,
+   "width": 291,
+   "height": 139,
+   "bytes": 14728,
+   "hold": false
+  },
+  {
+   "id": "116",
+   "file": "assets/art/base/art_116.webp",
+   "folder": "base",
+   "group": "const newArt48=[",
+   "index": 116,
+   "width": 290,
+   "height": 139,
+   "bytes": 13018,
+   "hold": false
+  },
+  {
+   "id": "117",
+   "file": "assets/art/base/art_117.webp",
+   "folder": "base",
+   "group": "const newArt48=[",
+   "index": 117,
+   "width": 288,
+   "height": 139,
+   "bytes": 15302,
+   "hold": false
+  },
+  {
+   "id": "118",
+   "file": "assets/art/base/art_118.webp",
+   "folder": "base",
+   "group": "const newArt48=[",
+   "index": 118,
+   "width": 292,
+   "height": 127,
+   "bytes": 15366,
+   "hold": false
+  },
+  {
+   "id": "119",
+   "file": "assets/art/base/art_119.webp",
+   "folder": "base",
+   "group": "const newArt48=[",
+   "index": 119,
+   "width": 291,
+   "height": 127,
+   "bytes": 16216,
+   "hold": false
+  },
+  {
+   "id": "4096",
+   "file": "assets/art/base/crop49_4096.webp",
+   "folder": "base",
+   "group": "const V49_CROPS=[",
+   "index": 4096,
+   "width": 237,
+   "height": 131,
+   "bytes": 17526,
+   "hold": false
+  },
+  {
+   "id": "4097",
+   "file": "assets/art/base/crop49_4097.webp",
+   "folder": "base",
+   "group": "const V49_CROPS=[",
+   "index": 4097,
+   "width": 237,
+   "height": 127,
+   "bytes": 16344,
+   "hold": false
+  },
+  {
+   "id": "4098",
+   "file": "assets/art/base/crop49_4098.webp",
+   "folder": "base",
+   "group": "const V49_CROPS=[",
+   "index": 4098,
+   "width": 232,
+   "height": 127,
+   "bytes": 12496,
+   "hold": false
+  },
+  {
+   "id": "4099",
+   "file": "assets/art/base/crop49_4099.webp",
+   "folder": "base",
+   "group": "const V49_CROPS=[",
+   "index": 4099,
+   "width": 236,
+   "height": 121,
+   "bytes": 15602,
+   "hold": false
+  },
+  {
+   "id": "4100",
+   "file": "assets/art/base/crop49_4100.webp",
+   "folder": "base",
+   "group": "const V49_CROPS=[",
+   "index": 4100,
+   "width": 237,
+   "height": 94,
+   "bytes": 9130,
+   "hold": false
+  },
+  {
+   "id": "4101",
+   "file": "assets/art/base/crop49_4101.webp",
+   "folder": "base",
+   "group": "const V49_CROPS=[",
+   "index": 4101,
+   "width": 231,
+   "height": 94,
+   "bytes": 9568,
+   "hold": false
+  },
+  {
+   "id": "4103",
+   "file": "assets/art/base/crop49_4103.webp",
+   "folder": "base",
+   "group": "const V49_CROPS=[",
+   "index": 4103,
+   "width": 238,
+   "height": 94,
+   "bytes": 10572,
+   "hold": false
+  },
+  {
+   "id": "4104",
+   "file": "assets/art/base/crop49_4104.webp",
+   "folder": "base",
+   "group": "const V49_CROPS=[",
+   "index": 4104,
+   "width": 235,
+   "height": 101,
+   "bytes": 10790,
+   "hold": false
+  },
+  {
+   "id": "4106",
+   "file": "assets/art/base/crop49_4106.webp",
+   "folder": "base",
+   "group": "const V49_CROPS=[",
+   "index": 4106,
+   "width": 234,
+   "height": 101,
+   "bytes": 9822,
+   "hold": false
+  },
+  {
+   "id": "child_m",
+   "file": "assets/art/base/portrait49_child_m.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4956,
+   "hold": false
+  },
+  {
+   "id": "child_f",
+   "file": "assets/art/base/portrait49_child_f.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4556,
+   "hold": false
+  },
+  {
+   "id": "teen_m",
+   "file": "assets/art/base/portrait49_teen_m.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4786,
+   "hold": false
+  },
+  {
+   "id": "teen_f",
+   "file": "assets/art/base/portrait49_teen_f.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4062,
+   "hold": false
+  },
+  {
+   "id": "young_m",
+   "file": "assets/art/base/portrait49_young_m.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4780,
+   "hold": false
+  },
+  {
+   "id": "young_f",
+   "file": "assets/art/base/portrait49_young_f.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4298,
+   "hold": false
+  },
+  {
+   "id": "mid_m",
+   "file": "assets/art/base/portrait49_mid_m.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4350,
+   "hold": false
+  },
+  {
+   "id": "mid_f",
+   "file": "assets/art/base/portrait49_mid_f.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4712,
+   "hold": false
+  },
+  {
+   "id": "old_m",
+   "file": "assets/art/base/portrait49_old_m.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4772,
+   "hold": false
+  },
+  {
+   "id": "old_f",
+   "file": "assets/art/base/portrait49_old_f.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4576,
+   "hold": false
+  },
+  {
+   "id": "historic_child_m",
+   "file": "assets/art/base/portrait49_historic_child_m.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4116,
+   "hold": false
+  },
+  {
+   "id": "historic_teen_m",
+   "file": "assets/art/base/portrait49_historic_teen_m.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4670,
+   "hold": false
+  },
+  {
+   "id": "historic_child_f",
+   "file": "assets/art/base/portrait49_historic_child_f.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4856,
+   "hold": false
+  },
+  {
+   "id": "historic_young_f",
+   "file": "assets/art/base/portrait49_historic_young_f.webp",
+   "folder": "base",
+   "group": "const PORTRAIT49=",
+   "index": null,
+   "width": 104,
+   "height": 120,
+   "bytes": 4712,
+   "hold": false
+  },
+  {
+   "id": "m0",
+   "file": "assets/art/base/portrait42_m0.webp",
+   "folder": "base",
+   "group": "const PORTRAIT42=",
+   "index": null,
+   "width": 157,
+   "height": 157,
+   "bytes": 6876,
+   "hold": false
+  },
+  {
+   "id": "m1",
+   "file": "assets/art/base/portrait42_m1.webp",
+   "folder": "base",
+   "group": "const PORTRAIT42=",
+   "index": null,
+   "width": 178,
+   "height": 178,
+   "bytes": 9660,
+   "hold": false
+  },
+  {
+   "id": "m6",
+   "file": "assets/art/base/portrait42_m6.webp",
+   "folder": "base",
+   "group": "const PORTRAIT42=",
+   "index": null,
+   "width": 178,
+   "height": 178,
+   "bytes": 8334,
+   "hold": false
+  },
+  {
+   "id": "m13",
+   "file": "assets/art/base/portrait42_m13.webp",
+   "folder": "base",
+   "group": "const PORTRAIT42=",
+   "index": null,
+   "width": 178,
+   "height": 178,
+   "bytes": 9444,
+   "hold": false
+  },
+  {
+   "id": "m19",
+   "file": "assets/art/base/portrait42_m19.webp",
+   "folder": "base",
+   "group": "const PORTRAIT42=",
+   "index": null,
+   "width": 180,
+   "height": 180,
+   "bytes": 8590,
+   "hold": false
+  },
+  {
+   "id": "f0",
+   "file": "assets/art/base/portrait42_f0.webp",
+   "folder": "base",
+   "group": "const PORTRAIT42=",
+   "index": null,
+   "width": 157,
+   "height": 157,
+   "bytes": 6990,
+   "hold": false
+  },
+  {
+   "id": "f6",
+   "file": "assets/art/base/portrait42_f6.webp",
+   "folder": "base",
+   "group": "const PORTRAIT42=",
+   "index": null,
+   "width": 180,
+   "height": 180,
+   "bytes": 9348,
+   "hold": false
+  },
+  {
+   "id": "f13",
+   "file": "assets/art/base/portrait42_f13.webp",
+   "folder": "base",
+   "group": "const PORTRAIT42=",
+   "index": null,
+   "width": 180,
+   "height": 180,
+   "bytes": 10662,
+   "hold": false
+  },
+  {
+   "id": "f19",
+   "file": "assets/art/base/portrait42_f19.webp",
+   "folder": "base",
+   "group": "const PORTRAIT42=",
+   "index": null,
+   "width": 180,
+   "height": 180,
+   "bytes": 9330,
+   "hold": false
+  },
+  {
+   "id": "f1",
+   "file": "assets/art/base/portrait42_f1.webp",
+   "folder": "base",
+   "group": "const PORTRAIT42=",
+   "index": null,
+   "width": 98,
+   "height": 98,
+   "bytes": 4476,
+   "hold": false
+  },
+  {
+   "id": "5000",
+   "file": "assets/art/batch01/art_5000.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5000,
+   "width": 376,
+   "height": 248,
+   "bytes": 33930,
+   "name": "옛 농촌에서 책 읽는 소년",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    8,
+    12
+   ],
+   "year": [
+    1910,
+    1959
+   ]
+  },
+  {
+   "id": "5001",
+   "file": "assets/art/batch01/art_5001.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5001,
+   "width": 376,
+   "height": 248,
+   "bytes": 33688,
+   "name": "옛 농촌에서 책 읽는 소녀",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    8,
+    12
+   ],
+   "year": [
+    1910,
+    1959
+   ]
+  },
+  {
+   "id": "5002",
+   "file": "assets/art/batch01/art_5002.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5002,
+   "width": 376,
+   "height": 248,
+   "bytes": 22830,
+   "name": "교복을 입고 공부하는 학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    14,
+    19
+   ],
+   "year": [
+    1925,
+    1944
+   ]
+  },
+  {
+   "id": "5003",
+   "file": "assets/art/batch01/art_5003.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5003,
+   "width": 376,
+   "height": 248,
+   "bytes": 25218,
+   "name": "교복을 입고 공부하는 여학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    13,
+    18
+   ],
+   "year": [
+    1925,
+    1944
+   ]
+  },
+  {
+   "id": "5004",
+   "file": "assets/art/batch01/art_5004.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5004,
+   "width": 376,
+   "height": 248,
+   "bytes": 31666,
+   "name": "선반 공작에 집중하는 청년",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    1925,
+    1959
+   ]
+  },
+  {
+   "id": "5005",
+   "file": "assets/art/batch01/art_5005.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5005,
+   "width": 376,
+   "height": 248,
+   "bytes": 32782,
+   "name": "시장에서 주판을 놓는 젊은 여성",
+   "tags": [
+    "market"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1930,
+    1969
+   ]
+  },
+  {
+   "id": "5006",
+   "file": "assets/art/batch01/art_5006.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5006,
+   "width": 376,
+   "height": 248,
+   "bytes": 33482,
+   "name": "밭을 가꾸는 중년 남성",
+   "tags": [
+    "market"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    40,
+    59
+   ],
+   "year": [
+    1930,
+    1979
+   ]
+  },
+  {
+   "id": "5007",
+   "file": "assets/art/batch01/art_5007.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5007,
+   "width": 376,
+   "height": 248,
+   "bytes": 31696,
+   "name": "상점 장부를 쓰는 중년 여성",
+   "tags": [
+    "market",
+    "budget"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    40,
+    59
+   ],
+   "year": [
+    1945,
+    1979
+   ]
+  },
+  {
+   "id": "5008",
+   "file": "assets/art/batch01/art_5008.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5008,
+   "width": 376,
+   "height": 248,
+   "bytes": 28228,
+   "name": "책상에서 글을 쓰는 소년",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    7,
+    12
+   ],
+   "year": [
+    1953,
+    1979
+   ]
+  },
+  {
+   "id": "5009",
+   "file": "assets/art/batch01/art_5009.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5009,
+   "width": 376,
+   "height": 248,
+   "bytes": 31186,
+   "name": "책상에서 글을 쓰는 소녀",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    7,
+    12
+   ],
+   "year": [
+    1953,
+    1979
+   ]
+  },
+  {
+   "id": "5010",
+   "file": "assets/art/batch01/art_5010.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5010,
+   "width": 376,
+   "height": 248,
+   "bytes": 24052,
+   "name": "검은 교복 차림의 남학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    13,
+    19
+   ],
+   "year": [
+    1962,
+    1982
+   ]
+  },
+  {
+   "id": "5011",
+   "file": "assets/art/batch01/art_5011.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5011,
+   "width": 376,
+   "height": 248,
+   "bytes": 24330,
+   "name": "교복 차림의 여학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    13,
+    19
+   ],
+   "year": [
+    1962,
+    1982
+   ]
+  },
+  {
+   "id": "5012",
+   "file": "assets/art/batch01/art_5012.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5012,
+   "width": 376,
+   "height": 248,
+   "bytes": 30914,
+   "name": "산업화 시대 공장 근로자",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1962,
+    1979
+   ]
+  },
+  {
+   "id": "5013",
+   "file": "assets/art/batch01/art_5013.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5013,
+   "width": 376,
+   "height": 248,
+   "bytes": 30566,
+   "name": "산업화 시대 봉제 근로자",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1962,
+    1979
+   ]
+  },
+  {
+   "id": "5014",
+   "file": "assets/art/batch01/art_5014.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5014,
+   "width": 376,
+   "height": 248,
+   "bytes": 27050,
+   "name": "산업화 시대 장부를 점검하는 남성",
+   "tags": [
+    "desk",
+    "budget"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    40,
+    59
+   ],
+   "year": [
+    1962,
+    1979
+   ]
+  },
+  {
+   "id": "5015",
+   "file": "assets/art/batch01/art_5015.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5015,
+   "width": 376,
+   "height": 248,
+   "bytes": 27430,
+   "name": "산업화 시대 장부를 점검하는 여성",
+   "tags": [
+    "desk",
+    "budget"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    40,
+    59
+   ],
+   "year": [
+    1962,
+    1979
+   ]
+  },
+  {
+   "id": "5016",
+   "file": "assets/art/batch01/art_5016.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5016,
+   "width": 412,
+   "height": 305,
+   "bytes": 48362,
+   "name": "어머니와 책을 읽는 소년",
+   "tags": [
+    "school",
+    "childhood"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    7,
+    11
+   ],
+   "year": [
+    1910,
+    1959
+   ]
+  },
+  {
+   "id": "5017",
+   "file": "assets/art/batch01/art_5017.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5017,
+   "width": 411,
+   "height": 305,
+   "bytes": 36218,
+   "name": "도시의 남학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    16,
+    19
+   ],
+   "year": [
+    1925,
+    1944
+   ]
+  },
+  {
+   "id": "5018",
+   "file": "assets/art/batch01/art_5018.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5018,
+   "width": 412,
+   "height": 305,
+   "bytes": 42538,
+   "name": "옛 공장의 선반공",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    1930,
+    1961
+   ]
+  },
+  {
+   "id": "5019",
+   "file": "assets/art/batch01/art_5019.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5019,
+   "width": 405,
+   "height": 305,
+   "bytes": 46976,
+   "name": "전쟁터의 군인",
+   "tags": [],
+   "hold": true,
+   "sex": "m",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    1950,
+    1953
+   ]
+  },
+  {
+   "id": "5020",
+   "file": "assets/art/batch01/art_5020.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5020,
+   "width": 412,
+   "height": 306,
+   "bytes": 46196,
+   "name": "옛 골목에서 연인과 대화",
+   "tags": [
+    "date"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1953,
+    1979
+   ]
+  },
+  {
+   "id": "5021",
+   "file": "assets/art/batch01/art_5021.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5021,
+   "width": 411,
+   "height": 306,
+   "bytes": 42908,
+   "name": "혼례를 마친 젊은 부부",
+   "tags": [
+    "wedding"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1953,
+    1989
+   ]
+  },
+  {
+   "id": "5022",
+   "file": "assets/art/batch01/art_5022.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5022,
+   "width": 412,
+   "height": 306,
+   "bytes": 44578,
+   "name": "어린 아이와 젊은 부부",
+   "tags": [
+    "childcare"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1953,
+    1989
+   ]
+  },
+  {
+   "id": "5023",
+   "file": "assets/art/batch01/art_5023.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5023,
+   "width": 405,
+   "height": 306,
+   "bytes": 34824,
+   "name": "사무실에서 서류를 살피는 남성",
+   "tags": [
+    "office",
+    "desk"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    30,
+    44
+   ],
+   "year": [
+    1980,
+    1999
+   ]
+  },
+  {
+   "id": "5024",
+   "file": "assets/art/batch01/art_5024.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5024,
+   "width": 412,
+   "height": 306,
+   "bytes": 35466,
+   "name": "시장 하락에 고민하는 남성",
+   "tags": [
+    "crisis"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    35,
+    54
+   ],
+   "year": [
+    1997,
+    2035
+   ]
+  },
+  {
+   "id": "5025",
+   "file": "assets/art/batch01/art_5025.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5025,
+   "width": 411,
+   "height": 306,
+   "bytes": 38406,
+   "name": "동료와 웃는 중년 공장 근로자",
+   "tags": [],
+   "hold": true,
+   "sex": "m",
+   "age": [
+    40,
+    59
+   ],
+   "year": [
+    1962,
+    1989
+   ]
+  },
+  {
+   "id": "5026",
+   "file": "assets/art/batch01/art_5026.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5026,
+   "width": 412,
+   "height": 306,
+   "bytes": 51576,
+   "name": "성인 아들과 딸이 있는 노부부",
+   "tags": [],
+   "hold": true,
+   "sex": "*",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "5027",
+   "file": "assets/art/batch01/art_5027.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5027,
+   "width": 405,
+   "height": 306,
+   "bytes": 35068,
+   "name": "사별한 배우자의 사진을 보는 노인",
+   "tags": [
+    "bereaved",
+    "memory"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "5028",
+   "file": "assets/art/batch01/art_5028.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5028,
+   "width": 302,
+   "height": 204,
+   "bytes": 23506,
+   "name": "아기를 품은 어머니",
+   "tags": [
+    "birth"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    0,
+    0
+   ],
+   "year": [
+    1910,
+    1961
+   ]
+  },
+  {
+   "id": "5029",
+   "file": "assets/art/batch01/art_5029.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5029,
+   "width": 301,
+   "height": 204,
+   "bytes": 23904,
+   "name": "옛 시골 골목에서 뛰노는 소년",
+   "tags": [
+    "childhood"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    4,
+    8
+   ],
+   "year": [
+    1910,
+    1959
+   ]
+  },
+  {
+   "id": "5030",
+   "file": "assets/art/batch01/art_5030.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5030,
+   "width": 255,
+   "height": 204,
+   "bytes": 17506,
+   "name": "교실에서 글을 쓰는 남학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    10,
+    14
+   ],
+   "year": [
+    1925,
+    1959
+   ]
+  },
+  {
+   "id": "5031",
+   "file": "assets/art/batch01/art_5031.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5031,
+   "width": 243,
+   "height": 204,
+   "bytes": 15222,
+   "name": "도시의 교복 차림 남학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    16,
+    19
+   ],
+   "year": [
+    1925,
+    1944
+   ]
+  },
+  {
+   "id": "5032",
+   "file": "assets/art/batch01/art_5032.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5032,
+   "width": 257,
+   "height": 204,
+   "bytes": 19488,
+   "name": "공장에서 일하는 젊은 남성",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    1930,
+    1961
+   ]
+  },
+  {
+   "id": "5033",
+   "file": "assets/art/batch01/art_5033.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5033,
+   "width": 266,
+   "height": 204,
+   "bytes": 22500,
+   "name": "전쟁에 나선 젊은 군인",
+   "tags": [],
+   "hold": true,
+   "sex": "m",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    1950,
+    1953
+   ]
+  },
+  {
+   "id": "5034",
+   "file": "assets/art/batch01/art_5034.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5034,
+   "width": 291,
+   "height": 199,
+   "bytes": 23834,
+   "name": "꽃이 핀 길의 젊은 연인",
+   "tags": [
+    "date"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1953,
+    1989
+   ]
+  },
+  {
+   "id": "5035",
+   "file": "assets/art/batch01/art_5035.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5035,
+   "width": 267,
+   "height": 199,
+   "bytes": 20446,
+   "name": "반지를 건네는 청혼",
+   "tags": [],
+   "hold": true,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1953,
+    2035
+   ]
+  },
+  {
+   "id": "5036",
+   "file": "assets/art/batch01/art_5036.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5036,
+   "width": 273,
+   "height": 199,
+   "bytes": 21978,
+   "name": "결혼식의 신랑과 신부",
+   "tags": [
+    "wedding"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1953,
+    1989
+   ]
+  },
+  {
+   "id": "5037",
+   "file": "assets/art/batch01/art_5037.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5037,
+   "width": 271,
+   "height": 199,
+   "bytes": 21096,
+   "name": "신생아를 바라보는 부부",
+   "tags": [
+    "childbirth"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1953,
+    1989
+   ]
+  },
+  {
+   "id": "5038",
+   "file": "assets/art/batch01/art_5038.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5038,
+   "width": 254,
+   "height": 199,
+   "bytes": 19442,
+   "name": "부모와 함께 공부하는 아들",
+   "tags": [
+    "education"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    25,
+    49
+   ],
+   "year": [
+    1962,
+    1999
+   ]
+  },
+  {
+   "id": "5039",
+   "file": "assets/art/batch01/art_5039.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5039,
+   "width": 268,
+   "height": 199,
+   "bytes": 21460,
+   "name": "아들을 업어주는 아버지",
+   "tags": [
+    "childcare"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    25,
+    44
+   ],
+   "year": [
+    1962,
+    1999
+   ]
+  },
+  {
+   "id": "5040",
+   "file": "assets/art/batch01/art_5040.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5040,
+   "width": 269,
+   "height": 168,
+   "bytes": 15536,
+   "name": "책상에서 공부와 서류를 정리하는 남성",
+   "tags": [
+    "desk"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    25,
+    44
+   ],
+   "year": [
+    1970,
+    1999
+   ]
+  },
+  {
+   "id": "5041",
+   "file": "assets/art/batch01/art_5041.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5041,
+   "width": 250,
+   "height": 168,
+   "bytes": 14754,
+   "name": "도시 사무실에서 통화하는 남성",
+   "tags": [
+    "office"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "5042",
+   "file": "assets/art/batch01/art_5042.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5042,
+   "width": 289,
+   "height": 168,
+   "bytes": 18282,
+   "name": "사람들과 축하하는 남성",
+   "tags": [],
+   "hold": true,
+   "sex": "m",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "5043",
+   "file": "assets/art/batch01/art_5043.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5043,
+   "width": 290,
+   "height": 168,
+   "bytes": 16652,
+   "name": "주가 급락에 고민하는 남성",
+   "tags": [
+    "crisis"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    35,
+    54
+   ],
+   "year": [
+    1997,
+    2035
+   ]
+  },
+  {
+   "id": "5044",
+   "file": "assets/art/batch01/art_5044.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5044,
+   "width": 267,
+   "height": 168,
+   "bytes": 18744,
+   "name": "작업대에 다시 선 남성",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    35,
+    54
+   ],
+   "year": [
+    1970,
+    1999
+   ]
+  },
+  {
+   "id": "5045",
+   "file": "assets/art/batch01/art_5045.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5045,
+   "width": 259,
+   "height": 168,
+   "bytes": 17560,
+   "name": "아들과 남성 인연이 웃는 모습",
+   "tags": [],
+   "hold": true,
+   "sex": "m",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "5046",
+   "file": "assets/art/batch01/art_5046.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5046,
+   "width": 279,
+   "height": 155,
+   "bytes": 14006,
+   "name": "부부가 진지하게 대화하는 장면",
+   "tags": [
+    "conflict"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    1970,
+    2035
+   ]
+  },
+  {
+   "id": "5047",
+   "file": "assets/art/batch01/art_5047.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5047,
+   "width": 273,
+   "height": 155,
+   "bytes": 17516,
+   "name": "떨어져 걸어가는 두 사람",
+   "tags": [],
+   "hold": true,
+   "sex": "*",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "5048",
+   "file": "assets/art/batch01/art_5048.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5048,
+   "width": 263,
+   "height": 155,
+   "bytes": 16882,
+   "name": "함께 앉은 중년 부부",
+   "tags": [
+    "home"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    40,
+    59
+   ],
+   "year": [
+    1970,
+    2035
+   ]
+  },
+  {
+   "id": "5049",
+   "file": "assets/art/batch01/art_5049.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5049,
+   "width": 269,
+   "height": 155,
+   "bytes": 15970,
+   "name": "연로한 어머니를 돌보는 아들",
+   "tags": [
+    "care"
+   ],
+   "hold": true,
+   "sex": "f",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1970,
+    2035
+   ]
+  },
+  {
+   "id": "5050",
+   "file": "assets/art/batch01/art_5050.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5050,
+   "width": 273,
+   "height": 155,
+   "bytes": 16568,
+   "name": "입원한 중년 남성과 배우자",
+   "tags": [],
+   "hold": true,
+   "sex": "m",
+   "age": [
+    50,
+    64
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "5051",
+   "file": "assets/art/batch01/art_5051.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5051,
+   "width": 267,
+   "height": 155,
+   "bytes": 16350,
+   "name": "어머니의 영정 앞에 선 남성",
+   "tags": [
+    "bereaved"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    35,
+    64
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "5052",
+   "file": "assets/art/batch01/art_5052.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5052,
+   "width": 246,
+   "height": 175,
+   "bytes": 18564,
+   "name": "함께 산책하는 노부부",
+   "tags": [
+    "walk",
+    "old"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "5053",
+   "file": "assets/art/batch01/art_5053.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5053,
+   "width": 286,
+   "height": 175,
+   "bytes": 21778,
+   "name": "손주 둘과 웃는 할아버지",
+   "tags": [],
+   "hold": true,
+   "sex": "m",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "5054",
+   "file": "assets/art/batch01/art_5054.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5054,
+   "width": 231,
+   "height": 175,
+   "bytes": 16330,
+   "name": "성인 아들의 졸업을 축하하는 아버지",
+   "tags": [],
+   "hold": true,
+   "sex": "m",
+   "age": [
+    50,
+    75
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "5055",
+   "file": "assets/art/batch01/art_5055.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5055,
+   "width": 311,
+   "height": 175,
+   "bytes": 19636,
+   "name": "노인이 창가에서 과거를 돌아보는 모습",
+   "tags": [
+    "memory",
+    "old"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "5056",
+   "file": "assets/art/batch01/art_5056.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5056,
+   "width": 305,
+   "height": 175,
+   "bytes": 21420,
+   "name": "가족이 함께한 임종",
+   "tags": [],
+   "hold": true,
+   "sex": "m",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "5057",
+   "file": "assets/art/batch01/art_5057.webp",
+   "folder": "batch01",
+   "group": "const ART50_BATCH=[",
+   "index": 5057,
+   "width": 245,
+   "height": 175,
+   "bytes": 20296,
+   "name": "해 질 무렵 홀로 서 있는 실루엣",
+   "tags": [],
+   "hold": true,
+   "sex": "*",
+   "age": [
+    0,
+    110
+   ],
+   "year": [
+    1900,
+    2100
+   ]
+  },
+  {
+   "id": "6000",
+   "file": "assets/art/batch02/art_6000.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6000,
+   "width": 1100,
+   "height": 825,
+   "bytes": 204598,
+   "name": "봉제공장 재봉틀 앞의 젊은 여성",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    19,
+    34
+   ],
+   "year": [
+    1968,
+    1982
+   ]
+  },
+  {
+   "id": "6001",
+   "file": "assets/art/batch02/art_6001.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6001,
+   "width": 1100,
+   "height": 825,
+   "bytes": 214208,
+   "name": "유학 가는 딸과 작별하는 다섯 가족",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6002",
+   "file": "assets/art/batch02/art_6002.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6002,
+   "width": 1100,
+   "height": 825,
+   "bytes": 271280,
+   "name": "초가집에서 어머니 곁에 책을 펴는 소년",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    7,
+    12
+   ],
+   "year": [
+    1910,
+    1959
+   ]
+  },
+  {
+   "id": "6003",
+   "file": "assets/art/batch02/art_6003.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6003,
+   "width": 1100,
+   "height": 825,
+   "bytes": 177188,
+   "name": "외환위기 사무실에서 고민하는 중년 남성",
+   "tags": [
+    "layoff",
+    "crisis"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    35,
+    55
+   ],
+   "year": [
+    1997,
+    1999
+   ]
+  },
+  {
+   "id": "6004",
+   "file": "assets/art/batch02/art_6004.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6004,
+   "width": 328,
+   "height": 228,
+   "bytes": 29498,
+   "name": "나뭇짐을 진 소년과 뒤에 선 어머니",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6005",
+   "file": "assets/art/batch02/art_6005.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6005,
+   "width": 329,
+   "height": 228,
+   "bytes": 18992,
+   "name": "옛 교실에서 글을 쓰는 남학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    10,
+    14
+   ],
+   "year": [
+    1915,
+    1944
+   ]
+  },
+  {
+   "id": "6006",
+   "file": "assets/art/batch02/art_6006.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6006,
+   "width": 328,
+   "height": 228,
+   "bytes": 20272,
+   "name": "산골 마을을 바라보는 청년",
+   "tags": [
+    "school",
+    "desk"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    16,
+    22
+   ],
+   "year": [
+    1945,
+    1961
+   ]
+  },
+  {
+   "id": "6007",
+   "file": "assets/art/batch02/art_6007.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6007,
+   "width": 328,
+   "height": 228,
+   "bytes": 28084,
+   "name": "꽃나무 아래 대화하는 젊은 연인",
+   "tags": [
+    "date"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    1953,
+    1979
+   ]
+  },
+  {
+   "id": "6008",
+   "file": "assets/art/batch02/art_6008.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6008,
+   "width": 329,
+   "height": 228,
+   "bytes": 22588,
+   "name": "군장 차림의 청년 군인",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6009",
+   "file": "assets/art/batch02/art_6009.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6009,
+   "width": 328,
+   "height": 234,
+   "bytes": 28678,
+   "name": "전후 폐허에서 돌을 나르는 남성",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6010",
+   "file": "assets/art/batch02/art_6010.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6010,
+   "width": 329,
+   "height": 234,
+   "bytes": 24092,
+   "name": "공장 선반에서 일하는 청년",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1962,
+    1989
+   ]
+  },
+  {
+   "id": "6011",
+   "file": "assets/art/batch02/art_6011.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6011,
+   "width": 328,
+   "height": 234,
+   "bytes": 19426,
+   "name": "사무실에서 전화하는 남성",
+   "tags": [
+    "office"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    25,
+    39
+   ],
+   "year": [
+    1970,
+    1999
+   ]
+  },
+  {
+   "id": "6012",
+   "file": "assets/art/batch02/art_6012.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6012,
+   "width": 328,
+   "height": 234,
+   "bytes": 23326,
+   "name": "꽃 장식 앞의 젊은 신랑 신부",
+   "tags": [
+    "wedding"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1970,
+    2035
+   ]
+  },
+  {
+   "id": "6013",
+   "file": "assets/art/batch02/art_6013.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6013,
+   "width": 329,
+   "height": 234,
+   "bytes": 22264,
+   "name": "병실에서 신생아를 품은 부부",
+   "tags": [
+    "childbirth"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6014",
+   "file": "assets/art/batch02/art_6014.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6014,
+   "width": 328,
+   "height": 225,
+   "bytes": 25808,
+   "name": "부모 곁에서 공부하는 딸",
+   "tags": [
+    "education"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    25,
+    49
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6015",
+   "file": "assets/art/batch02/art_6015.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6015,
+   "width": 329,
+   "height": 225,
+   "bytes": 24934,
+   "name": "교복 입은 아들과 두 부모",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6016",
+   "file": "assets/art/batch02/art_6016.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6016,
+   "width": 328,
+   "height": 225,
+   "bytes": 19294,
+   "name": "공항에서 아들을 끌어안는 아버지",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6017",
+   "file": "assets/art/batch02/art_6017.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6017,
+   "width": 328,
+   "height": 225,
+   "bytes": 15564,
+   "name": "서류를 쓰며 고민하는 중년 남성",
+   "tags": [
+    "debt",
+    "crisis"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    35,
+    55
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6018",
+   "file": "assets/art/batch02/art_6018.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6018,
+   "width": 329,
+   "height": 225,
+   "bytes": 22312,
+   "name": "작업장에서 기계를 만지는 중년 남성",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    35,
+    55
+   ],
+   "year": [
+    1970,
+    2035
+   ]
+  },
+  {
+   "id": "6019",
+   "file": "assets/art/batch02/art_6019.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6019,
+   "width": 328,
+   "height": 230,
+   "bytes": 17136,
+   "name": "고층 건물 앞 자신감 있는 중년 남성",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6020",
+   "file": "assets/art/batch02/art_6020.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6020,
+   "width": 329,
+   "height": 230,
+   "bytes": 22396,
+   "name": "병실의 중년 남성과 슬퍼하는 여성",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6021",
+   "file": "assets/art/batch02/art_6021.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6021,
+   "width": 328,
+   "height": 230,
+   "bytes": 26492,
+   "name": "여성 영정 앞에서 눈물 흘리는 노년 남성",
+   "tags": [
+    "bereaved"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6022",
+   "file": "assets/art/batch02/art_6022.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6022,
+   "width": 328,
+   "height": 230,
+   "bytes": 27554,
+   "name": "두 성인과 두 어린 손주가 있는 할아버지",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6023",
+   "file": "assets/art/batch02/art_6023.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6023,
+   "width": 329,
+   "height": 230,
+   "bytes": 19612,
+   "name": "노년 남성의 임종을 지키는 성인 가족",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6024",
+   "file": "assets/art/batch02/art_6024.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6024,
+   "width": 186,
+   "height": 154,
+   "bytes": 10708,
+   "name": "옛집에서 신생아를 안은 어머니",
+   "tags": [
+    "birth"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    0,
+    0
+   ],
+   "year": [
+    1910,
+    1961
+   ]
+  },
+  {
+   "id": "6025",
+   "file": "assets/art/batch02/art_6025.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6025,
+   "width": 186,
+   "height": 154,
+   "bytes": 13420,
+   "name": "초가집 마당에서 웃는 남자 유아",
+   "tags": [
+    "childhood"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    1,
+    3
+   ],
+   "year": [
+    1910,
+    1961
+   ]
+  },
+  {
+   "id": "6026",
+   "file": "assets/art/batch02/art_6026.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6026,
+   "width": 186,
+   "height": 154,
+   "bytes": 14102,
+   "name": "나무 아래 함께 노는 소년과 소녀",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6027",
+   "file": "assets/art/batch02/art_6027.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6027,
+   "width": 186,
+   "height": 154,
+   "bytes": 9640,
+   "name": "옛집에서 책을 읽는 소년",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    7,
+    12
+   ],
+   "year": [
+    1910,
+    1961
+   ]
+  },
+  {
+   "id": "6028",
+   "file": "assets/art/batch02/art_6028.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6028,
+   "width": 186,
+   "height": 154,
+   "bytes": 10096,
+   "name": "옛집에서 글을 쓰는 소녀",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    7,
+    12
+   ],
+   "year": [
+    1910,
+    1961
+   ]
+  },
+  {
+   "id": "6029",
+   "file": "assets/art/batch02/art_6029.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6029,
+   "width": 186,
+   "height": 154,
+   "bytes": 10966,
+   "name": "교복을 입고 웃는 남학생 무리",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6030",
+   "file": "assets/art/batch02/art_6030.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6030,
+   "width": 186,
+   "height": 154,
+   "bytes": 11640,
+   "name": "교복과 모자를 쓴 남학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    14,
+    19
+   ],
+   "year": [
+    1925,
+    1979
+   ]
+  },
+  {
+   "id": "6031",
+   "file": "assets/art/batch02/art_6031.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6031,
+   "width": 186,
+   "height": 154,
+   "bytes": 10794,
+   "name": "교복을 입고 창밖을 보는 여학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    14,
+    19
+   ],
+   "year": [
+    1925,
+    1979
+   ]
+  },
+  {
+   "id": "6032",
+   "file": "assets/art/batch02/art_6032.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6032,
+   "width": 186,
+   "height": 158,
+   "bytes": 14614,
+   "name": "논밭에서 곡식을 거두는 남성",
+   "tags": [
+    "market"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    30,
+    59
+   ],
+   "year": [
+    1910,
+    1989
+   ]
+  },
+  {
+   "id": "6033",
+   "file": "assets/art/batch02/art_6033.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6033,
+   "width": 186,
+   "height": 158,
+   "bytes": 12850,
+   "name": "밭을 가꾸는 여성",
+   "tags": [
+    "market"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    20,
+    49
+   ],
+   "year": [
+    1910,
+    1989
+   ]
+  },
+  {
+   "id": "6034",
+   "file": "assets/art/batch02/art_6034.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6034,
+   "width": 186,
+   "height": 158,
+   "bytes": 12620,
+   "name": "공작기계를 다루는 남성 노동자",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    1930,
+    1989
+   ]
+  },
+  {
+   "id": "6035",
+   "file": "assets/art/batch02/art_6035.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6035,
+   "width": 186,
+   "height": 158,
+   "bytes": 13416,
+   "name": "재봉틀을 다루는 여성 노동자",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    19,
+    39
+   ],
+   "year": [
+    1953,
+    1989
+   ]
+  },
+  {
+   "id": "6036",
+   "file": "assets/art/batch02/art_6036.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6036,
+   "width": 186,
+   "height": 158,
+   "bytes": 9758,
+   "name": "책상에서 문서를 쓰는 젊은 남성",
+   "tags": [
+    "desk",
+    "office"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    1970,
+    1999
+   ]
+  },
+  {
+   "id": "6037",
+   "file": "assets/art/batch02/art_6037.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6037,
+   "width": 186,
+   "height": 158,
+   "bytes": 9970,
+   "name": "사무실에서 전화받는 젊은 여성",
+   "tags": [
+    "office"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    1970,
+    1999
+   ]
+  },
+  {
+   "id": "6038",
+   "file": "assets/art/batch02/art_6038.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6038,
+   "width": 186,
+   "height": 158,
+   "bytes": 11584,
+   "name": "거리에서 대화하는 젊은 연인",
+   "tags": [
+    "date"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1970,
+    2035
+   ]
+  },
+  {
+   "id": "6039",
+   "file": "assets/art/batch02/art_6039.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6039,
+   "width": 186,
+   "height": 158,
+   "bytes": 10940,
+   "name": "꽃다발을 건네는 연인",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6040",
+   "file": "assets/art/batch02/art_6040.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6040,
+   "width": 186,
+   "height": 156,
+   "bytes": 10232,
+   "name": "반지를 내미는 청혼 장면",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6041",
+   "file": "assets/art/batch02/art_6041.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6041,
+   "width": 186,
+   "height": 156,
+   "bytes": 10804,
+   "name": "신랑 신부의 혼례",
+   "tags": [
+    "wedding"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1970,
+    2035
+   ]
+  },
+  {
+   "id": "6042",
+   "file": "assets/art/batch02/art_6042.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6042,
+   "width": 186,
+   "height": 156,
+   "bytes": 10556,
+   "name": "임신 중인 여성과 남편",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6043",
+   "file": "assets/art/batch02/art_6043.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6043,
+   "width": 186,
+   "height": 156,
+   "bytes": 10678,
+   "name": "신생아를 품은 두 부모",
+   "tags": [
+    "childbirth"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6044",
+   "file": "assets/art/batch02/art_6044.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6044,
+   "width": 186,
+   "height": 156,
+   "bytes": 10498,
+   "name": "아기에게 젖병을 물리는 부부",
+   "tags": [
+    "childcare"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6045",
+   "file": "assets/art/batch02/art_6045.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6045,
+   "width": 186,
+   "height": 156,
+   "bytes": 12286,
+   "name": "생일 케이크 앞에 앉은 세 가족",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6046",
+   "file": "assets/art/batch02/art_6046.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6046,
+   "width": 186,
+   "height": 156,
+   "bytes": 10174,
+   "name": "아들과 공부하는 아버지",
+   "tags": [
+    "education"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    25,
+    49
+   ],
+   "year": [
+    1970,
+    2035
+   ]
+  },
+  {
+   "id": "6047",
+   "file": "assets/art/batch02/art_6047.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6047,
+   "width": 186,
+   "height": 156,
+   "bytes": 12886,
+   "name": "두 자녀와 나들이를 하는 아버지",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6048",
+   "file": "assets/art/batch02/art_6048.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6048,
+   "width": 186,
+   "height": 139,
+   "bytes": 10378,
+   "name": "군복을 입은 청년",
+   "tags": [
+    "selfmilitary",
+    "military"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    19,
+    30
+   ],
+   "year": [
+    1953,
+    1999
+   ]
+  },
+  {
+   "id": "6049",
+   "file": "assets/art/batch02/art_6049.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6049,
+   "width": 186,
+   "height": 139,
+   "bytes": 10006,
+   "name": "가족과 포옹하며 작별하는 청년",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6050",
+   "file": "assets/art/batch02/art_6050.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6050,
+   "width": 186,
+   "height": 139,
+   "bytes": 9706,
+   "name": "교실에서 공부하는 여학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    13,
+    19
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6051",
+   "file": "assets/art/batch02/art_6051.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6051,
+   "width": 186,
+   "height": 139,
+   "bytes": 9184,
+   "name": "도심 고층빌딩 앞의 젊은 회사원",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6052",
+   "file": "assets/art/batch02/art_6052.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6052,
+   "width": 186,
+   "height": 139,
+   "bytes": 7738,
+   "name": "병원에서 근무하는 젊은 여성 의료인",
+   "tags": [
+    "doctor"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    26,
+    39
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "6053",
+   "file": "assets/art/batch02/art_6053.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6053,
+   "width": 186,
+   "height": 139,
+   "bytes": 7430,
+   "name": "법정 또는 회의석의 중년 남성",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6054",
+   "file": "assets/art/batch02/art_6054.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6054,
+   "width": 186,
+   "height": 139,
+   "bytes": 9082,
+   "name": "회의실에 앉은 중년 회사원",
+   "tags": [
+    "office"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    45,
+    59
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "6055",
+   "file": "assets/art/batch02/art_6055.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6055,
+   "width": 186,
+   "height": 139,
+   "bytes": 9114,
+   "name": "무대에서 노래하는 여성 가수",
+   "tags": [
+    "art"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "6056",
+   "file": "assets/art/batch02/art_6056.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6056,
+   "width": 186,
+   "height": 125,
+   "bytes": 7692,
+   "name": "계약 서류를 맞바꾸는 두 남성",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6057",
+   "file": "assets/art/batch02/art_6057.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6057,
+   "width": 186,
+   "height": 125,
+   "bytes": 8344,
+   "name": "주가 하락에 머리를 짚은 남성",
+   "tags": [
+    "crisis"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    1997,
+    2035
+   ]
+  },
+  {
+   "id": "6058",
+   "file": "assets/art/batch02/art_6058.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6058,
+   "width": 186,
+   "height": 125,
+   "bytes": 11630,
+   "name": "시장 점포의 중년 상인",
+   "tags": [
+    "market"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    40,
+    59
+   ],
+   "year": [
+    1970,
+    2035
+   ]
+  },
+  {
+   "id": "6059",
+   "file": "assets/art/batch02/art_6059.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6059,
+   "width": 186,
+   "height": 125,
+   "bytes": 10276,
+   "name": "공사 도면을 살피는 두 기술자",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6060",
+   "file": "assets/art/batch02/art_6060.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6060,
+   "width": 186,
+   "height": 125,
+   "bytes": 11402,
+   "name": "아파트를 바라보는 두 부모와 두 자녀",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6061",
+   "file": "assets/art/batch02/art_6061.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6061,
+   "width": 186,
+   "height": 125,
+   "bytes": 9704,
+   "name": "고급 승용차 곁의 젊은 부부",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6062",
+   "file": "assets/art/batch02/art_6062.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6062,
+   "width": 186,
+   "height": 125,
+   "bytes": 10122,
+   "name": "건배하는 중년 남성",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6063",
+   "file": "assets/art/batch02/art_6063.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6063,
+   "width": 186,
+   "height": 125,
+   "bytes": 8148,
+   "name": "비행기를 바라보는 청년",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6064",
+   "file": "assets/art/batch02/art_6064.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6064,
+   "width": 186,
+   "height": 115,
+   "bytes": 7634,
+   "name": "식탁에서 갈등하는 부부",
+   "tags": [
+    "conflict"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6065",
+   "file": "assets/art/batch02/art_6065.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6065,
+   "width": 186,
+   "height": 115,
+   "bytes": 8318,
+   "name": "혼자 앉아 고민하는 중년 여성",
+   "tags": [
+    "crisis",
+    "debt"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    35,
+    59
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6066",
+   "file": "assets/art/batch02/art_6066.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6066,
+   "width": 186,
+   "height": 115,
+   "bytes": 7344,
+   "name": "병상에 누워 쉬는 중년 남성",
+   "tags": [
+    "illness"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    45,
+    64
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6067",
+   "file": "assets/art/batch02/art_6067.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6067,
+   "width": 186,
+   "height": 115,
+   "bytes": 9290,
+   "name": "남성 영정 앞에서 인사하는 남성",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6068",
+   "file": "assets/art/batch02/art_6068.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6068,
+   "width": 186,
+   "height": 115,
+   "bytes": 6628,
+   "name": "석양의 강가를 바라보는 중년 남성",
+   "tags": [
+    "walk",
+    "memory"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    50,
+    64
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6069",
+   "file": "assets/art/batch02/art_6069.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6069,
+   "width": 186,
+   "height": 115,
+   "bytes": 9788,
+   "name": "노인과 대화하는 젊은 여성",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6070",
+   "file": "assets/art/batch02/art_6070.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6070,
+   "width": 186,
+   "height": 115,
+   "bytes": 10308,
+   "name": "정원에서 식물을 가꾸는 노년 남성",
+   "tags": [
+    "old",
+    "walk"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1970,
+    2035
+   ]
+  },
+  {
+   "id": "6071",
+   "file": "assets/art/batch02/art_6071.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6071,
+   "width": 186,
+   "height": 115,
+   "bytes": 10026,
+   "name": "함께 산책하는 노부부",
+   "tags": [
+    "old",
+    "walk"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6072",
+   "file": "assets/art/batch02/art_6072.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6072,
+   "width": 189,
+   "height": 135,
+   "bytes": 10850,
+   "name": "두 아이와 식사하는 아버지",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6073",
+   "file": "assets/art/batch02/art_6073.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6073,
+   "width": 222,
+   "height": 135,
+   "bytes": 14802,
+   "name": "여러 세대의 가족 단체사진",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6074",
+   "file": "assets/art/batch02/art_6074.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6074,
+   "width": 196,
+   "height": 135,
+   "bytes": 13322,
+   "name": "공원 벤치에 앉은 노부부",
+   "tags": [
+    "old",
+    "walk"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6075",
+   "file": "assets/art/batch02/art_6075.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6075,
+   "width": 198,
+   "height": 135,
+   "bytes": 10350,
+   "name": "병상에서 함께하는 노부부",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6076",
+   "file": "assets/art/batch02/art_6076.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6076,
+   "width": 215,
+   "height": 135,
+   "bytes": 11718,
+   "name": "임종을 지키는 가족",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "6077",
+   "file": "assets/art/batch02/art_6077.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6077,
+   "width": 212,
+   "height": 135,
+   "bytes": 9002,
+   "name": "노인이 홀로 노을을 바라보는 장면",
+   "tags": [
+    "memory",
+    "old",
+    "walk"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "6078",
+   "file": "assets/art/batch02/art_6078.webp",
+   "folder": "batch02",
+   "group": "const ART502_BATCH=[",
+   "index": 6078,
+   "width": 262,
+   "height": 135,
+   "bytes": 10918,
+   "name": "빛 속에서 가족을 떠올리는 장면",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "7000",
+   "file": "assets/art/batch03/art_7000.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7000,
+   "width": 356,
+   "height": 264,
+   "bytes": 28202,
+   "name": "옛 농촌 집에서 글을 쓰는 소녀",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    7,
+    12
+   ],
+   "year": [
+    1910,
+    1961
+   ]
+  },
+  {
+   "id": "7001",
+   "file": "assets/art/batch03/art_7001.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7001,
+   "width": 356,
+   "height": 264,
+   "bytes": 34134,
+   "name": "옛 마당에서 굴렁쇠 놀이하는 소녀와 두 친구",
+   "tags": [
+    "childhood"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    5,
+    10
+   ],
+   "year": [
+    1945,
+    1979
+   ]
+  },
+  {
+   "id": "7002",
+   "file": "assets/art/batch03/art_7002.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7002,
+   "width": 356,
+   "height": 264,
+   "bytes": 20556,
+   "name": "옛 교실에서 시험 공부하는 여학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    13,
+    19
+   ],
+   "year": [
+    1945,
+    1982
+   ]
+  },
+  {
+   "id": "7003",
+   "file": "assets/art/batch03/art_7003.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7003,
+   "width": 356,
+   "height": 264,
+   "bytes": 20238,
+   "name": "노트와 노트북으로 공부하는 현대 여학생",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    15,
+    23
+   ],
+   "year": [
+    2005,
+    2035
+   ]
+  },
+  {
+   "id": "7004",
+   "file": "assets/art/batch03/art_7004.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7004,
+   "width": 356,
+   "height": 266,
+   "bytes": 30676,
+   "name": "옛 시장에서 채소를 건네는 여성 상인",
+   "tags": [
+    "market"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    20,
+    39
+   ],
+   "year": [
+    1953,
+    1989
+   ]
+  },
+  {
+   "id": "7005",
+   "file": "assets/art/batch03/art_7005.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7005,
+   "width": 356,
+   "height": 266,
+   "bytes": 31098,
+   "name": "봉제공장에서 재봉하는 젊은 여성",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    18,
+    34
+   ],
+   "year": [
+    1962,
+    1989
+   ]
+  },
+  {
+   "id": "7006",
+   "file": "assets/art/batch03/art_7006.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7006,
+   "width": 356,
+   "height": 266,
+   "bytes": 23966,
+   "name": "CRT 컴퓨터 앞에서 전화받는 젊은 여성 회사원",
+   "tags": [
+    "office"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    1988,
+    2003
+   ]
+  },
+  {
+   "id": "7007",
+   "file": "assets/art/batch03/art_7007.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7007,
+   "width": 356,
+   "height": 266,
+   "bytes": 24942,
+   "name": "건설 현장에서 도면을 검토하는 젊은 여성 기술자",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    23,
+    39
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "7008",
+   "file": "assets/art/batch03/art_7008.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7008,
+   "width": 356,
+   "height": 265,
+   "bytes": 28940,
+   "name": "옛 부엌에서 주판과 장부를 보는 중년 여성",
+   "tags": [
+    "budget"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    35,
+    59
+   ],
+   "year": [
+    1953,
+    1989
+   ]
+  },
+  {
+   "id": "7009",
+   "file": "assets/art/batch03/art_7009.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7009,
+   "width": 356,
+   "height": 265,
+   "bytes": 20430,
+   "name": "밤에 책을 펴고 자격 공부하는 중년 여성",
+   "tags": [
+    "school",
+    "returnwork",
+    "desk"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    35,
+    59
+   ],
+   "year": [
+    1970,
+    2035
+   ]
+  },
+  {
+   "id": "7010",
+   "file": "assets/art/batch03/art_7010.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7010,
+   "width": 356,
+   "height": 265,
+   "bytes": 15046,
+   "name": "현대 사무실 컴퓨터 앞 중년 여성 회사원",
+   "tags": [
+    "office",
+    "returnwork"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    38,
+    59
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "7011",
+   "file": "assets/art/batch03/art_7011.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7011,
+   "width": 356,
+   "height": 265,
+   "bytes": 24174,
+   "name": "집에서 고지서를 보고 걱정하는 중년 여성",
+   "tags": [
+    "debt",
+    "crisis",
+    "budget"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    38,
+    59
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "7012",
+   "file": "assets/art/batch03/art_7012.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7012,
+   "width": 356,
+   "height": 267,
+   "bytes": 33288,
+   "name": "옛 농촌 마당에서 바깥을 바라보는 노년 여성",
+   "tags": [
+    "old",
+    "memory"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1945,
+    1989
+   ]
+  },
+  {
+   "id": "7013",
+   "file": "assets/art/batch03/art_7013.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7013,
+   "width": 356,
+   "height": 267,
+   "bytes": 25980,
+   "name": "집에서 책을 읽는 노년 여성",
+   "tags": [
+    "old",
+    "memory"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1970,
+    2035
+   ]
+  },
+  {
+   "id": "7014",
+   "file": "assets/art/batch03/art_7014.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7014,
+   "width": 356,
+   "height": 267,
+   "bytes": 20410,
+   "name": "병원에서 의사와 진료 상담하는 노년 여성",
+   "tags": [
+    "illness"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "7015",
+   "file": "assets/art/batch03/art_7015.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7015,
+   "width": 356,
+   "height": 267,
+   "bytes": 33450,
+   "name": "가을 공원을 혼자 걷는 노년 여성",
+   "tags": [
+    "old",
+    "walk"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "7016",
+   "file": "assets/art/batch03/art_7016.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7016,
+   "width": 1100,
+   "height": 733,
+   "bytes": 217240,
+   "name": "1950~60년대 농촌 식사: 부모, 아들, 딸, 조부모",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "7017",
+   "file": "assets/art/batch03/art_7017.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7017,
+   "width": 1100,
+   "height": 733,
+   "bytes": 229128,
+   "name": "1960~70년대 농촌 식사: 부모, 아들 둘, 딸",
+   "tags": [
+    "home",
+    "old"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    25,
+    44
+   ],
+   "year": [
+    1962,
+    1979
+   ]
+  },
+  {
+   "id": "7018",
+   "file": "assets/art/batch03/art_7018.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7018,
+   "width": 1100,
+   "height": 733,
+   "bytes": 247370,
+   "name": "1950년대 전후 농촌 식사: 부모, 아들, 딸, 할머니",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "7019",
+   "file": "assets/art/batch03/art_7019.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7019,
+   "width": 1100,
+   "height": 733,
+   "bytes": 248242,
+   "name": "1970~80년대 공단 주택: 부모, 아들, 신생아, 할머니",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "7020",
+   "file": "assets/art/batch03/art_7020.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7020,
+   "width": 1100,
+   "height": 733,
+   "bytes": 272648,
+   "name": "1950년대 농촌 식사: 부모, 아들, 딸, 할머니",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "7021",
+   "file": "assets/art/batch03/art_7021.webp",
+   "folder": "batch03",
+   "group": "const ART503_BATCH=[",
+   "index": 7021,
+   "width": 1100,
+   "height": 733,
+   "bytes": 247892,
+   "name": "1950~60년대 농촌 출생: 부모, 조부모, 아들, 딸, 신생아",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8000",
+   "file": "assets/art/batch04/art_8000.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8000,
+   "width": 350,
+   "height": 260,
+   "bytes": 28862,
+   "name": "부모와 아들 공부",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8001",
+   "file": "assets/art/batch04/art_8001.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8001,
+   "width": 350,
+   "height": 260,
+   "bytes": 27224,
+   "name": "부모와 아들 졸업",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8002",
+   "file": "assets/art/batch04/art_8002.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8002,
+   "width": 350,
+   "height": 260,
+   "bytes": 28208,
+   "name": "청년 카페 데이트",
+   "tags": [
+    "date"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    2005,
+    2035
+   ]
+  },
+  {
+   "id": "8003",
+   "file": "assets/art/batch04/art_8003.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8003,
+   "width": 350,
+   "height": 260,
+   "bytes": 25444,
+   "name": "현대 결혼식",
+   "tags": [
+    "wedding"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    23,
+    39
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "8004",
+   "file": "assets/art/batch04/art_8004.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8004,
+   "width": 350,
+   "height": 259,
+   "bytes": 24730,
+   "name": "부부 신생아",
+   "tags": [
+    "childbirth"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    22,
+    39
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "8005",
+   "file": "assets/art/batch04/art_8005.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8005,
+   "width": 350,
+   "height": 259,
+   "bytes": 29570,
+   "name": "아들 군복 재회",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8006",
+   "file": "assets/art/batch04/art_8006.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8006,
+   "width": 350,
+   "height": 259,
+   "bytes": 20116,
+   "name": "아버지 출국 가족 배웅",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8007",
+   "file": "assets/art/batch04/art_8007.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8007,
+   "width": 350,
+   "height": 259,
+   "bytes": 20006,
+   "name": "부부 말다툼",
+   "tags": [
+    "conflict"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    28,
+    49
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8008",
+   "file": "assets/art/batch04/art_8008.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8008,
+   "width": 350,
+   "height": 259,
+   "bytes": 17174,
+   "name": "이혼 조정",
+   "tags": [
+    "divorce"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8009",
+   "file": "assets/art/batch04/art_8009.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8009,
+   "width": 350,
+   "height": 259,
+   "bytes": 21710,
+   "name": "아버지 부고 가족",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8010",
+   "file": "assets/art/batch04/art_8010.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8010,
+   "width": 350,
+   "height": 259,
+   "bytes": 28194,
+   "name": "자녀 셋과 재혼식",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8011",
+   "file": "assets/art/batch04/art_8011.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8011,
+   "width": 350,
+   "height": 259,
+   "bytes": 22082,
+   "name": "아들 독립 배웅",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8012",
+   "file": "assets/art/batch04/art_8012.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8012,
+   "width": 350,
+   "height": 260,
+   "bytes": 26284,
+   "name": "공항 아들 재회",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8013",
+   "file": "assets/art/batch04/art_8013.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8013,
+   "width": 350,
+   "height": 260,
+   "bytes": 24670,
+   "name": "여성이 노인 병문안",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8014",
+   "file": "assets/art/batch04/art_8014.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8014,
+   "width": 350,
+   "height": 260,
+   "bytes": 26358,
+   "name": "노년 남성 사별 회고",
+   "tags": [
+    "bereaved",
+    "memory"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    65,
+    100
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "8015",
+   "file": "assets/art/batch04/art_8015.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8015,
+   "width": 350,
+   "height": 260,
+   "bytes": 23238,
+   "name": "가족 임종",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8016",
+   "file": "assets/art/batch04/art_8016.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8016,
+   "width": 350,
+   "height": 260,
+   "bytes": 27612,
+   "name": "가족 상점",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8017",
+   "file": "assets/art/batch04/art_8017.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8017,
+   "width": 350,
+   "height": 260,
+   "bytes": 18900,
+   "name": "여성 사무직",
+   "tags": [
+    "office"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    25,
+    39
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8018",
+   "file": "assets/art/batch04/art_8018.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8018,
+   "width": 350,
+   "height": 260,
+   "bytes": 22860,
+   "name": "여성 가계부",
+   "tags": [
+    "budget"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    27,
+    45
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "8019",
+   "file": "assets/art/batch04/art_8019.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8019,
+   "width": 350,
+   "height": 260,
+   "bytes": 24122,
+   "name": "부부 주택 검토",
+   "tags": [
+    "move"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    27,
+    45
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8020",
+   "file": "assets/art/batch04/art_8020.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8020,
+   "width": 350,
+   "height": 259,
+   "bytes": 24152,
+   "name": "어머니 어린 아들 식사",
+   "tags": [
+    "childcare"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    2,
+    5
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8021",
+   "file": "assets/art/batch04/art_8021.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8021,
+   "width": 350,
+   "height": 259,
+   "bytes": 20868,
+   "name": "여성 사무실 앞",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8022",
+   "file": "assets/art/batch04/art_8022.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8022,
+   "width": 350,
+   "height": 259,
+   "bytes": 15392,
+   "name": "여성 면접",
+   "tags": [
+    "jobsearch",
+    "returnwork"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    35,
+    52
+   ],
+   "year": [
+    2005,
+    2035
+   ]
+  },
+  {
+   "id": "8023",
+   "file": "assets/art/batch04/art_8023.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8023,
+   "width": 350,
+   "height": 259,
+   "bytes": 26828,
+   "name": "부부 시장 음식점",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8024",
+   "file": "assets/art/batch04/art_8024.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8024,
+   "width": 350,
+   "height": 259,
+   "bytes": 26146,
+   "name": "부모 지원금",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8025",
+   "file": "assets/art/batch04/art_8025.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8025,
+   "width": 350,
+   "height": 259,
+   "bytes": 25312,
+   "name": "부부 채무 걱정",
+   "tags": [
+    "debt",
+    "crisis"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    35,
+    55
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "8026",
+   "file": "assets/art/batch04/art_8026.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8026,
+   "width": 350,
+   "height": 259,
+   "bytes": 17326,
+   "name": "부부 경제 위기",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8027",
+   "file": "assets/art/batch04/art_8027.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8027,
+   "width": 350,
+   "height": 259,
+   "bytes": 25826,
+   "name": "두 자녀 가족 이사",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8028",
+   "file": "assets/art/batch04/art_8028.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8028,
+   "width": 350,
+   "height": 260,
+   "bytes": 23024,
+   "name": "딸 진로 상담",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8029",
+   "file": "assets/art/batch04/art_8029.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8029,
+   "width": 350,
+   "height": 260,
+   "bytes": 26308,
+   "name": "여성 노모 간병",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8030",
+   "file": "assets/art/batch04/art_8030.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8030,
+   "width": 350,
+   "height": 260,
+   "bytes": 25064,
+   "name": "중년 여성 그림 취미",
+   "tags": [
+    "art"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    48,
+    64
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8031",
+   "file": "assets/art/batch04/art_8031.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8031,
+   "width": 350,
+   "height": 260,
+   "bytes": 28608,
+   "name": "노년 여성 가족 모임",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8032",
+   "file": "assets/art/batch04/art_8032.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8032,
+   "width": 302,
+   "height": 302,
+   "bytes": 26900,
+   "name": "부부 신생아",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8033",
+   "file": "assets/art/batch04/art_8033.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8033,
+   "width": 301,
+   "height": 302,
+   "bytes": 29840,
+   "name": "부모와 유아 딸",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8034",
+   "file": "assets/art/batch04/art_8034.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8034,
+   "width": 301,
+   "height": 302,
+   "bytes": 25454,
+   "name": "어머니 유치원 딸",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8035",
+   "file": "assets/art/batch04/art_8035.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8035,
+   "width": 302,
+   "height": 302,
+   "bytes": 22322,
+   "name": "여학생 필기",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    10,
+    15
+   ],
+   "year": [
+    1995,
+    2035
+   ]
+  },
+  {
+   "id": "8036",
+   "file": "assets/art/batch04/art_8036.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8036,
+   "width": 302,
+   "height": 301,
+   "bytes": 25088,
+   "name": "여학생 등교",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    13,
+    18
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8037",
+   "file": "assets/art/batch04/art_8037.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8037,
+   "width": 301,
+   "height": 301,
+   "bytes": 22164,
+   "name": "여학생 시험 준비",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    14,
+    19
+   ],
+   "year": [
+    1995,
+    2035
+   ]
+  },
+  {
+   "id": "8038",
+   "file": "assets/art/batch04/art_8038.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8038,
+   "width": 301,
+   "height": 301,
+   "bytes": 25312,
+   "name": "여대생 캠퍼스",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    19,
+    25
+   ],
+   "year": [
+    2010,
+    2035
+   ]
+  },
+  {
+   "id": "8039",
+   "file": "assets/art/batch04/art_8039.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8039,
+   "width": 302,
+   "height": 301,
+   "bytes": 28700,
+   "name": "부모와 딸 공항",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8040",
+   "file": "assets/art/batch04/art_8040.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8040,
+   "width": 302,
+   "height": 301,
+   "bytes": 29634,
+   "name": "청년 데이트",
+   "tags": [
+    "date"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8041",
+   "file": "assets/art/batch04/art_8041.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8041,
+   "width": 301,
+   "height": 301,
+   "bytes": 23992,
+   "name": "현대 결혼식",
+   "tags": [
+    "wedding"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    22,
+    39
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "8042",
+   "file": "assets/art/batch04/art_8042.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8042,
+   "width": 301,
+   "height": 301,
+   "bytes": 27280,
+   "name": "어머니 유아 안기",
+   "tags": [
+    "childcare"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    0,
+    2
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8043",
+   "file": "assets/art/batch04/art_8043.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8043,
+   "width": 302,
+   "height": 301,
+   "bytes": 22708,
+   "name": "어머니 아들 돌봄과 작업",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8044",
+   "file": "assets/art/batch04/art_8044.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8044,
+   "width": 302,
+   "height": 302,
+   "bytes": 27004,
+   "name": "여성 노부 간병",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8045",
+   "file": "assets/art/batch04/art_8045.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8045,
+   "width": 301,
+   "height": 302,
+   "bytes": 26144,
+   "name": "어머니 남학생",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8046",
+   "file": "assets/art/batch04/art_8046.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8046,
+   "width": 301,
+   "height": 302,
+   "bytes": 31506,
+   "name": "노년 여성 성인 자녀",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8047",
+   "file": "assets/art/batch04/art_8047.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8047,
+   "width": 302,
+   "height": 302,
+   "bytes": 32890,
+   "name": "조부모와 다세대 가족",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8048",
+   "file": "assets/art/batch04/art_8048.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8048,
+   "width": 302,
+   "height": 302,
+   "bytes": 33924,
+   "name": "전통 가옥 부부 출산",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8049",
+   "file": "assets/art/batch04/art_8049.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8049,
+   "width": 301,
+   "height": 302,
+   "bytes": 32616,
+   "name": "부모와 유아 갈등",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8050",
+   "file": "assets/art/batch04/art_8050.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8050,
+   "width": 301,
+   "height": 302,
+   "bytes": 35510,
+   "name": "부모와 어린 딸 놀이",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8051",
+   "file": "assets/art/batch04/art_8051.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8051,
+   "width": 302,
+   "height": 302,
+   "bytes": 36802,
+   "name": "부모와 남학생 등교",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8052",
+   "file": "assets/art/batch04/art_8052.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8052,
+   "width": 302,
+   "height": 301,
+   "bytes": 35284,
+   "name": "어머니와 아들 학습",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8053",
+   "file": "assets/art/batch04/art_8053.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8053,
+   "width": 301,
+   "height": 301,
+   "bytes": 36706,
+   "name": "대가족 형제 갈등",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8054",
+   "file": "assets/art/batch04/art_8054.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8054,
+   "width": 301,
+   "height": 301,
+   "bytes": 35858,
+   "name": "부모와 남녀 자녀 이사",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8055",
+   "file": "assets/art/batch04/art_8055.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8055,
+   "width": 302,
+   "height": 301,
+   "bytes": 30242,
+   "name": "부모와 아픈 아들",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8056",
+   "file": "assets/art/batch04/art_8056.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8056,
+   "width": 302,
+   "height": 301,
+   "bytes": 38662,
+   "name": "남학생 축구",
+   "tags": [
+    "childhood"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    8,
+    13
+   ],
+   "year": [
+    1980,
+    2035
+   ]
+  },
+  {
+   "id": "8057",
+   "file": "assets/art/batch04/art_8057.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8057,
+   "width": 301,
+   "height": 301,
+   "bytes": 36480,
+   "name": "소녀 피아노와 조모",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8058",
+   "file": "assets/art/batch04/art_8058.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8058,
+   "width": 301,
+   "height": 301,
+   "bytes": 39904,
+   "name": "부모 시장과 소년",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8059",
+   "file": "assets/art/batch04/art_8059.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8059,
+   "width": 302,
+   "height": 301,
+   "bytes": 23244,
+   "name": "남학생 수상",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8060",
+   "file": "assets/art/batch04/art_8060.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8060,
+   "width": 302,
+   "height": 302,
+   "bytes": 27944,
+   "name": "남학생 창가 고민",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    14,
+    19
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8061",
+   "file": "assets/art/batch04/art_8061.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8061,
+   "width": 301,
+   "height": 302,
+   "bytes": 40040,
+   "name": "조부모와 가족사진",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8062",
+   "file": "assets/art/batch04/art_8062.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8062,
+   "width": 301,
+   "height": 302,
+   "bytes": 28386,
+   "name": "남학생 옛 교복 등교",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    13,
+    18
+   ],
+   "year": [
+    1960,
+    1982
+   ]
+  },
+  {
+   "id": "8063",
+   "file": "assets/art/batch04/art_8063.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8063,
+   "width": 302,
+   "height": 302,
+   "bytes": 27636,
+   "name": "여학생 독서",
+   "tags": [
+    "school"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    13,
+    19
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "8064",
+   "file": "assets/art/batch04/art_8064.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8064,
+   "width": 302,
+   "height": 302,
+   "bytes": 32598,
+   "name": "부모와 아들 시험",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8065",
+   "file": "assets/art/batch04/art_8065.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8065,
+   "width": 301,
+   "height": 302,
+   "bytes": 33406,
+   "name": "부모와 딸 진로 고민",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8066",
+   "file": "assets/art/batch04/art_8066.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8066,
+   "width": 301,
+   "height": 302,
+   "bytes": 37234,
+   "name": "군인과 가족 작별",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8067",
+   "file": "assets/art/batch04/art_8067.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8067,
+   "width": 302,
+   "height": 302,
+   "bytes": 26310,
+   "name": "여성 회사와 부모",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8068",
+   "file": "assets/art/batch04/art_8068.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8068,
+   "width": 302,
+   "height": 301,
+   "bytes": 31830,
+   "name": "청년 남성 기계 작업",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    19,
+    34
+   ],
+   "year": [
+    1965,
+    1995
+   ]
+  },
+  {
+   "id": "8069",
+   "file": "assets/art/batch04/art_8069.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8069,
+   "width": 301,
+   "height": 301,
+   "bytes": 32410,
+   "name": "여성 일과 학업 복합",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8070",
+   "file": "assets/art/batch04/art_8070.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8070,
+   "width": 301,
+   "height": 301,
+   "bytes": 32338,
+   "name": "카페 데이트",
+   "tags": [
+    "date"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    1995,
+    2035
+   ]
+  },
+  {
+   "id": "8071",
+   "file": "assets/art/batch04/art_8071.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8071,
+   "width": 302,
+   "height": 301,
+   "bytes": 35618,
+   "name": "연인 봄 산책",
+   "tags": [
+    "date"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    20,
+    35
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8072",
+   "file": "assets/art/batch04/art_8072.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8072,
+   "width": 302,
+   "height": 301,
+   "bytes": 31298,
+   "name": "남성 청혼",
+   "tags": [
+    "proposal"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    23,
+    39
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8073",
+   "file": "assets/art/batch04/art_8073.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8073,
+   "width": 301,
+   "height": 301,
+   "bytes": 36276,
+   "name": "현대 결혼식 가족",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8074",
+   "file": "assets/art/batch04/art_8074.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8074,
+   "width": 301,
+   "height": 301,
+   "bytes": 27102,
+   "name": "신혼 주택",
+   "tags": [
+    "move"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    23,
+    39
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "8075",
+   "file": "assets/art/batch04/art_8075.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8075,
+   "width": 302,
+   "height": 301,
+   "bytes": 29000,
+   "name": "여성 출산 후 신생아",
+   "tags": [
+    "childbirth"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    23,
+    39
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "8076",
+   "file": "assets/art/batch04/art_8076.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8076,
+   "width": 302,
+   "height": 302,
+   "bytes": 32030,
+   "name": "맞벌이와 어린 자녀",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8077",
+   "file": "assets/art/batch04/art_8077.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8077,
+   "width": 301,
+   "height": 302,
+   "bytes": 29294,
+   "name": "연인 공항 작별",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8078",
+   "file": "assets/art/batch04/art_8078.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8078,
+   "width": 301,
+   "height": 302,
+   "bytes": 36434,
+   "name": "부부 개업",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8079",
+   "file": "assets/art/batch04/art_8079.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8079,
+   "width": 302,
+   "height": 302,
+   "bytes": 26950,
+   "name": "청년 남성 사무 업무",
+   "tags": [
+    "office"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    23,
+    39
+   ],
+   "year": [
+    2005,
+    2035
+   ]
+  },
+  {
+   "id": "8080",
+   "file": "assets/art/batch04/art_8080.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8080,
+   "width": 302,
+   "height": 302,
+   "bytes": 32400,
+   "name": "여성 가계부와 남편 출근",
+   "tags": [
+    "budget"
+   ],
+   "hold": false,
+   "sex": "f",
+   "age": [
+    28,
+    45
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8081",
+   "file": "assets/art/batch04/art_8081.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8081,
+   "width": 301,
+   "height": 302,
+   "bytes": 32926,
+   "name": "의사와 가족 식사",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8082",
+   "file": "assets/art/batch04/art_8082.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8082,
+   "width": 301,
+   "height": 302,
+   "bytes": 22716,
+   "name": "남성 회사 수상",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8083",
+   "file": "assets/art/batch04/art_8083.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8083,
+   "width": 302,
+   "height": 302,
+   "bytes": 32704,
+   "name": "남성 건설 기술자",
+   "tags": [
+    "tech"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    25,
+    45
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8084",
+   "file": "assets/art/batch04/art_8084.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8084,
+   "width": 302,
+   "height": 301,
+   "bytes": 31444,
+   "name": "부부와 두 아이 새 집",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8085",
+   "file": "assets/art/batch04/art_8085.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8085,
+   "width": 301,
+   "height": 301,
+   "bytes": 30322,
+   "name": "부부 부동산 검토",
+   "tags": [
+    "move"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8086",
+   "file": "assets/art/batch04/art_8086.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8086,
+   "width": 301,
+   "height": 301,
+   "bytes": 33808,
+   "name": "부모의 부부 지원",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8087",
+   "file": "assets/art/batch04/art_8087.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8087,
+   "width": 302,
+   "height": 301,
+   "bytes": 30958,
+   "name": "상속 갈등",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8088",
+   "file": "assets/art/batch04/art_8088.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8088,
+   "width": 302,
+   "height": 301,
+   "bytes": 35558,
+   "name": "기업 성공 축하",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8089",
+   "file": "assets/art/batch04/art_8089.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8089,
+   "width": 301,
+   "height": 301,
+   "bytes": 31660,
+   "name": "부부 점포 위기",
+   "tags": [
+    "debt",
+    "crisis"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8090",
+   "file": "assets/art/batch04/art_8090.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8090,
+   "width": 301,
+   "height": 301,
+   "bytes": 25488,
+   "name": "부부 계약 분쟁",
+   "tags": [
+    "fraud",
+    "contract"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    2010,
+    2035
+   ]
+  },
+  {
+   "id": "8091",
+   "file": "assets/art/batch04/art_8091.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8091,
+   "width": 302,
+   "height": 301,
+   "bytes": 30936,
+   "name": "부부 경제 갈등",
+   "tags": [
+    "conflict"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8092",
+   "file": "assets/art/batch04/art_8092.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8092,
+   "width": 302,
+   "height": 302,
+   "bytes": 20950,
+   "name": "부부 법적 상담",
+   "tags": [
+    "divorce"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    30,
+    49
+   ],
+   "year": [
+    1990,
+    2035
+   ]
+  },
+  {
+   "id": "8093",
+   "file": "assets/art/batch04/art_8093.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8093,
+   "width": 301,
+   "height": 302,
+   "bytes": 25434,
+   "name": "여성 회사 복귀",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8094",
+   "file": "assets/art/batch04/art_8094.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8094,
+   "width": 301,
+   "height": 302,
+   "bytes": 27812,
+   "name": "남편 출국과 두 자녀",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8095",
+   "file": "assets/art/batch04/art_8095.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8095,
+   "width": 302,
+   "height": 302,
+   "bytes": 36454,
+   "name": "네 가족 공항 재회",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8096",
+   "file": "assets/art/batch04/art_8096.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8096,
+   "width": 302,
+   "height": 302,
+   "bytes": 32496,
+   "name": "부모와 아들 독립",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8097",
+   "file": "assets/art/batch04/art_8097.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8097,
+   "width": 301,
+   "height": 302,
+   "bytes": 31872,
+   "name": "부모와 딸 공항 재회",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8098",
+   "file": "assets/art/batch04/art_8098.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8098,
+   "width": 301,
+   "height": 302,
+   "bytes": 37020,
+   "name": "부모와 군인 아들",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8099",
+   "file": "assets/art/batch04/art_8099.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8099,
+   "width": 302,
+   "height": 302,
+   "bytes": 30000,
+   "name": "중년 남성 사별 회고",
+   "tags": [
+    "bereaved",
+    "memory"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    45,
+    64
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8100",
+   "file": "assets/art/batch04/art_8100.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8100,
+   "width": 302,
+   "height": 301,
+   "bytes": 27364,
+   "name": "가족 부고",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8101",
+   "file": "assets/art/batch04/art_8101.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8101,
+   "width": 301,
+   "height": 301,
+   "bytes": 37722,
+   "name": "재혼 가족",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8102",
+   "file": "assets/art/batch04/art_8102.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8102,
+   "width": 301,
+   "height": 301,
+   "bytes": 33616,
+   "name": "중년 남성과 어린 남아 낚시",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8103",
+   "file": "assets/art/batch04/art_8103.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8103,
+   "width": 302,
+   "height": 301,
+   "bytes": 38260,
+   "name": "노부부 산책",
+   "tags": [
+    "old",
+    "walk"
+   ],
+   "hold": false,
+   "sex": "*",
+   "age": [
+    65,
+    79
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8104",
+   "file": "assets/art/batch04/art_8104.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8104,
+   "width": 302,
+   "height": 301,
+   "bytes": 29066,
+   "name": "남편과 병든 아내",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8105",
+   "file": "assets/art/batch04/art_8105.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8105,
+   "width": 301,
+   "height": 301,
+   "bytes": 34738,
+   "name": "대가족 식사",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8106",
+   "file": "assets/art/batch04/art_8106.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8106,
+   "width": 301,
+   "height": 301,
+   "bytes": 25226,
+   "name": "중년 남성 혼자 창가",
+   "tags": [
+    "memory",
+    "old",
+    "home"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    48,
+    64
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8107",
+   "file": "assets/art/batch04/art_8107.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8107,
+   "width": 302,
+   "height": 301,
+   "bytes": 34504,
+   "name": "중년 남성 그림 취미",
+   "tags": [
+    "art"
+   ],
+   "hold": false,
+   "sex": "m",
+   "age": [
+    50,
+    69
+   ],
+   "year": [
+    2000,
+    2035
+   ]
+  },
+  {
+   "id": "8108",
+   "file": "assets/art/batch04/art_8108.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8108,
+   "width": 302,
+   "height": 302,
+   "bytes": 27184,
+   "name": "남성 가족 영상통화",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8109",
+   "file": "assets/art/batch04/art_8109.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8109,
+   "width": 301,
+   "height": 302,
+   "bytes": 32872,
+   "name": "노년 여성 임종 가족",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8110",
+   "file": "assets/art/batch04/art_8110.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8110,
+   "width": 301,
+   "height": 302,
+   "bytes": 36020,
+   "name": "가족 묘소 방문",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "8111",
+   "file": "assets/art/batch04/art_8111.webp",
+   "folder": "batch04",
+   "group": "const ART504_BATCH=[",
+   "index": 8111,
+   "width": 302,
+   "height": 302,
+   "bytes": 35644,
+   "name": "조부와 자녀 사진첩",
+   "tags": null,
+   "hold": true,
+   "sex": null,
+   "age": [
+    null,
+    null
+   ],
+   "year": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": "candidate_0448",
+   "file": "assets/art/batch07_08/candidate_0448.webp",
+   "folder": "batch07_08",
+   "name": "농가 출산",
+   "tags": [
+    "출생"
+   ],
+   "sex": "any",
+   "age": [
+    0,
+    0
+   ],
+   "year": [
+    1950,
+    1970
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "1960년대_농가의_첫_만남.png"
+  },
+  {
+   "id": "candidate_0449",
+   "file": "assets/art/batch07_08/candidate_0449.webp",
+   "folder": "batch07_08",
+   "name": "남아 입학",
+   "tags": [
+    "학업"
+   ],
+   "sex": "M",
+   "age": [
+    6,
+    8
+   ],
+   "year": [
+    1965,
+    1980
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "1970년대_봄_첫_등굣길.png"
+  },
+  {
+   "id": "candidate_0450",
+   "file": "assets/art/batch07_08/candidate_0450.webp",
+   "folder": "batch07_08",
+   "name": "노동자 가족 저녁",
+   "tags": [
+    "가족"
+   ],
+   "sex": "any",
+   "age": [
+    25,
+    45
+   ],
+   "year": [
+    1975,
+    1990
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "1980년대_서울의_따뜻한_저녁_식사.png"
+  },
+  {
+   "id": "candidate_0451",
+   "file": "assets/art/batch07_08/candidate_0451.webp",
+   "folder": "batch07_08",
+   "name": "직장 축하",
+   "tags": [
+    "직장"
+   ],
+   "sex": "M",
+   "age": [
+    35,
+    55
+   ],
+   "year": [
+    1985,
+    2000
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "1990년대_뉴스룸의_승진_축하연.png"
+  },
+  {
+   "id": "candidate_0452",
+   "file": "assets/art/batch07_08/candidate_0452.webp",
+   "folder": "batch07_08",
+   "name": "서양식 혼례",
+   "tags": [
+    "결혼"
+   ],
+   "sex": "any",
+   "age": [
+    23,
+    39
+   ],
+   "year": [
+    1980,
+    2026
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "따뜻한_가족의_결혼식_순간.png"
+  },
+  {
+   "id": "candidate_0453",
+   "file": "assets/art/batch07_08/candidate_0453.webp",
+   "folder": "batch07_08",
+   "name": "병원 출산",
+   "tags": [
+    "출산"
+   ],
+   "sex": "any",
+   "age": [
+    23,
+    40
+   ],
+   "year": [
+    1990,
+    2026
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "새_생명을_품은_따뜻한_순간.png"
+  },
+  {
+   "id": "candidate_0454",
+   "file": "assets/art/batch07_08/candidate_0454.webp",
+   "folder": "batch07_08",
+   "name": "현대 입영 배웅",
+   "tags": [
+    "군대"
+   ],
+   "sex": "M",
+   "age": [
+    18,
+    28
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "황금빛_입영길_가족의_포옹.png"
+  },
+  {
+   "id": "candidate_0455",
+   "file": "assets/art/batch07_08/candidate_0455.webp",
+   "folder": "batch07_08",
+   "name": "청년 공항 포옹",
+   "tags": [
+    "이동"
+   ],
+   "sex": "M",
+   "age": [
+    18,
+    32
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "공항에서_나누는_따뜻한_가족_포옹.png"
+  },
+  {
+   "id": "candidate_0456",
+   "file": "assets/art/batch07_08/candidate_0456.webp",
+   "folder": "batch07_08",
+   "name": "가계 위기",
+   "tags": [
+    "경제"
+   ],
+   "sex": "M",
+   "age": [
+    35,
+    55
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "눈물_속_가족의_연대감.png"
+  },
+  {
+   "id": "candidate_0457",
+   "file": "assets/art/batch07_08/candidate_0457.webp",
+   "folder": "batch07_08",
+   "name": "남성 임종",
+   "tags": [
+    "임종"
+   ],
+   "sex": "M",
+   "age": [
+    70,
+    100
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "마지막_순간_가족의_따뜻한_작별.png"
+  },
+  {
+   "id": "candidate_0458",
+   "file": "assets/art/batch07_08/candidate_0458.webp",
+   "folder": "batch07_08",
+   "name": "가족 이사",
+   "tags": [
+    "주거"
+   ],
+   "sex": "any",
+   "age": [
+    25,
+    40
+   ],
+   "year": [
+    1968,
+    1980
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "1974년_서울_새_보금자리로.png"
+  },
+  {
+   "id": "candidate_0459",
+   "file": "assets/art/batch07_08/candidate_0459.webp",
+   "folder": "batch07_08",
+   "name": "급여와 가계부",
+   "tags": [
+    "가계"
+   ],
+   "sex": "any",
+   "age": [
+    25,
+    40
+   ],
+   "year": [
+    1978,
+    1988
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "1983년_한국의_따뜻한_월급날.png"
+  },
+  {
+   "id": "candidate_0460",
+   "file": "assets/art/batch07_08/candidate_0460.webp",
+   "folder": "batch07_08",
+   "name": "1991년 입영",
+   "tags": [
+    "군대"
+   ],
+   "sex": "M",
+   "age": [
+    18,
+    28
+   ],
+   "year": [
+    1991,
+    1991
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "1991년_입영길_가족의_작별_인사.png"
+  },
+  {
+   "id": "candidate_0461",
+   "file": "assets/art/batch07_08/candidate_0461.webp",
+   "folder": "batch07_08",
+   "name": "1998년 실직",
+   "tags": [
+    "위기"
+   ],
+   "sex": "M",
+   "age": [
+    35,
+    55
+   ],
+   "year": [
+    1998,
+    1998
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "1998년_무너진_가장의_귀가.png"
+  },
+  {
+   "id": "candidate_0462",
+   "file": "assets/art/batch07_08/candidate_0462.webp",
+   "folder": "batch07_08",
+   "name": "딸 유학 배웅",
+   "tags": [
+    "유학"
+   ],
+   "sex": "F",
+   "age": [
+    18,
+    28
+   ],
+   "year": [
+    2001,
+    2026
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "인천공항의_아련한_작별_인사.png"
+  },
+  {
+   "id": "candidate_0463",
+   "file": "assets/art/batch07_08/candidate_0463.webp",
+   "folder": "batch07_08",
+   "name": "부부 금융상담",
+   "tags": [
+    "경제"
+   ],
+   "sex": "any",
+   "age": [
+    40,
+    60
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "은행_상담실의_무거운_현실.png"
+  },
+  {
+   "id": "candidate_0464",
+   "file": "assets/art/batch07_08/candidate_0464.webp",
+   "folder": "batch07_08",
+   "name": "가족법원 갈등",
+   "tags": [
+    "이혼"
+   ],
+   "sex": "any",
+   "age": [
+    30,
+    50
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "가족법원_복도_갈라진_가족.png"
+  },
+  {
+   "id": "candidate_0465",
+   "file": "assets/art/batch07_08/candidate_0465.webp",
+   "folder": "batch07_08",
+   "name": "여성 병상",
+   "tags": [
+    "질병"
+   ],
+   "sex": "F",
+   "age": [
+    60,
+    85
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "병실의_따뜻한_가족애.png"
+  },
+  {
+   "id": "candidate_0466",
+   "file": "assets/art/batch07_08/candidate_0466.webp",
+   "folder": "batch07_08",
+   "name": "성인 가족 식사",
+   "tags": [
+    "가족"
+   ],
+   "sex": "any",
+   "age": [
+    50,
+    70
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "서울의_첫_재혼_가족_만찬.png"
+  },
+  {
+   "id": "candidate_0467",
+   "file": "assets/art/batch07_08/candidate_0467.webp",
+   "folder": "batch07_08",
+   "name": "삼대 명절",
+   "tags": [
+    "가족"
+   ],
+   "sex": "any",
+   "age": [
+    65,
+    85
+   ],
+   "year": [
+    1990,
+    2026
+   ],
+   "pixels": [
+    1448,
+    1086
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "따뜻한_추석_가족의_정.png"
+  },
+  {
+   "id": "candidate_0468",
+   "file": "assets/art/batch07_08/candidate_0468.webp",
+   "folder": "batch07_08",
+   "name": "부유층 저택 정원",
+   "tags": [
+    "주거"
+   ],
+   "sex": "any",
+   "age": [
+    30,
+    80
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    1536,
+    1024
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_an_a.png"
+  },
+  {
+   "id": "candidate_0469",
+   "file": "assets/art/batch07_08/candidate_0469.webp",
+   "folder": "batch07_08",
+   "name": "건설현장 노동",
+   "tags": [
+    "직업"
+   ],
+   "sex": "M",
+   "age": [
+    40,
+    60
+   ],
+   "year": [
+    1990,
+    2026
+   ],
+   "pixels": [
+    303,
+    499
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_illustration_collage_a_large_grid_like.png"
+  },
+  {
+   "id": "candidate_0470",
+   "file": "assets/art/batch07_08/candidate_0470.webp",
+   "folder": "batch07_08",
+   "name": "시장 채소 판매",
+   "tags": [
+    "직업"
+   ],
+   "sex": "F",
+   "age": [
+    45,
+    65
+   ],
+   "year": [
+    1980,
+    2026
+   ],
+   "pixels": [
+    302,
+    499
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_illustration_collage_a_large_grid_like.png"
+  },
+  {
+   "id": "candidate_0471",
+   "file": "assets/art/batch07_08/candidate_0471.webp",
+   "folder": "batch07_08",
+   "name": "사무실 중년 관리자",
+   "tags": [
+    "직업"
+   ],
+   "sex": "M",
+   "age": [
+    45,
+    65
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    306,
+    499
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_illustration_collage_a_large_grid_like.png"
+  },
+  {
+   "id": "candidate_0472",
+   "file": "assets/art/batch07_08/candidate_0472.webp",
+   "folder": "batch07_08",
+   "name": "여성 의료인 상담",
+   "tags": [
+    "직업"
+   ],
+   "sex": "F",
+   "age": [
+    40,
+    60
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    301,
+    499
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_illustration_collage_a_large_grid_like.png"
+  },
+  {
+   "id": "candidate_0473",
+   "file": "assets/art/batch07_08/candidate_0473.webp",
+   "folder": "batch07_08",
+   "name": "중노년 남녀 등산",
+   "tags": [
+    "여가"
+   ],
+   "sex": "any",
+   "age": [
+    55,
+    75
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    303,
+    499
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_illustration_collage_a_large_grid_like.png"
+  },
+  {
+   "id": "candidate_0474",
+   "file": "assets/art/batch07_08/candidate_0474.webp",
+   "folder": "batch07_08",
+   "name": "빈 지갑과 채무",
+   "tags": [
+    "경제"
+   ],
+   "sex": "M",
+   "age": [
+    45,
+    65
+   ],
+   "year": [
+    1990,
+    2026
+   ],
+   "pixels": [
+    303,
+    519
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_illustration_collage_a_large_grid_like.png"
+  },
+  {
+   "id": "candidate_0475",
+   "file": "assets/art/batch07_08/candidate_0475.webp",
+   "folder": "batch07_08",
+   "name": "중년 학위 취득",
+   "tags": [
+    "학업"
+   ],
+   "sex": "M",
+   "age": [
+    45,
+    65
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    302,
+    519
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_illustration_collage_a_large_grid_like.png"
+  },
+  {
+   "id": "candidate_0476",
+   "file": "assets/art/batch07_08/candidate_0476.webp",
+   "folder": "batch07_08",
+   "name": "군인과 중년 여성 포옹",
+   "tags": [
+    "재회"
+   ],
+   "sex": "F",
+   "age": [
+    45,
+    65
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    306,
+    519
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_illustration_collage_a_large_grid_like.png"
+  },
+  {
+   "id": "candidate_0477",
+   "file": "assets/art/batch07_08/candidate_0477.webp",
+   "folder": "batch07_08",
+   "name": "노년 남성과 어린 여아",
+   "tags": [
+    "가족"
+   ],
+   "sex": "M",
+   "age": [
+    70,
+    95
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    301,
+    519
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_illustration_collage_a_large_grid_like.png"
+  },
+  {
+   "id": "candidate_0478",
+   "file": "assets/art/batch07_08/candidate_0478.webp",
+   "folder": "batch07_08",
+   "name": "한강 노년 여성",
+   "tags": [
+    "노년"
+   ],
+   "sex": "F",
+   "age": [
+    65,
+    90
+   ],
+   "year": [
+    1990,
+    2026
+   ],
+   "pixels": [
+    303,
+    519
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_illustration_collage_a_large_grid_like.png"
+  },
+  {
+   "id": "candidate_0479",
+   "file": "assets/art/batch07_08/candidate_0479.webp",
+   "folder": "batch07_08",
+   "name": "농촌 남아",
+   "tags": [
+    "유년"
+   ],
+   "sex": "M",
+   "age": [
+    7,
+    12
+   ],
+   "year": [
+    1950,
+    1975
+   ],
+   "pixels": [
+    305,
+    506
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_korean.png"
+  },
+  {
+   "id": "candidate_0480",
+   "file": "assets/art/batch07_08/candidate_0480.webp",
+   "folder": "batch07_08",
+   "name": "남학생 등교",
+   "tags": [
+    "학업"
+   ],
+   "sex": "M",
+   "age": [
+    13,
+    18
+   ],
+   "year": [
+    1960,
+    1985
+   ],
+   "pixels": [
+    297,
+    506
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_korean.png"
+  },
+  {
+   "id": "candidate_0481",
+   "file": "assets/art/batch07_08/candidate_0481.webp",
+   "folder": "batch07_08",
+   "name": "군인 휴식",
+   "tags": [
+    "군대"
+   ],
+   "sex": "M",
+   "age": [
+    19,
+    28
+   ],
+   "year": [
+    1970,
+    1995
+   ],
+   "pixels": [
+    308,
+    506
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_korean.png"
+  },
+  {
+   "id": "candidate_0482",
+   "file": "assets/art/batch07_08/candidate_0482.webp",
+   "folder": "batch07_08",
+   "name": "남성 사무직 근무",
+   "tags": [
+    "직장"
+   ],
+   "sex": "M",
+   "age": [
+    23,
+    40
+   ],
+   "year": [
+    1985,
+    2000
+   ],
+   "pixels": [
+    298,
+    506
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_korean.png"
+  },
+  {
+   "id": "candidate_0483",
+   "file": "assets/art/batch07_08/candidate_0483.webp",
+   "folder": "batch07_08",
+   "name": "남성 식당 식사",
+   "tags": [
+    "여가"
+   ],
+   "sex": "M",
+   "age": [
+    30,
+    45
+   ],
+   "year": [
+    1990,
+    2026
+   ],
+   "pixels": [
+    303,
+    506
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_korean.png"
+  },
+  {
+   "id": "candidate_0484",
+   "file": "assets/art/batch07_08/candidate_0484.webp",
+   "folder": "batch07_08",
+   "name": "남성 투자 손실",
+   "tags": [
+    "투자"
+   ],
+   "sex": "M",
+   "age": [
+    35,
+    55
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    305,
+    512
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_korean.png"
+  },
+  {
+   "id": "candidate_0485",
+   "file": "assets/art/batch07_08/candidate_0485.webp",
+   "folder": "batch07_08",
+   "name": "중년 남성 달리기",
+   "tags": [
+    "건강"
+   ],
+   "sex": "M",
+   "age": [
+    40,
+    55
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    297,
+    512
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_korean.png"
+  },
+  {
+   "id": "candidate_0486",
+   "file": "assets/art/batch07_08/candidate_0486.webp",
+   "folder": "batch07_08",
+   "name": "남성 혼자 저녁",
+   "tags": [
+    "일상"
+   ],
+   "sex": "M",
+   "age": [
+    40,
+    60
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    308,
+    512
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_korean.png"
+  },
+  {
+   "id": "candidate_0487",
+   "file": "assets/art/batch07_08/candidate_0487.webp",
+   "folder": "batch07_08",
+   "name": "남성 등산",
+   "tags": [
+    "여가"
+   ],
+   "sex": "M",
+   "age": [
+    50,
+    65
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    298,
+    512
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_korean.png"
+  },
+  {
+   "id": "candidate_0488",
+   "file": "assets/art/batch07_08/candidate_0488.webp",
+   "folder": "batch07_08",
+   "name": "노년 남성 한강 휴식",
+   "tags": [
+    "노년"
+   ],
+   "sex": "M",
+   "age": [
+    65,
+    85
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    303,
+    512
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_korean.png"
+  },
+  {
+   "id": "candidate_0489",
+   "file": "assets/art/batch07_08/candidate_0489.webp",
+   "folder": "batch07_08",
+   "name": "농촌 여아 장작",
+   "tags": [
+    "유년"
+   ],
+   "sex": "F",
+   "age": [
+    7,
+    12
+   ],
+   "year": [
+    1950,
+    1975
+   ],
+   "pixels": [
+    384,
+    335
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_a_ko.png"
+  },
+  {
+   "id": "candidate_0490",
+   "file": "assets/art/batch07_08/candidate_0490.webp",
+   "folder": "batch07_08",
+   "name": "여학생 교실",
+   "tags": [
+    "학업"
+   ],
+   "sex": "F",
+   "age": [
+    13,
+    18
+   ],
+   "year": [
+    1965,
+    1985
+   ],
+   "pixels": [
+    381,
+    335
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_a_ko.png"
+  },
+  {
+   "id": "candidate_0491",
+   "file": "assets/art/batch07_08/candidate_0491.webp",
+   "folder": "batch07_08",
+   "name": "여성 타자기 사무",
+   "tags": [
+    "직장"
+   ],
+   "sex": "F",
+   "age": [
+    19,
+    34
+   ],
+   "year": [
+    1975,
+    1990
+   ],
+   "pixels": [
+    391,
+    335
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_a_ko.png"
+  },
+  {
+   "id": "candidate_0492",
+   "file": "assets/art/batch07_08/candidate_0492.webp",
+   "folder": "batch07_08",
+   "name": "여성 도시 출근",
+   "tags": [
+    "직장"
+   ],
+   "sex": "F",
+   "age": [
+    25,
+    40
+   ],
+   "year": [
+    1985,
+    2000
+   ],
+   "pixels": [
+    371,
+    335
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_a_ko.png"
+  },
+  {
+   "id": "candidate_0493",
+   "file": "assets/art/batch07_08/candidate_0493.webp",
+   "folder": "batch07_08",
+   "name": "여성 직장 위기",
+   "tags": [
+    "직장"
+   ],
+   "sex": "F",
+   "age": [
+    35,
+    50
+   ],
+   "year": [
+    1995,
+    2026
+   ],
+   "pixels": [
+    390,
+    312
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_a_ko.png"
+  },
+  {
+   "id": "candidate_0494",
+   "file": "assets/art/batch07_08/candidate_0494.webp",
+   "folder": "batch07_08",
+   "name": "중년 여성 사무실",
+   "tags": [
+    "직장"
+   ],
+   "sex": "F",
+   "age": [
+    40,
+    55
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    375,
+    312
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_a_ko.png"
+  },
+  {
+   "id": "candidate_0495",
+   "file": "assets/art/batch07_08/candidate_0495.webp",
+   "folder": "batch07_08",
+   "name": "여성 집에서 고양이와 휴식",
+   "tags": [
+    "일상"
+   ],
+   "sex": "F",
+   "age": [
+    40,
+    60
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    398,
+    312
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_a_ko.png"
+  },
+  {
+   "id": "candidate_0496",
+   "file": "assets/art/batch07_08/candidate_0496.webp",
+   "folder": "batch07_08",
+   "name": "여성 해외 여행",
+   "tags": [
+    "여행"
+   ],
+   "sex": "F",
+   "age": [
+    45,
+    65
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    364,
+    312
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_a_ko.png"
+  },
+  {
+   "id": "candidate_0497",
+   "file": "assets/art/batch07_08/candidate_0497.webp",
+   "folder": "batch07_08",
+   "name": "여성 봉사활동",
+   "tags": [
+    "봉사"
+   ],
+   "sex": "F",
+   "age": [
+    45,
+    65
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    393,
+    370
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_a_ko.png"
+  },
+  {
+   "id": "candidate_0498",
+   "file": "assets/art/batch07_08/candidate_0498.webp",
+   "folder": "batch07_08",
+   "name": "여성 병상",
+   "tags": [
+    "질병"
+   ],
+   "sex": "F",
+   "age": [
+    50,
+    70
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    371,
+    370
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_a_ko.png"
+  },
+  {
+   "id": "candidate_0499",
+   "file": "assets/art/batch07_08/candidate_0499.webp",
+   "folder": "batch07_08",
+   "name": "노년 여성 그림 그리기",
+   "tags": [
+    "여가"
+   ],
+   "sex": "F",
+   "age": [
+    65,
+    85
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    404,
+    370
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_a_ko.png"
+  },
+  {
+   "id": "candidate_0500",
+   "file": "assets/art/batch07_08/candidate_0500.webp",
+   "folder": "batch07_08",
+   "name": "노년 여성 강변 회고",
+   "tags": [
+    "노년"
+   ],
+   "sex": "F",
+   "age": [
+    70,
+    90
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    358,
+    370
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_digital_illustration_of_a_ko.png"
+  },
+  {
+   "id": "candidate_0501",
+   "file": "assets/art/batch07_08/candidate_0501.webp",
+   "folder": "batch07_08",
+   "name": "달동네 가족 저녁",
+   "tags": [
+    "주거"
+   ],
+   "sex": "any",
+   "age": [
+    25,
+    45
+   ],
+   "year": [
+    1970,
+    1980
+   ],
+   "pixels": [
+    1536,
+    1024
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_realistic_painted_illustration_of_a_po.png"
+  },
+  {
+   "id": "candidate_0502",
+   "file": "assets/art/batch07_08/candidate_0502.webp",
+   "folder": "batch07_08",
+   "name": "농촌 남아와 여성",
+   "tags": [
+    "유년"
+   ],
+   "sex": "M",
+   "age": [
+    6,
+    12
+   ],
+   "year": [
+    1900,
+    1965
+   ],
+   "pixels": [
+    301,
+    488
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_comic_style_illustration_collage_wide.png"
+  },
+  {
+   "id": "candidate_0503",
+   "file": "assets/art/batch07_08/candidate_0503.webp",
+   "folder": "batch07_08",
+   "name": "교복 남학생",
+   "tags": [
+    "학업"
+   ],
+   "sex": "M",
+   "age": [
+    13,
+    18
+   ],
+   "year": [
+    1955,
+    1985
+   ],
+   "pixels": [
+    306,
+    488
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_comic_style_illustration_collage_wide.png"
+  },
+  {
+   "id": "candidate_0504",
+   "file": "assets/art/batch07_08/candidate_0504.webp",
+   "folder": "batch07_08",
+   "name": "공장 남성 작업",
+   "tags": [
+    "직업"
+   ],
+   "sex": "M",
+   "age": [
+    25,
+    45
+   ],
+   "year": [
+    1965,
+    1990
+   ],
+   "pixels": [
+    299,
+    488
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_comic_style_illustration_collage_wide.png"
+  },
+  {
+   "id": "candidate_0505",
+   "file": "assets/art/batch07_08/candidate_0505.webp",
+   "folder": "batch07_08",
+   "name": "남성 직장 성과",
+   "tags": [
+    "직장"
+   ],
+   "sex": "M",
+   "age": [
+    30,
+    50
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    305,
+    488
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_comic_style_illustration_collage_wide.png"
+  },
+  {
+   "id": "candidate_0506",
+   "file": "assets/art/batch07_08/candidate_0506.webp",
+   "folder": "batch07_08",
+   "name": "남성 투자 위기",
+   "tags": [
+    "투자"
+   ],
+   "sex": "M",
+   "age": [
+    40,
+    60
+   ],
+   "year": [
+    1990,
+    2026
+   ],
+   "pixels": [
+    305,
+    488
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_comic_style_illustration_collage_wide.png"
+  },
+  {
+   "id": "candidate_0507",
+   "file": "assets/art/batch07_08/candidate_0507.webp",
+   "folder": "batch07_08",
+   "name": "남녀 야외 혼례",
+   "tags": [
+    "결혼"
+   ],
+   "sex": "any",
+   "age": [
+    23,
+    39
+   ],
+   "year": [
+    1990,
+    2026
+   ],
+   "pixels": [
+    301,
+    531
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_comic_style_illustration_collage_wide.png"
+  },
+  {
+   "id": "candidate_0508",
+   "file": "assets/art/batch07_08/candidate_0508.webp",
+   "folder": "batch07_08",
+   "name": "부부 신생아 돌봄",
+   "tags": [
+    "출산"
+   ],
+   "sex": "any",
+   "age": [
+    23,
+    40
+   ],
+   "year": [
+    1990,
+    2026
+   ],
+   "pixels": [
+    306,
+    531
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_comic_style_illustration_collage_wide.png"
+  },
+  {
+   "id": "candidate_0509",
+   "file": "assets/art/batch07_08/candidate_0509.webp",
+   "folder": "batch07_08",
+   "name": "겨울 피란 여성과 아동",
+   "tags": [
+    "역사"
+   ],
+   "sex": "F",
+   "age": [
+    25,
+    45
+   ],
+   "year": [
+    1950,
+    1953
+   ],
+   "pixels": [
+    299,
+    531
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_comic_style_illustration_collage_wide.png"
+  },
+  {
+   "id": "candidate_0510",
+   "file": "assets/art/batch07_08/candidate_0510.webp",
+   "folder": "batch07_08",
+   "name": "여성 의사와 고령 남성",
+   "tags": [
+    "직업"
+   ],
+   "sex": "F",
+   "age": [
+    25,
+    40
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    305,
+    531
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_comic_style_illustration_collage_wide.png"
+  },
+  {
+   "id": "candidate_0511",
+   "file": "assets/art/batch07_08/candidate_0511.webp",
+   "folder": "batch07_08",
+   "name": "노부부 강변 휴식",
+   "tags": [
+    "노년"
+   ],
+   "sex": "any",
+   "age": [
+    65,
+    90
+   ],
+   "year": [
+    2000,
+    2026
+   ],
+   "pixels": [
+    305,
+    531
+   ],
+   "hold": true,
+   "hold_reason": "candidate_pending_event_mapping",
+   "source": "a_detailed_comic_style_illustration_collage_wide.png"
+  }
+ ]
+}
