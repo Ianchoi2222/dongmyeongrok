@@ -13,6 +13,10 @@
   var PAPER = './assets/ui/ganmyeong_paper.webp';
   var SIGN = '동명록 명리당 · 슬기로운 사주 생활 (슬사생) 拜';
   var ELEMS = ['木', '火', '土', '金', '水'];
+  var STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  var BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  var BATCHIM = { '木': false, '火': false, '土': false, '金': true, '水': false };
+  function josa(el) { return el && BATCHIM[el] ? '을' : '를'; }
 
   var STAMP =
     '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-label="슬사생 낙관">' +
@@ -161,8 +165,12 @@
     var score = L && typeof L.score === 'number' ? L.score : 0;
     var tone = toneOf(score);
     var ganji = '—';
-    try { ganji = L && L.dy ? String(L.dy.s ? (typeof str === 'function' ? str(L.dy) : '') : '') : '—'; } catch (e) { ganji = '—'; }
-    if (!ganji || ganji === 'undefined') ganji = '—';
+    try {
+      if (L && L.dy && typeof L.dy.s === 'number' && typeof L.dy.b === 'number') {
+        ganji = (STEMS[L.dy.s] || '') + (BRANCHES[L.dy.b] || '');
+      }
+    } catch (e) { ganji = '—'; }
+    if (!ganji) ganji = '—';
     var dyEl = null, favEl = null, avoidEl = null;
     try {
       if (L && L.dy) dyEl = ELEMS[elem(L.dy.s)];
@@ -185,13 +193,13 @@
     var lo = Math.max((x.age || 0) + 2, span.start + 1), hi = Math.max(lo, span.end);
     var t = 0.35 + 0.5 * (function () { try { return rand(x.cfg.seed, 'gmAge:' + k + 'e'); } catch (e) { return 0.5; } })();
     var target = Math.max(lo, Math.min(hi, Math.round(lo + (hi - lo) * t)));
-    var rel = (dyEl && favEl && dyEl === favEl) ? ('네 용신 ' + favEl + '을 곧게 세우는 기운이다')
-      : (dyEl && avoidEl && dyEl === avoidEl) ? ('네 기신 ' + avoidEl + '을 함께 부르는 기운이다')
+    var rel = (dyEl && favEl && dyEl === favEl) ? ('네 용신 ' + favEl + josa(favEl) + ' 곧게 세우는 기운이다')
+      : (dyEl && avoidEl && dyEl === avoidEl) ? ('네 기신 ' + avoidEl + josa(avoidEl) + ' 함께 부르는 기운이다')
       : (dyEl ? ('용신 ' + (favEl || '木') + '과 ' + dyEl + '이 서로의 자리를 다투는 기운이다') : '오행이 고르게 도는 기운이다');
     var dayEl = '—';
     try { dayEl = ELEMS[elem(x.chart.day.s)]; } catch (e) {}
     var lines = [
-      ganji + ' 대운이 들어섰다. ' + dayEl + '을 쓰는 원국에 이 기운은 ' + rel + '.',
+      ganji + ' 대운이 들어섰다. ' + dayEl + josa(dayEl) + ' 쓰는 원국에 이 기운은 ' + rel + '.',
       ADVICE[tone],
       '이 십 년 중 ' + target + '세 전후로 ' + HINT[topic] + ' 찾아올 것이다. 그때 무엇을 붙들지 미리 정해 두어라.'
     ];
