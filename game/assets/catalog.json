@@ -1,12 +1,15 @@
 {
  "game": "동명록 인생극장 (game/index.html)",
- "version": "v4.9.5-cinema49",
- "generated": "2026-12-07",
+ "version": "v5.1-cinema49",
+ "generated": "2026-12-08",
  "entry": "game/index.html",
  "notes": [
   "base/ · batch01~04/ 는 game/index.html 안의 ART30 배열에서 추출한 원화이며 파일명의 숫자가 곧 ART30 인덱스(또는 art id)다.",
   "index.html 은 base64를 모두 ./assets/art/... 상대 경로로 바꿔 1.2MB 로 경량화했다.",
-  "batch07_08/ 은 후보 64장이며 게임 ART30 에 아직 등록되지 않았다(hold)."
+  "batch07_08/ 은 후보 64장이며 게임 ART30 에 아직 등록되지 않았다(hold).",
+  "2026-12-08: 추가 원화 400장 중 64장은 batch07_08 기존 파일과 SHA-256 동일하여 중복 저장하지 않았다(기존 경로 유지). 신규 336장은 batch05/06/09~14 폴더에 배치.",
+  "신규 336장 중 222장은 제목/성별/나이/연대/직업/주거수준/동반 가족 조건을 strict49 레이어(v5.1)에 등록했고, 가족 구성이 확정되지 않은 114장은 hold로 보관한다(엉뚱한 가족 컷 방지).",
+  "v5.1은 대체(fallback) 선택에도 성별 고정·나이·연대 허용범위를 적용해 다른 시대/연령 원화가 억지로 뜨는 문제를 줄였다."
  ],
  "id_space": {
   "base": "ART30[0..119] (ART30 16 + NEW33 16 + NEW34 16 + NEW41 16 + NEW42 16 + NEW43 16 + NEW46 16 + newArt48 8)",
@@ -17,7 +20,8 @@
   "batch02": "ART30[6000..6078] — ART502_BATCH",
   "batch03": "ART30[7000..7021] — ART503_BATCH",
   "batch04": "ART30[8000..8111] — ART504_BATCH",
-  "batch07_08": "ID 미부여 후보 64장 (candidate_0448 … candidate_0511)"
+  "batch07_08": "ID 미부여 후보 64장 (candidate_0448 … candidate_0511)",
+  "batch05_14": "ART30[9200..9535] — 추가 원화 336장 (DM_0401~DM_0800 중 교차 중복 64장 제외)"
  },
  "folders": {
   "base": {
@@ -239,15 +243,94 @@
     "candidate_pending_event_mapping": 64
    },
    "bytes": 9919290,
-   "note": "batch07·08 후보 64장. 이벤트 매핑 전(candidate_pending_event_mapping) · ID 미부여"
+   "note": "batch07·08 후보 64장. 이벤트 매핑 전(candidate_pending_event_mapping) · ID 미부여",
+   "dup_of_new_zip": 64
+  },
+  "batch05": {
+   "files": 11,
+   "active": 11,
+   "hold": 0,
+   "id_range": [
+    9000,
+    9010
+   ],
+   "bytes": 2578730
+  },
+  "batch06": {
+   "files": 36,
+   "active": 36,
+   "hold": 0,
+   "id_range": [
+    9011,
+    9046
+   ],
+   "bytes": 9552806
+  },
+  "batch09": {
+   "files": 42,
+   "active": 42,
+   "hold": 0,
+   "id_range": [
+    9111,
+    9152
+   ],
+   "bytes": 3887550
+  },
+  "batch10": {
+   "files": 29,
+   "active": 29,
+   "hold": 0,
+   "id_range": [
+    9153,
+    9181
+   ],
+   "bytes": 3721294
+  },
+  "batch11": {
+   "files": 36,
+   "active": 36,
+   "hold": 0,
+   "id_range": [
+    9182,
+    9217
+   ],
+   "bytes": 5959578
+  },
+  "batch12": {
+   "files": 37,
+   "active": 37,
+   "hold": 0,
+   "id_range": [
+    9218,
+    9254
+   ],
+   "bytes": 2286071
+  },
+  "batch13": {
+   "files": 129,
+   "active": 129,
+   "hold": 0,
+   "id_range": [
+    9255,
+    9383
+   ],
+   "bytes": 4649038
+  },
+  "batch14": {
+   "files": 16,
+   "active": 16,
+   "hold": 0,
+   "id_range": [
+    9384,
+    9399
+   ],
+   "bytes": 314660
   }
  },
  "totals": {
-  "files": 488,
-  "registered_in_game": 424,
-  "pending_candidates": 64,
-  "bytes_registered": 11934256,
-  "bytes_pending": 9919290
+  "files": 824,
+  "active": 524,
+  "hold": 300
  },
  "resolution": {
   "registered": {
@@ -405,9 +488,9 @@
   "format": "WebP (VP8/VP8L), 그대로 <img src> 로 사용. 투명도 없음."
  },
  "active_hold": {
-  "registered_active": 302,
-  "registered_hold": 122,
-  "pending_all_hold": 64,
+  "registered_active": 524,
+  "registered_hold": 300,
+  "pending_all_hold": 0,
   "by_batch": {
    "base": {
     "active": 153,
@@ -428,6 +511,42 @@
    "batch04": {
     "active": 42,
     "hold": 70
+   },
+   "batch07_08": {
+    "active": 0,
+    "hold": 64
+   },
+   "batch05": {
+    "active": 1,
+    "hold": 10
+   },
+   "batch06": {
+    "active": 25,
+    "hold": 11
+   },
+   "batch09": {
+    "active": 41,
+    "hold": 1
+   },
+   "batch10": {
+    "active": 18,
+    "hold": 11
+   },
+   "batch11": {
+    "active": 32,
+    "hold": 4
+   },
+   "batch12": {
+    "active": 29,
+    "hold": 8
+   },
+   "batch13": {
+    "active": 60,
+    "hold": 69
+   },
+   "batch14": {
+    "active": 16,
+    "hold": 0
    }
   }
  },
@@ -10033,6 +10152,9225 @@
    "hold": true,
    "hold_reason": "candidate_pending_event_mapping",
    "source": "a_detailed_comic_style_illustration_collage_wide.png"
+  },
+  {
+   "id": "9200",
+   "file": "assets/art/batch05/DM_0401.webp",
+   "folder": "batch05",
+   "group": "batch05-14",
+   "index": 9200,
+   "assetId": "DM_0401",
+   "title": "가정 출산",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1955,
+    1979
+   ],
+   "width": 1280,
+   "height": 720,
+   "bytes": 209924,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9201",
+   "file": "assets/art/batch05/DM_0402.webp",
+   "folder": "batch05",
+   "group": "batch05-14",
+   "index": 9201,
+   "assetId": "DM_0402",
+   "title": "딸의 숙제와 아버지 귀가",
+   "category": "가족·인연·출산",
+   "sex": "role_review_required",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1975,
+    1989
+   ],
+   "width": 1280,
+   "height": 720,
+   "bytes": 284152,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9202",
+   "file": "assets/art/batch05/DM_0403.webp",
+   "folder": "batch05",
+   "group": "batch05-14",
+   "index": 9202,
+   "assetId": "DM_0403",
+   "title": "어머니가 수험생 아들을 응원",
+   "category": "가족·인연·출산",
+   "sex": "role_review_required",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1980,
+    1999
+   ],
+   "width": 1280,
+   "height": 720,
+   "bytes": 205150,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9203",
+   "file": "assets/art/batch05/DM_0404.webp",
+   "folder": "batch05",
+   "group": "batch05-14",
+   "index": 9203,
+   "assetId": "DM_0404",
+   "title": "입영 직전 가족과 작별",
+   "category": "군복무·이동·유학",
+   "sex": "role_review_required",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1990,
+    2015
+   ],
+   "width": 1280,
+   "height": 720,
+   "bytes": 228598,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9204",
+   "file": "assets/art/batch05/DM_0405.webp",
+   "folder": "batch05",
+   "group": "batch05-14",
+   "index": 9204,
+   "assetId": "DM_0405",
+   "title": "현대 한옥 야외 결혼식",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    23,
+    39
+   ],
+   "years": [
+    2010,
+    2035
+   ],
+   "width": 1280,
+   "height": 720,
+   "bytes": 180488,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9205",
+   "file": "assets/art/batch05/DM_0406.webp",
+   "folder": "batch05",
+   "group": "batch05-14",
+   "index": 9205,
+   "assetId": "DM_0406",
+   "title": "신생아와 젊은 부부",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    22,
+    39
+   ],
+   "years": [
+    2000,
+    2035
+   ],
+   "width": 1280,
+   "height": 720,
+   "bytes": 209634,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9206",
+   "file": "assets/art/batch05/DM_0407.webp",
+   "folder": "batch05",
+   "group": "batch05-14",
+   "index": 9206,
+   "assetId": "DM_0407",
+   "title": "부부 식품 제조 사업",
+   "category": "경제·사업·재산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    2000,
+    2035
+   ],
+   "width": 1280,
+   "height": 720,
+   "bytes": 218970,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9207",
+   "file": "assets/art/batch05/DM_0408.webp",
+   "folder": "batch05",
+   "group": "batch05-14",
+   "index": 9207,
+   "assetId": "DM_0408",
+   "title": "부부와 두 자녀의 교육비 계산",
+   "category": "경제·사업·재산",
+   "sex": "F",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    1990,
+    2010
+   ],
+   "width": 1280,
+   "height": 720,
+   "bytes": 234622,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9208",
+   "file": "assets/art/batch05/DM_0409.webp",
+   "folder": "batch05",
+   "group": "batch05-14",
+   "index": 9208,
+   "assetId": "DM_0409",
+   "title": "아들의 해외 출국 배웅",
+   "category": "군복무·이동·유학",
+   "sex": "role_review_required",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    2005,
+    2035
+   ],
+   "width": 1280,
+   "height": 720,
+   "bytes": 186796,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9209",
+   "file": "assets/art/batch05/DM_0410.webp",
+   "folder": "batch05",
+   "group": "batch05-14",
+   "index": 9209,
+   "assetId": "DM_0410",
+   "title": "노년 남성의 마지막 인사",
+   "category": "건강·질병·이별",
+   "sex": "M",
+   "age": [
+    75,
+    100
+   ],
+   "years": [
+    2000,
+    2035
+   ],
+   "width": 1280,
+   "height": 720,
+   "bytes": 237758,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "bereaved",
+    "farewell"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9210",
+   "file": "assets/art/batch05/DM_0411.webp",
+   "folder": "batch05",
+   "group": "batch05-14",
+   "index": 9210,
+   "assetId": "DM_0411",
+   "title": "교복 차림 남녀 학생의 학교생활",
+   "category": "유년·학업·진학",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    13,
+    18
+   ],
+   "years": [
+    1970,
+    1982
+   ],
+   "width": 1280,
+   "height": 853,
+   "bytes": 382638,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9211",
+   "file": "assets/art/batch06/DM_0412.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9211,
+   "assetId": "DM_0412",
+   "title": "봉제공장 재봉 작업",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    18,
+    34
+   ],
+   "years": [
+    1965,
+    1985
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 367936,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9212",
+   "file": "assets/art/batch06/DM_0413.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9212,
+   "assetId": "DM_0413",
+   "title": "피란민 가족의 임시거처 식사",
+   "category": "역사·사회 변화",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    5,
+    45
+   ],
+   "years": [
+    1950,
+    1953
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 547496,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9213",
+   "file": "assets/art/batch06/DM_0414.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9213,
+   "assetId": "DM_0414",
+   "title": "피란 열차역의 네 가족",
+   "category": "역사·사회 변화",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    5,
+    45
+   ],
+   "years": [
+    1950,
+    1953
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 412868,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9214",
+   "file": "assets/art/batch06/DM_0415.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9214,
+   "assetId": "DM_0415",
+   "title": "피란 열차역에서 아기를 업은 가족",
+   "category": "역사·사회 변화",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    5,
+    45
+   ],
+   "years": [
+    1950,
+    1953
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 474736,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9215",
+   "file": "assets/art/batch06/DM_0416.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9215,
+   "assetId": "DM_0416",
+   "title": "CRT 사무실에서 서류 검토",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    22,
+    35
+   ],
+   "years": [
+    1990,
+    1999
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 370284,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9216",
+   "file": "assets/art/batch06/DM_0417.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9216,
+   "assetId": "DM_0417",
+   "title": "여성 기계가공 근로자",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    18,
+    35
+   ],
+   "years": [
+    1965,
+    1985
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 383676,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9217",
+   "file": "assets/art/batch06/DM_0418.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9217,
+   "assetId": "DM_0418",
+   "title": "교정에서 친구와 대화",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    13,
+    18
+   ],
+   "years": [
+    1975,
+    1982
+   ],
+   "width": 1024,
+   "height": 1536,
+   "bytes": 405734,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9218",
+   "file": "assets/art/batch06/DM_0419.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9218,
+   "assetId": "DM_0419",
+   "title": "국어 공책에 글쓰는 남학생",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    8,
+    12
+   ],
+   "years": [
+    1965,
+    1979
+   ],
+   "width": 1024,
+   "height": 1536,
+   "bytes": 400168,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9219",
+   "file": "assets/art/batch06/DM_0420.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9219,
+   "assetId": "DM_0420",
+   "title": "선배와 기계 정비",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    18,
+    34
+   ],
+   "years": [
+    1970,
+    1989
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 403134,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9220",
+   "file": "assets/art/batch06/DM_0421.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9220,
+   "assetId": "DM_0421",
+   "title": "공장 선반 작업",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    18,
+    34
+   ],
+   "years": [
+    1965,
+    1985
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 324982,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9221",
+   "file": "assets/art/batch06/DM_0422.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9221,
+   "assetId": "DM_0422",
+   "title": "여학생의 교실 필기",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    8,
+    12
+   ],
+   "years": [
+    1960,
+    1975
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 373470,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9222",
+   "file": "assets/art/batch06/DM_0423.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9222,
+   "assetId": "DM_0423",
+   "title": "남녀 학생이 함께 공부하는 교실",
+   "category": "유년·학업·진학",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    8,
+    12
+   ],
+   "years": [
+    1960,
+    1980
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 442424,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9223",
+   "file": "assets/art/batch06/DM_0424.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9223,
+   "assetId": "DM_0424",
+   "title": "전화와 서류를 동시에 처리하는 사무원",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    22,
+    35
+   ],
+   "years": [
+    1990,
+    1999
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 418918,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9224",
+   "file": "assets/art/batch06/DM_0425.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9224,
+   "assetId": "DM_0425",
+   "title": "골목에서 친구와 하교",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    13,
+    18
+   ],
+   "years": [
+    1960,
+    1975
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 498472,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9225",
+   "file": "assets/art/batch06/DM_0426.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9225,
+   "assetId": "DM_0426",
+   "title": "카페에서 대화하는 청년 남녀",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    20,
+    34
+   ],
+   "years": [
+    1998,
+    2008
+   ],
+   "width": 1024,
+   "height": 1536,
+   "bytes": 421404,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9226",
+   "file": "assets/art/batch06/DM_0427.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9226,
+   "assetId": "DM_0427",
+   "title": "전통 가옥 골목에서 책을 든 소녀",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    8,
+    14
+   ],
+   "years": [
+    1900,
+    1930
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 507302,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "childhood"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9227",
+   "file": "assets/art/batch06/DM_0428.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9227,
+   "assetId": "DM_0428",
+   "title": "농촌 마당에서 나무 자동차로 놀이",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    4,
+    8
+   ],
+   "years": [
+    1900,
+    1960
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 546832,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9228",
+   "file": "assets/art/batch06/DM_0429.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9228,
+   "assetId": "DM_0429",
+   "title": "농촌 시장의 부모와 세 자녀",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    4,
+    40
+   ],
+   "years": [
+    1900,
+    1930
+   ],
+   "width": 1024,
+   "height": 1536,
+   "bytes": 586000,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9229",
+   "file": "assets/art/batch06/DM_0430.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9229,
+   "assetId": "DM_0430",
+   "title": "농촌 우물에서 물을 긷는 소녀",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    7,
+    12
+   ],
+   "years": [
+    1945,
+    1965
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 514068,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9230",
+   "file": "assets/art/batch06/DM_0431.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9230,
+   "assetId": "DM_0431",
+   "title": "농촌 시장에서 어머니와 아들이 장보기",
+   "category": "가족·인연·출산",
+   "sex": "M",
+   "age": [
+    4,
+    9
+   ],
+   "years": [
+    1900,
+    1940
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 629188,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9231",
+   "file": "assets/art/batch06/DM_0432.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9231,
+   "assetId": "DM_0432",
+   "title": "베틀로 천을 짜는 여성",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    20,
+    40
+   ],
+   "years": [
+    1900,
+    1955
+   ],
+   "width": 304,
+   "height": 304,
+   "bytes": 38112,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "art"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9232",
+   "file": "assets/art/batch06/DM_0433.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9232,
+   "assetId": "DM_0433",
+   "title": "논에서 모를 심는 남성",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    25,
+    49
+   ],
+   "years": [
+    1900,
+    1975
+   ],
+   "width": 303,
+   "height": 304,
+   "bytes": 40042,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9233",
+   "file": "assets/art/batch06/DM_0434.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9233,
+   "assetId": "DM_0434",
+   "title": "주판으로 계산하는 여성 상인",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    25,
+    45
+   ],
+   "years": [
+    1920,
+    1975
+   ],
+   "width": 303,
+   "height": 304,
+   "bytes": 38490,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9234",
+   "file": "assets/art/batch06/DM_0435.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9234,
+   "assetId": "DM_0435",
+   "title": "자전거를 수리하는 남성",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    30,
+    59
+   ],
+   "years": [
+    1930,
+    1985
+   ],
+   "width": 304,
+   "height": 304,
+   "bytes": 38154,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9235",
+   "file": "assets/art/batch06/DM_0436.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9235,
+   "assetId": "DM_0436",
+   "title": "노인 환자를 돌보는 간호사",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    22,
+    40
+   ],
+   "years": [
+    1950,
+    1975
+   ],
+   "width": 304,
+   "height": 303,
+   "bytes": 25760,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9236",
+   "file": "assets/art/batch06/DM_0437.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9236,
+   "assetId": "DM_0437",
+   "title": "칠판 앞 남성 교사",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    25,
+    45
+   ],
+   "years": [
+    1950,
+    1985
+   ],
+   "width": 303,
+   "height": 303,
+   "bytes": 28656,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9237",
+   "file": "assets/art/batch06/DM_0438.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9237,
+   "assetId": "DM_0438",
+   "title": "재봉틀로 옷을 만드는 여성",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    18,
+    35
+   ],
+   "years": [
+    1960,
+    1985
+   ],
+   "width": 303,
+   "height": 303,
+   "bytes": 32008,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "art"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9238",
+   "file": "assets/art/batch06/DM_0439.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9238,
+   "assetId": "DM_0439",
+   "title": "버스를 운전하는 중년 남성",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    35,
+    59
+   ],
+   "years": [
+    1960,
+    1985
+   ],
+   "width": 304,
+   "height": 303,
+   "bytes": 30064,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9239",
+   "file": "assets/art/batch06/DM_0440.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9239,
+   "assetId": "DM_0440",
+   "title": "타자기를 사용하는 여성 사무원",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    22,
+    39
+   ],
+   "years": [
+    1975,
+    1990
+   ],
+   "width": 304,
+   "height": 303,
+   "bytes": 28966,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9240",
+   "file": "assets/art/batch06/DM_0441.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9240,
+   "assetId": "DM_0441",
+   "title": "공사장에서 설계도를 보는 남성",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    30,
+    55
+   ],
+   "years": [
+    1975,
+    2000
+   ],
+   "width": 303,
+   "height": 303,
+   "bytes": 34478,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9241",
+   "file": "assets/art/batch06/DM_0442.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9241,
+   "assetId": "DM_0442",
+   "title": "약국에서 약을 준비하는 여성",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    25,
+    45
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 303,
+   "height": 303,
+   "bytes": 26442,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "doctor"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9242",
+   "file": "assets/art/batch06/DM_0443.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9242,
+   "assetId": "DM_0443",
+   "title": "식당에서 요리하는 중년 남성",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    35,
+    59
+   ],
+   "years": [
+    1980,
+    2026
+   ],
+   "width": 304,
+   "height": 303,
+   "bytes": 31962,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9243",
+   "file": "assets/art/batch06/DM_0444.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9243,
+   "assetId": "DM_0444",
+   "title": "컴퓨터 코드를 작성하는 여성",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    22,
+    40
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 304,
+   "height": 304,
+   "bytes": 32726,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9244",
+   "file": "assets/art/batch06/DM_0445.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9244,
+   "assetId": "DM_0445",
+   "title": "환자에게 설명하는 남성 의사",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 303,
+   "height": 304,
+   "bytes": 28992,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9245",
+   "file": "assets/art/batch06/DM_0446.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9245,
+   "assetId": "DM_0446",
+   "title": "물류창고에서 태블릿으로 검수하는 여성",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    22,
+    44
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 303,
+   "height": 304,
+   "bytes": 31760,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9246",
+   "file": "assets/art/batch06/DM_0447.webp",
+   "folder": "batch06",
+   "group": "batch05-14",
+   "index": 9246,
+   "assetId": "DM_0447",
+   "title": "도시 옥상에서 텃밭을 돌보는 노인",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    65,
+    85
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 304,
+   "height": 304,
+   "bytes": 37102,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "care"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9311",
+   "file": "assets/art/batch09/DM_0512.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9311,
+   "assetId": "DM_0512",
+   "title": "컴퓨터 직업교육",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 265,
+   "bytes": 29896,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9312",
+   "file": "assets/art/batch09/DM_0513.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9312,
+   "assetId": "DM_0513",
+   "title": "입사지원서 검토",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 265,
+   "bytes": 24382,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "jobsearch"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9313",
+   "file": "assets/art/batch09/DM_0514.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9313,
+   "assetId": "DM_0514",
+   "title": "마트 계산원",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 265,
+   "bytes": 30164,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9314",
+   "file": "assets/art/batch09/DM_0515.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9314,
+   "assetId": "DM_0515",
+   "title": "공장 품질검사",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 265,
+   "bytes": 30790,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9315",
+   "file": "assets/art/batch09/DM_0516.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9315,
+   "assetId": "DM_0516",
+   "title": "동물 진료",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    25,
+    44
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 265,
+   "bytes": 27178,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9316",
+   "file": "assets/art/batch09/DM_0517.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9316,
+   "assetId": "DM_0517",
+   "title": "약국 조제 준비",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 265,
+   "bytes": 28306,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "doctor"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9317",
+   "file": "assets/art/batch09/DM_0518.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9317,
+   "assetId": "DM_0518",
+   "title": "교량 건설 현장",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 265,
+   "bytes": 31046,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9318",
+   "file": "assets/art/batch09/DM_0519.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9318,
+   "assetId": "DM_0519",
+   "title": "법률 서류 검토",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 265,
+   "bytes": 25372,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9319",
+   "file": "assets/art/batch09/DM_0520.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9319,
+   "assetId": "DM_0520",
+   "title": "치과 진료",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 266,
+   "bytes": 27958,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9320",
+   "file": "assets/art/batch09/DM_0521.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9320,
+   "assetId": "DM_0521",
+   "title": "소프트웨어 개발",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    25,
+    39
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 266,
+   "bytes": 30138,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9321",
+   "file": "assets/art/batch09/DM_0522.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9321,
+   "assetId": "DM_0522",
+   "title": "택시 운전",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    50,
+    69
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 266,
+   "bytes": 31018,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9322",
+   "file": "assets/art/batch09/DM_0523.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9322,
+   "assetId": "DM_0523",
+   "title": "버스 운전",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 266,
+   "bytes": 29448,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9323",
+   "file": "assets/art/batch09/DM_0524.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9323,
+   "assetId": "DM_0524",
+   "title": "제빵 작업",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 266,
+   "bytes": 31358,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9324",
+   "file": "assets/art/batch09/DM_0525.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9324,
+   "assetId": "DM_0525",
+   "title": "식당 재고 확인",
+   "category": "경제·사업·재산",
+   "sex": "F",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 266,
+   "bytes": 32462,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9325",
+   "file": "assets/art/batch09/DM_0526.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9325,
+   "assetId": "DM_0526",
+   "title": "경비실 근무",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    65,
+    79
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 266,
+   "bytes": 31792,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9326",
+   "file": "assets/art/batch09/DM_0527.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9326,
+   "assetId": "DM_0527",
+   "title": "건물 청소",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    45,
+    64
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 356,
+   "height": 266,
+   "bytes": 32792,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9327",
+   "file": "assets/art/batch09/DM_0528.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9327,
+   "assetId": "DM_0528",
+   "title": "중년 남성 재정난",
+   "category": "경제·사업·재산",
+   "sex": "M",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2005,
+    2025
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 148568,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "crisis",
+    "debt"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9328",
+   "file": "assets/art/batch09/DM_0529.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9328,
+   "assetId": "DM_0529",
+   "title": "건축가의 성취",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 324554,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9329",
+   "file": "assets/art/batch09/DM_0530.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9329,
+   "assetId": "DM_0530",
+   "title": "노년 뜨개질 교실",
+   "category": "노년·여가·회고",
+   "sex": "F",
+   "age": [
+    65,
+    85
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 392768,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "old",
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9330",
+   "file": "assets/art/batch09/DM_0531.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9330,
+   "assetId": "DM_0531",
+   "title": "손님이 많은 식당",
+   "category": "경제·사업·재산",
+   "sex": "M",
+   "age": [
+    45,
+    64
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 327618,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9331",
+   "file": "assets/art/batch09/DM_0532.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9331,
+   "assetId": "DM_0532",
+   "title": "노년 남성의 소박한 식사",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    70,
+    90
+   ],
+   "years": [
+    1995,
+    2025
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 318872,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "old",
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9332",
+   "file": "assets/art/batch09/DM_0533.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9332,
+   "assetId": "DM_0533",
+   "title": "건축 프로젝트 성과 발표",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    35,
+    55
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 505144,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9333",
+   "file": "assets/art/batch09/DM_0534.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9333,
+   "assetId": "DM_0534",
+   "title": "노년 여성의 화초 돌보기",
+   "category": "노년·여가·회고",
+   "sex": "F",
+   "age": [
+    65,
+    85
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 598592,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "care"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9334",
+   "file": "assets/art/batch09/DM_0535.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9334,
+   "assetId": "DM_0535",
+   "title": "중년 임원의 만족",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    45,
+    64
+   ],
+   "years": [
+    2005,
+    2025
+   ],
+   "width": 504,
+   "height": 334,
+   "bytes": 44664,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9335",
+   "file": "assets/art/batch09/DM_0536.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9335,
+   "assetId": "DM_0536",
+   "title": "여유 있는 중년 여성",
+   "category": "주거·생활환경",
+   "sex": "F",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2005,
+    2025
+   ],
+   "width": 510,
+   "height": 334,
+   "bytes": 54446,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9336",
+   "file": "assets/art/batch09/DM_0537.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9336,
+   "assetId": "DM_0537",
+   "title": "건설현장 피로",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2005,
+    2025
+   ],
+   "width": 503,
+   "height": 334,
+   "bytes": 55154,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9337",
+   "file": "assets/art/batch09/DM_0538.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9337,
+   "assetId": "DM_0538",
+   "title": "시장 분식 판매",
+   "category": "경제·사업·재산",
+   "sex": "F",
+   "age": [
+    45,
+    64
+   ],
+   "years": [
+    2005,
+    2025
+   ],
+   "width": 504,
+   "height": 318,
+   "bytes": 54124,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9338",
+   "file": "assets/art/batch09/DM_0539.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9338,
+   "assetId": "DM_0539",
+   "title": "중년 남성 혼자 식사",
+   "category": "주거·생활환경",
+   "sex": "M",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2005,
+    2025
+   ],
+   "width": 510,
+   "height": 318,
+   "bytes": 35428,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9339",
+   "file": "assets/art/batch09/DM_0540.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9339,
+   "assetId": "DM_0540",
+   "title": "중년 여성의 공부",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2005,
+    2025
+   ],
+   "width": 503,
+   "height": 318,
+   "bytes": 46982,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "school"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9340",
+   "file": "assets/art/batch09/DM_0541.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9340,
+   "assetId": "DM_0541",
+   "title": "노년 남성과 반려견",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    65,
+    85
+   ],
+   "years": [
+    2005,
+    2025
+   ],
+   "width": 504,
+   "height": 354,
+   "bytes": 61662,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "old",
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9341",
+   "file": "assets/art/batch09/DM_0542.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9341,
+   "assetId": "DM_0542",
+   "title": "비 오는 날의 노년",
+   "category": "노년·여가·회고",
+   "sex": "F",
+   "age": [
+    70,
+    90
+   ],
+   "years": [
+    2005,
+    2025
+   ],
+   "width": 510,
+   "height": 354,
+   "bytes": 49790,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9342",
+   "file": "assets/art/batch09/DM_0543.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9342,
+   "assetId": "DM_0543",
+   "title": "노년 사진 취미",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    65,
+    80
+   ],
+   "years": [
+    2005,
+    2025
+   ],
+   "width": 503,
+   "height": 354,
+   "bytes": 75004,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "memory"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9343",
+   "file": "assets/art/batch09/DM_0544.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9343,
+   "assetId": "DM_0544",
+   "title": "기업 성장 축하",
+   "category": "경제·사업·재산",
+   "sex": "M",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 300,
+   "height": 356,
+   "bytes": 32510,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "celebrate",
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9344",
+   "file": "assets/art/batch09/DM_0545.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9344,
+   "assetId": "DM_0545",
+   "title": "의사의 진료 보람",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 298,
+   "height": 356,
+   "bytes": 29730,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9345",
+   "file": "assets/art/batch09/DM_0546.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9345,
+   "assetId": "DM_0546",
+   "title": "교사의 졸업 축하",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 300,
+   "height": 356,
+   "bytes": 25468,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9346",
+   "file": "assets/art/batch09/DM_0547.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9346,
+   "assetId": "DM_0547",
+   "title": "기술자의 프로젝트 성취",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 296,
+   "height": 356,
+   "bytes": 34964,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9347",
+   "file": "assets/art/batch09/DM_0548.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9347,
+   "assetId": "DM_0548",
+   "title": "식당 운영 성취",
+   "category": "경제·사업·재산",
+   "sex": "F",
+   "age": [
+    45,
+    64
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 299,
+   "height": 356,
+   "bytes": 42338,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9348",
+   "file": "assets/art/batch09/DM_0549.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9348,
+   "assetId": "DM_0549",
+   "title": "파산 서류 앞 고민",
+   "category": "경제·사업·재산",
+   "sex": "M",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 300,
+   "height": 355,
+   "bytes": 26992,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9349",
+   "file": "assets/art/batch09/DM_0550.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9349,
+   "assetId": "DM_0550",
+   "title": "구조조정 퇴사",
+   "category": "경제·사업·재산",
+   "sex": "M",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 298,
+   "height": 355,
+   "bytes": 27418,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "layoff"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9350",
+   "file": "assets/art/batch09/DM_0551.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9350,
+   "assetId": "DM_0551",
+   "title": "의료진의 과로",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    25,
+    44
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 300,
+   "height": 355,
+   "bytes": 25240,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "doctor"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9351",
+   "file": "assets/art/batch09/DM_0552.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9351,
+   "assetId": "DM_0552",
+   "title": "현장 부상",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    35,
+    59
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 296,
+   "height": 355,
+   "bytes": 38090,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9352",
+   "file": "assets/art/batch09/DM_0553.webp",
+   "folder": "batch09",
+   "group": "batch05-14",
+   "index": 9352,
+   "assetId": "DM_0553",
+   "title": "가게 매출 부진",
+   "category": "경제·사업·재산",
+   "sex": "F",
+   "age": [
+    45,
+    64
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 299,
+   "height": 355,
+   "bytes": 37330,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9353",
+   "file": "assets/art/batch10/DM_0554.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9353,
+   "assetId": "DM_0554",
+   "title": "재취업 컴퓨터 교육",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    1990,
+    1999
+   ],
+   "width": 1200,
+   "height": 900,
+   "bytes": 237498,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9354",
+   "file": "assets/art/batch10/DM_0555.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9354,
+   "assetId": "DM_0555",
+   "title": "딸의 해외 출국",
+   "category": "군복무·이동·유학",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2001,
+    2025
+   ],
+   "width": 1200,
+   "height": 900,
+   "bytes": 256176,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9355",
+   "file": "assets/art/batch10/DM_0556.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9355,
+   "assetId": "DM_0556",
+   "title": "아들의 입영 배웅",
+   "category": "군복무·이동·유학",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    1980,
+    1995
+   ],
+   "width": 1200,
+   "height": 900,
+   "bytes": 254164,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9356",
+   "file": "assets/art/batch10/DM_0557.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9356,
+   "assetId": "DM_0557",
+   "title": "가족의 금융 위기",
+   "category": "경제·사업·재산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    1997,
+    1999
+   ],
+   "width": 1200,
+   "height": 900,
+   "bytes": 258090,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9357",
+   "file": "assets/art/batch10/DM_0558.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9357,
+   "assetId": "DM_0558",
+   "title": "재혼 가족의 식사",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    1990,
+    2005
+   ],
+   "width": 1200,
+   "height": 900,
+   "bytes": 265278,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9358",
+   "file": "assets/art/batch10/DM_0559.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9358,
+   "assetId": "DM_0559",
+   "title": "가족 사진 회고",
+   "category": "노년·여가·회고",
+   "sex": "F",
+   "age": [
+    65,
+    95
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 1200,
+   "height": 900,
+   "bytes": 298278,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9359",
+   "file": "assets/art/batch10/DM_0560.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9359,
+   "assetId": "DM_0560",
+   "title": "상속 재산 협의",
+   "category": "경제·사업·재산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    40,
+    69
+   ],
+   "years": [
+    2000,
+    2025
+   ],
+   "width": 1200,
+   "height": 900,
+   "bytes": 206814,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9360",
+   "file": "assets/art/batch10/DM_0561.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9360,
+   "assetId": "DM_0561",
+   "title": "부부의 반찬가게 재기",
+   "category": "경제·사업·재산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    1990,
+    2025
+   ],
+   "width": 1200,
+   "height": 900,
+   "bytes": 310036,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9361",
+   "file": "assets/art/batch10/DM_0562.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9361,
+   "assetId": "DM_0562",
+   "title": "노년 남성의 가족 병문안",
+   "category": "건강·질병·이별",
+   "sex": "M",
+   "age": [
+    65,
+    95
+   ],
+   "years": [
+    2000,
+    2025
+   ],
+   "width": 1200,
+   "height": 900,
+   "bytes": 228660,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9362",
+   "file": "assets/art/batch10/DM_0563.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9362,
+   "assetId": "DM_0563",
+   "title": "아들 제대 재회",
+   "category": "군복무·이동·유학",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2000,
+    2025
+   ],
+   "width": 1200,
+   "height": 900,
+   "bytes": 270818,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9363",
+   "file": "assets/art/batch10/DM_0564.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9363,
+   "assetId": "DM_0564",
+   "title": "재봉 작업",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1960,
+    1975
+   ],
+   "width": 353,
+   "height": 263,
+   "bytes": 32110,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "art"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9364",
+   "file": "assets/art/batch10/DM_0565.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9364,
+   "assetId": "DM_0565",
+   "title": "전자기기 수리",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    1965,
+    1985
+   ],
+   "width": 352,
+   "height": 263,
+   "bytes": 35922,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9365",
+   "file": "assets/art/batch10/DM_0566.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9365,
+   "assetId": "DM_0566",
+   "title": "은행 창구 업무",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1980,
+    1995
+   ],
+   "width": 353,
+   "height": 263,
+   "bytes": 23340,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9366",
+   "file": "assets/art/batch10/DM_0567.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9366,
+   "assetId": "DM_0567",
+   "title": "시내버스 운전",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    35,
+    59
+   ],
+   "years": [
+    1980,
+    1999
+   ],
+   "width": 350,
+   "height": 263,
+   "bytes": 30434,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9367",
+   "file": "assets/art/batch10/DM_0568.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9367,
+   "assetId": "DM_0568",
+   "title": "중년 여성 컴퓨터 실습",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    1990,
+    2005
+   ],
+   "width": 353,
+   "height": 264,
+   "bytes": 24258,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9368",
+   "file": "assets/art/batch10/DM_0569.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9368,
+   "assetId": "DM_0569",
+   "title": "구직 신문 읽기",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    1980,
+    2005
+   ],
+   "width": 352,
+   "height": 264,
+   "bytes": 28952,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "jobsearch"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9369",
+   "file": "assets/art/batch10/DM_0570.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9369,
+   "assetId": "DM_0570",
+   "title": "상점 셔터 잠그기",
+   "category": "경제·사업·재산",
+   "sex": "F",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    1995,
+    2025
+   ],
+   "width": 353,
+   "height": 264,
+   "bytes": 26608,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9370",
+   "file": "assets/art/batch10/DM_0571.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9370,
+   "assetId": "DM_0571",
+   "title": "정비 작업 성취",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    1995,
+    2025
+   ],
+   "width": 350,
+   "height": 264,
+   "bytes": 26820,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9371",
+   "file": "assets/art/batch10/DM_0572.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9371,
+   "assetId": "DM_0572",
+   "title": "여성 법률 업무",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    25,
+    44
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 353,
+   "height": 264,
+   "bytes": 21306,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9372",
+   "file": "assets/art/batch10/DM_0573.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9372,
+   "assetId": "DM_0573",
+   "title": "남성 간호사 업무",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    25,
+    39
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 352,
+   "height": 264,
+   "bytes": 19694,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "care"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9373",
+   "file": "assets/art/batch10/DM_0574.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9373,
+   "assetId": "DM_0574",
+   "title": "집에서 독서",
+   "category": "주거·생활환경",
+   "sex": "F",
+   "age": [
+    45,
+    64
+   ],
+   "years": [
+    2000,
+    2025
+   ],
+   "width": 353,
+   "height": 264,
+   "bytes": 27140,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "old",
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9374",
+   "file": "assets/art/batch10/DM_0575.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9374,
+   "assetId": "DM_0575",
+   "title": "이사 상자 옮기기",
+   "category": "주거·생활환경",
+   "sex": "M",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2000,
+    2025
+   ],
+   "width": 350,
+   "height": 264,
+   "bytes": 20020,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "move"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9375",
+   "file": "assets/art/batch10/DM_0576.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9375,
+   "assetId": "DM_0576",
+   "title": "노년 텃밭 가꾸기",
+   "category": "노년·여가·회고",
+   "sex": "F",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    1990,
+    2025
+   ],
+   "width": 353,
+   "height": 265,
+   "bytes": 43282,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "old",
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9376",
+   "file": "assets/art/batch10/DM_0577.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9376,
+   "assetId": "DM_0577",
+   "title": "노년 공원 운동",
+   "category": "건강·질병·이별",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 352,
+   "height": 265,
+   "bytes": 32840,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "walk"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9377",
+   "file": "assets/art/batch10/DM_0578.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9377,
+   "assetId": "DM_0578",
+   "title": "여성 사무 업무",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 353,
+   "height": 265,
+   "bytes": 23196,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9378",
+   "file": "assets/art/batch10/DM_0579.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9378,
+   "assetId": "DM_0579",
+   "title": "노년 급식 봉사",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    2010,
+    2025
+   ],
+   "width": 350,
+   "height": 265,
+   "bytes": 26024,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "old",
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9379",
+   "file": "assets/art/batch10/DM_0580.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9379,
+   "assetId": "DM_0580",
+   "title": "중년 남성 직업훈련",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    1995,
+    2005
+   ],
+   "width": 1200,
+   "height": 800,
+   "bytes": 187014,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "jobsearch"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9380",
+   "file": "assets/art/batch10/DM_0581.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9380,
+   "assetId": "DM_0581",
+   "title": "노년 남성 가족 사진 회고",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    65,
+    95
+   ],
+   "years": [
+    1975,
+    2005
+   ],
+   "width": 1200,
+   "height": 800,
+   "bytes": 243026,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9381",
+   "file": "assets/art/batch10/DM_0582.webp",
+   "folder": "batch10",
+   "group": "batch05-14",
+   "index": 9381,
+   "assetId": "DM_0582",
+   "title": "노부부 사진첩 회고",
+   "category": "노년·여가·회고",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    65,
+    95
+   ],
+   "years": [
+    1990,
+    2025
+   ],
+   "width": 1200,
+   "height": 800,
+   "bytes": 263496,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9382",
+   "file": "assets/art/batch11/DM_0583.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9382,
+   "assetId": "DM_0583",
+   "title": "대학원 합격·부모와 캠퍼스 방문",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    22,
+    30
+   ],
+   "years": [
+    1975,
+    1985
+   ],
+   "width": 1448,
+   "height": 1086,
+   "bytes": 615582,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9383",
+   "file": "assets/art/batch11/DM_0584.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9383,
+   "assetId": "DM_0584",
+   "title": "야간 실험 연구",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    23,
+    39
+   ],
+   "years": [
+    1980,
+    1994
+   ],
+   "width": 1448,
+   "height": 1086,
+   "bytes": 430386,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9384",
+   "file": "assets/art/batch11/DM_0585.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9384,
+   "assetId": "DM_0585",
+   "title": "직장인 야간대학원 수업",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    28,
+    45
+   ],
+   "years": [
+    1990,
+    2003
+   ],
+   "width": 1448,
+   "height": 1086,
+   "bytes": 382504,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9385",
+   "file": "assets/art/batch11/DM_0586.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9385,
+   "assetId": "DM_0586",
+   "title": "해외 대학원 출국",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    22,
+    34
+   ],
+   "years": [
+    2001,
+    2026
+   ],
+   "width": 1448,
+   "height": 1086,
+   "bytes": 533760,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9386",
+   "file": "assets/art/batch11/DM_0587.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9386,
+   "assetId": "DM_0587",
+   "title": "육아와 대학원 병행",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    26,
+    42
+   ],
+   "years": [
+    2000,
+    2012
+   ],
+   "width": 1448,
+   "height": 1086,
+   "bytes": 445622,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9387",
+   "file": "assets/art/batch11/DM_0588.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9387,
+   "assetId": "DM_0588",
+   "title": "지도교수와 논문 수정 면담",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    23,
+    39
+   ],
+   "years": [
+    1985,
+    2008
+   ],
+   "width": 1448,
+   "height": 1086,
+   "bytes": 480492,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "mentor"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9388",
+   "file": "assets/art/batch11/DM_0589.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9388,
+   "assetId": "DM_0589",
+   "title": "박사 논문 심사 통과",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    27,
+    45
+   ],
+   "years": [
+    1995,
+    2026
+   ],
+   "width": 1448,
+   "height": 1086,
+   "bytes": 382956,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9389",
+   "file": "assets/art/batch11/DM_0590.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9389,
+   "assetId": "DM_0590",
+   "title": "논문 스트레스와 동료 위로",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    23,
+    37
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 1448,
+   "height": 1086,
+   "bytes": 462272,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9390",
+   "file": "assets/art/batch11/DM_0591.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9390,
+   "assetId": "DM_0591",
+   "title": "학계 진로 전환을 고민하는 여성",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    25,
+    42
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 1448,
+   "height": 1086,
+   "bytes": 470306,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "jobsearch"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9391",
+   "file": "assets/art/batch11/DM_0592.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9391,
+   "assetId": "DM_0592",
+   "title": "중년 직장인 대학원 토론",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    38,
+    55
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 1448,
+   "height": 1086,
+   "bytes": 399022,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9392",
+   "file": "assets/art/batch11/DM_0593.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9392,
+   "assetId": "DM_0593",
+   "title": "대학원 첫 등교",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    22,
+    32
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 549752,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9393",
+   "file": "assets/art/batch11/DM_0594.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9393,
+   "assetId": "DM_0594",
+   "title": "직장 병행 야간 대학원",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    30,
+    46
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 1536,
+   "height": 1024,
+   "bytes": 350232,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9394",
+   "file": "assets/art/batch11/DM_0595.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9394,
+   "assetId": "DM_0595",
+   "title": "진학 고민",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    22,
+    32
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 245,
+   "height": 194,
+   "bytes": 19190,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "jobsearch"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9395",
+   "file": "assets/art/batch11/DM_0596.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9395,
+   "assetId": "DM_0596",
+   "title": "지원서 준비",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    22,
+    34
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 248,
+   "height": 194,
+   "bytes": 19128,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "jobsearch"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9396",
+   "file": "assets/art/batch11/DM_0597.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9396,
+   "assetId": "DM_0597",
+   "title": "대학원 필기시험",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    22,
+    35
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 249,
+   "height": 194,
+   "bytes": 21254,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9397",
+   "file": "assets/art/batch11/DM_0598.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9397,
+   "assetId": "DM_0598",
+   "title": "대학원 합격 통지",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    22,
+    35
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 246,
+   "height": 194,
+   "bytes": 22460,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9398",
+   "file": "assets/art/batch11/DM_0599.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9398,
+   "assetId": "DM_0599",
+   "title": "캠퍼스 첫 방문",
+   "category": "대학원·연구",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    22,
+    55
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 248,
+   "height": 194,
+   "bytes": 25430,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9399",
+   "file": "assets/art/batch11/DM_0600.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9399,
+   "assetId": "DM_0600",
+   "title": "지도교수 면담",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    23,
+    38
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 240,
+   "height": 194,
+   "bytes": 18508,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "mentor"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9400",
+   "file": "assets/art/batch11/DM_0601.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9400,
+   "assetId": "DM_0601",
+   "title": "실험실 연구",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    23,
+    38
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 245,
+   "height": 184,
+   "bytes": 20056,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9401",
+   "file": "assets/art/batch11/DM_0602.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9401,
+   "assetId": "DM_0602",
+   "title": "도서관 문헌 조사",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    23,
+    40
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 248,
+   "height": 184,
+   "bytes": 20394,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9402",
+   "file": "assets/art/batch11/DM_0603.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9402,
+   "assetId": "DM_0603",
+   "title": "연구실 공동 연구",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    23,
+    38
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 249,
+   "height": 184,
+   "bytes": 19880,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9403",
+   "file": "assets/art/batch11/DM_0604.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9403,
+   "assetId": "DM_0604",
+   "title": "연구 난관",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    23,
+    39
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 246,
+   "height": 184,
+   "bytes": 15476,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9404",
+   "file": "assets/art/batch11/DM_0605.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9404,
+   "assetId": "DM_0605",
+   "title": "논문 작성 피로",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    23,
+    40
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 248,
+   "height": 184,
+   "bytes": 18174,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9405",
+   "file": "assets/art/batch11/DM_0606.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9405,
+   "assetId": "DM_0606",
+   "title": "장학금 수혜",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    23,
+    38
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 240,
+   "height": 184,
+   "bytes": 16866,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9406",
+   "file": "assets/art/batch11/DM_0607.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9406,
+   "assetId": "DM_0607",
+   "title": "학비와 생활비 부담",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    23,
+    39
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 245,
+   "height": 179,
+   "bytes": 17398,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9407",
+   "file": "assets/art/batch11/DM_0608.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9407,
+   "assetId": "DM_0608",
+   "title": "직장과 대학원 병행",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    27,
+    48
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 248,
+   "height": 179,
+   "bytes": 17794,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9408",
+   "file": "assets/art/batch11/DM_0609.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9408,
+   "assetId": "DM_0609",
+   "title": "육아와 학업 병행",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    26,
+    43
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 249,
+   "height": 179,
+   "bytes": 19142,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9409",
+   "file": "assets/art/batch11/DM_0610.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9409,
+   "assetId": "DM_0610",
+   "title": "국제 학회 발표",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    24,
+    50
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 246,
+   "height": 179,
+   "bytes": 16926,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9410",
+   "file": "assets/art/batch11/DM_0611.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9410,
+   "assetId": "DM_0611",
+   "title": "해외 대학원 캠퍼스",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    22,
+    36
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 248,
+   "height": 179,
+   "bytes": 21796,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9411",
+   "file": "assets/art/batch11/DM_0612.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9411,
+   "assetId": "DM_0612",
+   "title": "지도교수와 갈등",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    23,
+    40
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 240,
+   "height": 179,
+   "bytes": 15860,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "mentor"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9412",
+   "file": "assets/art/batch11/DM_0613.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9412,
+   "assetId": "DM_0613",
+   "title": "논문 심사 발표",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    24,
+    45
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 245,
+   "height": 190,
+   "bytes": 16302,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9413",
+   "file": "assets/art/batch11/DM_0614.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9413,
+   "assetId": "DM_0614",
+   "title": "학위 취득",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    24,
+    45
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 248,
+   "height": 190,
+   "bytes": 21060,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "graduation"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9414",
+   "file": "assets/art/batch11/DM_0615.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9414,
+   "assetId": "DM_0615",
+   "title": "교수 임용 도전",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 249,
+   "height": 190,
+   "bytes": 19724,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "jobsearch"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9415",
+   "file": "assets/art/batch11/DM_0616.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9415,
+   "assetId": "DM_0616",
+   "title": "기업 연구소 진출",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    25,
+    43
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 246,
+   "height": 190,
+   "bytes": 16550,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9416",
+   "file": "assets/art/batch11/DM_0617.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9416,
+   "assetId": "DM_0617",
+   "title": "박사 후 연구",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    28,
+    44
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 248,
+   "height": 190,
+   "bytes": 20664,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9417",
+   "file": "assets/art/batch11/DM_0618.webp",
+   "folder": "batch11",
+   "group": "batch05-14",
+   "index": 9417,
+   "assetId": "DM_0618",
+   "title": "학업 중단 후 진로 전환",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    24,
+    42
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 240,
+   "height": 190,
+   "bytes": 16660,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "jobsearch"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9418",
+   "file": "assets/art/batch12/DM_0619.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9418,
+   "assetId": "DM_0619",
+   "title": "1988년 옷수선 가게의 여성 재봉사",
+   "category": "노년·여가·회고",
+   "sex": "F",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    1988,
+    1988
+   ],
+   "width": 1672,
+   "height": 941,
+   "bytes": 630414,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9419",
+   "file": "assets/art/batch12/DM_0620.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9419,
+   "assetId": "DM_0620",
+   "title": "재취업 교육",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    45,
+    64
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 330,
+   "height": 214,
+   "bytes": 41598,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "jobsearch"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9420",
+   "file": "assets/art/batch12/DM_0621.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9420,
+   "assetId": "DM_0621",
+   "title": "자격증 공부",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 268,
+   "height": 214,
+   "bytes": 35999,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "jobsearch"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9421",
+   "file": "assets/art/batch12/DM_0622.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9421,
+   "assetId": "DM_0622",
+   "title": "재취업 면접",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    45,
+    64
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 298,
+   "height": 214,
+   "bytes": 29827,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9422",
+   "file": "assets/art/batch12/DM_0623.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9422,
+   "assetId": "DM_0623",
+   "title": "여성 변호사",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 297,
+   "height": 214,
+   "bytes": 33209,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9423",
+   "file": "assets/art/batch12/DM_0624.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9423,
+   "assetId": "DM_0624",
+   "title": "남성 간호사",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    25,
+    44
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 293,
+   "height": 214,
+   "bytes": 33678,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "care"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9424",
+   "file": "assets/art/batch12/DM_0625.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9424,
+   "assetId": "DM_0625",
+   "title": "자동차 정비사",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 304,
+   "height": 196,
+   "bytes": 37724,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9425",
+   "file": "assets/art/batch12/DM_0626.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9425,
+   "assetId": "DM_0626",
+   "title": "혼자 식사",
+   "category": "주거·생활환경",
+   "sex": "M",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 285,
+   "height": 196,
+   "bytes": 32920,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9426",
+   "file": "assets/art/batch12/DM_0627.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9426,
+   "assetId": "DM_0627",
+   "title": "이사",
+   "category": "주거·생활환경",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 305,
+   "height": 196,
+   "bytes": 36669,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9427",
+   "file": "assets/art/batch12/DM_0628.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9427,
+   "assetId": "DM_0628",
+   "title": "카페 개업",
+   "category": "경제·사업·재산",
+   "sex": "M",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 299,
+   "height": 196,
+   "bytes": 38484,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "contract",
+    "familybiz"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9428",
+   "file": "assets/art/batch12/DM_0629.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9428,
+   "assetId": "DM_0629",
+   "title": "사업 성장",
+   "category": "경제·사업·재산",
+   "sex": "M",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 293,
+   "height": 196,
+   "bytes": 30172,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "contract",
+    "familybiz"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9429",
+   "file": "assets/art/batch12/DM_0630.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9429,
+   "assetId": "DM_0630",
+   "title": "사업 위기",
+   "category": "경제·사업·재산",
+   "sex": "M",
+   "age": [
+    35,
+    54
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 299,
+   "height": 187,
+   "bytes": 30775,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "contract",
+    "familybiz"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9430",
+   "file": "assets/art/batch12/DM_0631.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9430,
+   "assetId": "DM_0631",
+   "title": "노년 운동",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    65,
+    85
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 289,
+   "height": 187,
+   "bytes": 34591,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "walk"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9431",
+   "file": "assets/art/batch12/DM_0632.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9431,
+   "assetId": "DM_0632",
+   "title": "텃밭 수확",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    60,
+    85
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 292,
+   "height": 187,
+   "bytes": 43383,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "old",
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9432",
+   "file": "assets/art/batch12/DM_0633.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9432,
+   "assetId": "DM_0633",
+   "title": "지역 봉사",
+   "category": "노년·여가·회고",
+   "sex": "F",
+   "age": [
+    45,
+    64
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 310,
+   "height": 187,
+   "bytes": 36798,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "old",
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9433",
+   "file": "assets/art/batch12/DM_0634.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9433,
+   "assetId": "DM_0634",
+   "title": "노년 창가 휴식",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 296,
+   "height": 187,
+   "bytes": 31752,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "old",
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9434",
+   "file": "assets/art/batch12/DM_0635.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9434,
+   "assetId": "DM_0635",
+   "title": "노부부 일상",
+   "category": "노년·여가·회고",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 295,
+   "height": 214,
+   "bytes": 40342,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9435",
+   "file": "assets/art/batch12/DM_0636.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9435,
+   "assetId": "DM_0636",
+   "title": "아들 독립",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    45,
+    64
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 297,
+   "height": 214,
+   "bytes": 37386,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9436",
+   "file": "assets/art/batch12/DM_0637.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9436,
+   "assetId": "DM_0637",
+   "title": "손주와 놀이",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    65,
+    85
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 308,
+   "height": 214,
+   "bytes": 46167,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9437",
+   "file": "assets/art/batch12/DM_0638.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9437,
+   "assetId": "DM_0638",
+   "title": "인생 기록",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 290,
+   "height": 214,
+   "bytes": 40324,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "memory"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9438",
+   "file": "assets/art/batch12/DM_0639.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9438,
+   "assetId": "DM_0639",
+   "title": "노년 병상 휴식",
+   "category": "건강·질병·이별",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 296,
+   "height": 214,
+   "bytes": 35495,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9439",
+   "file": "assets/art/batch12/DM_0640.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9439,
+   "assetId": "DM_0640",
+   "title": "어망 수선",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1910,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 63359,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9440",
+   "file": "assets/art/batch12/DM_0641.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9440,
+   "assetId": "DM_0641",
+   "title": "장터 채소 판매",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    35,
+    59
+   ],
+   "years": [
+    1910,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 63533,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9441",
+   "file": "assets/art/batch12/DM_0642.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9441,
+   "assetId": "DM_0642",
+   "title": "활판 인쇄",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    18,
+    35
+   ],
+   "years": [
+    1910,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 57017,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9442",
+   "file": "assets/art/batch12/DM_0643.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9442,
+   "assetId": "DM_0643",
+   "title": "물 긷기",
+   "category": "주거·생활환경",
+   "sex": "F",
+   "age": [
+    18,
+    35
+   ],
+   "years": [
+    1910,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 64141,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market",
+    "art"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9443",
+   "file": "assets/art/batch12/DM_0644.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9443,
+   "assetId": "DM_0644",
+   "title": "어린이 붓글씨",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    7,
+    13
+   ],
+   "years": [
+    1910,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 51663,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9444",
+   "file": "assets/art/batch12/DM_0645.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9444,
+   "assetId": "DM_0645",
+   "title": "교복 입은 학생",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    10,
+    16
+   ],
+   "years": [
+    1920,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 54139,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "school"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9445",
+   "file": "assets/art/batch12/DM_0646.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9445,
+   "assetId": "DM_0646",
+   "title": "소로 밭갈기",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    40,
+    64
+   ],
+   "years": [
+    1910,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 62786,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9446",
+   "file": "assets/art/batch12/DM_0647.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9446,
+   "assetId": "DM_0647",
+   "title": "등잔 아래 바느질",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    18,
+    39
+   ],
+   "years": [
+    1910,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 52414,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "art"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9447",
+   "file": "assets/art/batch12/DM_0648.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9447,
+   "assetId": "DM_0648",
+   "title": "전후 복구",
+   "category": "역사·사회 변화",
+   "sex": "M",
+   "age": [
+    20,
+    44
+   ],
+   "years": [
+    1953,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 60277,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "history"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9448",
+   "file": "assets/art/batch12/DM_0649.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9448,
+   "assetId": "DM_0649",
+   "title": "피란 생활 취사",
+   "category": "역사·사회 변화",
+   "sex": "F",
+   "age": [
+    30,
+    54
+   ],
+   "years": [
+    1950,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 57973,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9449",
+   "file": "assets/art/batch12/DM_0650.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9449,
+   "assetId": "DM_0650",
+   "title": "철도원",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1910,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 53583,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9450",
+   "file": "assets/art/batch12/DM_0651.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9450,
+   "assetId": "DM_0651",
+   "title": "환자 간호",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1945,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 49720,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9451",
+   "file": "assets/art/batch12/DM_0652.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9451,
+   "assetId": "DM_0652",
+   "title": "노년 농사",
+   "category": "노년·여가·회고",
+   "sex": "F",
+   "age": [
+    65,
+    85
+   ],
+   "years": [
+    1910,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 67737,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9452",
+   "file": "assets/art/batch12/DM_0653.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9452,
+   "assetId": "DM_0653",
+   "title": "노년 바구니 짜기",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    65,
+    85
+   ],
+   "years": [
+    1910,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 61250,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "old",
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9453",
+   "file": "assets/art/batch12/DM_0654.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9453,
+   "assetId": "DM_0654",
+   "title": "버스 이동",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    18,
+    35
+   ],
+   "years": [
+    1950,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 56673,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "move",
+    "away"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9454",
+   "file": "assets/art/batch12/DM_0655.webp",
+   "folder": "batch12",
+   "group": "batch05-14",
+   "index": 9454,
+   "assetId": "DM_0655",
+   "title": "성인 문해 교육",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    20,
+    44
+   ],
+   "years": [
+    1945,
+    1959
+   ],
+   "width": 374,
+   "height": 246,
+   "bytes": 52099,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9455",
+   "file": "assets/art/batch13/DM_0656.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9455,
+   "assetId": "DM_0656",
+   "title": "여성 직장 발표 성과",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 1440,
+   "height": 810,
+   "bytes": 186480,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9456",
+   "file": "assets/art/batch13/DM_0657.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9456,
+   "assetId": "DM_0657",
+   "title": "부유한 근대 한옥 가문",
+   "category": "주거·생활환경",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1920,
+    1940
+   ],
+   "width": 1440,
+   "height": 810,
+   "bytes": 399072,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9457",
+   "file": "assets/art/batch13/DM_0658.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9457,
+   "assetId": "DM_0658",
+   "title": "소박한 한옥 가족 식사",
+   "category": "주거·생활환경",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1930,
+    1959
+   ],
+   "width": 1440,
+   "height": 810,
+   "bytes": 321286,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9458",
+   "file": "assets/art/batch13/DM_0659.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9458,
+   "assetId": "DM_0659",
+   "title": "근대 도시 한옥 가족 식사",
+   "category": "주거·생활환경",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1930,
+    1959
+   ],
+   "width": 1440,
+   "height": 810,
+   "bytes": 338854,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9459",
+   "file": "assets/art/batch13/DM_0660.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9459,
+   "assetId": "DM_0660",
+   "title": "초가 부엌",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1910,
+    1960
+   ],
+   "width": 352,
+   "height": 262,
+   "bytes": 41212,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9460",
+   "file": "assets/art/batch13/DM_0661.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9460,
+   "assetId": "DM_0661",
+   "title": "소박한 한옥 방",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1910,
+    1970
+   ],
+   "width": 352,
+   "height": 262,
+   "bytes": 30604,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9461",
+   "file": "assets/art/batch13/DM_0662.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9461,
+   "assetId": "DM_0662",
+   "title": "부유한 한옥 사랑방",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1910,
+    1970
+   ],
+   "width": 352,
+   "height": 262,
+   "bytes": 39526,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9462",
+   "file": "assets/art/batch13/DM_0663.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9462,
+   "assetId": "DM_0663",
+   "title": "판잣집 마당",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1950,
+    1975
+   ],
+   "width": 352,
+   "height": 262,
+   "bytes": 40728,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9463",
+   "file": "assets/art/batch13/DM_0664.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9463,
+   "assetId": "DM_0664",
+   "title": "전구와 라디오 있는 단칸방",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1955,
+    1980
+   ],
+   "width": 352,
+   "height": 261,
+   "bytes": 34978,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9464",
+   "file": "assets/art/batch13/DM_0665.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9464,
+   "assetId": "DM_0665",
+   "title": "농촌 초가 마당",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1910,
+    1975
+   ],
+   "width": 352,
+   "height": 261,
+   "bytes": 45076,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9465",
+   "file": "assets/art/batch13/DM_0666.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9465,
+   "assetId": "DM_0666",
+   "title": "공장 기숙사",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1960,
+    1995
+   ],
+   "width": 352,
+   "height": 261,
+   "bytes": 32048,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9466",
+   "file": "assets/art/batch13/DM_0667.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9466,
+   "assetId": "DM_0667",
+   "title": "브라운관 TV 거실",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1975,
+    1999
+   ],
+   "width": 352,
+   "height": 261,
+   "bytes": 33584,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9467",
+   "file": "assets/art/batch13/DM_0668.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9467,
+   "assetId": "DM_0668",
+   "title": "초기 아파트 거실",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1985,
+    2005
+   ],
+   "width": 352,
+   "height": 261,
+   "bytes": 36050,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9468",
+   "file": "assets/art/batch13/DM_0669.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9468,
+   "assetId": "DM_0669",
+   "title": "낡은 반지하 방",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1980,
+    2026
+   ],
+   "width": 352,
+   "height": 261,
+   "bytes": 32400,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9469",
+   "file": "assets/art/batch13/DM_0670.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9469,
+   "assetId": "DM_0670",
+   "title": "밝은 아파트 거실",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 352,
+   "height": 261,
+   "bytes": 28822,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9470",
+   "file": "assets/art/batch13/DM_0671.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9470,
+   "assetId": "DM_0671",
+   "title": "고시원형 좁은 방",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 352,
+   "height": 261,
+   "bytes": 22610,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9471",
+   "file": "assets/art/batch13/DM_0672.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9471,
+   "assetId": "DM_0672",
+   "title": "현대 원룸",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 352,
+   "height": 262,
+   "bytes": 21916,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9472",
+   "file": "assets/art/batch13/DM_0673.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9472,
+   "assetId": "DM_0673",
+   "title": "벽돌 다세대 주택",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 352,
+   "height": 262,
+   "bytes": 38992,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9473",
+   "file": "assets/art/batch13/DM_0674.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9473,
+   "assetId": "DM_0674",
+   "title": "고급 전망 아파트",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 352,
+   "height": 262,
+   "bytes": 30430,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9474",
+   "file": "assets/art/batch13/DM_0675.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9474,
+   "assetId": "DM_0675",
+   "title": "현대 전원 한옥",
+   "category": "주거·생활환경",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 352,
+   "height": 262,
+   "bytes": 47042,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9475",
+   "file": "assets/art/batch13/DM_0676.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9475,
+   "assetId": "DM_0676",
+   "title": "벼 수확 농부",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    40,
+    64
+   ],
+   "years": [
+    1910,
+    1975
+   ],
+   "width": 324,
+   "height": 225,
+   "bytes": 29554,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9476",
+   "file": "assets/art/batch13/DM_0677.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9476,
+   "assetId": "DM_0677",
+   "title": "어망을 올리는 어부",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    40,
+    69
+   ],
+   "years": [
+    1940,
+    1990
+   ],
+   "width": 325,
+   "height": 225,
+   "bytes": 31076,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9477",
+   "file": "assets/art/batch13/DM_0678.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9477,
+   "assetId": "DM_0678",
+   "title": "대장간 작업",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    30,
+    55
+   ],
+   "years": [
+    1910,
+    1960
+   ],
+   "width": 324,
+   "height": 225,
+   "bytes": 23436,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9478",
+   "file": "assets/art/batch13/DM_0679.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9478,
+   "assetId": "DM_0679",
+   "title": "베 짜는 여성",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1910,
+    1960
+   ],
+   "width": 324,
+   "height": 225,
+   "bytes": 26992,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market",
+    "art"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9479",
+   "file": "assets/art/batch13/DM_0680.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9479,
+   "assetId": "DM_0680",
+   "title": "교복 입은 남학생",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    16,
+    24
+   ],
+   "years": [
+    1930,
+    1982
+   ],
+   "width": 324,
+   "height": 225,
+   "bytes": 22324,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9480",
+   "file": "assets/art/batch13/DM_0681.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9480,
+   "assetId": "DM_0681",
+   "title": "여성 선반 작업자",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1965,
+    1995
+   ],
+   "width": 325,
+   "height": 225,
+   "bytes": 24718,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9481",
+   "file": "assets/art/batch13/DM_0682.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9481,
+   "assetId": "DM_0682",
+   "title": "건설현장 기술자",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    25,
+    44
+   ],
+   "years": [
+    1970,
+    2026
+   ],
+   "width": 324,
+   "height": 225,
+   "bytes": 26496,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9482",
+   "file": "assets/art/batch13/DM_0683.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9482,
+   "assetId": "DM_0683",
+   "title": "여성 간호사와 노인 환자",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1970,
+    2005
+   ],
+   "width": 325,
+   "height": 225,
+   "bytes": 18650,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9483",
+   "file": "assets/art/batch13/DM_0684.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9483,
+   "assetId": "DM_0684",
+   "title": "군복 입은 청년",
+   "category": "군복무·이동·유학",
+   "sex": "M",
+   "age": [
+    19,
+    29
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 324,
+   "height": 225,
+   "bytes": 19546,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "military"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9484",
+   "file": "assets/art/batch13/DM_0685.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9484,
+   "assetId": "DM_0685",
+   "title": "남성 금융업무",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    25,
+    39
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 324,
+   "height": 226,
+   "bytes": 19232,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9485",
+   "file": "assets/art/batch13/DM_0686.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9485,
+   "assetId": "DM_0686",
+   "title": "여성 교사 수업",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 325,
+   "height": 226,
+   "bytes": 13842,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9486",
+   "file": "assets/art/batch13/DM_0687.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9486,
+   "assetId": "DM_0687",
+   "title": "남성 의사",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 324,
+   "height": 226,
+   "bytes": 21332,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "doctor"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9487",
+   "file": "assets/art/batch13/DM_0688.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9487,
+   "assetId": "DM_0688",
+   "title": "여성 연구원 현미경",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    25,
+    39
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 325,
+   "height": 226,
+   "bytes": 22218,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9488",
+   "file": "assets/art/batch13/DM_0689.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9488,
+   "assetId": "DM_0689",
+   "title": "남성 법조인",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 324,
+   "height": 226,
+   "bytes": 17078,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9489",
+   "file": "assets/art/batch13/DM_0690.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9489,
+   "assetId": "DM_0690",
+   "title": "남성 개발자 성취",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 324,
+   "height": 225,
+   "bytes": 20762,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9490",
+   "file": "assets/art/batch13/DM_0691.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9490,
+   "assetId": "DM_0691",
+   "title": "여성 경영직 성취",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 325,
+   "height": 225,
+   "bytes": 18132,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "contract",
+    "familybiz"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9491",
+   "file": "assets/art/batch13/DM_0692.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9491,
+   "assetId": "DM_0692",
+   "title": "남성 학위 졸업",
+   "category": "대학원·연구",
+   "sex": "M",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 324,
+   "height": 225,
+   "bytes": 25224,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "graduation"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9492",
+   "file": "assets/art/batch13/DM_0693.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9492,
+   "assetId": "DM_0693",
+   "title": "남성 수상",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    35,
+    59
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 325,
+   "height": 225,
+   "bytes": 17972,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "celebrate",
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9493",
+   "file": "assets/art/batch13/DM_0694.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9493,
+   "assetId": "DM_0694",
+   "title": "노년 남성 후배들과 대화",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    65,
+    85
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 324,
+   "height": 225,
+   "bytes": 25524,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "mentor"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9494",
+   "file": "assets/art/batch13/DM_0695.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9494,
+   "assetId": "DM_0695",
+   "title": "노년 남성 병문안",
+   "category": "건강·질병·이별",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 408,
+   "height": 304,
+   "bytes": 36226,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9495",
+   "file": "assets/art/batch13/DM_0696.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9495,
+   "assetId": "DM_0696",
+   "title": "노년 여성 가족 병문안",
+   "category": "건강·질병·이별",
+   "sex": "F",
+   "age": [
+    55,
+    85
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 408,
+   "height": 304,
+   "bytes": 37926,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9496",
+   "file": "assets/art/batch13/DM_0697.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9496,
+   "assetId": "DM_0697",
+   "title": "노년 남성 보행 재활",
+   "category": "건강·질병·이별",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 408,
+   "height": 304,
+   "bytes": 34014,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9497",
+   "file": "assets/art/batch13/DM_0698.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9497,
+   "assetId": "DM_0698",
+   "title": "노년 남성 곁 여성과 남아",
+   "category": "건강·질병·이별",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 408,
+   "height": 304,
+   "bytes": 35064,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9498",
+   "file": "assets/art/batch13/DM_0699.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9498,
+   "assetId": "DM_0699",
+   "title": "노년 남성 침상과 여성",
+   "category": "건강·질병·이별",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 408,
+   "height": 303,
+   "bytes": 38122,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9499",
+   "file": "assets/art/batch13/DM_0700.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9499,
+   "assetId": "DM_0700",
+   "title": "노년 남성 마지막 병실",
+   "category": "건강·질병·이별",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 408,
+   "height": 303,
+   "bytes": 36358,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "bereaved",
+    "farewell"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9500",
+   "file": "assets/art/batch13/DM_0701.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9500,
+   "assetId": "DM_0701",
+   "title": "남성 영정 앞 조문",
+   "category": "건강·질병·이별",
+   "sex": "F",
+   "age": [
+    30,
+    59
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 408,
+   "height": 303,
+   "bytes": 43890,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "bereaved",
+    "farewell"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9501",
+   "file": "assets/art/batch13/DM_0702.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9501,
+   "assetId": "DM_0702",
+   "title": "장례 행렬",
+   "category": "건강·질병·이별",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1960,
+    2026
+   ],
+   "width": 408,
+   "height": 303,
+   "bytes": 42938,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9502",
+   "file": "assets/art/batch13/DM_0703.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9502,
+   "assetId": "DM_0703",
+   "title": "가족 성묘",
+   "category": "건강·질병·이별",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 408,
+   "height": 304,
+   "bytes": 46614,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9503",
+   "file": "assets/art/batch13/DM_0704.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9503,
+   "assetId": "DM_0704",
+   "title": "남성 영정 추모",
+   "category": "건강·질병·이별",
+   "sex": "F",
+   "age": [
+    35,
+    59
+   ],
+   "years": [
+    1970,
+    2026
+   ],
+   "width": 408,
+   "height": 304,
+   "bytes": 36994,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "bereaved",
+    "farewell"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9504",
+   "file": "assets/art/batch13/DM_0705.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9504,
+   "assetId": "DM_0705",
+   "title": "노부부 차 마시기",
+   "category": "노년·여가·회고",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    1980,
+    2026
+   ],
+   "width": 408,
+   "height": 304,
+   "bytes": 40374,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9505",
+   "file": "assets/art/batch13/DM_0706.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9505,
+   "assetId": "DM_0706",
+   "title": "빈 벤치와 노을",
+   "category": "건강·질병·이별",
+   "sex": "none",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1910,
+    2026
+   ],
+   "width": 408,
+   "height": 304,
+   "bytes": 44088,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9506",
+   "file": "assets/art/batch13/DM_0707.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9506,
+   "assetId": "DM_0707",
+   "title": "농촌 남아의 기쁨",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    5,
+    10
+   ],
+   "years": [
+    1910,
+    1970
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 29024,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9507",
+   "file": "assets/art/batch13/DM_0708.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9507,
+   "assetId": "DM_0708",
+   "title": "전쟁 중 군인",
+   "category": "군복무·이동·유학",
+   "sex": "M",
+   "age": [
+    19,
+    35
+   ],
+   "years": [
+    1950,
+    1953
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 23330,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "military"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9508",
+   "file": "assets/art/batch13/DM_0709.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9508,
+   "assetId": "DM_0709",
+   "title": "남성 공장 근로",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1960,
+    1995
+   ],
+   "width": 298,
+   "height": 246,
+   "bytes": 24128,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9509",
+   "file": "assets/art/batch13/DM_0710.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9509,
+   "assetId": "DM_0710",
+   "title": "여학생 야간 공부",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    13,
+    19
+   ],
+   "years": [
+    1970,
+    2005
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 19884,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9510",
+   "file": "assets/art/batch13/DM_0711.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9510,
+   "assetId": "DM_0711",
+   "title": "남성 졸업",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    20,
+    35
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 17878,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "graduation"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9511",
+   "file": "assets/art/batch13/DM_0712.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9511,
+   "assetId": "DM_0712",
+   "title": "결혼식 신랑 신부",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    22,
+    39
+   ],
+   "years": [
+    1980,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 22326,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9512",
+   "file": "assets/art/batch13/DM_0713.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9512,
+   "assetId": "DM_0713",
+   "title": "부부와 신생아",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    22,
+    39
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 18620,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9513",
+   "file": "assets/art/batch13/DM_0714.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9513,
+   "assetId": "DM_0714",
+   "title": "남성 직업 성취",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 298,
+   "height": 246,
+   "bytes": 17756,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "celebrate",
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9514",
+   "file": "assets/art/batch13/DM_0715.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9514,
+   "assetId": "DM_0715",
+   "title": "남성 투자 손실",
+   "category": "경제·사업·재산",
+   "sex": "M",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 16540,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "crisis",
+    "debt"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9515",
+   "file": "assets/art/batch13/DM_0716.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9515,
+   "assetId": "DM_0716",
+   "title": "노숙 중년 남성",
+   "category": "경제·사업·재산",
+   "sex": "M",
+   "age": [
+    45,
+    69
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 21724,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "crisis",
+    "debt"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9516",
+   "file": "assets/art/batch13/DM_0717.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9516,
+   "assetId": "DM_0717",
+   "title": "남성 제빵 재기",
+   "category": "경제·사업·재산",
+   "sex": "M",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    1980,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 20064,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9517",
+   "file": "assets/art/batch13/DM_0718.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9517,
+   "assetId": "DM_0718",
+   "title": "남성 식당 성과",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    1980,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 24682,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9518",
+   "file": "assets/art/batch13/DM_0719.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9518,
+   "assetId": "DM_0719",
+   "title": "남성 강의",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    35,
+    59
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 298,
+   "height": 246,
+   "bytes": 14246,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9519",
+   "file": "assets/art/batch13/DM_0720.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9519,
+   "assetId": "DM_0720",
+   "title": "남성 시상식",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    35,
+    59
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 19756,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "celebrate",
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9520",
+   "file": "assets/art/batch13/DM_0721.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9520,
+   "assetId": "DM_0721",
+   "title": "남성 산 정상 휴식",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 19288,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "walk"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9521",
+   "file": "assets/art/batch13/DM_0722.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9521,
+   "assetId": "DM_0722",
+   "title": "남성 환자와 여성",
+   "category": "건강·질병·이별",
+   "sex": "M",
+   "age": [
+    45,
+    69
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 21162,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "illness"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9522",
+   "file": "assets/art/batch13/DM_0723.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9522,
+   "assetId": "DM_0723",
+   "title": "노년 여성과 성인 남성 포옹",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    35,
+    59
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 21300,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "celebrate",
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9523",
+   "file": "assets/art/batch13/DM_0724.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9523,
+   "assetId": "DM_0724",
+   "title": "노년 남성 가족 생일",
+   "category": "가족·인연·출산",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 298,
+   "height": 246,
+   "bytes": 27462,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9524",
+   "file": "assets/art/batch13/DM_0725.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9524,
+   "assetId": "DM_0725",
+   "title": "노년 남성 텃밭",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    1970,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 31028,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "old",
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9525",
+   "file": "assets/art/batch13/DM_0726.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9525,
+   "assetId": "DM_0726",
+   "title": "노을 보는 노년 남성",
+   "category": "노년·여가·회고",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    1980,
+    2026
+   ],
+   "width": 297,
+   "height": 246,
+   "bytes": 26982,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "bereaved",
+    "farewell"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9526",
+   "file": "assets/art/batch13/DM_0727.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9526,
+   "assetId": "DM_0727",
+   "title": "초가집 부부와 아들",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1910,
+    1970
+   ],
+   "width": 408,
+   "height": 225,
+   "bytes": 45690,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9527",
+   "file": "assets/art/batch13/DM_0728.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9527,
+   "assetId": "DM_0728",
+   "title": "한옥 마당 빨래",
+   "category": "주거·생활환경",
+   "sex": "F",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1910,
+    1960
+   ],
+   "width": 408,
+   "height": 225,
+   "bytes": 39656,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9528",
+   "file": "assets/art/batch13/DM_0729.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9528,
+   "assetId": "DM_0729",
+   "title": "근대 부유층 가족 초상",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1920,
+    1940
+   ],
+   "width": 408,
+   "height": 225,
+   "bytes": 38064,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9529",
+   "file": "assets/art/batch13/DM_0730.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9529,
+   "assetId": "DM_0730",
+   "title": "노동자 주거 여성",
+   "category": "주거·생활환경",
+   "sex": "F",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1930,
+    1965
+   ],
+   "width": 408,
+   "height": 225,
+   "bytes": 36174,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9530",
+   "file": "assets/art/batch13/DM_0731.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9530,
+   "assetId": "DM_0731",
+   "title": "전후 단칸방 가족 식사",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1950,
+    1970
+   ],
+   "width": 408,
+   "height": 225,
+   "bytes": 28542,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9531",
+   "file": "assets/art/batch13/DM_0732.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9531,
+   "assetId": "DM_0732",
+   "title": "판잣집 어머니와 두 아들",
+   "category": "가족·인연·출산",
+   "sex": "F",
+   "age": [
+    25,
+    44
+   ],
+   "years": [
+    1975,
+    1989
+   ],
+   "width": 408,
+   "height": 225,
+   "bytes": 38922,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9532",
+   "file": "assets/art/batch13/DM_0733.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9532,
+   "assetId": "DM_0733",
+   "title": "마당 자전거 수리",
+   "category": "주거·생활환경",
+   "sex": "M",
+   "age": [
+    25,
+    44
+   ],
+   "years": [
+    1960,
+    1990
+   ],
+   "width": 408,
+   "height": 225,
+   "bytes": 36516,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9533",
+   "file": "assets/art/batch13/DM_0734.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9533,
+   "assetId": "DM_0734",
+   "title": "TV 있는 가족 식사",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1970,
+    1995
+   ],
+   "width": 408,
+   "height": 226,
+   "bytes": 34574,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9534",
+   "file": "assets/art/batch13/DM_0735.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9534,
+   "assetId": "DM_0735",
+   "title": "남학생 공부와 어머니",
+   "category": "가족·인연·출산",
+   "sex": "M",
+   "age": [
+    13,
+    19
+   ],
+   "years": [
+    1980,
+    2000
+   ],
+   "width": 408,
+   "height": 226,
+   "bytes": 29858,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9535",
+   "file": "assets/art/batch13/DM_0736.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9535,
+   "assetId": "DM_0736",
+   "title": "아파트 가족 TV 시청",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1988,
+    2005
+   ],
+   "width": 408,
+   "height": 226,
+   "bytes": 38198,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9536",
+   "file": "assets/art/batch13/DM_0737.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9536,
+   "assetId": "DM_0737",
+   "title": "아파트 부모와 어린 딸",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    2005,
+    2026
+   ],
+   "width": 408,
+   "height": 226,
+   "bytes": 35044,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9537",
+   "file": "assets/art/batch13/DM_0738.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9537,
+   "assetId": "DM_0738",
+   "title": "전원주택 가족 식사",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 408,
+   "height": 225,
+   "bytes": 42118,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9538",
+   "file": "assets/art/batch13/DM_0739.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9538,
+   "assetId": "DM_0739",
+   "title": "고층 아파트 가족 대화",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 408,
+   "height": 225,
+   "bytes": 29618,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9539",
+   "file": "assets/art/batch13/DM_0740.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9539,
+   "assetId": "DM_0740",
+   "title": "고급 전원주택 노부부",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 408,
+   "height": 225,
+   "bytes": 44206,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9540",
+   "file": "assets/art/batch13/DM_0741.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9540,
+   "assetId": "DM_0741",
+   "title": "고급 펜트하우스 남성",
+   "category": "주거·생활환경",
+   "sex": "M",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2010,
+    2026
+   ],
+   "width": 408,
+   "height": 225,
+   "bytes": 30936,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "home"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9541",
+   "file": "assets/art/batch13/DM_0742.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9541,
+   "assetId": "DM_0742",
+   "title": "일제강점기 가족",
+   "category": "역사·사회 변화",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1910,
+    1945
+   ],
+   "width": 328,
+   "height": 236,
+   "bytes": 29298,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9542",
+   "file": "assets/art/batch13/DM_0743.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9542,
+   "assetId": "DM_0743",
+   "title": "여학생 교실",
+   "category": "역사·사회 변화",
+   "sex": "F",
+   "age": [
+    10,
+    18
+   ],
+   "years": [
+    1910,
+    1959
+   ],
+   "width": 234,
+   "height": 236,
+   "bytes": 17860,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9543",
+   "file": "assets/art/batch13/DM_0744.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9543,
+   "assetId": "DM_0744",
+   "title": "산업 노동자",
+   "category": "역사·사회 변화",
+   "sex": "M",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1930,
+    1970
+   ],
+   "width": 249,
+   "height": 236,
+   "bytes": 23142,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "history"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9544",
+   "file": "assets/art/batch13/DM_0745.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9544,
+   "assetId": "DM_0745",
+   "title": "전쟁 피란 여성과 두 아이",
+   "category": "역사·사회 변화",
+   "sex": "F",
+   "age": [
+    25,
+    44
+   ],
+   "years": [
+    1950,
+    1953
+   ],
+   "width": 282,
+   "height": 236,
+   "bytes": 25522,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "celebrate",
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9545",
+   "file": "assets/art/batch13/DM_0746.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9545,
+   "assetId": "DM_0746",
+   "title": "전후 폐허 가족 식사",
+   "category": "역사·사회 변화",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1950,
+    1959
+   ],
+   "width": 263,
+   "height": 236,
+   "bytes": 26240,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9546",
+   "file": "assets/art/batch13/DM_0747.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9546,
+   "assetId": "DM_0747",
+   "title": "농촌 가족 수확",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1950,
+    1980
+   ],
+   "width": 291,
+   "height": 234,
+   "bytes": 29238,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9547",
+   "file": "assets/art/batch13/DM_0748.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9547,
+   "assetId": "DM_0748",
+   "title": "도시 건설 노동자",
+   "category": "역사·사회 변화",
+   "sex": "M",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1975,
+    1990
+   ],
+   "width": 273,
+   "height": 234,
+   "bytes": 24848,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9548",
+   "file": "assets/art/batch13/DM_0749.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9548,
+   "assetId": "DM_0749",
+   "title": "여성 봉제 공장",
+   "category": "역사·사회 변화",
+   "sex": "F",
+   "age": [
+    18,
+    39
+   ],
+   "years": [
+    1965,
+    1995
+   ],
+   "width": 269,
+   "height": 234,
+   "bytes": 23126,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9549",
+   "file": "assets/art/batch13/DM_0750.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9549,
+   "assetId": "DM_0750",
+   "title": "민주화 시위 참여 남성",
+   "category": "역사·사회 변화",
+   "sex": "M",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1987,
+    1987
+   ],
+   "width": 247,
+   "height": 234,
+   "bytes": 18946,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "history"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9550",
+   "file": "assets/art/batch13/DM_0751.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9550,
+   "assetId": "DM_0751",
+   "title": "가족 TV 스포츠 응원",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    1988,
+    2002
+   ],
+   "width": 273,
+   "height": 234,
+   "bytes": 21934,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9551",
+   "file": "assets/art/batch13/DM_0752.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9551,
+   "assetId": "DM_0752",
+   "title": "스포츠 관중 남녀",
+   "category": "역사·사회 변화",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    1988,
+    2002
+   ],
+   "width": 259,
+   "height": 234,
+   "bytes": 23894,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9552",
+   "file": "assets/art/batch13/DM_0753.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9552,
+   "assetId": "DM_0753",
+   "title": "남성 사무직 CRT 업무",
+   "category": "역사·사회 변화",
+   "sex": "M",
+   "age": [
+    25,
+    39
+   ],
+   "years": [
+    1990,
+    2005
+   ],
+   "width": 281,
+   "height": 206,
+   "bytes": 19500,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9553",
+   "file": "assets/art/batch13/DM_0754.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9553,
+   "assetId": "DM_0754",
+   "title": "남성 실직",
+   "category": "경제·사업·재산",
+   "sex": "M",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    1997,
+    2001
+   ],
+   "width": 284,
+   "height": 206,
+   "bytes": 18600,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "layoff"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9554",
+   "file": "assets/art/batch13/DM_0755.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9554,
+   "assetId": "DM_0755",
+   "title": "어머니와 아들 공부",
+   "category": "가족·인연·출산",
+   "sex": "F",
+   "age": [
+    30,
+    49
+   ],
+   "years": [
+    1980,
+    2005
+   ],
+   "width": 258,
+   "height": 206,
+   "bytes": 17220,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9555",
+   "file": "assets/art/batch13/DM_0756.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9555,
+   "assetId": "DM_0756",
+   "title": "남성 컴퓨터 개발",
+   "category": "역사·사회 변화",
+   "sex": "M",
+   "age": [
+    20,
+    39
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 259,
+   "height": 206,
+   "bytes": 16910,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9556",
+   "file": "assets/art/batch13/DM_0757.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9556,
+   "assetId": "DM_0757",
+   "title": "남성 도서관 공부",
+   "category": "역사·사회 변화",
+   "sex": "M",
+   "age": [
+    20,
+    35
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 269,
+   "height": 206,
+   "bytes": 17854,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "school"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9557",
+   "file": "assets/art/batch13/DM_0758.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9557,
+   "assetId": "DM_0758",
+   "title": "부부 신생아 돌봄",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    22,
+    39
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 261,
+   "height": 206,
+   "bytes": 17306,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9558",
+   "file": "assets/art/batch13/DM_0759.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9558,
+   "assetId": "DM_0759",
+   "title": "아파트 앞 부부와 아들",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 281,
+   "height": 225,
+   "bytes": 22052,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9559",
+   "file": "assets/art/batch13/DM_0760.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9559,
+   "assetId": "DM_0760",
+   "title": "감염병 검사 장면",
+   "category": "건강·질병·이별",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    0,
+    0
+   ],
+   "years": [
+    2020,
+    2023
+   ],
+   "width": 261,
+   "height": 225,
+   "bytes": 20644,
+   "hold": true,
+   "holdReason": "장면 키워드/직업 조건 미확정",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9560",
+   "file": "assets/art/batch13/DM_0761.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9560,
+   "assetId": "DM_0761",
+   "title": "남성 카페 근로",
+   "category": "역사·사회 변화",
+   "sex": "M",
+   "age": [
+    40,
+    59
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 264,
+   "height": 225,
+   "bytes": 22498,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9561",
+   "file": "assets/art/batch13/DM_0762.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9561,
+   "assetId": "DM_0762",
+   "title": "노부부 등산",
+   "category": "노년·여가·회고",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    60,
+    85
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 273,
+   "height": 225,
+   "bytes": 26282,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9562",
+   "file": "assets/art/batch13/DM_0763.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9562,
+   "assetId": "DM_0763",
+   "title": "노부부와 가족 식사",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 255,
+   "height": 225,
+   "bytes": 22728,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9563",
+   "file": "assets/art/batch13/DM_0764.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9563,
+   "assetId": "DM_0764",
+   "title": "노년 남성 강변 회고",
+   "category": "역사·사회 변화",
+   "sex": "M",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    1980,
+    2026
+   ],
+   "width": 278,
+   "height": 225,
+   "bytes": 17478,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "memory"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9564",
+   "file": "assets/art/batch13/DM_0765.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9564,
+   "assetId": "DM_0765",
+   "title": "임신한 부부",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    22,
+    39
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 324,
+   "height": 225,
+   "bytes": 25358,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9565",
+   "file": "assets/art/batch13/DM_0766.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9565,
+   "assetId": "DM_0766",
+   "title": "부부 신생아",
+   "category": "가족·인연·출산",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    22,
+    39
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 325,
+   "height": 225,
+   "bytes": 21686,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9566",
+   "file": "assets/art/batch13/DM_0767.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9566,
+   "assetId": "DM_0767",
+   "title": "손자와 조부모",
+   "category": "가족·인연·출산",
+   "sex": "M",
+   "age": [
+    2,
+    5
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 324,
+   "height": 225,
+   "bytes": 30006,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9567",
+   "file": "assets/art/batch13/DM_0768.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9567,
+   "assetId": "DM_0768",
+   "title": "남아 첫 등교",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    6,
+    9
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 325,
+   "height": 225,
+   "bytes": 26778,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9568",
+   "file": "assets/art/batch13/DM_0769.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9568,
+   "assetId": "DM_0769",
+   "title": "남아 공부",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    7,
+    12
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 324,
+   "height": 225,
+   "bytes": 19462,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9569",
+   "file": "assets/art/batch13/DM_0770.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9569,
+   "assetId": "DM_0770",
+   "title": "남학생 달리기",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    12,
+    17
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 324,
+   "height": 211,
+   "bytes": 24144,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9570",
+   "file": "assets/art/batch13/DM_0771.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9570,
+   "assetId": "DM_0771",
+   "title": "남학생 시험",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    15,
+    19
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 325,
+   "height": 211,
+   "bytes": 19372,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9571",
+   "file": "assets/art/batch13/DM_0772.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9571,
+   "assetId": "DM_0772",
+   "title": "남성 대학 캠퍼스",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    18,
+    26
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 324,
+   "height": 211,
+   "bytes": 23152,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9572",
+   "file": "assets/art/batch13/DM_0773.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9572,
+   "assetId": "DM_0773",
+   "title": "남성 대학 친구들",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    18,
+    26
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 325,
+   "height": 211,
+   "bytes": 27020,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9573",
+   "file": "assets/art/batch13/DM_0774.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9573,
+   "assetId": "DM_0774",
+   "title": "남성 첫 직장",
+   "category": "직업·취업·성취",
+   "sex": "M",
+   "age": [
+    22,
+    35
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 324,
+   "height": 211,
+   "bytes": 16028,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9574",
+   "file": "assets/art/batch13/DM_0775.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9574,
+   "assetId": "DM_0775",
+   "title": "청년 남녀 데이트",
+   "category": "가족·인연·출산",
+   "sex": "M",
+   "age": [
+    20,
+    35
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 324,
+   "height": 218,
+   "bytes": 21148,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "date"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9575",
+   "file": "assets/art/batch13/DM_0776.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9575,
+   "assetId": "DM_0776",
+   "title": "남성 청혼",
+   "category": "가족·인연·출산",
+   "sex": "M",
+   "age": [
+    22,
+    39
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 325,
+   "height": 218,
+   "bytes": 21702,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "proposal"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9576",
+   "file": "assets/art/batch13/DM_0777.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9576,
+   "assetId": "DM_0777",
+   "title": "남성 결혼식",
+   "category": "가족·인연·출산",
+   "sex": "M",
+   "age": [
+    22,
+    39
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 324,
+   "height": 218,
+   "bytes": 22120,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "wedding"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9577",
+   "file": "assets/art/batch13/DM_0778.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9577,
+   "assetId": "DM_0778",
+   "title": "신혼 부부 요리",
+   "category": "가족·인연·출산",
+   "sex": "M",
+   "age": [
+    22,
+    39
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 325,
+   "height": 218,
+   "bytes": 23736,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "market"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9578",
+   "file": "assets/art/batch13/DM_0779.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9578,
+   "assetId": "DM_0779",
+   "title": "젊은 부부 이사",
+   "category": "주거·생활환경",
+   "sex": "M",
+   "age": [
+    22,
+    39
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 324,
+   "height": 218,
+   "bytes": 19510,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "move"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9579",
+   "file": "assets/art/batch13/DM_0780.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9579,
+   "assetId": "DM_0780",
+   "title": "부부와 유아",
+   "category": "가족·인연·출산",
+   "sex": "M",
+   "age": [
+    25,
+    44
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 324,
+   "height": 247,
+   "bytes": 24274,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9580",
+   "file": "assets/art/batch13/DM_0781.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9580,
+   "assetId": "DM_0781",
+   "title": "남아 등교 배웅",
+   "category": "유년·학업·진학",
+   "sex": "M",
+   "age": [
+    6,
+    10
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 325,
+   "height": 247,
+   "bytes": 25222,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9581",
+   "file": "assets/art/batch13/DM_0782.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9581,
+   "assetId": "DM_0782",
+   "title": "남성 자녀 대학 이동",
+   "category": "가족·인연·출산",
+   "sex": "M",
+   "age": [
+    18,
+    26
+   ],
+   "years": [
+    1990,
+    2026
+   ],
+   "width": 324,
+   "height": 247,
+   "bytes": 29258,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9582",
+   "file": "assets/art/batch13/DM_0783.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9582,
+   "assetId": "DM_0783",
+   "title": "노부부 휴식",
+   "category": "노년·여가·회고",
+   "sex": "undetermined_or_mixed",
+   "age": [
+    65,
+    90
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 325,
+   "height": 247,
+   "bytes": 24204,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9583",
+   "file": "assets/art/batch13/DM_0784.webp",
+   "folder": "batch13",
+   "group": "batch05-14",
+   "index": 9583,
+   "assetId": "DM_0784",
+   "title": "부모가 아들을 배웅",
+   "category": "가족·인연·출산",
+   "sex": "M",
+   "age": [
+    18,
+    35
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 324,
+   "height": 247,
+   "bytes": 18016,
+   "hold": true,
+   "holdReason": "가족·동반 인물 구성 미확정(배우자·자녀·부모 동반 여부 확인 전)",
+   "tags": null,
+   "matched": false
+  },
+  {
+   "id": "9584",
+   "file": "assets/art/batch14/DM_0785.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9584,
+   "assetId": "DM_0785",
+   "title": "블록 놀이",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    3,
+    5
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 362,
+   "height": 197,
+   "bytes": 24142,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "childhood"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9585",
+   "file": "assets/art/batch14/DM_0786.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9585,
+   "assetId": "DM_0786",
+   "title": "그림 그리기",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    5,
+    8
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 366,
+   "height": 197,
+   "bytes": 23560,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "art"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9586",
+   "file": "assets/art/batch14/DM_0787.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9586,
+   "assetId": "DM_0787",
+   "title": "초등 학습",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    7,
+    11
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 366,
+   "height": 197,
+   "bytes": 21462,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "school"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9587",
+   "file": "assets/art/batch14/DM_0788.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9587,
+   "assetId": "DM_0788",
+   "title": "등굣길",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    11,
+    15
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 360,
+   "height": 197,
+   "bytes": 27212,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "school"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9588",
+   "file": "assets/art/batch14/DM_0789.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9588,
+   "assetId": "DM_0789",
+   "title": "청소년의 고민",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    12,
+    16
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 362,
+   "height": 188,
+   "bytes": 15886,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "school"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9589",
+   "file": "assets/art/batch14/DM_0790.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9589,
+   "assetId": "DM_0790",
+   "title": "시험 준비",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    14,
+    18
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 366,
+   "height": 188,
+   "bytes": 16994,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "school"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9590",
+   "file": "assets/art/batch14/DM_0791.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9590,
+   "assetId": "DM_0791",
+   "title": "진로 고민",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    15,
+    19
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 366,
+   "height": 188,
+   "bytes": 19138,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "jobsearch"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9591",
+   "file": "assets/art/batch14/DM_0792.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9591,
+   "assetId": "DM_0792",
+   "title": "대학 캠퍼스",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    18,
+    24
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 360,
+   "height": 188,
+   "bytes": 28030,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9592",
+   "file": "assets/art/batch14/DM_0793.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9592,
+   "assetId": "DM_0793",
+   "title": "대학 동료와 대화",
+   "category": "유년·학업·진학",
+   "sex": "F",
+   "age": [
+    19,
+    26
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 362,
+   "height": 185,
+   "bytes": 20990,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9593",
+   "file": "assets/art/batch14/DM_0794.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9593,
+   "assetId": "DM_0794",
+   "title": "대학원 진학 고민",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    21,
+    30
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 366,
+   "height": 185,
+   "bytes": 17004,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "jobsearch"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9594",
+   "file": "assets/art/batch14/DM_0795.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9594,
+   "assetId": "DM_0795",
+   "title": "대학원 첫날",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    22,
+    32
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 366,
+   "height": 185,
+   "bytes": 17768,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "education"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9595",
+   "file": "assets/art/batch14/DM_0796.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9595,
+   "assetId": "DM_0796",
+   "title": "실험실 연구",
+   "category": "대학원·연구",
+   "sex": "F",
+   "age": [
+    22,
+    35
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 360,
+   "height": 185,
+   "bytes": 18554,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "tech"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9596",
+   "file": "assets/art/batch14/DM_0797.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9596,
+   "assetId": "DM_0797",
+   "title": "취업 면접",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    22,
+    35
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 362,
+   "height": 183,
+   "bytes": 12528,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9597",
+   "file": "assets/art/batch14/DM_0798.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9597,
+   "assetId": "DM_0798",
+   "title": "첫 직장 출근",
+   "category": "직업·취업·성취",
+   "sex": "F",
+   "age": [
+    22,
+    35
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 366,
+   "height": 183,
+   "bytes": 17046,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "office"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9598",
+   "file": "assets/art/batch14/DM_0799.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9598,
+   "assetId": "DM_0799",
+   "title": "독립 이사",
+   "category": "주거·생활환경",
+   "sex": "F",
+   "age": [
+    23,
+    38
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 366,
+   "height": 183,
+   "bytes": 18102,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "move"
+   ],
+   "matched": true
+  },
+  {
+   "id": "9599",
+   "file": "assets/art/batch14/DM_0800.webp",
+   "folder": "batch14",
+   "group": "batch05-14",
+   "index": 9599,
+   "assetId": "DM_0800",
+   "title": "성인 여성의 회고",
+   "category": "노년·여가·회고",
+   "sex": "F",
+   "age": [
+    27,
+    40
+   ],
+   "years": [
+    2000,
+    2026
+   ],
+   "width": 360,
+   "height": 183,
+   "bytes": 16244,
+   "hold": false,
+   "holdReason": null,
+   "tags": [
+    "memory"
+   ],
+   "matched": true
   }
- ]
+ ],
+ "totals_new": {
+  "zip_images": 400,
+  "cross_duplicate_skipped": 64,
+  "new_files_stored": 336,
+  "wired_to_strict49": 222,
+  "held_for_family_review": 114
+ }
 }
