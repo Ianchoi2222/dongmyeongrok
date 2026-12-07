@@ -162,7 +162,7 @@
     '흉운 주의': '재물을 좇기 전에 몸과 마음을 먼저 살펴라. 크게 얻으려는 마음이 화를 부른다.'
   };
 
-  function gmFor(x, wantK) {
+  function gmForLegacy49(x, wantK) {
     if (!x) return null;
     var base = daeunSpan(Math.max(x.age, 0));
     var k = wantK || base.k || 1;
@@ -216,6 +216,165 @@
     ];
     var gm = { k: k, age: x.age, start: span.start, end: span.end, ganji: ganji, tone: tone, score: score,
       topic: topic, targetAge: target, lines: lines.join(' '), fulfilled: false, hitAge: null };
+    ST.issued.push(gm);
+    return gm;
+  }
+
+  /* =========================================================================
+     v5.0 전설의 명리학자 대운 통변
+     - x.chart(일간·월지·오행·용희기구한)와 대운 천간·지지·원국 충합·십성을 읽어
+       전반 5년(천간) / 후반 5년(지지)을 나누어 나이와 함께 통변한다.
+     - 교과서식 분석 문구 없이, 대운마다 다른 문장·예언이 나오게 조립한다.
+     ========================================================================= */
+  var STEM_EL50 = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
+  var BR_EL50 = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
+  var EL50 = ['木', '火', '土', '金', '水'];
+  var EL_WORD50 = { '木': '나무', '火': '불', '土': '흙', '金': '쇠', '水': '물' };
+  var SEASON50 = ['한겨울 못가', '겨울의 끝자락', '봄의 문턱', '봄 한복판', '봄의 끝', '초여름', '한여름', '늦여름', '가을의 문턱', '가을 한복판', '늦가을', '초겨울'];
+  var TEN_THEME50 = {
+    '비견': { theme: '자립과 동업', adv: '사람과 돈이 함께 움직이는 자리다. 동업과 보증은 반드시 문서로 못 박아라.' },
+    '겁재': { theme: '경쟁과 나눔', adv: '빼앗고 빼앗기는 자리다. 남의 것을 탐하면 네 것을 잃는다.' },
+    '식신': { theme: '손으로 짓는 일', adv: '손으로 만든 것이 곧 재물이 된다. 말을 앞세우지 마라.' },
+    '상관': { theme: '말과 재주', adv: '재주가 드러나는 자리다. 다만 윗사람 앞에서는 말을 삼가라.' },
+    '편재': { theme: '큰 거래와 유동', adv: '돈이 크게 도는 자리다. 셈이 틀어지면 사람도 함께 틀어진다.' },
+    '정재': { theme: '살림과 셈', adv: '번 것은 쌓이고 새는 것은 새는 자리다. 장부를 자주 펴라.' },
+    '편관': { theme: '직책과 압박', adv: '무거운 책임이 얹힌다. 그 무게가 곧 이름이 되니 피하지 마라.' },
+    '정관': { theme: '명예와 규율', adv: '규율이 몸을 옥죈다. 그 옥죄임을 견디면 자리가 오른다.' },
+    '편인': { theme: '배움과 문서', adv: '문서와 배움이 문을 두드린다. 남의 후의를 먼저 의심하지 마라.' },
+    '정인': { theme: '후원과 계약', adv: '돌봐 주는 손이 나타난다. 그 손에 기대되 매달리지는 마라.' }
+  };
+  var STEM_SAY50 = {
+    '대길': ['문을 밀면 열린다. 미뤄 둔 청을 이 오 년 안에 꺼내라.', '하는 일마다 물이 길을 찾는다. 다만 오른 것을 사람 앞에 자랑하지 마라.', '네가 세운 계획이 세상과 맞아떨어진다. 서두르지 않아도 제때 온다.'],
+    '길': ['등이 뒤로 젖혀지는 오 년이다. 새 일을 벌여도 받아 줄 손이 있다.', '막혔던 것이 하나씩 풀린다. 풀린 자리에 다시 매듭을 짓지 마라.', '바람이 네 등 뒤에서 분다. 돛을 올릴 때다.'],
+    '평운': ['크게 바뀌지 않는다. 딛고 선 자리를 다지는 데 뜻을 두어라.', '잔잔한 물이다. 배를 띄우기보다 물길을 살펴라.', '되는 일이 더디다. 그러나 이 더딤이 뒤의 오 년을 받친다.'],
+    '기복': ['되는 일과 어긋나는 일이 번갈아 온다. 성할 때 얻은 것을 어두울 때 쓰게 된다.', '반쯤 열린 문이다. 들어설 때와 물러설 때를 같은 얼굴로 맞아라.', '들어오는 만큼 새는 구멍도 생긴다. 셈을 자주 하여라.'],
+    '흉': ['문이 아니라 벽이다. 새로 벌이지 말고 지킬 것을 지켜라.', '거센 물이 마당을 친다. 몸과 문서를 함께 조심하라.', '칼날이 곧추선 오 년이다. 남의 일에 네 이름을 걸지 마라.']
+  };
+  var BR_SAY50 = {
+    '대길': ['땅이 넉넉하여 심은 것이 다 자란다. 집안에 기울던 것이 다시 일어선다.', '발밑에 단단한 돌이 깔린다. 오래 미뤄 둔 집안일을 이때 매듭지어라.', '뿌리가 깊이 내리는 오 년이다. 옮기지 말고 여기서 키워라.'],
+    '길': ['땅이 부드러워 씨앗이 붙는다. 가족과 집안의 일이 술술 풀린다.', '기울었던 담장을 고칠 수 있는 오 년이다. 손댈 곳을 미루지 마라.', '땅이 너를 받쳐 준다. 혼자 서려 하지 말고 곁의 사람을 써라.'],
+    '평운': ['땅이 두텁기만 하고 움직이지 않는다. 저축과 정리에 몫을 두어라.', '고요한 마당이다. 소란을 일으키면 오히려 발목이 잡힌다.', '자리가 그대로다. 몸을 낮추어 때를 기다려라.'],
+    '기복': ['땅이 흔들린다. 집과 삶터를 옮기는 일이 생기면 한 철을 기다려라.', '터가 자주 뒤집힌다. 문서와 계약서를 두 번 세 번 읽어라.', '한 해는 붙고 한 해는 뜬다. 가족의 일에 네 몫을 넘겨 짊어지지 마라.'],
+    '흉': ['땅이 갈라진다. 집을 사고파는 일은 이 오 년에 두지 마라.', '터가 무너지니 새 집을 짓지 말고 기운 집을 고쳐라.', '발밑이 꺼진다. 가족의 빚과 보증에 이름을 대지 마라.']
+  };
+  var TOPIC_TAIL50 = {
+    '재물': ['돈이 크게 도는 해다. 빌려주는 일과 보증은 그해에만은 삼가라.', '큰돈이 오가니 셈이 곧 사람이다. 장부를 남에게 맡기지 마라.'],
+    '인연': ['사람이 들어오는 해다. 그 인연이 오래갈지 두 해를 두고 보아라.', '귀한 사람이 문을 두드린다. 처음의 말보다 뒤의 행실을 보아라.'],
+    '이동': ['집과 삶터가 흔들리는 해다. 옮길 때는 한 철을 기다려라.', '자리를 옮기는 일이 생긴다. 짐을 싸기 전에 돌아올 길을 먼저 보아라.'],
+    '건강': ['몸이 먼저 말을 거는 해다. 잔병을 크게 키우지 마라.', '기가 꺾이는 해다. 일을 줄이고 잠을 늘려라.'],
+    '가족': ['가문의 소식이 오는 해다. 늙은 어른의 말을 먼저 들어라.', '집안의 일이 네 손에 걸린다. 재산보다 사람을 먼저 세워라.']
+  };
+  function verdict50(v) {
+    return v >= 2 ? '대길' : v >= 1 ? '길' : v > -1 ? '평운' : v > -2 ? '기복' : '흉';
+  }
+  function pickBy50(seed, key, arr) {
+    var r = 0;
+    try { r = rand(seed, key); } catch (e) { r = 0.42; }
+    return arr[Math.min(arr.length - 1, Math.floor(r * arr.length))];
+  }
+  function hasBatchim50(w) {
+    var t = String(w == null ? '' : w);
+    if (!t) return false;
+    var c = t.charCodeAt(t.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 !== 0;
+    return false;
+  }
+  function j50(w, pair) {
+    var b = hasBatchim50(w), parts = String(pair).split('|');
+    return String(w) + (b ? parts[0] : parts[1]);
+  }
+  function stemTen50(dayStem, otherStem) {
+    var a = Math.floor(dayStem / 2), b = Math.floor(otherStem / 2), same = (dayStem % 2) === (otherStem % 2);
+    var A = [['비견', '겁재'], ['식신', '상관'], ['편재', '정재'], ['편관', '정관'], ['편인', '정인']];
+    return A[((b - a) % 5 + 5) % 5][same ? 0 : 1];
+  }
+  function gmFor(x, wantK) {
+    if (!x || !x.chart) return gmForLegacy49(x, wantK);
+    var base = daeunSpan(Math.max(x.age, 0));
+    var k = wantK || base.k || 1;
+    var known = ST.issued.filter(function (v) { return v.k === k; })[0];
+    if (known) return known;
+    var st = chartStart();
+    var span = { k: k, start: st + (k - 1) * 10, end: Math.min(99, st + k * 10 - 1) };
+    var q = x.chart, dir = q.dir || 1;
+    var dy;
+    try { dy = p(q.month.s + k * dir, q.month.b + k * dir); } catch (e) { return gmForLegacy49(x, wantK); }
+    var M = null;
+    try { M = model(x); } catch (e) { M = null; }
+    var V = M && M.values ? M.values : {};
+    var stemEl = EL50[Math.floor(dy.s / 2)];
+    var branchEl = EL50[BR_EL50[dy.b]];
+    var stemV = typeof V[stemEl] === 'number' ? V[stemEl] : 0;
+    var branchV = typeof V[branchEl] === 'number' ? V[branchEl] : 0;
+    var dayStem = q.day.s;
+    var tenStem = stemTen50(dayStem, dy.s);
+    var tenBranch = stemTen50(dayStem, (function () { try { return branchStem(dy.b, x.cfg); } catch (e) { return dy.b; } })());
+    var natal = [q.year, q.month, q.day, q.hour];
+    var PM = ['년주', '월주', '일주', '시주'];
+    var clashes = [], ties = [];
+    natal.forEach(function (v, i) {
+      try {
+        if (mod(dy.b - v.b, 12) === 6) clashes.push(PM[i]);
+        if (mod(dy.b + v.b, 12) === 1) ties.push(PM[i]);
+      } catch (e) {}
+    });
+    var vStem = verdict50(stemV);
+    var vBranch = verdict50(clashes.length ? Math.max(-2, branchV - 1) : branchV);
+    var a1 = span.start, mid = span.start + 5, a2 = span.end;
+    var at1 = (a1 + 4) + '세', at2 = mid + '세', at3 = a2 + '세';
+    var seed = (x.cfg && x.cfg.seed) || 'gm';
+    var ganji = (STEMS[dy.s] || '') + (BRANCHES[dy.b] || '');
+    var dayEl = EL50[Math.floor(dayStem / 2)];
+    var dayWord = EL_WORD50[dayEl] || '물';
+    var monthSeason = SEASON50[q.month.b] || '한 철';
+    var stemWord = EL_WORD50[stemEl], branchWord = EL_WORD50[branchEl];
+    var lines = [];
+    /* 1. 문을 여는 문장 */
+    var open = [
+      ganji + ' 대운이 ' + a1 + '세에 열려 ' + a2 + '세에 닫힌다. ' + monthSeason + '에 놓인 네 ' + dayWord + '의 사주가 이 십 년에 ' + j50(stemWord, '과|와') + ' ' + j50(branchWord, '을|를') + ' 만난다.',
+      a1 + '세, ' + ganji + '의 기운이 네 문 앞에 선다. ' + a2 + '세까지 이어지는 긴 마당이다. 위로는 ' + stemWord + ', 아래로는 ' + j50(branchWord, '이|가') + ' 네 팔자를 누르고 당긴다.',
+      '내 이제 ' + a1 + '세부터의 십 년을 본다. ' + ganji + '이다. 하늘에는 ' + j50(stemWord, '이|가') + ' 서고 땅에는 ' + j50(branchWord, '이|가') + ' 깔리니, 네 ' + dayWord + '의 원국이 이 기운을 어떻게 받는지가 관건이다.'
+    ];
+    lines.push(pickBy50(seed, 'gm50open:' + k, open));
+    /* 2. 전반 오 년 · 천간 */
+    lines.push(a1 + '세에서 ' + at1 + '까지는 하늘의 ' + stemEl + '(' + stemWord + ')이 이끄는 오 년, ' + vStem + '의 자리다. ' + pickBy50(seed, 'gm50stem:' + k, STEM_SAY50[vStem]));
+    /* 3. 후반 오 년 · 지지 */
+    lines.push(at2 + '를 넘겨 ' + at3 + '까지는 땅의 ' + branchEl + '(' + branchWord + ')이 받드는 오 년, ' + vBranch + '의 자리다. ' + pickBy50(seed, 'gm50branch:' + k, BR_SAY50[vBranch]));
+    /* 4. 원국과의 충·합 */
+    if (clashes.length) {
+      lines.push('원국의 ' + clashes.join('·') + '와 땅에서 부딪친다. ' + (clashes.indexOf('일주') >= 0 || clashes.indexOf('월주') >= 0 ? '몸과 삶터가 함께 흔들리니, ' + at2 + ' 무렵 이사와 계약을 겹쳐 두지 마라.' : '집안과 뿌리가 흔들리니, ' + at2 + ' 무렵 집안의 재산 문제에 말려들지 마라.'));
+    } else if (ties.length) {
+      lines.push('원국의 ' + ties.join('·') + '와 땅에서 손을 잡는다. ' + (ties.indexOf('일주') >= 0 ? '배우자나 짝이 될 사람으로 일이 풀린다. ' + at2 + ' 무렵 그 인연을 함부로 저버리지 마라.' : '사람으로 인해 막힌 일이 풀린다. ' + at2 + ' 무렵 먼저 손 내미는 쪽이 되라.'));
+    } else {
+      lines.push('원국과는 땅에서 다투지도 얽히지도 않는다. ' + at2 + ' 무렵의 변화는 밖에서 오는 것이니, 네가 먼저 흔들지만 마라.');
+    }
+    /* 5. 십성 */
+    var th1 = TEN_THEME50[tenStem] || TEN_THEME50['비견'], th2 = TEN_THEME50[tenBranch] || th1;
+    lines.push('겉으로 드러나는 자리는 ' + tenStem + '의 자리, ' + j50(th1.theme, '이다|다') + '. ' + th1.adv + ' 속으로 도는 자리는 ' + tenBranch + '의 자리, ' + j50(th2.theme, '이다|다') + '. ' + (th1.theme === th2.theme ? '겉과 속이 같은 방향을 가리키니, 한 번 정한 길을 끝까지 밀어라.' : '겉의 ' + j50(th1.theme, '과|와') + ' 속의 ' + j50(th2.theme, '이|가') + ' 다르니, 밖에서 보이는 성과와 안에서 원하는 것이 어긋나지 않는지 자주 물어라.'));
+    /* 6. 예언 */
+    var goodHalf = stemV >= branchV ? [a1, a1 + 4] : [mid, a2];
+    var goodV = stemV >= branchV ? vStem : vBranch;
+    var floorAge = Math.max(span.start, Math.min(span.end, (x.age || 0) + 1));
+    var lo = Math.max(floorAge, goodHalf[0]), hi = Math.max(lo, Math.min(span.end, goodHalf[1]));
+    if (hi < lo) hi = lo;
+    var tr = 0.3 + 0.5 * (function () { try { return rand(x.cfg.seed, 'gm50age:' + k + 'e'); } catch (e) { return 0.5; } })();
+    var target = Math.max(lo, Math.min(hi, Math.round(lo + (hi - lo) * tr)));
+    var byTen = /재/.test(tenStem) ? '재물' : /관/.test(tenStem) ? '인연' : /인/.test(tenStem) ? '가족' : /비|겁/.test(tenStem) ? '이동' : '인연';
+    var alt = (goodV === '흉' || goodV === '기복') ? (byTen === '건강' ? '이동' : '건강') : (byTen === '재물' ? '인연' : '재물');
+    var r2 = 0; try { r2 = rand(x.cfg.seed, 'gm50topic:' + k); } catch (e) { r2 = 0.5; }
+    var topic = r2 > 0.62 ? alt : byTen;
+    lines.push(target + '세 전후로 ' + HINT[topic] + ' 온다. 그해에 ' + pickBy50(seed, 'gm50tail:' + k, TOPIC_TAIL50[topic]));
+    var score = 0;
+    try {
+      var L = currentLuck(x, Math.max(0, Math.min(99, span.start + 1)));
+      if (L && typeof L.score === 'number') score = L.score;
+    } catch (e) { score = 0; }
+    var gm = {
+      k: k, age: x.age, start: span.start, end: span.end, ganji: ganji,
+      tone: toneOf(score), score: score, topic: topic, targetAge: target,
+      lines: lines.join(' '), fulfilled: false, hitAge: null,
+      phases: { stem: vStem, branch: vBranch, stemEl: stemEl, branchEl: branchEl, clash: clashes, tie: ties }
+    };
     ST.issued.push(gm);
     return gm;
   }

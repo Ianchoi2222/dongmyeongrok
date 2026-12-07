@@ -1790,5 +1790,322 @@ allowed49=function(m,c,o){if(!m.art504)return oldAllowed504(m,c,o);const r=ART50
  return true;};
 const oldResolve504=resolve49;
 resolve49=function(x,e=null,tag=null,target=null,outcome=null){const v=oldResolve504(x,e,tag,target,outcome),r=ART504_RULES.get(v.art);if(r){v.context.artDescription=r.name;v.context.artBatch='04';}return v;};
-</script><script src="./cinema49.js?v=4959"></script>
+</script><script>
+/* ===== v5.0 · 단순 도형 장면 제거 & 원화 전면 배치 ===== */
+(function () {
+  'use strict';
+  var doc = document;
+  /* ---------- 1. 장면 영역: 2분할 픽셀/도형 캔버스 제거, 원화가 100% ---------- */
+  var style = doc.createElement('style');
+  style.id = 'artfull50style';
+  style.textContent = [
+    '.scene30 #viz31{display:block!important;grid-template-columns:none!important;height:auto!important;min-height:0!important;background:#0d131f!important;overflow:hidden}',
+    '.scene30 #viz31 #world,.scene30 #world{display:none!important;width:0!important;height:0!important;max-height:0!important;opacity:0!important}',
+    '.scene30 #mainArt30{display:block!important;width:100%!important;height:clamp(210px,33dvh,310px)!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 40%!important;background:#0d131f}',
+    '.family42active #viz31{grid-template-columns:none!important;height:auto!important}',
+    '.family42active #mainArt30{object-fit:cover!important;height:clamp(230px,36dvh,340px)!important}',
+    'canvas.modalArt18{display:none!important}',
+    '#decisionModal #eventArt30{display:block!important;object-fit:cover!important}',
+    '@media(max-height:700px){.scene30 #mainArt30{height:190px!important}.family42active #mainArt30{height:210px!important}}'
+  ].join('\n');
+  doc.head.appendChild(style);
+
+  /* ---------- 2. 후보 원화 batch07_08 · 조건이 분명한 56장 연결 ---------- */
+  var C50 = [
+    { n: 9000, f: 'candidate_0448.webp', t: 'birth', s: '*', lo: 0, hi: 1, fy: 1950, ty: 1970 },
+    { n: 9001, f: 'candidate_0449.webp', t: 'school|education', s: 'm', lo: 6, hi: 8, fy: 1965, ty: 1980 },
+    { n: 9002, f: 'candidate_0450.webp', t: 'home', s: '*', lo: 25, hi: 45, fy: 1975, ty: 1990, x: { pair: 1, pairLo: 22, pairHi: 65 } },
+    { n: 9003, f: 'candidate_0451.webp', t: 'office|celebrate', s: 'm', lo: 35, hi: 55, fy: 1985, ty: 2000, x: { pair: 7, pairLo: 16, pairHi: 75 } },
+    { n: 9004, f: 'candidate_0452.webp', t: 'wedding', s: '*', lo: 23, hi: 39, fy: 1980, ty: 2035, x: { pair: 1, pairLo: 20, pairHi: 45 } },
+    { n: 9005, f: 'candidate_0453.webp', t: 'childbirth', s: '*', lo: 23, hi: 40, fy: 1990, ty: 2035, x: { pair: 1, pairLo: 22, pairHi: 60 } },
+    { n: 9006, f: 'candidate_0454.webp', t: 'military|selfmilitary', s: 'm', lo: 18, hi: 28, fy: 2000, ty: 2035, x: { pair: 3, pairLo: 38, pairHi: 70 } },
+    { n: 9007, f: 'candidate_0455.webp', t: 'posting', s: 'm', lo: 18, hi: 32, fy: 2000, ty: 2035, x: { pair: 3, pairLo: 38, pairHi: 70 } },
+    { n: 9008, f: 'candidate_0456.webp', t: 'budget|debt|crisis', s: 'm', lo: 35, hi: 55, fy: 2000, ty: 2035, x: { pair: 1, pairLo: 33, pairHi: 77 } },
+    { n: 9009, f: 'candidate_0457.webp', t: 'bereaved|farewell', s: 'm', lo: 70, hi: 100, fy: 2000, ty: 2035, x: { pair: 1, pairLo: 65, pairHi: 100 } },
+    { n: 9010, f: 'candidate_0458.webp', t: 'move|home', s: '*', lo: 25, hi: 40, fy: 1968, ty: 1980, x: { pair: 1, pairLo: 22, pairHi: 60 } },
+    { n: 9011, f: 'candidate_0459.webp', t: 'budget|home', s: '*', lo: 25, hi: 40, fy: 1978, ty: 1988, x: { pair: 1, pairLo: 22, pairHi: 60 } },
+    { n: 9012, f: 'candidate_0460.webp', t: 'military|selfmilitary', s: 'm', lo: 18, hi: 28, fy: 1991, ty: 1991, x: { pair: 3, pairLo: 38, pairHi: 70 } },
+    { n: 9013, f: 'candidate_0461.webp', t: 'crisis|layoff', s: 'm', lo: 35, hi: 55, fy: 1998, ty: 1998, x: { pair: 1, pairLo: 33, pairHi: 77 } },
+    { n: 9014, f: 'candidate_0462.webp', t: 'studyaway', s: 'f', lo: 18, hi: 28, fy: 2001, ty: 2035, x: { pair: 3, pairLo: 40, pairHi: 70 } },
+    { n: 9015, f: 'candidate_0463.webp', t: 'budget|debt|crisis', s: '*', lo: 40, hi: 60, fy: 2000, ty: 2035, x: { pair: 1, pairLo: 40, pairHi: 82 } },
+    { n: 9016, f: 'candidate_0464.webp', t: 'divorce|conflict', s: '*', lo: 30, hi: 50, fy: 2000, ty: 2035, x: { pair: 1, pairLo: 28, pairHi: 72 } },
+    { n: 9017, f: 'candidate_0465.webp', t: 'illness|care', s: 'f', lo: 60, hi: 85, fy: 2000, ty: 2035, x: { pair: 7, pairLo: 18, pairHi: 90 } },
+    { n: 9018, f: 'candidate_0466.webp', t: 'home', s: '*', lo: 50, hi: 70, fy: 2000, ty: 2035, x: { pair: 1, pairLo: 50, pairHi: 90 } },
+    { n: 9019, f: 'candidate_0467.webp', t: 'home', s: '*', lo: 65, hi: 85, fy: 1990, ty: 2035, x: { pair: 1, pairLo: 65, pairHi: 100 } },
+    { n: 9020, f: 'candidate_0468.webp', t: 'move|home', s: '*', lo: 30, hi: 80, fy: 2000, ty: 2035, x: { pair: 1, pairLo: 26, pairHi: 100 } },
+    { n: 9021, f: 'candidate_0469.webp', t: 'office|tech', s: 'm', lo: 40, hi: 60, fy: 1990, ty: 2035, x: { pair: 7, pairLo: 18, pairHi: 78 } },
+    { n: 9022, f: 'candidate_0470.webp', t: 'market', s: 'f', lo: 45, hi: 65, fy: 1980, ty: 2035, x: { pair: 7, pairLo: 18, pairHi: 78 } },
+    { n: 9023, f: 'candidate_0471.webp', t: 'office|desk', s: 'm', lo: 45, hi: 65, fy: 2000, ty: 2035 },
+    { n: 9024, f: 'candidate_0472.webp', t: 'doctor|care', s: 'f', lo: 40, hi: 60, fy: 2000, ty: 2035, x: { pair: 7, pairLo: 18, pairHi: 95 } },
+    { n: 9025, f: 'candidate_0473.webp', t: 'walk', s: '*', lo: 55, hi: 75, fy: 2000, ty: 2035, x: { pair: 1, pairLo: 50, pairHi: 85 } },
+    { n: 9026, f: 'candidate_0474.webp', t: 'budget|debt', s: 'm', lo: 45, hi: 65, fy: 1990, ty: 2035 },
+    { n: 9027, f: 'candidate_0475.webp', t: 'graduation', s: 'm', lo: 45, hi: 65, fy: 2000, ty: 2035, x: { pair: 7, pairLo: 18, pairHi: 78 } },
+    { n: 9028, f: 'candidate_0476.webp', t: 'reunion|away', s: 'f', lo: 45, hi: 65, fy: 2000, ty: 2035, x: { pair: 7, pairLo: 18, pairHi: 95 } },
+    { n: 9029, f: 'candidate_0477.webp', t: 'home|memory', s: 'm', lo: 70, hi: 95, fy: 2000, ty: 2035 },
+    { n: 9030, f: 'candidate_0478.webp', t: 'old|memory', s: 'f', lo: 65, hi: 90, fy: 1990, ty: 2035 },
+    { n: 9031, f: 'candidate_0479.webp', t: 'childhood|home', s: 'm', lo: 7, hi: 12, fy: 1950, ty: 1975 },
+    { n: 9032, f: 'candidate_0480.webp', t: 'school', s: 'm', lo: 13, hi: 18, fy: 1960, ty: 1985 },
+    { n: 9033, f: 'candidate_0481.webp', t: 'military|selfmilitary', s: 'm', lo: 19, hi: 28, fy: 1970, ty: 1995 },
+    { n: 9034, f: 'candidate_0482.webp', t: 'office|desk', s: 'm', lo: 23, hi: 40, fy: 1985, ty: 2000 },
+    { n: 9035, f: 'candidate_0483.webp', t: 'home|walk', s: 'm', lo: 30, hi: 45, fy: 1990, ty: 2035 },
+    { n: 9036, f: 'candidate_0484.webp', t: 'budget|crisis', s: 'm', lo: 35, hi: 55, fy: 2000, ty: 2035 },
+    { n: 9037, f: 'candidate_0485.webp', t: 'walk', s: 'm', lo: 40, hi: 55, fy: 2000, ty: 2035 },
+    { n: 9038, f: 'candidate_0486.webp', t: 'home', s: 'm', lo: 40, hi: 60, fy: 2000, ty: 2035 },
+    { n: 9039, f: 'candidate_0487.webp', t: 'walk', s: 'm', lo: 50, hi: 65, fy: 2000, ty: 2035 },
+    { n: 9040, f: 'candidate_0488.webp', t: 'old|memory', s: 'm', lo: 65, hi: 85, fy: 2000, ty: 2035 },
+    { n: 9041, f: 'candidate_0489.webp', t: 'childhood|home', s: 'f', lo: 7, hi: 12, fy: 1950, ty: 1975 },
+    { n: 9042, f: 'candidate_0490.webp', t: 'school', s: 'f', lo: 13, hi: 18, fy: 1965, ty: 1985 },
+    { n: 9043, f: 'candidate_0491.webp', t: 'office', s: 'f', lo: 19, hi: 34, fy: 1975, ty: 1990 },
+    { n: 9044, f: 'candidate_0492.webp', t: 'office', s: 'f', lo: 25, hi: 40, fy: 1985, ty: 2000 },
+    { n: 9045, f: 'candidate_0493.webp', t: 'office|layoff', s: 'f', lo: 35, hi: 50, fy: 1995, ty: 2035 },
+    { n: 9046, f: 'candidate_0494.webp', t: 'office|desk', s: 'f', lo: 40, hi: 55, fy: 2000, ty: 2035 },
+    { n: 9047, f: 'candidate_0495.webp', t: 'home', s: 'f', lo: 40, hi: 60, fy: 2000, ty: 2035 },
+    { n: 9048, f: 'candidate_0496.webp', t: 'posting|walk', s: 'f', lo: 45, hi: 65, fy: 2000, ty: 2035 },
+    { n: 9049, f: 'candidate_0497.webp', t: 'celebrate', s: 'f', lo: 45, hi: 65, fy: 2000, ty: 2035, x: { pair: 7, pairLo: 18, pairHi: 90 } },
+    { n: 9050, f: 'candidate_0498.webp', t: 'illness', s: 'f', lo: 50, hi: 70, fy: 2000, ty: 2035 },
+    { n: 9051, f: 'candidate_0499.webp', t: 'art|walk', s: 'f', lo: 65, hi: 85, fy: 2000, ty: 2035 },
+    { n: 9052, f: 'candidate_0500.webp', t: 'old|memory', s: 'f', lo: 70, hi: 90, fy: 2000, ty: 2035 },
+    { n: 9053, f: 'candidate_0501.webp', t: 'home|move', s: '*', lo: 25, hi: 45, fy: 1970, ty: 1980, x: { pair: 1, pairLo: 22, pairHi: 65 } },
+    { n: 9054, f: 'candidate_0502.webp', t: 'childhood', s: 'm', lo: 6, hi: 12, fy: 1900, ty: 1965, x: { pair: 3, pairLo: 25, pairHi: 55 } },
+    { n: 9055, f: 'candidate_0503.webp', t: 'school', s: 'm', lo: 13, hi: 18, fy: 1955, ty: 1985 },
+    { n: 9056, f: 'candidate_0504.webp', t: 'tech|office', s: 'm', lo: 25, hi: 45, fy: 1965, ty: 1990 },
+    { n: 9057, f: 'candidate_0505.webp', t: 'office|celebrate', s: 'm', lo: 30, hi: 50, fy: 2000, ty: 2035, x: { pair: 7, pairLo: 18, pairHi: 78 } },
+    { n: 9058, f: 'candidate_0506.webp', t: 'budget|crisis', s: 'm', lo: 40, hi: 60, fy: 1990, ty: 2035 },
+    { n: 9059, f: 'candidate_0507.webp', t: 'wedding', s: '*', lo: 23, hi: 39, fy: 1990, ty: 2035, x: { pair: 1, pairLo: 20, pairHi: 45 } },
+    { n: 9060, f: 'candidate_0508.webp', t: 'childbirth', s: '*', lo: 23, hi: 40, fy: 1990, ty: 2035, x: { pair: 1, pairLo: 22, pairHi: 60 } },
+    { n: 9061, f: 'candidate_0509.webp', t: 'history', s: 'f', lo: 25, hi: 45, fy: 1950, ty: 1953 },
+    { n: 9062, f: 'candidate_0510.webp', t: 'doctor|care', s: 'f', lo: 25, hi: 40, fy: 2000, ty: 2035, x: { pair: 7, pairLo: 18, pairHi: 95 } },
+    { n: 9063, f: 'candidate_0511.webp', t: 'old|walk', s: '*', lo: 65, hi: 90, fy: 2000, ty: 2035, x: { pair: 1, pairLo: 65, pairHi: 100 } }
+  ];
+  for (var i = 0; i < C50.length; i++) {
+    var r = C50[i];
+    try {
+      ART30[r.n] = './assets/art/batch07_08/' + r.f;
+      imgs30[r.n] = new Image();
+      add49(r.n, r.t, r.s, r.lo, r.hi, r.fy, r.ty, r.x || {});
+    } catch (e) {}
+  }
+
+  /* ---------- 3. batch01~04 hold 중 조건을 확인한 원화 해제 ---------- */
+  var H50 = [
+    { n: 5025, t: 'celebrate|office', s: 'm', lo: 40, hi: 59, fy: 1962, ty: 1990 },
+    { n: 5035, t: 'proposal', s: '*', lo: 20, hi: 39, fy: 1953, ty: 2035, x: { pair: 5, pairLo: 20, pairHi: 39, pairSex: 'f' } },
+    { n: 5042, t: 'celebrate|office', s: 'm', lo: 30, hi: 49, fy: 1990, ty: 2035 },
+    { n: 5047, t: 'divorce|away', s: '*', lo: 30, hi: 49, fy: 1990, ty: 2035, x: { pair: 1, pairLo: 28, pairHi: 60 } },
+    { n: 5049, t: 'care', s: '*', lo: 65, hi: 100, fy: 1970, ty: 2035, x: { pair: 2, pairSex: 'm', pairLo: 30, pairHi: 60 } },
+    { n: 5050, t: 'illness', s: 'm', lo: 50, hi: 64, fy: 1980, ty: 2035, x: { pair: 1, pairLo: 45, pairHi: 70 } },
+    { n: 5056, t: 'bereaved|farewell', s: 'm', lo: 65, hi: 100, fy: 1990, ty: 2035, x: { pair: 1, pairLo: 65, pairHi: 100 } },
+    { n: 5057, t: 'old|farewell', s: '*', lo: 0, hi: 110, fy: 1900, ty: 2100 },
+    { n: 6008, t: 'military|selfmilitary', s: 'm', lo: 19, hi: 28, fy: 1950, ty: 1990 },
+    { n: 6019, t: 'office', s: 'm', lo: 35, hi: 55, fy: 1990, ty: 2035 },
+    { n: 6029, t: 'school', s: 'm', lo: 13, hi: 18, fy: 1960, ty: 1990 },
+    { n: 6051, t: 'office', s: '*', lo: 23, hi: 35, fy: 1990, ty: 2035 },
+    { n: 6053, t: 'conflict|divorce', s: 'm', lo: 35, hi: 55, fy: 1980, ty: 2035 },
+    { n: 6059, t: 'tech', s: '*', lo: 25, hi: 55, fy: 1980, ty: 2035 },
+    { n: 6062, t: 'celebrate', s: 'm', lo: 40, hi: 60, fy: 1990, ty: 2035 },
+    { n: 6063, t: 'posting|independent', s: '*', lo: 18, hi: 35, fy: 1990, ty: 2035 },
+    { n: 6069, t: 'care|doctor', s: 'f', lo: 20, hi: 40, fy: 1990, ty: 2035, x: { pair: 7, pairLo: 60, pairHi: 95 } },
+    { n: 6073, t: 'home|memory', s: '*', lo: 30, hi: 80, fy: 1990, ty: 2035 },
+    { n: 6075, t: 'illness|farewell', s: '*', lo: 65, hi: 100, fy: 1980, ty: 2035, x: { pair: 1, pairLo: 65, pairHi: 100 } },
+    { n: 6078, t: 'farewell|memory', s: '*', lo: 60, hi: 100, fy: 1990, ty: 2035 },
+    { n: 7016, t: 'home', s: '*', lo: 25, hi: 60, fy: 1950, ty: 1969 },
+    { n: 8013, t: 'care|illness', s: 'f', lo: 25, hi: 55, fy: 1990, ty: 2035, x: { pair: 7, pairLo: 55, pairHi: 95 } },
+    { n: 8021, t: 'office', s: 'f', lo: 20, hi: 40, fy: 1990, ty: 2035 },
+    { n: 8102, t: 'walk', s: 'm', lo: 35, hi: 55, fy: 1990, ty: 2035, x: { pair: 2, pairSex: 'm', pairLo: 5, pairHi: 14 } },
+    { n: 8105, t: 'home', s: '*', lo: 30, hi: 70, fy: 1990, ty: 2035 },
+    { n: 8110, t: 'bereaved', s: '*', lo: 30, hi: 90, fy: 1990, ty: 2035 },
+    { n: 8111, t: 'memory|home', s: 'm', lo: 65, hi: 90, fy: 1990, ty: 2035, x: { pair: 2, pairSex: 'f', pairLo: 5, pairHi: 14 } }
+  ];
+  for (var j = 0; j < H50.length; j++) {
+    var h = H50[j];
+    try { if (ART30[h.n]) add49(h.n, h.t, h.s, h.lo, h.hi, h.fy, h.ty, h.x || {}); } catch (e) {}
+  }
+
+  /* ---------- 4. 어떤 경로로도 도형/스틱맨 캔버스가 나오지 않게 하는 안전망 ---------- */
+  var TAGFAM50 = {
+    birth: ['birth', 'childbirth', 'childhood', 'home'],
+    childbirth: ['childbirth', 'birth', 'care', 'home'],
+    childhood: ['childhood', 'school', 'home'],
+    school: ['school', 'education', 'childhood'],
+    education: ['education', 'school', 'desk'],
+    planchild: ['planchild', 'childbirth', 'home', 'date'],
+    date: ['date', 'proposal', 'home', 'walk'],
+    proposal: ['proposal', 'date', 'wedding'],
+    wedding: ['wedding', 'proposal', 'home'],
+    conflict: ['conflict', 'divorce', 'home'],
+    divorce: ['divorce', 'conflict', 'away'],
+    bereaved: ['bereaved', 'farewell', 'old', 'memory'],
+    care: ['care', 'illness', 'home'],
+    illness: ['illness', 'care', 'home'],
+    fraud: ['fraud', 'budget', 'debt', 'crisis'],
+    debt: ['debt', 'budget', 'crisis', 'fraud'],
+    crisis: ['crisis', 'debt', 'budget', 'layoff'],
+    layoff: ['layoff', 'crisis', 'office', 'jobsearch'],
+    office: ['office', 'tech', 'desk', 'contract'],
+    tech: ['tech', 'office', 'desk'],
+    market: ['market', 'office', 'familybiz'],
+    contract: ['contract', 'office', 'budget'],
+    art: ['art', 'celebrate', 'desk'],
+    returnwork: ['returnwork', 'office', 'jobsearch'],
+    move: ['move', 'home', 'independent'],
+    budget: ['budget', 'debt', 'home'],
+    home: ['home', 'memory', 'budget', 'old'],
+    old: ['old', 'memory', 'walk', 'home'],
+    memory: ['memory', 'old', 'home'],
+    walk: ['walk', 'old', 'home'],
+    military: ['military', 'selfmilitary', 'posting'],
+    selfmilitary: ['selfmilitary', 'military', 'posting'],
+    studyaway: ['studyaway', 'education', 'posting'],
+    posting: ['posting', 'studyaway', 'away'],
+    away: ['away', 'posting', 'bereaved'],
+    independent: ['independent', 'move', 'jobsearch'],
+    desk: ['desk', 'office', 'home'],
+    familybiz: ['familybiz', 'market', 'office'],
+    celebrate: ['celebrate', 'office', 'home'],
+    dual: ['dual', 'home', 'office'],
+    selfstudy: ['selfstudy', 'education', 'desk'],
+    farewell: ['farewell', 'bereaved', 'old'],
+    history: ['history', 'home', 'old'],
+    doctor: ['doctor', 'care', 'illness'],
+    retire: ['retire', 'old', 'home'],
+    graduation: ['graduation', 'celebrate', 'school'],
+    enlist: ['enlist', 'military', 'selfmilitary'],
+    discharge: ['discharge', 'military', 'reunion'],
+    reunion: ['reunion', 'away', 'home'],
+    letter: ['letter', 'memory', 'home'],
+    mentor: ['mentor', 'office', 'desk'],
+    gift: ['gift', 'budget', 'home'],
+    grandchild: ['grandchild', 'home', 'old'],
+    jobsearch: ['jobsearch', 'office', 'independent']
+  };
+  var poolCache50 = null;
+  function pool50() {
+    if (poolCache50) return poolCache50;
+    var out = [], seen = {};
+    function push(n, tags, sex, lo, hi, fy, ty, flags) {
+      if (seen[n]) return;
+      seen[n] = 1;
+      var src = ART30[n];
+      if (!src || /^data:/i.test(String(src))) return;
+      out.push({ n: n, tags: tags || [], sex: sex || '*', lo: lo == null ? 0 : lo, hi: hi == null ? 110 : hi, fy: fy == null ? 1900 : fy, ty: ty == null ? 2100 : ty, flags: flags });
+    }
+    try {
+      strict49.forEach(function (m) {
+        push(m.n, m.tags, m.sex, m.lo, m.hi, m.from, m.to, (m.pair || m.bothParents) ? 1 : 0);
+      });
+    } catch (e) {}
+    try {
+      Object.keys(art48Meta || {}).forEach(function (k) {
+        var m = art48Meta[k];
+        if (!m) return;
+        push(m.n, m.tags, m.sex, m.min, m.max, m.from, m.to, (m.spouse || m.child || m.pair) ? 1 : 0);
+      });
+    } catch (e) {}
+    poolCache50 = out;
+    return out;
+  }
+  function pick50(c, tried) {
+    var pool = pool50();
+    var fam = (TAGFAM50[c.tag] || []).slice();
+    if (fam.indexOf(c.tag) < 0) fam.unshift(c.tag);
+    var best = null, bs = -1e9;
+    for (var i = 0; i < pool.length; i++) {
+      var m = pool[i];
+      if (tried && tried[m.n]) continue;
+      var s = 0, matched = false;
+      if (m.tags.indexOf(c.tag) >= 0) { s += 240; matched = true; }
+      else {
+        for (var t = 0; t < m.tags.length; t++) {
+          var ti = fam.indexOf(m.tags[t]);
+          if (ti >= 0) { s += Math.max(6, 90 - ti * 14); matched = true; break; }
+        }
+      }
+      if (!matched) s -= 60;
+      if (m.sex === '*' || m.sex === c.sex) s += 50; else s -= 160;
+      var age = Math.max(0, c.age || 0);
+      if (age >= m.lo && age <= m.hi) s += 70;
+      else s -= Math.min(80, Math.abs(age < m.lo ? m.lo - age : age - m.hi) * 1.5);
+      var yr = c.year || 2000;
+      if (yr >= m.fy && yr <= m.ty) s += 25; else s -= 10;
+      if (m.flags) s -= 12;
+      if (s > bs) { bs = s; best = m; }
+    }
+    return best;
+  }
+  function cap50(c) {
+    var q = c.cp || {};
+    var cast = (q.cast || []).map(function (f) { return f.name + ' ' + f.age + '세 ' + (f.sex === 'f' ? '여' : '남'); }).join(' · ');
+    var title = (c.e && c.e.title) || '현재의 생활';
+    var level = q.level === 'high' ? '넉넉한 주거' : q.level === 'mid' ? '일반 주거' : '검소한 주거';
+    return title + ' · ' + (q.year || c.year) + '년 · ' + (q.region || '') + ' · ' + level + '\n' +
+      (cast ? cast + ' · ' : '') + (V49_NAMES[c.tag] || c.tag) + '\n등록 원화 · 조건에 맞춘 대표 장면';
+  }
+  var baseResolve50 = resolve49;
+  resolve49 = function (x, e, tag, target, outcome) {
+    var v = baseResolve50(x, e, tag, target, outcome);
+    try {
+      var svg = !v || v.plate || v.art == null || !ART30[v.art] || /^data:image\/svg/i.test(String(ART30[v.art]));
+      if (!svg) return v;
+      var c = visual49Context(x, e, tag, target, outcome);
+      if (!c) return v;
+      var m = pick50(c);
+      if (!m) return v;
+      var ctx = v && v.context ? v.context : {};
+      return { art: m.n, text: cap50(c), tag: c.tag, plate: false, kind49: 'painting', context: ctx };
+    } catch (err) {}
+    return v;
+  };
+  function realForIndex50(index) {
+    var tag = null, age = null, sex = null;
+    try {
+      if (Number.isSafeInteger(index) && index >= V49_BASE) {
+        var a = decode49(index);
+        if (a) { tag = V49_TAGS[a[1]]; age = a[2]; sex = a[3] ? 'f' : 'm'; }
+      } else if (index >= ART48_ORIGINAL) {
+        var v = index - ART48_ORIGINAL, r2 = v % 2; v = Math.floor(v / 2);
+        var l2 = v % 3; v = Math.floor(v / 3);
+        tag = plate48Tags[v % plate48Tags.length];
+      }
+    } catch (e) {}
+    var gx = null;
+    try { gx = (typeof g !== 'undefined') ? g : null; } catch (e) {}
+    var yr = 2000;
+    try { if (gx) yr = v17year(gx); } catch (e) {}
+    var c = {
+      tag: tag || 'home',
+      age: age == null ? 36 : age,
+      sex: sex || ((gx && gx.cfg && gx.cfg.sex) || 'm'),
+      year: yr,
+      cp: {}
+    };
+    var m = pick50(c);
+    return m ? m.n : 112;
+  }
+  var baseHydrate50 = hydrate48;
+  hydrate48 = function (n) {
+    try {
+      if (Number.isSafeInteger(n) && n >= ART48_ORIGINAL && (!ART30[n] || /^data:image\/svg/i.test(String(ART30[n])))) {
+        ART30[n] = ART30[realForIndex50(n)];
+        imgs30[n] = new Image();
+        return;
+      }
+    } catch (e) {}
+    baseHydrate50(n);
+    try {
+      if (ART30[n] && /^data:image\/svg/i.test(String(ART30[n]))) {
+        ART30[n] = ART30[realForIndex50(n)];
+        imgs30[n] = new Image();
+      }
+    } catch (e2) {}
+  };
+  var baseSetArt50 = setArt30;
+  setArt30 = function (el, index) {
+    try {
+      if (Number.isSafeInteger(index) && ART30[index] && /^data:image\/svg/i.test(String(ART30[index]))) index = realForIndex50(index);
+    } catch (e) {}
+    return baseSetArt50(el, index);
+  };
+})();
+</script>
+<script src="./cinema49.js?v=4959"></script>
 </body></html>
