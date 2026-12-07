@@ -336,10 +336,8 @@
       '내 이제 ' + a1 + '세부터의 십 년을 본다. ' + ganji + '이다. 하늘에는 ' + j50(stemWord, '이|가') + ' 서고 땅에는 ' + j50(branchWord, '이|가') + ' 깔리니, 네 ' + dayWord + '의 원국이 이 기운을 어떻게 받는지가 관건이다.'
     ];
     lines.push(pickBy50(seed, 'gm50open:' + k, open));
-    /* 2. 전반 오 년 · 천간 */
-    lines.push(a1 + '세에서 ' + at1 + '까지는 하늘의 ' + stemEl + '(' + stemWord + ')이 이끄는 오 년, ' + vStem + '의 자리다. ' + pickBy50(seed, 'gm50stem:' + k, STEM_SAY50[vStem]));
-    /* 3. 후반 오 년 · 지지 */
-    lines.push(at2 + '를 넘겨 ' + at3 + '까지는 땅의 ' + branchEl + '(' + branchWord + ')이 받드는 오 년, ' + vBranch + '의 자리다. ' + pickBy50(seed, 'gm50branch:' + k, BR_SAY50[vBranch]));
+    /* 2~3. 전반 오 년(천간) · 후반 오 년(지지) */
+    lines.push(a1 + '세에서 ' + at1 + '까지는 하늘의 ' + stemEl + '(' + stemWord + ')이 이끄는 오 년, ' + vStem + '의 자리다. ' + pickBy50(seed, 'gm50stem:' + k, STEM_SAY50[vStem]) + ' ' + at2 + '를 넘겨 ' + at3 + '까지는 땅의 ' + branchEl + '(' + branchWord + ')이 받드는 오 년, ' + vBranch + '의 자리다. ' + pickBy50(seed, 'gm50branch:' + k, BR_SAY50[vBranch]));
     /* 4. 원국과의 충·합 */
     if (clashes.length) {
       lines.push('원국의 ' + clashes.join('·') + '와 땅에서 부딪친다. ' + (clashes.indexOf('일주') >= 0 || clashes.indexOf('월주') >= 0 ? '몸과 삶터가 함께 흔들리니, ' + at2 + ' 무렵 이사와 계약을 겹쳐 두지 마라.' : '집안과 뿌리가 흔들리니, ' + at2 + ' 무렵 집안의 재산 문제에 말려들지 마라.'));
@@ -372,7 +370,7 @@
     var gm = {
       k: k, age: x.age, start: span.start, end: span.end, ganji: ganji,
       tone: toneOf(score), score: score, topic: topic, targetAge: target,
-      lines: lines.join(' '), fulfilled: false, hitAge: null,
+      lines: lines.join('\n'), fulfilled: false, hitAge: null,
       phases: { stem: vStem, branch: vBranch, stemEl: stemEl, branchEl: branchEl, clash: clashes, tie: ties }
     };
     ST.issued.push(gm);
@@ -426,9 +424,12 @@
     var w = gmOverlay(), st = $('gmStamp49');
     $('gmHead49').textContent = '📜 ' + gm.ganji + ' 대운 간명지';
     $('gmSub49').textContent = '제 ' + gm.k + ' 대운 · ' + gm.start + '세 ~ ' + gm.end + '세 · ' + gm.tone;
-    $('gmBody49').innerHTML = String(gm.lines).split('. ').map(function (s) {
+    var raw = String(gm.lines);
+    var parts = raw.indexOf('\n') >= 0 ? raw.split('\n') : raw.split('. ');
+    $('gmBody49').innerHTML = parts.map(function (s) {
       s = s.trim(); if (!s) return '';
-      return '<p>' + esc(s.replace(/\.$/, '')) + '.</p>';
+      if (!/[.!?。]$/.test(s)) s += '.';
+      return '<p>' + esc(s) + '</p>';
     }).join('');
     if (st) { st.classList.remove('strike49'); void st.offsetWidth; }
     w.classList.add('on49');
