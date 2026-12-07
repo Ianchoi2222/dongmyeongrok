@@ -124,6 +124,11 @@
   }
   function $(id) { return document.getElementById(id); }
   function has(fn) { return typeof window[fn] === 'function'; }
+  /* 최상위 let/const 는 window의 속성이 아니므로 이름으로 직접 읽는다 */
+  function curG() { try { return typeof g !== 'undefined' ? g : null; } catch (e) { return null; } }
+  function audioCtx() { try { return typeof audio19 !== 'undefined' ? audio19 : null; } catch (e) { return null; } }
+  function artAt(idx) { try { return typeof ART30 !== 'undefined' && ART30[idx] ? ART30[idx] : null; } catch (e) { return null; } }
+  function majorSet() { try { return typeof MAJOR !== 'undefined' ? MAJOR : null; } catch (e) { return null; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   }); }
@@ -132,7 +137,7 @@
   var ST = { issued: [], lastK: -1, pendingFest: null, cur: null };
 
   function chartStart() {
-    var x = window.g, v = x && x.chart ? x.chart.start : 0;
+    var x = curG(), v = x && x.chart ? x.chart.start : 0;
     return Math.max(0, Math.ceil(v || 0));
   }
   function daeunSpan(age) {
@@ -213,7 +218,7 @@
   /* ================= 두루마리 UI + 낙관 ================= */
   function drum() {
     try {
-      var Ctx = window.audio19;
+      var Ctx = audioCtx();
       if (!Ctx || !Ctx.createOscillator) return;
       if (Ctx.state === 'suspended' && Ctx.resume) Ctx.resume();
       var t = Ctx.currentTime;
@@ -318,7 +323,7 @@
       try {
         var md = $('decisionModal');
         if (!md || md.classList.contains('hidden')) return r;
-        var gnow = window.g;
+        var gnow = curG();
         var gm = ST.pendingFest;
         if (gm) {
           var s = $('modalStory');
@@ -351,7 +356,8 @@
 
   function isMajor(e) {
     if (!e) return true;
-    try { if (window.MAJOR && MAJOR.has(e.id)) return true; } catch (x) {}
+    var M = majorSet();
+    if (M && M.has && M.has(e.id)) return true;
     if (e.badge49 || e.gmHit) return true;
     if (e.kind === 'notice' && /간명지|예언/.test(e.title || '')) return true;
     if (e.opts && e.opts.length > 2) return true;
@@ -400,7 +406,7 @@
       var md = $('decisionModal');
       if (md && !md.classList.contains('hidden')) {
         var e = null;
-        try { e = eventFor(window.g); } catch (x) {}
+        try { e = eventFor(curG()); } catch (x) {}
         md.classList.toggle('hold49', isMajor(e));
       }
     } else {
@@ -414,7 +420,7 @@
   function tick() {
     try {
       if (!CINE.on) return;
-      var gnow = window.g;
+      var gnow = curG();
       if (!gnow || gnow.ended) return;
       var md = $('decisionModal');
       var open = md && !md.classList.contains('hidden');
@@ -462,7 +468,7 @@
 
   function bgmStart() {
     try {
-      var Ctx = window.audio19;
+      var Ctx = audioCtx();
       if (!Ctx) return;
       if (Ctx.state === 'suspended' && Ctx.resume) Ctx.resume();
       var notes = [392, 493.88, 587.33, 493.88, 440, 523.25, 659.25, 523.25];
@@ -507,8 +513,8 @@
   }
 
   function artSrc(idx) {
-    try { if (window.ART30 && ART30[idx]) return ART30[idx]; } catch (e) {}
-    return './assets/art/base/art_112.webp';
+    var src = artAt(idx);
+    return src || './assets/art/base/art_112.webp';
   }
 
   function pillarsText(x) {
@@ -590,7 +596,7 @@
     if (typeof finish !== 'function') return;
     var base = finish;
     finish = function (reason) {
-      var gnow = window.g;
+      var gnow = curG();
       if (!gnow || gnow.ended) return base.apply(this, arguments);
       try {
         CINE.on = false; sync();
@@ -614,7 +620,7 @@
       var r = base.apply(this, arguments);
       try {
         var span = daeunSpan(0);
-        var gm = gmFor(window.g, span.k || 1);
+        var gm = gmFor(curG(), span.k || 1);
         setTimeout(function () { try { openGm(gm); } catch (e) {} }, 700);
       } catch (e) {}
       return r;
@@ -643,8 +649,8 @@
         b.textContent = '📜 간명지';
         b.style.cssText = 'font-size:11px;padding:5px 9px;margin-left:6px';
         b.onclick = function () {
-          var gnow = window.g;
-          if (!gnow) { try { openGm(gmFor(window.g, 1)); } catch (e) {} return; }
+          var gnow = curG();
+          if (!gnow) { try { openGm(gmFor(curG(), 1)); } catch (e) {} return; }
           var gm = ST.issued[ST.issued.length - 1] || gmFor(gnow, daeunSpan(gnow.age).k || 1);
           openGm(gm);
         };
