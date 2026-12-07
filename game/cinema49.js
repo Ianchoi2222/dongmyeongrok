@@ -96,13 +96,14 @@
     '#c49movie{position:fixed;inset:0;z-index:120;display:none;background:#05070a}',
     '#c49movie.on49{display:block}',
     '#c49movie .c49stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}',
+    '#c49movie:after{content:"";position:absolute;left:0;right:0;bottom:0;height:42vh;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 45%,rgba(0,0,0,.92));pointer-events:none;z-index:1}',
     '#c49movie .c49stage img{width:100%;height:100%;object-fit:contain;animation:c49mv 3.2s ease-out both;transform-origin:55% 45%}',
     '@keyframes c49mv{from{transform:scale(1.02)}to{transform:scale(1.16)}}',
-    '#c49movie .c49cap{position:absolute;left:0;right:0;bottom:9vh;padding:0 8vw;text-align:center;color:#f6eedd;text-shadow:0 2px 10px rgba(0,0,0,.9)}',
+    '#c49movie .c49cap{position:absolute;left:0;right:0;bottom:8.5vh;padding:0 8vw;text-align:center;color:#f8f1e1;text-shadow:0 2px 12px rgba(0,0,0,.95);z-index:2}',
     '#c49movie .c49cap small{display:block;color:#d9c08a;font-size:12px;letter-spacing:2px;margin-bottom:6px}',
-    '#c49movie .c49cap b{font:700 22px/1.4 \'Nanum Myeongjo\',Batang,serif}',
+    '#c49movie .c49cap b{font:700 24px/1.4 \'Nanum Myeongjo\',Batang,serif;display:block;margin:2px 0 4px}',
     '#c49movie .c49cap p{margin:8px auto 0;max-width:760px;font-size:14px;line-height:1.7;color:#e7dcc6}',
-    '#c49movie .c49dots{position:absolute;left:0;right:0;bottom:3.2vh;display:flex;gap:6px;justify-content:center}',
+    '#c49movie .c49dots{position:absolute;left:0;right:0;bottom:3vh;display:flex;gap:6px;justify-content:center;z-index:2}',
     '#c49movie .c49dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}',
     '#c49movie .c49dots i.on{background:#e6c576}',
     '#c49movie .c49skip{position:absolute;right:14px;top:12px;z-index:3;font-size:12px;padding:6px 12px;background:rgba(0,0,0,.5);color:#d9cdb4;border:1px solid rgba(255,255,255,.25);border-radius:999px}',
@@ -523,7 +524,8 @@
 
   function pillarsText(x) {
     try {
-      var q = x.chart, f = function (v) { return (typeof str === 'function') ? str(v) : ''; };
+      var q = x.chart;
+      var f = function (v) { return v && typeof v.s === 'number' ? (STEMS[v.s] || '') + (BRANCHES[v.b] || '') : ''; };
       return [f(q.year), f(q.month), f(q.day), f(q.hour)].filter(Boolean).join(' ');
     } catch (e) { return ''; }
   }
