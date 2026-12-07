@@ -73,16 +73,16 @@
     'body.cinema49 .kb3{animation-name:c49kb3!important}',
     '@keyframes c49kb3{from{transform:scale(1.02) translate(-1.2%,1.4%)}to{transform:scale(1.16) translate(1.2%,-1%)}}',
     /* 자막형 대사 박스 */
-    'body.cinema49 #decisionModal{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;padding:0 3vw 8vh;' +
+    'body.cinema49 #decisionModal{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding:0 3vw 7vh;' +
       'background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,.82));overflow:auto}',
     'body.cinema49 #decisionModal .modalTop{width:min(900px,94vw);display:flex;justify-content:space-between;align-items:center;color:#cbb894}',
     'body.cinema49 #decisionModal .modalFoot{width:min(900px,94vw);display:flex;flex-direction:column;gap:8px}',
     'body.cinema49 #decisionModal #modalStory{background:transparent;border:0;padding:0;margin:6px 0 0;text-shadow:0 1px 6px rgba(0,0,0,.8)}',
     'body.cinema49 #decisionModal .modalPaper{position:relative;width:min(900px,94vw);margin:0;background:linear-gradient(180deg,rgba(9,11,16,.92),rgba(9,11,16,.84));' +
-      'color:#f7efdf;border:1px solid rgba(230,197,118,.35);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.7);max-height:46vh;overflow:auto;padding:16px 20px}',
+      'color:#f7efdf;border:1px solid rgba(230,197,118,.35);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.7);max-height:38vh;overflow:auto;padding:14px 20px}',
     'body.cinema49 #decisionModal .modalPaper:before{content:"同命錄";position:absolute;top:-22px;left:18px;font:700 11px serif;letter-spacing:3px;color:rgba(230,197,118,.7)}',
     'body.cinema49 #decisionModal #modalTitle{font:700 19px/1.4 \'Nanum Myeongjo\',Batang,serif;color:#f2dfb4}',
-    'body.cinema49 #decisionModal #modalStory{font-size:14.5px;line-height:1.8;color:#ece2ce}',
+    'body.cinema49 #decisionModal #modalStory{font-size:13.5px;line-height:1.7;color:#ece2ce}',
     'body.cinema49 #decisionModal .choice{background:rgba(255,255,255,.06);border-color:rgba(230,197,118,.35);color:#f7efdf}',
     'body.cinema49 #decisionModal .choice:hover{background:rgba(230,197,118,.16)}',
     'body.cinema49 #decisionModal #modalChoices{display:none;grid-template-columns:1fr;gap:8px}',
