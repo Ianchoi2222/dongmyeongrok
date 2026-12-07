@@ -35,23 +35,24 @@
 
   var CSS = [
     /* ---------- 간명지 두루마리 ---------- */
-    '#gmWrap49{position:fixed;inset:0;z-index:96;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,8,13,.84)}',
+    '#gmWrap49{position:fixed;inset:0;z-index:96;display:none;align-items:center;justify-content:center;padding:12px 8px calc(12px + env(safe-area-inset-bottom));background:rgba(4,6,10,.965);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}',
     '#gmWrap49.on49{display:flex}',
-    '.gmscroll49{width:min(760px,96vw);max-height:88vh;overflow:auto;transform-origin:top center;animation:gmUnroll49 .85s cubic-bezier(.2,.9,.2,1) both}',
+    '.gmscroll49{width:min(520px,94vw);max-height:calc(100dvh - 24px - env(safe-area-inset-bottom));overflow:auto;-webkit-overflow-scrolling:touch;transform-origin:top center;animation:gmUnroll49 .85s cubic-bezier(.2,.9,.2,1) both}',
     '@keyframes gmUnroll49{0%{transform:scaleY(.04) translateY(-8%);opacity:.2}55%{transform:scaleY(1.02) translateY(0);opacity:1}100%{transform:scaleY(1);opacity:1}}',
-    '.gmpaper49{position:relative;padding:36px 58px 26px 104px;border-radius:3px;background-size:cover;background-position:center;color:#3a2b1e;' +
+    '.gmpaper49{position:relative;min-height:min(650px,calc(100dvh - 150px));padding:46px 38px 52px;border-radius:3px;background-size:cover;background-position:center;color:#3a2b1e;' +
       'box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 60px rgba(120,90,50,.18);font-family:\'Nanum Myeongjo\',\'Noto Serif KR\',Batang,serif}',
-    '.gmhead49{font-size:23px;font-weight:900;letter-spacing:.5px;border-bottom:1px solid rgba(90,60,30,.35);padding-bottom:8px}',
-    '.gmsub49{font-size:12px;color:#6a5238;margin:8px 0 14px;letter-spacing:.4px}',
-    '.gmbody49 p{margin:0 0 10px;font-size:15px;line-height:1.75;text-shadow:0 1px 0 rgba(255,255,255,.35)}',
-    '.gmfoot49{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:16px}',
-    '.gmsign49{font-size:11px;color:#7a5f42;letter-spacing:.3px}',
-    '.gmstamp49{position:relative;width:104px;height:104px;flex:0 0 auto;opacity:0;transform:scale(2.4) rotate(-22deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}',
+    '.gmhead49{font-size:clamp(19px,5.4vw,23px);font-weight:900;letter-spacing:.3px;line-height:1.3;word-break:keep-all;border-bottom:1px solid rgba(90,60,30,.35);padding-bottom:8px}',
+    '.gmsub49{font-size:11.5px;color:#6a5238;margin:7px 0 12px;letter-spacing:.2px;line-height:1.4;word-break:keep-all}',
+    '.gmbody49 p{margin:0 0 13px;font-size:15px;line-height:1.75;letter-spacing:-.1px;text-align:left;text-shadow:0 1px 0 rgba(255,255,255,.35);word-break:keep-all;overflow-wrap:anywhere}',
+    '.gmbody49 p:last-child{margin-bottom:0}',
+    '.gmfoot49{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:18px}',
+    '.gmsign49{font-size:10px;color:#7a5f42;letter-spacing:0;line-height:1.45;word-break:keep-all}',
+    '.gmstamp49{position:relative;width:88px;height:88px;flex:0 0 auto;opacity:0;transform:scale(2.4) rotate(-22deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}',
     '.gmstamp49.strike49{animation:gmStamp49 .42s cubic-bezier(.3,1.6,.4,1) forwards}',
     '@keyframes gmStamp49{0%{opacity:0;transform:scale(2.4) rotate(-22deg)}55%{opacity:1;transform:scale(.94) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}',
     '.gmwrap49.strike49 .gmscroll49{animation:gmShake49 .3s ease-out}',
     '@keyframes gmShake49{0%{transform:translateY(0)}30%{transform:translateY(3px)}60%{transform:translateY(-2px)}100%{transform:translateY(0)}}',
-    '.gmhint49{margin-top:10px;text-align:center;font-size:10px;color:#8a7358;opacity:.8}',
+    '.gmhint49{margin:10px 0 2px;text-align:center;font-size:11px;color:#c2ad8a;letter-spacing:.5px}',
     /* ---------- 예언 적중 배지 ---------- */
     '.gmhitbadge49{display:inline-block;margin:-2px 0 10px;padding:5px 12px;border-radius:999px;font-weight:900;font-size:13px;' +
       'color:#2a1a09;background:linear-gradient(180deg,#f4d79a,#d9ac5c);box-shadow:0 3px 10px rgba(217,172,92,.35);letter-spacing:.3px}',
@@ -59,10 +60,11 @@
     /* ---------- 영화관 화면 ---------- */
     '#c49bars{position:fixed;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:60;display:none}',
     'body.cinema49 #c49bars{display:block}',
-    '#c49bars:before,#c49bars:after{content:"";position:fixed;left:0;right:0;height:6.5vh;background:#000;transition:height .4s}',
+    'body.cinema49{--c49bar:clamp(16px,3.6vh,40px)}',
+    '#c49bars:before,#c49bars:after{content:"";position:fixed;left:0;right:0;height:var(--c49bar,6.5vh);background:#000;transition:height .4s}',
     '#c49bars:before{top:0;box-shadow:0 1px 0 rgba(255,255,255,.06)}',
     '#c49bars:after{bottom:0;box-shadow:0 -1px 0 rgba(255,255,255,.06)}',
-    'body.cinema49 .app{padding-top:7vh;padding-bottom:7.5vh}',
+    'body.cinema49 .app{padding-top:calc(var(--c49bar,6.5vh) + 6px);padding-bottom:calc(var(--c49bar,6.5vh) + 10px + env(safe-area-inset-bottom))}',
     'body.cinema49 #stats,body.cinema49 .lifeWallet,body.cinema49 #krEra,body.cinema49 #krNews,body.cinema49 #lifeLine,body.cinema49 .luckfold{display:none}',
     'body.cinema49.showStats49 #stats,body.cinema49.showStats49 .lifeWallet{display:block}',
     'body.cinema49 .scene{box-shadow:0 18px 50px rgba(0,0,0,.55)}',
@@ -73,14 +75,18 @@
     'body.cinema49 .kb3{animation-name:c49kb3!important}',
     '@keyframes c49kb3{from{transform:scale(1.02) translate(-1.2%,1.4%)}to{transform:scale(1.16) translate(1.2%,-1%)}}',
     /* 자막형 대사 박스 */
-    'body.cinema49 #decisionModal{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding:0 3vw 7vh;' +
-      'background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,.82));overflow:auto}',
+    'body.cinema49 #decisionModal{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:8px!important;' +
+      'padding:calc(var(--c49bar,6.5vh) + 6px) 3vw calc(var(--c49bar,6.5vh) + 12px + env(safe-area-inset-bottom))!important;' +
+      'background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.9));overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}',
+    'body.cinema49 #decisionModal>*{flex:0 0 auto}',
     'body.cinema49 #decisionModal .modalTop{width:min(900px,94vw);display:flex;justify-content:space-between;align-items:center;color:#cbb894}',
     'body.cinema49 #decisionModal .modalFoot{width:min(900px,94vw);display:flex;flex-direction:column;gap:8px}',
     'body.cinema49 #decisionModal #modalStory{background:transparent;border:0;padding:0;margin:6px 0 0;text-shadow:0 1px 6px rgba(0,0,0,.8)}',
     'body.cinema49 #decisionModal .modalPaper{position:relative;width:min(900px,94vw);margin:0;background:linear-gradient(180deg,rgba(9,11,16,.92),rgba(9,11,16,.84));' +
-      'color:#f7efdf;border:1px solid rgba(230,197,118,.35);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.7);max-height:38vh;overflow:auto;padding:14px 20px}',
-    'body.cinema49 #decisionModal .modalPaper:before{content:"同命錄";position:absolute;top:-22px;left:18px;font:700 11px serif;letter-spacing:3px;color:rgba(230,197,118,.7)}',
+      'color:#f7efdf;border:1px solid rgba(230,197,118,.35);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.7);max-height:none;overflow:visible;padding:13px 16px}',
+    'body.cinema49 #decisionModal #eventArt30{flex:1 1 auto!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:118px!important;max-height:50dvh!important;object-fit:cover!important;border-radius:12px!important;margin:0!important}',
+    'body.cinema49 #decisionModal #modalChoices{flex:0 0 auto}',
+    'body.cinema49 #decisionModal .modalPaper:before{display:none}',
     'body.cinema49 #decisionModal #modalTitle{font:700 19px/1.4 \'Nanum Myeongjo\',Batang,serif;color:#f2dfb4}',
     'body.cinema49 #decisionModal #modalStory{font-size:13.5px;line-height:1.7;color:#ece2ce}',
     'body.cinema49 #decisionModal .choice{background:rgba(255,255,255,.06);border-color:rgba(230,197,118,.35);color:#f7efdf}',
@@ -107,6 +113,8 @@
     '#c49movie .c49dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}',
     '#c49movie .c49dots i.on{background:#e6c576}',
     '#c49movie .c49skip{position:absolute;right:14px;top:12px;z-index:3;font-size:12px;padding:6px 12px;background:rgba(0,0,0,.5);color:#d9cdb4;border:1px solid rgba(255,255,255,.25);border-radius:999px}',
+    /* 넓은 화면에서는 두루마리 원래 여백 */
+    '@media(min-width:620px){.gmpaper49{padding:54px 62px 58px}.gmhead49{font-size:24px}.gmstamp49{width:104px;height:104px}.gmbody49 p{font-size:15.5px}}',
     '#c49credits{position:fixed;inset:0;z-index:125;display:none;background:radial-gradient(ellipse at 50% 30%,#141a26,#05070a 70%);color:#f2e9d8;overflow:hidden}',
     '#c49credits.on49{display:block}',
     '#c49credits .c49roll{position:absolute;left:0;right:0;top:100%;padding:0 8vw;text-align:center;animation:c49roll 16s linear forwards}',
@@ -244,18 +252,31 @@
     '정인': { theme: '후원과 계약', adv: '돌봐 주는 손이 나타난다. 그 손에 기대되 매달리지는 마라.' }
   };
   var STEM_SAY50 = {
-    '대길': ['문을 밀면 열린다. 미뤄 둔 청을 이 오 년 안에 꺼내라.', '하는 일마다 물이 길을 찾는다. 다만 오른 것을 사람 앞에 자랑하지 마라.', '네가 세운 계획이 세상과 맞아떨어진다. 서두르지 않아도 제때 온다.'],
-    '길': ['등이 뒤로 젖혀지는 오 년이다. 새 일을 벌여도 받아 줄 손이 있다.', '막혔던 것이 하나씩 풀린다. 풀린 자리에 다시 매듭을 짓지 마라.', '바람이 네 등 뒤에서 분다. 돛을 올릴 때다.'],
-    '평운': ['크게 바뀌지 않는다. 딛고 선 자리를 다지는 데 뜻을 두어라.', '잔잔한 물이다. 배를 띄우기보다 물길을 살펴라.', '되는 일이 더디다. 그러나 이 더딤이 뒤의 오 년을 받친다.'],
-    '기복': ['되는 일과 어긋나는 일이 번갈아 온다. 성할 때 얻은 것을 어두울 때 쓰게 된다.', '반쯤 열린 문이다. 들어설 때와 물러설 때를 같은 얼굴로 맞아라.', '들어오는 만큼 새는 구멍도 생긴다. 셈을 자주 하여라.'],
-    '흉': ['문이 아니라 벽이다. 새로 벌이지 말고 지킬 것을 지켜라.', '거센 물이 마당을 친다. 몸과 문서를 함께 조심하라.', '칼날이 곧추선 오 년이다. 남의 일에 네 이름을 걸지 마라.']
+    '대길': ['미뤄 둔 청을 이 오 년에 꺼내라.', '오른 것을 사람 앞에 자랑하지 마라.', '서두르지 않아도 제때 온다.'],
+    '길': ['새 일에 받아 줄 손이 있다.', '풀린 자리에 다시 매듭을 짓지 마라.', '바람이 등 뒤에서 부니 돛을 올릴 때다.'],
+    '평운': ['딛고 선 자리를 다지는 데 뜻을 두어라.', '배를 띄우기보다 물길을 살펴라.', '이 더딤이 뒤의 오 년을 받친다.'],
+    '기복': ['성할 때 얻은 것을 어두울 때 쓰게 된다.', '들어설 때와 물러설 때를 같은 얼굴로 맞아라.', '들어오는 만큼 새는 구멍도 생긴다.'],
+    '흉': ['새로 벌이지 말고 지킬 것을 지켜라.', '거센 물이 마당을 치니 몸과 문서를 함께 조심하라.', '남의 일에 네 이름을 걸지 마라.']
   };
   var BR_SAY50 = {
-    '대길': ['땅이 넉넉하여 심은 것이 다 자란다. 집안에 기울던 것이 다시 일어선다.', '발밑에 단단한 돌이 깔린다. 오래 미뤄 둔 집안일을 이때 매듭지어라.', '뿌리가 깊이 내리는 오 년이다. 옮기지 말고 여기서 키워라.'],
-    '길': ['땅이 부드러워 씨앗이 붙는다. 가족과 집안의 일이 술술 풀린다.', '기울었던 담장을 고칠 수 있는 오 년이다. 손댈 곳을 미루지 마라.', '땅이 너를 받쳐 준다. 혼자 서려 하지 말고 곁의 사람을 써라.'],
-    '평운': ['땅이 두텁기만 하고 움직이지 않는다. 저축과 정리에 몫을 두어라.', '고요한 마당이다. 소란을 일으키면 오히려 발목이 잡힌다.', '자리가 그대로다. 몸을 낮추어 때를 기다려라.'],
-    '기복': ['땅이 흔들린다. 집과 삶터를 옮기는 일이 생기면 한 철을 기다려라.', '터가 자주 뒤집힌다. 문서와 계약서를 두 번 세 번 읽어라.', '한 해는 붙고 한 해는 뜬다. 가족의 일에 네 몫을 넘겨 짊어지지 마라.'],
-    '흉': ['땅이 갈라진다. 집을 사고파는 일은 이 오 년에 두지 마라.', '터가 무너지니 새 집을 짓지 말고 기운 집을 고쳐라.', '발밑이 꺼진다. 가족의 빚과 보증에 이름을 대지 마라.']
+    '대길': ['심은 것이 다 자란다.', '미뤄 둔 집안일을 이때 매듭지어라.', '옮기지 말고 여기서 키워라.'],
+    '길': ['가족과 집안의 일이 술술 풀린다.', '기울었던 담장을 고칠 때니 손댈 곳을 미루지 마라.', '혼자 서려 하지 말고 곁의 사람을 써라.'],
+    '평운': ['저축과 정리에 몫을 두어라.', '소란을 일으키면 오히려 발목이 잡힌다.', '몸을 낮추어 때를 기다려라.'],
+    '기복': ['집과 삶터를 옮기는 일이 생기면 한 철을 기다려라.', '문서와 계약서를 두 번 세 번 읽어라.', '가족의 빚을 네 몫으로 넘겨 짊어지지 마라.'],
+    '흉': ['집을 사고파는 일은 이 오 년에 두지 마라.', '새 집을 짓지 말고 기운 집을 고쳐라.', '가족의 빚과 보증에 이름을 대지 마라.']
+  };
+  /* 십성 한 줄 조언(통변 3문단용) */
+  var TEN_SHORT50 = {
+    '비견': '동업과 보증은 문서로 못 박아라.',
+    '겁재': '남의 것을 탐하면 네 것을 잃는다.',
+    '식신': '손으로 지은 것이 곧 재물이니 말을 앞세우지 마라.',
+    '상관': '재주가 드러나니 윗사람 앞에서 말을 삼가라.',
+    '편재': '돈이 크게 도니 셈이 틀어지면 사람도 틀어진다.',
+    '정재': '번 것은 쌓이니 장부를 자주 펴라.',
+    '편관': '무거운 책임이 얹히니 그 무게를 피하지 마라.',
+    '정관': '규율을 견디면 자리가 오른다.',
+    '편인': '문서와 배움이 문을 두드린다.',
+    '정인': '돌봐 주는 손이 나타나니 그 손에 매달리지는 마라.'
   };
   var TOPIC_TAIL50 = {
     '재물': ['돈이 크게 도는 해다. 빌려주는 일과 보증은 그해에만은 삼가라.', '큰돈이 오가니 셈이 곧 사람이다. 장부를 남에게 맡기지 마라.'],
@@ -329,26 +350,25 @@
     var monthSeason = SEASON50[q.month.b] || '한 철';
     var stemWord = EL_WORD50[stemEl], branchWord = EL_WORD50[branchEl];
     var lines = [];
-    /* 1. 문을 여는 문장 */
-    var open = [
-      ganji + ' 대운이 ' + a1 + '세에 열려 ' + a2 + '세에 닫힌다. ' + monthSeason + '에 놓인 네 ' + dayWord + '의 사주가 이 십 년에 ' + j50(stemWord, '과|와') + ' ' + j50(branchWord, '을|를') + ' 만난다.',
-      a1 + '세, ' + ganji + '의 기운이 네 문 앞에 선다. ' + a2 + '세까지 이어지는 긴 마당이다. 위로는 ' + stemWord + ', 아래로는 ' + j50(branchWord, '이|가') + ' 네 팔자를 누르고 당긴다.',
-      '내 이제 ' + a1 + '세부터의 십 년을 본다. ' + ganji + '이다. 하늘에는 ' + j50(stemWord, '이|가') + ' 서고 땅에는 ' + j50(branchWord, '이|가') + ' 깔리니, 네 ' + dayWord + '의 원국이 이 기운을 어떻게 받는지가 관건이다.'
-    ];
-    lines.push(pickBy50(seed, 'gm50open:' + k, open));
-    /* 2~3. 전반 오 년(천간) · 후반 오 년(지지) */
-    lines.push(a1 + '세에서 ' + at1 + '까지는 하늘의 ' + stemEl + '(' + stemWord + ')이 이끄는 오 년, ' + vStem + '의 자리다. ' + pickBy50(seed, 'gm50stem:' + k, STEM_SAY50[vStem]) + ' ' + at2 + '를 넘겨 ' + at3 + '까지는 땅의 ' + branchEl + '(' + branchWord + ')이 받드는 오 년, ' + vBranch + '의 자리다. ' + pickBy50(seed, 'gm50branch:' + k, BR_SAY50[vBranch]));
-    /* 4. 원국과의 충·합 */
+    /* 1. 대운이 열린다 · 전반 오 년(천간) */
+    lines.push(a1 + '세, ' + ganji + ' 대운이 열려 ' + a2 + '세에 닫힌다. 앞 오 년은 ' + stemEl + '(' + stemWord + ')이 이끄는 ' + vStem + '이다. ' +
+      pickBy50(seed, 'gm50stem:' + k, STEM_SAY50[vStem]));
+    /* 2. 후반 오 년(지지) */
+    lines.push(at2 + '를 넘기면 ' + branchEl + '(' + branchWord + ')이 받드는 ' + vBranch + '의 오 년. ' +
+      pickBy50(seed, 'gm50branch:' + k, BR_SAY50[vBranch]));
+    /* 3. 원국 충·합 + 겉속 십성 */
+    var p3;
     if (clashes.length) {
-      lines.push('원국의 ' + clashes.join('·') + '와 땅에서 부딪친다. ' + (clashes.indexOf('일주') >= 0 || clashes.indexOf('월주') >= 0 ? '몸과 삶터가 함께 흔들리니, ' + at2 + ' 무렵 이사와 계약을 겹쳐 두지 마라.' : '집안과 뿌리가 흔들리니, ' + at2 + ' 무렵 집안의 재산 문제에 말려들지 마라.'));
+      p3 = '원국의 ' + clashes.join('·') + '와 땅에서 부딪친다. ' +
+        (clashes.indexOf('일주') >= 0 || clashes.indexOf('월주') >= 0 ? '몸과 삶터가 흔들리니 이사와 계약을 겹쳐 두지 마라.' : '집안의 재산 문제에 말려들지 마라.');
     } else if (ties.length) {
-      lines.push('원국의 ' + ties.join('·') + '와 땅에서 손을 잡는다. ' + (ties.indexOf('일주') >= 0 ? '배우자나 짝이 될 사람으로 일이 풀린다. ' + at2 + ' 무렵 그 인연을 함부로 저버리지 마라.' : '사람으로 인해 막힌 일이 풀린다. ' + at2 + ' 무렵 먼저 손 내미는 쪽이 되라.'));
+      p3 = '원국의 ' + ties.join('·') + '와 땅에서 손을 잡는다. ' +
+        (ties.indexOf('일주') >= 0 ? '배우자와 짝이 될 사람으로 일이 풀리니 그 인연을 저버리지 마라.' : '사람으로 막힌 일이 풀리니 먼저 손 내미는 쪽이 되라.');
     } else {
-      lines.push('원국과는 땅에서 다투지도 얽히지도 않는다. ' + at2 + ' 무렵의 변화는 밖에서 오는 것이니, 네가 먼저 흔들지만 마라.');
+      p3 = '원국과는 땅에서 다투지도 얽히지도 않는다. ';
     }
-    /* 5. 십성 */
-    var th1 = TEN_THEME50[tenStem] || TEN_THEME50['비견'], th2 = TEN_THEME50[tenBranch] || th1;
-    lines.push('겉으로 드러나는 자리는 ' + tenStem + '의 자리, ' + j50(th1.theme, '이다|다') + '. ' + th1.adv + ' 속으로 도는 자리는 ' + tenBranch + '의 자리, ' + j50(th2.theme, '이다|다') + '. ' + (th1.theme === th2.theme ? '겉과 속이 같은 방향을 가리키니, 한 번 정한 길을 끝까지 밀어라.' : '겉의 ' + j50(th1.theme, '과|와') + ' 속의 ' + j50(th2.theme, '이|가') + ' 다르니, 밖에서 보이는 성과와 안에서 원하는 것이 어긋나지 않는지 자주 물어라.'));
+    p3 += (/[.!?。]$/.test(p3) ? ' ' : '') + '겉은 ' + tenStem + ', 속은 ' + tenBranch + ' — ' + (TEN_SHORT50[tenBranch] || '');
+    lines.push(p3);
     /* 6. 예언 */
     var goodHalf = stemV >= branchV ? [a1, a1 + 4] : [mid, a2];
     var goodV = stemV >= branchV ? vStem : vBranch;
@@ -361,7 +381,7 @@
     var alt = (goodV === '흉' || goodV === '기복') ? (byTen === '건강' ? '이동' : '건강') : (byTen === '재물' ? '인연' : '재물');
     var r2 = 0; try { r2 = rand(x.cfg.seed, 'gm50topic:' + k); } catch (e) { r2 = 0.5; }
     var topic = r2 > 0.62 ? alt : byTen;
-    lines.push(target + '세 전후로 ' + HINT[topic] + ' 온다. 그해에 ' + pickBy50(seed, 'gm50tail:' + k, TOPIC_TAIL50[topic]));
+    lines.push(target + '세 전후로 ' + HINT[topic] + ' 온다. ' + pickBy50(seed, 'gm50tail:' + k, TOPIC_TAIL50[topic]));
     var score = 0;
     try {
       var L = currentLuck(x, Math.max(0, Math.min(99, span.start + 1)));
@@ -411,9 +431,9 @@
       '<div class="gmscroll49"><div class="gmpaper49" style="background-image:url(' + PAPER + ')">' +
       '<div class="gmhead49" id="gmHead49"></div><div class="gmsub49" id="gmSub49"></div>' +
       '<div class="gmbody49" id="gmBody49"></div>' +
-      '<div class="gmfoot49"><span class="gmsign49">' + esc(SIGN) + '</span>' +
-      '<span class="gmstamp49" id="gmStamp49">' + STAMP + '</span></div>' +
-      '<div class="gmhint49">화면을 누르면 접힙니다</div></div></div>';
+      '<div class="gmfoot49"><span class="gmsign49">동명록 명리당 · 슬기로운 사주 생활<br>(슬사생) 拜</span>' +
+      '<span class="gmstamp49" id="gmStamp49">' + STAMP + '</span></div></div>' +
+      '<div class="gmhint49">화면을 누르면 접힙니다</div></div>';
     document.body.appendChild(w);
     w.addEventListener('click', function () { w.classList.remove('on49'); });
     return w;
