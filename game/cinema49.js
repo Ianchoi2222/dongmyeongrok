@@ -39,7 +39,7 @@
     '#gmWrap49.on49{display:flex}',
     '.gmscroll49{width:min(760px,96vw);max-height:88vh;overflow:auto;transform-origin:top center;animation:gmUnroll49 .85s cubic-bezier(.2,.9,.2,1) both}',
     '@keyframes gmUnroll49{0%{transform:scaleY(.04) translateY(-8%);opacity:.2}55%{transform:scaleY(1.02) translateY(0);opacity:1}100%{transform:scaleY(1);opacity:1}}',
-    '.gmpaper49{position:relative;padding:30px 44px 24px 58px;border-radius:3px;background-size:cover;background-position:center;color:#3a2b1e;' +
+    '.gmpaper49{position:relative;padding:36px 58px 26px 104px;border-radius:3px;background-size:cover;background-position:center;color:#3a2b1e;' +
       'box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 60px rgba(120,90,50,.18);font-family:\'Nanum Myeongjo\',\'Noto Serif KR\',Batang,serif}',
     '.gmhead49{font-size:23px;font-weight:900;letter-spacing:.5px;border-bottom:1px solid rgba(90,60,30,.35);padding-bottom:8px}',
     '.gmsub49{font-size:12px;color:#6a5238;margin:8px 0 14px;letter-spacing:.4px}',
