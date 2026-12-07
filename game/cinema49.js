@@ -419,7 +419,15 @@
       var open = md && !md.classList.contains('hidden');
       var key = gnow.age + ':' + (gnow.resolved ? 'r' : 'q') + ':' + (open ? 'o' : 'c');
       if (key !== CINE.key) { CINE.key = key; CINE.at = Date.now(); CINE.dwell = newDwell(); }
-      if (!open) return;
+      if (!open) {
+        // 장면 사이: '선택하기'를 눌러 다음 장면으로 넘어간다
+        var btn = document.getElementById('decisionOpen');
+        if (btn && !btn.disabled && btn.offsetParent && Date.now() - CINE.at >= CINE.dwell) {
+          btn.click();
+          CINE.key = null;
+        }
+        return;
+      }
       if (!gnow.resolved) {
         var e = null;
         try { e = eventFor(gnow); } catch (x) {}
