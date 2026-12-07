@@ -528,8 +528,8 @@
     } catch (e) { return ''; }
   }
 
-  function showMovie(x, reason, done) {
-    var rows = pickScenes(x);
+  function showMovie(x, reason, done, rowsOverride) {
+    var rows = rowsOverride && rowsOverride.length ? rowsOverride : pickScenes(x);
     var mv = $('c49movie');
     if (!mv) {
       mv = document.createElement('div');
@@ -665,6 +665,29 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* QA 데모: ?demo=ending 으로 하이라이트 무비·크레딧만 미리 본다 */
+  function demoEnding() {
+    if (!/[?&]demo=ending/.test(location.search)) return;
+    var rows = [
+      { year: 1990, age: 0, art: 0, title: '처음 눈을 뜬 날', text: '부모의 품에서 첫 숨을 쉬었다.' },
+      { year: 1997, age: 7, art: 16, title: '첫 등굣길', text: '가방이 어깨에 무거웠다.' },
+      { year: 2008, age: 18, art: 32, title: '수능 전야', text: '새벽까지 책장을 넘겼다.' },
+      { year: 2012, age: 22, art: 48, title: '첫 출근', text: '명함을 받아 든 손이 떨렸다.' },
+      { year: 2015, age: 25, art: 64, title: '인연', text: '낯익은 얼굴이 문을 두드렸다.' },
+      { year: 2017, age: 27, art: 80, title: '혼인', text: '작은 예식장이 웃음으로 찼다.' },
+      { year: 2019, age: 29, art: 96, title: '아이', text: '울음소리에 집이 채워졌다.' },
+      { year: 2026, age: 36, art: 112, title: '자리 이동', text: '낯선 사무실, 같은 책상.' },
+      { year: 2038, age: 48, art: 5000, title: '재물 시험', text: '손에 쥔 것과 잃을 것이 함께 걸렸다.' },
+      { year: 2049, age: 59, art: 6000, title: '부모의 마지막', text: '병실 창밖으로 해가 졌다.' },
+      { year: 2062, age: 72, art: 7000, title: '은퇴', text: '텅 빈 사무실 열쇠를 반납했다.' },
+      { year: 2078, age: 88, art: 8000, title: '마지막 인사', text: '창밖의 빛이 조금씩 기울어 간다.' }
+    ];
+    var fake = { cfg: { nick: '나' }, chart: null, age: 88 };
+    try { fake.chart = curG() ? curG().chart : null; } catch (e) {}
+    setTimeout(function () { showMovie(fake, '데모 상영', null, rows); }, 400);
+  }
+  demoEnding();
 
   window.__c49 = { ST: ST, openGm: openGm, gmFor: gmFor, cine: CINE, sync: sync, isMajor: isMajor, tick: tick, showMovie: showMovie, showCredits: showCredits };
 })();
