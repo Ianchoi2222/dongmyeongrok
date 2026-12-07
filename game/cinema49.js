@@ -131,13 +131,15 @@
   /* ================= 간명지 상태 ================= */
   var ST = { issued: [], lastK: -1, pendingFest: null, cur: null };
 
+  function chartStart() {
+    var x = window.g, v = x && x.chart ? x.chart.start : 0;
+    return Math.max(0, Math.ceil(v || 0));
+  }
   function daeunSpan(age) {
-    var gnow = window.g;
-    var start = Math.ceil((gnow && gnow.chart && gnow.chart.start) || 0);
-    var k = age < start ? 0 : Math.floor((age - start) / 10) + 1;
-    if (!k) return { k: 0, start: 0, end: Math.max(0, start - 1) };
-    var s = Math.ceil(start + (k - 1) * 10), e = Math.ceil(start + k * 10) - 1;
-    return { k: k, start: s, end: Math.min(99, e) };
+    var st = chartStart();
+    var k = age < st ? 1 : Math.floor((age - st) / 10) + 1;
+    var s = st + (k - 1) * 10, e = Math.min(99, st + k * 10 - 1);
+    return { k: k, start: s, end: e, pre: age < st };
   }
   function toneOf(score) {
     return score >= 0.55 ? '대길' : score >= 0.15 ? '평운' : score >= -0.55 ? '기복' : '흉운 주의';
@@ -156,10 +158,9 @@
     var k = wantK || base.k || 1;
     var known = ST.issued.filter(function (v) { return v.k === k; })[0];
     if (known) return known;
-    var span = daeunSpan(daeunSpan(0).start + (k - 1) * 10 + 1);
-    if (!span || !span.k) span = { k: k, start: base.start, end: base.end };
-    if (span.k !== k) span = { k: k, start: base.start, end: base.end };
-    var look = Math.max(span.start, Math.min(99, span.start + 1));
+    var st = chartStart();
+    var span = { k: k, start: st + (k - 1) * 10, end: Math.min(99, st + k * 10 - 1) };
+    var look = Math.max(0, Math.min(99, span.start + 1));
     var L = null;
     try { L = currentLuck(x, look); } catch (e) { L = null; }
     var score = L && typeof L.score === 'number' ? L.score : 0;
