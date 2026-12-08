@@ -102,12 +102,14 @@
     '#c49movie{position:fixed;inset:0;z-index:120;display:none;background:#05070a}',
     '#c49movie.on49{display:block}',
     '#c49movie .c49stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}',
+    '#c49movie .c49stage .c49bg{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(26px) brightness(.35) saturate(.85);transform:scale(1.1)}',
+    '#c49movie .c49stage img{position:relative;z-index:1}',
     '#c49movie:after{content:"";position:absolute;left:0;right:0;bottom:0;height:42vh;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 45%,rgba(0,0,0,.92));pointer-events:none;z-index:1}',
     '#c49movie .c49stage img{width:100%;height:100%;object-fit:contain;animation:c49mv 3.2s ease-out both;transform-origin:55% 45%}',
     '@keyframes c49mv{from{transform:scale(1.02)}to{transform:scale(1.16)}}',
     '#c49movie .c49cap{position:absolute;left:0;right:0;bottom:8.5vh;padding:0 8vw;text-align:center;color:#f8f1e1;text-shadow:0 2px 12px rgba(0,0,0,.95);z-index:2}',
     '#c49movie .c49cap small{display:block;color:#d9c08a;font-size:12px;letter-spacing:2px;margin-bottom:6px}',
-    '#c49movie .c49cap b{font:700 24px/1.4 \'Nanum Myeongjo\',Batang,serif;display:block;margin:2px 0 4px}',
+    '#c49movie .c49cap b{font:700 clamp(18px,4.6vw,24px)/1.4 \'Nanum Myeongjo\',Batang,serif;display:block;margin:2px 0 4px;word-break:keep-all}',
     '#c49movie .c49cap p{margin:8px auto 0;max-width:760px;font-size:14px;line-height:1.7;color:#e7dcc6}',
     '#c49movie .c49dots{position:absolute;left:0;right:0;bottom:3vh;display:flex;gap:6px;justify-content:center;z-index:2}',
     '#c49movie .c49dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}',
@@ -117,7 +119,7 @@
     '@media(min-width:620px){.gmpaper49{padding:54px 62px 58px}.gmhead49{font-size:24px}.gmstamp49{width:104px;height:104px}.gmbody49 p{font-size:15.5px}}',
     '#c49credits{position:fixed;inset:0;z-index:125;display:none;background:radial-gradient(ellipse at 50% 30%,#141a26,#05070a 70%);color:#f2e9d8;overflow:hidden}',
     '#c49credits.on49{display:block}',
-    '#c49credits .c49roll{position:absolute;left:0;right:0;top:100%;padding:0 8vw;text-align:center;animation:c49roll 16s linear forwards}',
+    '#c49credits .c49roll{position:absolute;left:0;right:0;top:100%;padding:0 8vw;text-align:center;animation:c49roll 23s linear forwards}',
     '@keyframes c49roll{from{transform:translateY(0)}to{transform:translateY(-160%)}}',
     '#c49credits h1{font:900 44px/1.2 \'Nanum Myeongjo\',Batang,serif;letter-spacing:6px;color:#f0d9a6;margin:0 0 6px}',
     '#c49credits .c49sub{color:#b9a685;letter-spacing:4px;font-size:12px;margin-bottom:28px}',
@@ -125,7 +127,7 @@
     '#c49credits .c49row small{display:block;color:#a08c6c;letter-spacing:3px;font-size:11px;margin-bottom:4px}',
     '#c49credits .c49row b{font-size:18px;letter-spacing:1px;color:#f4ead6}',
     '#c49credits .c49end{margin-top:26px;color:#cbb894;font-size:13px;line-height:1.9}',
-    '#c49credits .c49btn{position:absolute;left:50%;bottom:8vh;transform:translateX(-50%);z-index:3;opacity:0;pointer-events:none;transition:opacity .6s}',
+    '#c49credits .c49btn{position:absolute;left:50%;bottom:calc(4vh + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;opacity:0;pointer-events:none;transition:opacity .6s;box-shadow:0 8px 30px rgba(0,0,0,.75)}',
     '#c49credits .c49btn.on49{opacity:1;pointer-events:auto}'
   ].join('\n');
 
@@ -368,8 +370,6 @@
       p3 = '원국과는 땅에서 다투지도 얽히지도 않는다. ';
     }
     p3 += (/[.!?。]$/.test(p3) ? ' ' : '') + '겉은 ' + tenStem + ', 속은 ' + tenBranch + ' — ' + (TEN_SHORT50[tenBranch] || '');
-    lines.push(p3);
-    /* 6. 예언 */
     var goodHalf = stemV >= branchV ? [a1, a1 + 4] : [mid, a2];
     var goodV = stemV >= branchV ? vStem : vBranch;
     var floorAge = Math.max(span.start, Math.min(span.end, (x.age || 0) + 1));
@@ -381,7 +381,11 @@
     var alt = (goodV === '흉' || goodV === '기복') ? (byTen === '건강' ? '이동' : '건강') : (byTen === '재물' ? '인연' : '재물');
     var r2 = 0; try { r2 = rand(x.cfg.seed, 'gm50topic:' + k); } catch (e) { r2 = 0.5; }
     var topic = r2 > 0.62 ? alt : byTen;
-    lines.push(target + '세 전후로 ' + HINT[topic] + ' 온다. ' + pickBy50(seed, 'gm50tail:' + k, TOPIC_TAIL50[topic]));
+    var predLine = target + '세 전후로 ' + HINT[topic] + ' 온다. ' + pickBy50(seed, 'gm50tail:' + k, TOPIC_TAIL50[topic]);
+    /* 6. 예언 — 나이 순서가 어긋나지 않게 전반/후반 사이에 끼워 넣는다. */
+    if (target < mid) lines.push(predLine);
+    lines.push(p3);
+    if (target >= mid) lines.push(predLine);
     var score = 0;
     try {
       var L = currentLuck(x, Math.max(0, Math.min(99, span.start + 1)));
@@ -679,22 +683,43 @@
     bgm = null;
   }
 
+  function chapterOf(age) {
+    if (age <= 12) return '1장 · 처음 세상';
+    if (age <= 19) return '2장 · 자라나는 날들';
+    if (age <= 29) return '3장 · 청춘의 문';
+    if (age <= 39) return '4장 · 사랑과 가족';
+    if (age <= 54) return '5장 · 일과 삶';
+    if (age <= 69) return '6장 · 흔들리는 시간';
+    return '마지막 장 · 남은 날들';
+  }
   function pickScenes(x) {
     var rows = [];
     try {
       var st = state46(x);
       if (st && st.farewell && st.farewell.photos && st.farewell.photos.length) rows = st.farewell.photos.slice(0);
     } catch (e) {}
-    if (!rows.length) {
-      try { rows = (life43(x).album || []).filter(function (r) { return r.art != null; }).slice(-12); } catch (e) {}
+    var all = [];
+    try { all = (life43(x).album || []).filter(function (r) { return r && r.art != null; }); } catch (e) {}
+    /* 주마등: 한 사람의 인생을 관통하는 장면을 고른다. */
+    var keyRe = /r34Birth|krCareer|r33Date|r33Proposal|r33Marriage|r34Birth|r41ChildPlan|v17Child|r34Layoff|r44Fork|mourning|ParentDeath|Widow|r43Enlist|r43Discharge|r46Old|Farewell|retire|graduate/;
+    var picked = [];
+    function add(r) { if (!r || r.art == null) return; for (var i = 0; i < picked.length; i++) if (picked[i].age === r.age && picked[i].art === r.art) return; picked.push(r); }
+    /* 1) 인생의 갈림길·상실·시작은 반드시 */
+    all.filter(function (r) { return keyRe.test(String(r.id || '') + ' ' + String(r.kind || '') + ' ' + String(r.title || '')); }).forEach(add);
+    /* 2) 나이대별로 한 장면씩 */
+    var bands = [[0, 12], [13, 19], [20, 29], [30, 39], [40, 54], [55, 69], [70, 120]];
+    bands.forEach(function (b) {
+      var cand = all.filter(function (r) { return r.age >= b[0] && r.age <= b[1]; });
+      if (cand.length) add(cand[Math.floor(cand.length / 2)]);
+    });
+    picked.sort(function (a, b) { return a.age - b.age; });
+    if (picked.length > 12) {
+      var out = [], step = (picked.length - 1) / 11;
+      for (var i = 0; i < 12; i++) out.push(picked[Math.round(i * step)]);
+      picked = out;
     }
-    rows = rows.filter(function (r) { return r && r.art != null; });
-    if (rows.length > 12) {
-      var out = [], step = (rows.length - 1) / 11;
-      for (var i = 0; i < 12; i++) out.push(rows[Math.round(i * step)]);
-      rows = out;
-    }
-    return rows;
+    if (rows.length >= 3) return rows;
+    return picked.length ? picked : rows;
   }
 
   function artSrc(idx) {
@@ -729,18 +754,21 @@
         return;
       }
       var r = rows[i];
+      var cap = String(r.text || r.choice || '');
+      if (!cap && r.choice) cap = '내 선택 · ' + r.choice;
+      var srcNow = artSrc(r.art);
       mv.innerHTML =
-        '<div class="c49stage"><img src="' + esc(artSrc(r.art)) + '" alt="' + esc(r.title || '') + '"></div>' +
-        '<div class="c49cap"><small>' + esc(r.year || '') + '년 · ' + esc(r.age) + '세</small>' +
+        '<div class="c49stage"><div class="c49bg" style="background-image:url(\'' + esc(srcNow) + '\')"></div><img src="' + esc(srcNow) + '" alt="' + esc(r.title || '') + '"></div>' +
+        '<div class="c49cap"><small>' + esc(chapterOf(r.age)) + ' · ' + esc(r.year || '') + '년 · ' + esc(r.age) + '세</small>' +
         '<b>' + esc(r.title || '한 장면') + '</b>' +
-        '<p>' + esc(String(r.text || r.choice || '').slice(0, 120)) + '</p></div>' +
+        '<p>' + esc(cap.slice(0, 130)) + '</p></div>' +
         '<div class="c49dots">' + rows.map(function (_, j) { return '<i class="' + (j === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
         '<button class="c49skip" id="c49skip">건너뛰기 ▸</button>';
       mv.classList.add('on49');
       var sk = $('c49skip');
       if (sk) sk.onclick = function () { clearTimeout(movieTimer); i = rows.length; frame(); };
       i++;
-      movieTimer = setTimeout(frame, 3000);
+      movieTimer = setTimeout(frame, 3800);
     }
     frame();
   }
@@ -754,22 +782,44 @@
         '<div class="c49roll">' +
         '<h1>同命錄</h1><div class="c49sub">같은 사주, 다른 인생</div>' +
         '<div class="c49row"><small>주연</small><b id="c49lead"></b></div>' +
+        '<div class="c49row"><small>함께한 사람들</small><b id="c49cast"></b></div>' +
         '<div class="c49row"><small>사주</small><b id="c49pillars"></b></div>' +
         '<div class="c49row"><small>명리 자문</small><b>슬기로운 사주 생활 · 슬사생</b></div>' +
         '<div class="c49row"><small>제작</small><b>동명록 명리당</b></div>' +
-        '<div class="c49end">한 사람의 가상 생애를 여기에서 덮는다.<br>' + '모든 선택은 가상이며, 사주 해석은 게임의 가설입니다.</div>' +
+        '<div class="c49end" id="c49epi">같은 사주를 타고나도 삶은 한 가지로 정해지지 않습니다.<br>' +
+        '이 이야기는 당신이 고른 선택과 곁에 있던 사람들로 완성되었습니다.<br><br>' +
+        '한 사람의 가상 생애를 여기에서 덮습니다.<br><small>모든 선택은 가상이며, 사주 해석은 게임의 가설입니다.</small></div>' +
         '</div>' +
-        '<button id="c49report" class="gold c49btn">📜 전체 인생 기록 보기</button>';
+        '<button id="c49report" class="gold c49btn">📜 전체 인생 기록 보기</button>' +
+        '<button id="c49skipCredits" class="c49skip" style="position:absolute;right:14px;top:14px;z-index:6">건너뛰기 ▸</button>';
       document.body.appendChild(c);
     }
-    var lead = $('c49lead'), pil = $('c49pillars');
-    if (lead) lead.textContent = (x.cfg && x.cfg.nick ? x.cfg.nick : '나') + (reason ? ' · ' + reason : '');
+    var lead = $('c49lead'), pil = $('c49pillars'), cast = $('c49cast');
+    if (lead) lead.textContent = (x.cfg && x.cfg.nick ? x.cfg.nick : '나') + (x.age != null ? ' · ' + x.age + '세' : '');
     if (pil) pil.textContent = pillarsText(x) || '사주 미상';
+    if (cast) {
+      var who = [];
+      try {
+        (x.family || []).forEach(function (f) {
+          if (!f.alive || f.departed) return;
+          if (/^(spouse|kid|grand)/.test(f.id || '')) {
+            var n = (typeof person43 === 'function') ? person43(f) : (f.role || '가족');
+            if (who.indexOf(n) < 0) who.push(n);
+          }
+        });
+      } catch (e) {}
+      cast.textContent = who.length ? who.join(' · ') : '혼자 걸어온 길';
+    }
     c.classList.add('on49');
+    var skc = $('c49skipCredits');
+    if (skc) skc.onclick = function () {
+      c.classList.remove('on49'); bgmStop();
+      try { if (done) done(); } catch (e) {}
+    };
     var btn = $('c49report');
     if (btn) {
       btn.classList.remove('on49');
-      setTimeout(function () { btn.classList.add('on49'); }, 6500);
+      setTimeout(function () { btn.classList.add('on49'); }, 19000);
       btn.onclick = function () {
         c.classList.remove('on49');
         bgmStop();
