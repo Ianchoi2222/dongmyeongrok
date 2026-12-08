@@ -1175,7 +1175,24 @@ function stateLabel43(f){if(!f.alive)return '별세';if(f.departed||f.status==='
 function co43(f){return !!(f&&(f.home||!!away43(f)));}
 function relatives43(x){return x.family.filter(f=>['mom','dad'].includes(f.id)||/^spouse|^kid|^grand/.test(f.id)||/배우자/.test(f.role));}
 function artEvent43(x,id,f=null){let female=sex42(f)==='f',me=x.cfg.sex==='f';let y=v17year(x);if(y<1970)return null;switch(id){case 'Enlist':return 80;case 'Service':return 81;case 'Leave':return 94;case 'Discharge':return 82;case 'Study':return female?83:95;case 'StudyYear':return female?84:95;case 'Posting':return female?83:85;case 'Return':return female?83:82;case 'Divorce':return 87;case 'Widow':return me?88:86;case 'ParentDeath':return 89;case 'ChildDeath':return 89;case 'Remarry':return 90;case 'Independent':return 91;case 'ChildMarriage':return 92;case 'Grandchild':return 93;case 'Empty':return 86;case 'Reunion':return 90;case 'Hospital':return 79;case 'Domestic':return female?83:95;default:return null;}}
-function photo43(x,title,kind,f=null,art=null,text=''){let tag=kind==='Farewell'?'farewell':kind==='Widow'||kind==='ParentDeath'||kind==='ChildDeath'?'bereaved':kind==='Grandchild'?'childbirth':kind==='Enlist'||kind==='Service'||kind==='Leave'||kind==='Discharge'?'military':kind==='Study'||kind==='StudyYear'?'studyaway':kind==='Posting'?'posting':kind==='Divorce'?'divorce':kind==='Remarry'||kind==='ChildMarriage'?'wedding':kind==='Independent'?'independent':kind==='Hospital'?'care':'away';if(typeof art48Meta!=='undefined')art=art48Resolve(x,{title,tag48:tag,id:'photo43_'+kind,person43:f?.id},kind==='Grandchild'?'grandchild':kind==='ChildMarriage'?'wedding':tag,f).art;let s=life43(x);let row={year:v17year(x),age:x.age,title,kind,person:f?.id||null,name:f?person43(f):x.cfg.nick,art:Number.isInteger(art)&&ART30[art]?art:null,text:String(text||'').slice(0,340),family:relatives43(x).map(z=>({id:z.id,name:person43(z),age:z.age,state:stateLabel43(z)}))};let key=row.year+':'+kind+':'+(row.person||'self')+':'+title;if(s.album.some(v=>v.key===key))return;s.album.push({...row,key});if(s.album.length>180)s.album.shift();}
+function photo43(x,title,kind,f=null,art=null,text=''){
+  let tag=kind==='Farewell'?'farewell':kind==='Widow'||kind==='ParentDeath'||kind==='ChildDeath'?'bereaved':kind==='Grandchild'?'childbirth':kind==='Enlist'||kind==='Service'||kind==='Leave'||kind==='Discharge'?'military':kind==='Study'||kind==='StudyYear'?'studyaway':kind==='Posting'?'posting':kind==='Divorce'?'divorce':kind==='Remarry'||kind==='ChildMarriage'?'wedding':kind==='Independent'?'independent':kind==='Hospital'?'care':kind==='Mourning'?'bereaved':'away';
+  // v5.2: 기록에는 그 순간 실제로 화면에 떠 있던 원화를 그대로 남긴다. 새로 풀어 다른 그림으로 바꾸지 않는다.
+  let shown=(x._shown51&&x._shown51.age===x.age&&x._shown51.event)?x._shown51:null;
+  // 사진첩은 그 사건에서 모달에 실제로 떠 있던 원화를 그대로 남긴다(모달과 사진첩 100% 일치).
+  let fromShown=false;
+  let use=null;
+  if(shown&&Number.isInteger(shown.art)&&ART30[shown.art]){use=shown.art;fromShown=true;}
+  if(use==null&&Number.isInteger(art)&&ART30[art])use=art;
+  if(use==null&&typeof art48Meta!=='undefined'){let r=art48Resolve(x,{title,tag48:tag,id:'photo43_'+kind,person43:f?.id},kind==='Grandchild'?'grandchild':kind==='ChildMarriage'?'wedding':tag,f);use=r.art;}
+  let s=life43(x);
+  let row={year:v17year(x),age:x.age,title,kind,person:f?.id||null,name:f?person43(f):x.cfg.nick,art:Number.isInteger(use)&&ART30[use]?use:null,fromShown,text:String(text||'').slice(0,340),family:relatives43(x).map(z=>({id:z.id,name:person43(z),age:z.age,state:stateLabel43(z)}))};
+  let key=row.year+':'+kind+':'+(row.person||'self')+':'+title;
+  if(s.album.some(v=>v.key===key))return;
+  s.album.push({...row,key});
+  if(s.album.length>180)s.album.shift();
+}
+
 function notice43(x,kind,f,text,art=artEvent43(x,kind,f)){let s=life43(x),id=kind+':'+(f?.id||'self')+':'+x.age;if(!s.queue.some(z=>z.id===id))s.queue.push({id,kind,person:f?.id||null,age:x.age,text,art});photo43(x,({Discharge:'전역',Return:'다시 만나는 날',Independent:'자녀의 독립',Grandchild:'손주의 탄생',ChildMarriage:'자녀의 결혼',ParentDeath:'부모님과의 이별',ChildDeath:'자녀와의 이별',Widow:'배우자와의 사별'})[kind]||kind,kind,f,art,text);}
 function months43(y){return y<1953?36:y<1968?33:y<1977?36:y<1993?30:y<2003?26:y<2011?24:y<2019?21:18;} // coarse era approximation, not individual legal determination
 function beginAway43(x,f,kind,months,dest,annualCost=0){let s=life43(x),prevHome=f?!!f.home:true;let v={kind,start:x.age,end:x.age+Math.ceil(months/12),months,dest,annualCost,prevHome,leave:false};if(f){if(!f.alive||f.departed||away43(f))return false;f.away43=v;f.home=false;f.lastMove=x.age;if(kind==='military')f.service43=true;if(kind==='study')f.study43=true;if(kind==='posting')f.posting43=true;if(kind==='domestic')f.domestic43=true;if(kind==='hospital')f.hospital43=true;}else{s.self=v;s.serviceDone=true;v.previousJob=x.job;}return true;}
@@ -1202,12 +1219,12 @@ function familyRule43(x,e){let s=life43(x),y=v17year(x),a=x.age,sp=spouse(x);if(
  if(sp&&!away43(sp)&&sp.home&&sp.rel<42&&(s.seen['relation:'+sp.id]??-99)<a-2)return relationCard43(x,sp,false);
  if(sp&&!away43(sp)&&sp.home&&y>=1965&&sp.age>=25&&sp.age<60&&!sp.posting43&&s.seen['posting:'+sp.id]==null&&['office','tech','pro'].includes(job41(sp.profile).group)&&sp.profile.workState==='재직'&&rand(x.cfg.seed,'posting43:'+y)<(y<1989?.025:.12))return startCard43(x,sp,'posting');
  let sick=relatives43(x).find(f=>f.alive&&!f.departed&&!away43(f)&&!f.hospital43&&f.age>=60&&f.profile?.health<60&&rand(x.cfg.seed,'hospital43:'+f.id+':'+y)<.12);if(sick)return startCard43(x,sick,'hospital');return e;}
-function annual43(x,before){let s=life43(x);let total=0;for(let f of relatives43(x)){let old=before.get(f.id),v=away43(f);if(old?.alive&&!f.alive){delete f.away43;let kind=/^spouse/.test(f.id)||/배우자/.test(f.role)&&!f.coupleId?'Widow':/^kid/.test(f.id)?'ChildDeath':'ParentDeath';photo43(x,person43(f)+'와의 이별',kind,f,artEvent43(x,kind,f),'생애 종료 · 과거 추억으로 남았다.');continue;}if(v){if(x.age>=v.end){endAway43(x,f,v);}else if(v.annualCost){let n=Math.min(Math.max(0,x.cash),v.annualCost);cashflow(-n);total+=n;if(n<v.annualCost){f.rel=clamp(f.rel-3);householdNote41(x,'별도 생활 지원 부족',person43(f)+'의 지원금이 부족했다.',n);}}}if(old&&old.home&&!f.home&&!v&&!f.away43&&f.alive&&!f.departed&&f.id.startsWith('kid')&&!f.married)notice43(x,'Independent',f,person43(f)+'이 별도의 생활을 시작했다.');if(!old&&f.id.startsWith('grand'))notice43(x,'Grandchild',f,person43(f)+'이 태어났다. 새로운 세대가 시작된다.');if(old&&!old.married&&f.married&&f.id.startsWith('kid'))notice43(x,'ChildMarriage',f,person43(f)+'이 결혼했다.');}
+function annual43(x,before){let s=life43(x);let total=0;for(let f of relatives43(x)){let old=before.get(f.id),v=away43(f);if(old?.alive&&!f.alive){delete f.away43;let kind=/^spouse/.test(f.id)||/배우자/.test(f.role)&&!f.coupleId?'Widow':/^kid/.test(f.id)?'ChildDeath':'ParentDeath';photo43(x,person43(f)+'와의 이별',kind,f,(x._shown51&&x._shown51.event==='mourning'&&x._shown51.age===x.age-1&&Number.isInteger(x._shown51.art))?x._shown51.art:artEvent43(x,kind,f),'생애 종료 · 과거 추억으로 남았다.');continue;}if(v){if(x.age>=v.end){endAway43(x,f,v);}else if(v.annualCost){let n=Math.min(Math.max(0,x.cash),v.annualCost);cashflow(-n);total+=n;if(n<v.annualCost){f.rel=clamp(f.rel-3);householdNote41(x,'별도 생활 지원 부족',person43(f)+'의 지원금이 부족했다.',n);}}}if(old&&old.home&&!f.home&&!v&&!f.away43&&f.alive&&!f.departed&&f.id.startsWith('kid')&&!f.married)notice43(x,'Independent',f,person43(f)+'이 별도의 생활을 시작했다.');if(!old&&f.id.startsWith('grand'))notice43(x,'Grandchild',f,person43(f)+'이 태어났다. 새로운 세대가 시작된다.');if(old&&!old.married&&f.married&&f.id.startsWith('kid'))notice43(x,'ChildMarriage',f,person43(f)+'이 결혼했다.');}
  if(s.support){let p=x.family.find(f=>f.id===s.support.from&&f.alive)?.profile,eligible=kids(x).filter(f=>s.support.children.includes(f.id)&&f.age<19&&f.home);if(p&&eligible.length){let n=Math.min(Math.max(0,p.cash),Math.round(s.support.annual*eligible.length/s.support.children.length));p.cash-=n;cashflow(n);if(x.annual)x.annual.earned+=n;if(n)householdNote41(x,'양육비 분담','전 배우자 개인 계정에서 실제 이전',n);}else delete s.support;}if(s.self&&x.age>=s.self.end)endAway43(x,null,s.self);if(x.annual){x.annual.expense+=total;}s.annual={age:x.age,awayCost:total};s.queue=s.queue.filter(q=>x.age-q.age<=8);if(x.hist.at(-1)?.age===x.age)x.hist.at(-1).net=net(x);}
 function snapshot43(x){return new Map(relatives43(x).map(f=>[f.id,{alive:f.alive,home:f.home,departed:f.departed,married:f.married,status:f.status}]));}
 function afterChoice43(x,e,before,oldsp){let s=life43(x),sp=spouse(x),f=x.family.find(z=>z.id===e.person43)||null;let k=e.kind43||'',art=e.art43,title=e.title,changed=false;if(k==='Divorce')k='Relationship';for(let z of relatives43(x)){let old=before.get(z.id);if(!old&&z.id.startsWith('kid')){f=z;k='Birth';art=sex42(z)==='m'?68:72;title=person43(z)+'의 탄생';changed=true;}if(old&&old.home!==z.home&&z.alive&&!z.departed&&!away43(z)&&z.id.startsWith('kid')){f=z;k=z.home?'Reunion':'Independent';art=artEvent43(x,k,z);changed=true;}if(old&&!old.married&&z.married&&z.id.startsWith('kid')){f=z;k='ChildMarriage';art=artEvent43(x,k,z);changed=true;}}
  if(oldsp&&sp===oldsp&&before.get(oldsp.id)?.home!==sp.home&&!away43(sp)){f=sp;k=sp.home?'Reunion':'Separation';art=sp.home?90:87;title=sp.home?'다시 함께':'각자의 집';changed=true;}if(oldsp&&!sp&&oldsp.alive&&oldsp.departed){k='Divorce';f=oldsp;art=artEvent43(x,k,f);title='각자의 길';changed=true;family41(x).role=x.job==='homemaker'?'break':'single';if(!s.support&&kids(x).some(z=>z.age<19&&z.home))s.support={from:oldsp.id,children:kids(x).filter(z=>z.age<19&&z.home).map(z=>z.id),annual:cost30(x,160)*kids(x).filter(z=>z.age<19&&z.home).length};}if(sp&&sp!==oldsp){f=sp;k=relatives43(x).some(z=>z!==sp&&/^spouse/.test(z.id))?'Remarry':'Marriage';art=k==='Remarry'?artEvent43(x,k,f):(v17year(x)<1970?48:26);title=k==='Remarry'?'새로운 동반자':'두 사람의 결혼';changed=true;}
- if(e.id==='mourning'){let z=x.family.find(z=>z.id===(x.lossQueue||[])[x.phase]);f=z||f;k='Mourning';art=89;changed=true;}if(['Study','Posting','Domestic','Hospital','Enlist'].includes(k)&&!(f?away43(f):s.self)){k='Decision';art=null;}if(k||changed){photo43(x,title,k||e.id,f,art,x.lastResult);s.last={age:x.age,phase:x.phase,art,kind:k};}else if((MAJOR.has(e.id)||/^r34Birth|^r34Home|^r34School|^r35Child/.test(e.id))&&e.kind!=='auto'){let idx=x.visual42?.last?.age===x.age?x.visual42.last.art:state30(x).last?.art??artIndex30(x,e);photo43(x,title,e.id,null,idx,x.lastResult);}}
+ if(e.id==='mourning'){let z=x.family.find(z=>z.id===(x.lossQueue||[])[x.phase]);f=z||f;k='Mourning';art=89;changed=true;}if(['Study','Posting','Domestic','Hospital','Enlist'].includes(k)&&!(f?away43(f):s.self)){k='Decision';art=null;/* v5.2: photo43가 그 순간 모달에 떴던 원화를 그대로 기록한다 */}if(k||changed){photo43(x,title,k||e.id,f,art,x.lastResult);s.last={age:x.age,phase:x.phase,art,kind:k};}else if((MAJOR.has(e.id)||/^r34Birth|^r34Home|^r34School|^r35Child/.test(e.id))&&e.kind!=='auto'){let idx=x.visual42?.last?.age===x.age?x.visual42.last.art:state30(x).last?.art??artIndex30(x,e);photo43(x,title,e.id,null,idx,x.lastResult);}}
 function scene43(x,e){let s=life43(x),y=v17year(x),sp=spouse(x);if(y<1970)return null;if(!x.resolved&&Number.isInteger(e?.art43))return e.art43;if(!x.resolved&&e?.id==='mourning')return 89;if(x.resolved&&s.last?.age===x.age&&Number.isInteger(s.last.art))return s.last.art;if(s.self)return 81;let away=relatives43(x).some(f=>away43(f));if(away||sp&&!sp.home||(!sp&&relatives43(x).some(f=>/^spouse/.test(f.id)&&(!f.alive||f.departed)))||kids(x).length&&kids(x).every(f=>!f.home))return x.cfg.sex==='f'?86:2;return null;}
 function panel43(x){let s=life43(x),rows=relatives43(x),esc2=esc;return `<details ${rows.length<=5?'open':''}><summary>가족의 현재 상태 · ${rows.length}명</summary>${s.self?`<div class="status43row"><b>나 · ${AWAY43[s.self.kind]}</b><small>예정 복귀 ${x.chart.y+s.self.end}년</small></div>`:''}${rows.map(f=>`<div class="status43row"><b>${esc2(person43(f))} · ${esc2(f.role)}</b><small>${f.age}세 · ${esc2(stateLabel43(f))}${away43(f)?' · '+esc2(f.away43.dest)+' · '+(x.chart.y+f.away43.end)+'년 복귀 예정':''}${!f.alive&&f.deathAge!=null?' · '+(x.chart.y+f.deathAge)+'년 별세':''}</small></div>`).join('')}</details><button class="album43btn" type="button">인생 사진첩 · ${s.album.length}장 보기 ›</button>`;}
 const box43=document.createElement('section');box43.className='family41panel status43';document.querySelector('.d30chips').after(box43);
@@ -1400,8 +1417,8 @@ function farewell46(x,reason){let s=state46(x);if(s.farewell)return s.farewell;l
  lines.push(net(x)<0?'아직 해결하지 못한 빚과 걱정도 남았지만 그 모든 날을 살아냈다는 사실은 바뀌지 않는다.':state44(x).distress?'잃었다가 다시 일으킨 삶의 시간도 내 이야기의 일부다.':x.happy>=75?'작은 기쁨과 고마웠던 얼굴을 마음에 남겨 두고 싶다.':'바랐던 모든 것을 얻지는 못했지만 내 선택으로 여기까지 왔다.');
  let v=art48Resolve(x,{title:'마지막 인사',tag48:'farewell'},'farewell'),photos=s.pictures.filter(p=>Number.isInteger(p.art)).map(p=>{hydrate48(p.art);return p}).filter(p=>ART30[p.art]),important=photos.filter(p=>/r44Fork|r33Proposal|r41ChildPlan|v17Child|mourning|r43|r34Birth|r34Layoff|r45Restructure/.test(p.id)),chosen=[];for(let a of [0,12,22,32,42,52,62,72,82]){let p=[...important,...photos].find(p=>p.age>=a&&p.age<a+12&&!chosen.some(z=>z.age===p.age||z.art===p.art));if(p)chosen.push(p);}if(!chosen.length)chosen=photos.slice(-5);chosen.sort((a,b)=>a.age-b.age);let last='나의 생애는 여기에서 한 장을 덮는다.';s.farewell={age:x.age,year:v17year(x),reason,art:v.art,lines,photos:chosen,last,ending:v16ending(x),shown:false};photo43(x,'마지막 인사','Farewell',null,v.art,last);return s.farewell;}
 
-const choose46Base=choose;choose=function(i){if(!g||g.resolved||g.ended)return;let x=g,e=eventFor(g),v=e.opts[i];if(!v)return;let pre={sp:spouse(x)?.id||null,kids:actualKids48(x).map(f=>f.id)},phase=x.phase;choose46Base(i);if(g!==x||(!x.resolved&&x.phase===phase))return;let pic=outcome49(x,e,i,pre);if(state30(x).last?.age===x.age)state30(x).last.art=pic.art;record46(x,e,i,pic);let mem=x.memories.findLast(m=>m.age===x.age&&m.title===e.title);if(mem){mem.artIndex46=pic.art;delete mem.art;}if(spouse(x)&&x.candidate)x.candidate=null;if(!run44&&x.resolved&&!x.ended){paint49(mainArt30,pic);familyCaption42.hidden=false;familyCaption42.textContent=pic.text;}save();};
-const open46Base=openDecision;openDecision=function(){open46Base();if(!g||g.ended||g.resolved||$('decisionModal').classList.contains('hidden'))return;let e=eventFor(g),v=art46(g,e);setArt30(eventArt30,v.art);eventArt30.style.display='block';art18.style.display='none';eventArt30.alt=v.text;modalCaption42.hidden=false;modalCaption42.textContent=v.text;cue32.hidden=true;if(e.kind==='memory'){let m=g.memories.find(m=>g.age-m.age>=10&&!g.remembered.includes(m.id));if(m?.artIndex46!=null){setArt30(eventArt30,m.artIndex46);modalCaption42.textContent='과거 '+m.age+'세의 '+m.title;}}let m=e.risk34||/mourning|Fraud|Debt|Widow|Death|Divorce|Restructure/.test(e.id)?'storm':/Proposal|Date|Marriage|Birth|ChildPlan/.test(e.id)?'rose':/promotion|promote|Grad|Discharge|Return/.test(e.id)?'gold':'calm';requestMood46(m);};$('decisionOpen').onclick=openDecision;
+const choose46Base=choose;choose=function(i){if(!g||g.resolved||g.ended)return;let x=g,e=eventFor(g),v=e.opts[i];if(!v)return;let pre={sp:spouse(x)?.id||null,kids:actualKids48(x).map(f=>f.id)},phase=x.phase;choose46Base(i);if(g!==x||(!x.resolved&&x.phase===phase))return;let pic=outcome49(x,e,i,pre);if(state30(x).last?.age===x.age)state30(x).last.art=pic.art;record46(x,e,i,pic);try{let al=life43(x).album,row=al[al.length-1];if(row&&row.age===x.age&&row.year===v17year(x)&&!row.fromShown&&pic&&Number.isInteger(pic.art)&&ART30[pic.art])row.art=pic.art;}catch(er){}let mem=x.memories.findLast(m=>m.age===x.age&&m.title===e.title);if(mem){mem.artIndex46=pic.art;delete mem.art;}if(spouse(x)&&x.candidate)x.candidate=null;if(!run44&&x.resolved&&!x.ended){paint49(mainArt30,pic);familyCaption42.hidden=false;familyCaption42.textContent=pic.text;}save();};
+const open46Base=openDecision;openDecision=function(){open46Base();if(!g||g.ended||g.resolved||$('decisionModal').classList.contains('hidden'))return;let e=eventFor(g),v=art46(g,e);setArt30(eventArt30,v.art);eventArt30.style.display='block';art18.style.display='none';eventArt30.alt=v.text;modalCaption42.hidden=false;modalCaption42.textContent=v.text;cue32.hidden=true;g._shown51={age:g.age,phase:g.phase,event:e.id,art:v.art,text:v.text};if(e.id==='memory'){let m=g.memories.find(m=>g.age-m.age>=10&&!g.remembered.includes(m.id));if(m?.artIndex46!=null){setArt30(eventArt30,m.artIndex46);modalCaption42.textContent='과거 '+m.age+'세의 '+m.title;g._shown51={age:g.age,phase:g.phase,event:e.id,art:m.artIndex46,text:'과거 '+m.age+'세의 '+m.title};}}let m=e.risk34||/mourning|Fraud|Debt|Widow|Death|Divorce|Restructure/.test(e.id)?'storm':/Proposal|Date|Marriage|Birth|ChildPlan/.test(e.id)?'rose':/promotion|promote|Grad|Discharge|Return/.test(e.id)?'gold':'calm';requestMood46(m);};$('decisionOpen').onclick=openDecision;
 const render46Base=render;render=function(){render46Base();if(!g||g.ended||run44&&g.age%3!==0)return;let e=g.resolved?null:eventFor(g),last=state46(g).history.at(-1),v=g.resolved&&last?.age===g.age&&last?.phase===g.phase&&last.visual48?{art:last.art,text:last.caption48}:art46(g,e);setArt30(mainArt30,v.art);familyCaption42.hidden=false;familyCaption42.textContent=v.text;};
 const farewellDialog46=document.createElement('dialog');farewellDialog46.id='farewell46';farewellDialog46.style.cssText='max-width:min(520px,94vw);max-height:92vh;overflow:auto;background:#172235;color:#f4e6cf;border:1px solid #b99b67;border-radius:16px;padding:18px;box-sizing:border-box;';document.body.append(farewellDialog46);
 function film46(rows){rows.forEach(v=>hydrate48(v.art));return rows.map(v=>`<article style="min-width:0"><img loading="lazy" style="width:100%;border-radius:7px;aspect-ratio:16/9;object-fit:cover" src="${ART30[v.art]}" alt="${esc(v.title)}"><b>${v.age}세 · ${esc(v.title)}</b><p style="font-size:12px">${esc(v.choice||v.text||'')}</p></article>`).join('');}
@@ -1578,6 +1595,7 @@ function visual49Context(x,e=null,tag=null,target=null,outcome=null){let k=tag||
  if(k==='education'&&actor!==self&&present(actor))second=self;
  if(k==='childcare'&&actor!==self&&present(actor))second=self;
  if(k==='reunion'&&actor!==self&&actor.alive&&actor.home&&!away43(actor))second=self;
+ if(actor!==self&&!second&&present(self)&&role49(actor)===2&&['enlist','military','selfmilitary','studyaway','selfstudy','posting','away','independent','graduation'].includes(k))second=self; // 자녀의 입영·유학·파견·독립 장면에는 부모(나)가 함께 서 있는 것으로 본다
  if(k==='discharge'&&actor!==self&&actor.alive&&actor.home&&!away43(actor))second=self;
  if(k==='old'&&id==='r46OldBonds'&&present(sp)&&/둘이/.test(e?.title||''))second=sp;
  if(k==='farewell'&&present(sp))second=sp;
@@ -2220,4 +2238,1018 @@ resolve49=function(x,e=null,tag=null,target=null,outcome=null){const v=oldResolv
 
 
 
+<!-- v52-block-start -->
+<script>
+var META52=[{"n": 0, "t": ["school", "childhood"], "s": "m", "lo": 6, "hi": 12, "fy": 1983, "ty": 2005, "solo": 1, "label": "초등학교 교실", "src": "./assets/art/base/art_000.webp"},
+{"n": 1, "t": ["school"], "s": "m", "lo": 13, "hi": 19, "fy": 1985, "ty": 2005, "solo": 1, "label": "청소년의 학창 시절", "src": "./assets/art/base/art_001.webp"},
+{"n": 2, "t": ["desk", "office"], "s": "m", "lo": 20, "hi": 45, "fy": 1983, "ty": 2005, "solo": 1, "label": "책상에서 생각하는 성인", "src": "./assets/art/base/art_002.webp"},
+{"n": 3, "t": ["office"], "s": "m", "lo": 35, "hi": 59, "fy": 1995, "ty": 2075, "solo": 1, "label": "중년의 업무 공간", "src": "./assets/art/base/art_003.webp"},
+{"n": 4, "t": ["school", "childhood"], "s": "f", "lo": 6, "hi": 12, "fy": 1983, "ty": 2005, "solo": 1, "label": "여학생의 교실", "src": "./assets/art/base/art_004.webp"},
+{"n": 5, "t": ["desk", "office"], "s": "f", "lo": 20, "hi": 45, "fy": 1983, "ty": 2005, "solo": 1, "label": "책상에 앉은 여성", "src": "./assets/art/base/art_005.webp"},
+{"n": 6, "t": ["desk"], "s": "f", "lo": 20, "hi": 39, "fy": 1985, "ty": 2005, "solo": 1, "label": "책상에서 생각하는 성인", "src": "./assets/art/base/art_006.webp"},
+{"n": 7, "t": ["office"], "s": "f", "lo": 35, "hi": 59, "fy": 1995, "ty": 2075, "solo": 1, "label": "중년의 업무 공간", "src": "./assets/art/base/art_007.webp"},
+{"n": 8, "t": ["fraud", "debt", "crisis"], "s": "m", "lo": 20, "hi": 49, "fy": 1990, "ty": 2200, "solo": 1, "label": "장부와 손실을 살피는 날", "src": "./assets/art/base/art_008.webp"},
+{"n": 9, "t": ["fraud", "debt", "crisis"], "s": "f", "lo": 20, "hi": 49, "fy": 1990, "ty": 2200, "solo": 1, "label": "장부와 손실을 살피는 날", "src": "./assets/art/base/art_009.webp"},
+{"n": 10, "t": ["date", "conflict"], "s": "*", "lo": 20, "hi": 33, "fy": 1998, "ty": 2075, "pair": 5, "pl": 19, "ph": 36, "label": "카페에서 마주 앉은 젊은 연인", "src": "./assets/art/base/art_010.webp"},
+{"n": 11, "t": ["date", "conflict"], "s": "*", "lo": 20, "hi": 33, "fy": 1998, "ty": 2075, "pair": 5, "pl": 20, "ph": 36, "label": "카페에서 서로를 보는 연인", "src": "./assets/art/base/art_011.webp"},
+{"n": 12, "t": ["contract"], "s": "m", "lo": 25, "hi": 59, "fy": 1985, "ty": 2005, "solo": 1, "label": "업무 협상 장면", "src": "./assets/art/base/art_012.webp"},
+{"n": 13, "t": ["contract"], "s": "f", "lo": 25, "hi": 59, "fy": 1985, "ty": 2005, "solo": 1, "label": "업무 협상 장면", "src": "./assets/art/base/art_013.webp"},
+{"n": 14, "t": ["grandchild", "home"], "s": "m", "lo": 58, "hi": 78, "fy": 1995, "ty": 2045, "solo": 0, "label": "손주 둘과 꽃밭에 앉은 할아버지", "src": "./assets/art/base/art_014.webp", "needGrand": 1},
+{"n": 15, "t": ["childcare", "home"], "s": "f", "lo": 33, "hi": 48, "fy": 1995, "ty": 2045, "kids": [["f", 7, 12], ["m", 4, 9]], "label": "앞치마를 두른 어머니와 두 아이", "src": "./assets/art/base/art_015.webp"},
+{"n": 16, "t": ["doctor", "care"], "s": "m", "lo": 27, "hi": 40, "fy": 1993, "ty": 2045, "solo": 0, "job": "doctor", "label": "환자를 살피는 젊은 의사", "src": "./assets/art/base/art_016.webp"},
+{"n": 17, "t": ["tech"], "s": "m", "lo": 20, "hi": 49, "fy": 1985, "ty": 2005, "solo": 1, "label": "기술 작업 현장", "src": "./assets/art/base/art_017.webp"},
+{"n": 18, "t": ["contract"], "s": "m", "lo": 25, "hi": 49, "fy": 1995, "ty": 2075, "solo": 1, "label": "사업 협상", "src": "./assets/art/base/art_018.webp"},
+{"n": 19, "t": ["art"], "s": "m", "lo": 20, "hi": 49, "fy": 1985, "ty": 2005, "solo": 1, "label": "창작·공연 현장", "src": "./assets/art/base/art_019.webp"},
+{"n": 20, "t": ["doctor"], "s": "f", "lo": 26, "hi": 49, "fy": 1985, "ty": 2005, "solo": 1, "label": "의료 현장의 의사", "src": "./assets/art/base/art_020.webp"},
+{"n": 21, "t": ["tech"], "s": "f", "lo": 20, "hi": 49, "fy": 1985, "ty": 2005, "solo": 1, "label": "기술 작업 현장", "src": "./assets/art/base/art_021.webp"},
+{"n": 22, "t": ["contract"], "s": "f", "lo": 25, "hi": 49, "fy": 1995, "ty": 2075, "solo": 1, "label": "사업 협상", "src": "./assets/art/base/art_022.webp"},
+{"n": 23, "t": ["art"], "s": "f", "lo": 20, "hi": 49, "fy": 1985, "ty": 2005, "solo": 1, "label": "창작·공연 현장", "src": "./assets/art/base/art_023.webp"},
+{"n": 24, "t": ["date"], "s": "m", "lo": 20, "hi": 39, "fy": 1990, "ty": 2200, "solo": 1, "label": "교제 중 대화", "src": "./assets/art/base/art_024.webp"},
+{"n": 25, "t": ["proposal"], "s": "m", "lo": 20, "hi": 39, "fy": 1990, "ty": 2200, "solo": 1, "label": "청혼을 생각하는 두 사람", "src": "./assets/art/base/art_025.webp"},
+{"n": 26, "t": ["wedding"], "s": "m", "lo": 20, "hi": 39, "fy": 1990, "ty": 2200, "pair": 1, "label": "결혼식", "src": "./assets/art/base/art_026.webp"},
+{"n": 27, "t": ["conflict"], "s": "m", "lo": 20, "hi": 49, "fy": 1990, "ty": 2200, "solo": 1, "label": "서로의 의견을 이야기하는 두 사람", "src": "./assets/art/base/art_027.webp"},
+{"n": 28, "t": ["date"], "s": "f", "lo": 20, "hi": 39, "fy": 1990, "ty": 2200, "solo": 1, "label": "교제 중 대화", "src": "./assets/art/base/art_028.webp"},
+{"n": 29, "t": ["proposal"], "s": "f", "lo": 20, "hi": 39, "fy": 1990, "ty": 2200, "solo": 1, "label": "청혼을 생각하는 두 사람", "src": "./assets/art/base/art_029.webp"},
+{"n": 30, "t": ["wedding"], "s": "f", "lo": 20, "hi": 39, "fy": 1990, "ty": 2200, "pair": 1, "label": "결혼식", "src": "./assets/art/base/art_030.webp"},
+{"n": 31, "t": ["conflict"], "s": "f", "lo": 20, "hi": 49, "fy": 1990, "ty": 2200, "solo": 1, "label": "서로의 의견을 이야기하는 두 사람", "src": "./assets/art/base/art_031.webp"},
+{"n": 32, "t": ["birth"], "s": "*", "lo": 0, "hi": 1, "fy": 1950, "ty": 1999, "pair": 3, "pl": 20, "ph": 45, "solo": 1, "label": "보호자가 아기를 돌보는 순간", "src": "./assets/art/base/art_032.webp", "needChild": 1},
+{"n": 33, "t": ["childhood", "home"], "s": "m", "lo": 2, "hi": 8, "fy": 1953, "ty": 2005, "pair": 3, "pl": 25, "ph": 48, "label": "어린 아들과 아버지", "src": "./assets/art/base/art_033.webp"},
+{"n": 34, "t": ["childhood", "home"], "s": "f", "lo": 2, "hi": 8, "fy": 1953, "ty": 2005, "pair": 3, "pl": 24, "ph": 46, "label": "어린 딸과 어머니", "src": "./assets/art/base/art_034.webp"},
+{"n": 35, "t": ["education", "childcare"], "s": "m", "lo": 38, "hi": 52, "fy": 1995, "ty": 2045, "kids": [["m", 8, 14]], "label": "아버지와 함께 공부하는 아들", "src": "./assets/art/base/art_035.webp"},
+{"n": 36, "t": ["layoff"], "s": "m", "lo": 25, "hi": 49, "fy": 1990, "ty": 2200, "solo": 1, "label": "일터에서 받은 어려운 소식", "src": "./assets/art/base/art_036.webp"},
+{"n": 37, "t": ["layoff"], "s": "f", "lo": 25, "hi": 49, "fy": 1990, "ty": 2200, "solo": 1, "label": "일터에서 받은 어려운 소식", "src": "./assets/art/base/art_037.webp"},
+{"n": 38, "t": ["fraud", "debt", "crisis"], "s": "m", "lo": 25, "hi": 49, "fy": 1990, "ty": 2200, "solo": 1, "label": "경제 위기의 장부", "src": "./assets/art/base/art_038.webp"},
+{"n": 39, "t": ["fraud", "debt", "crisis"], "s": "f", "lo": 25, "hi": 49, "fy": 1990, "ty": 2200, "solo": 1, "label": "경제 위기의 장부", "src": "./assets/art/base/art_039.webp"},
+{"n": 40, "t": ["care"], "s": "m", "lo": 35, "hi": 59, "fy": 1975, "ty": 2005, "solo": 1, "label": "노년의 가족을 돌보는 순간", "src": "./assets/art/base/art_040.webp"},
+{"n": 41, "t": ["care"], "s": "f", "lo": 35, "hi": 59, "fy": 1975, "ty": 2005, "solo": 1, "label": "노년의 가족을 돌보는 순간", "src": "./assets/art/base/art_041.webp"},
+{"n": 42, "t": ["conflict"], "s": "m", "lo": 25, "hi": 49, "fy": 1990, "ty": 2200, "pair": 1, "label": "부부의 대화", "src": "./assets/art/base/art_042.webp"},
+{"n": 43, "t": ["conflict"], "s": "f", "lo": 25, "hi": 49, "fy": 1990, "ty": 2200, "pair": 1, "label": "부부의 대화", "src": "./assets/art/base/art_043.webp"},
+{"n": 44, "t": ["education", "mentor"], "s": "m", "lo": 38, "hi": 52, "fy": 1995, "ty": 2045, "kids": [["m", 8, 14]], "label": "도서관에서 책을 읽어 주는 아버지", "src": "./assets/art/base/art_044.webp"},
+{"n": 45, "t": ["education"], "s": "f", "lo": 38, "hi": 52, "fy": 1995, "ty": 2045, "kids": [["f", 14, 19]], "label": "딸과 마주 앉은 어머니", "src": "./assets/art/base/art_045.webp"},
+{"n": 46, "t": ["tech", "mentor"], "s": "m", "lo": 30, "hi": 59, "fy": 1957, "ty": 2005, "solo": 1, "label": "기술 작업과 선배의 조언", "src": "./assets/art/base/art_046.webp"},
+{"n": 47, "t": ["tech", "mentor"], "s": "f", "lo": 30, "hi": 59, "fy": 1957, "ty": 2005, "solo": 1, "label": "기술 작업과 선배의 조언", "src": "./assets/art/base/art_047.webp"},
+{"n": 48, "t": ["wedding"], "s": "*", "lo": 20, "hi": 39, "fy": 1960, "ty": 1989, "pair": 1, "label": "옛 마을의 혼례", "src": "./assets/art/base/art_048.webp"},
+{"n": 49, "t": ["home"], "s": "*", "lo": 20, "hi": 39, "fy": 1957, "ty": 1999, "pair": 1, "label": "산업화 시대 부부의 살림", "src": "./assets/art/base/art_049.webp"},
+{"n": 50, "t": ["budget"], "s": "*", "lo": 25, "hi": 49, "fy": 1975, "ty": 2005, "pair": 1, "label": "부부가 함께 가계부를 정리하는 장면", "src": "./assets/art/base/art_050.webp"},
+{"n": 51, "t": ["budget", "home"], "s": "*", "lo": 34, "hi": 48, "fy": 1993, "ty": 2045, "kids": [["f", 8, 14], ["m", 5, 11]], "label": "가족이 함께 서류를 보는 저녁", "src": "./assets/art/base/art_051.webp"},
+{"n": 52, "t": ["celebrate", "office"], "s": "m", "lo": 30, "hi": 46, "fy": 1993, "ty": 2045, "solo": 0, "job": "office", "label": "사무실에서 표창을 받는 남성", "src": "./assets/art/base/art_052.webp"},
+{"n": 53, "t": ["tech"], "s": "m", "lo": 25, "hi": 49, "fy": 1975, "ty": 2005, "solo": 1, "label": "공장 기술 현장", "src": "./assets/art/base/art_053.webp"},
+{"n": 54, "t": ["doctor"], "s": "m", "lo": 26, "hi": 49, "fy": 1985, "ty": 2005, "solo": 1, "label": "의료 현장의 의사", "src": "./assets/art/base/art_054.webp"},
+{"n": 55, "t": ["familybiz"], "s": "*", "lo": 25, "hi": 49, "fy": 1975, "ty": 2005, "pair": 1, "label": "함께 운영하는 음식점", "src": "./assets/art/base/art_055.webp"},
+{"n": 56, "t": ["layoff"], "s": "m", "lo": 34, "hi": 52, "fy": 2000, "ty": 2075, "pair": 1, "pl": 32, "ph": 52, "label": "상자를 들고 사무실을 나서는 남편", "src": "./assets/art/base/art_056.webp"},
+{"n": 57, "t": ["debt", "crisis"], "s": "*", "lo": 25, "hi": 49, "fy": 1980, "ty": 2200, "pair": 1, "label": "부부가 함께 살림의 위기를 마주한 순간", "src": "./assets/art/base/art_057.webp"},
+{"n": 58, "t": ["home"], "s": "*", "lo": 32, "hi": 46, "fy": 1995, "ty": 2045, "kids": [["m", 6, 12], ["f", 4, 10]], "label": "마당에 모인 삼대 가족", "src": "./assets/art/base/art_058.webp"},
+{"n": 59, "t": ["move"], "s": "*", "lo": 25, "hi": 49, "fy": 1990, "ty": 2200, "pair": 1, "label": "아파트를 바라보는 부부", "src": "./assets/art/base/art_059.webp"},
+{"n": 60, "t": ["education"], "s": "m", "lo": 38, "hi": 52, "fy": 1995, "ty": 2045, "kids": [["f", 7, 12]], "label": "딸의 숙제를 봐 주는 아버지", "src": "./assets/art/base/art_060.webp"},
+{"n": 61, "t": ["graduation", "celebrate"], "s": "m", "lo": 21, "hi": 29, "fy": 1993, "ty": 2045, "pair": 3, "pl": 45, "ph": 62, "label": "학위복을 입고 부모와 선 남성", "src": "./assets/art/base/art_061.webp"},
+{"n": 62, "t": ["returnwork"], "s": "f", "lo": 35, "hi": 59, "fy": 2000, "ty": 2200, "solo": 1, "label": "다시 일터에 나서는 여성", "src": "./assets/art/base/art_062.webp"},
+{"n": 63, "t": ["old"], "s": "*", "lo": 65, "hi": 100, "fy": 1990, "ty": 2200, "pair": 1, "label": "함께 쉬어 가는 노부부", "src": "./assets/art/base/art_063.webp"},
+{"n": 64, "t": ["home"], "s": "*", "lo": 20, "hi": 49, "fy": 1985, "ty": 2005, "pair": 1, "label": "두 사람의 일상", "src": "./assets/art/base/art_064.webp"},
+{"n": 65, "t": ["home", "childcare"], "s": "*", "lo": 20, "hi": 44, "fy": 1985, "ty": 2005, "pair": 1, "label": "유아기 아들", "src": "./assets/art/base/art_065.webp", "needChild": 1},
+{"n": 66, "t": ["education"], "s": "*", "lo": 25, "hi": 54, "fy": 1985, "ty": 2005, "pair": 1, "label": "딸의 공부", "src": "./assets/art/base/art_066.webp", "needChild": 1},
+{"n": 67, "t": ["home", "celebrate"], "s": "*", "lo": 38, "hi": 52, "fy": 1993, "ty": 2045, "kids": [["f", 12, 18], ["m", 9, 15]], "label": "가족이 함께 웃는 거실", "src": "./assets/art/base/art_067.webp"},
+{"n": 68, "t": ["childbirth", "birth"], "s": "*", "lo": 20, "hi": 44, "fy": 1990, "ty": 2200, "pair": 1, "label": "아들의 탄생", "src": "./assets/art/base/art_068.webp", "needChild": 1},
+{"n": 69, "t": ["education", "home"], "s": "*", "lo": 25, "hi": 54, "fy": 1985, "ty": 2005, "pair": 1, "label": "아들의 학교생활", "src": "./assets/art/base/art_069.webp", "needChild": 1},
+{"n": 70, "t": ["education"], "s": "*", "lo": 35, "hi": 59, "fy": 1985, "ty": 2005, "pair": 1, "label": "청소년 아들", "src": "./assets/art/base/art_070.webp", "needChild": 1},
+{"n": 71, "t": ["independent"], "s": "*", "lo": 40, "hi": 64, "fy": 1990, "ty": 2200, "pair": 1, "label": "장성한 아들", "src": "./assets/art/base/art_071.webp", "needChild": 1},
+{"n": 72, "t": ["childbirth", "birth"], "s": "*", "lo": 20, "hi": 44, "fy": 1990, "ty": 2200, "pair": 1, "label": "딸의 탄생", "src": "./assets/art/base/art_072.webp", "needChild": 1},
+{"n": 73, "t": ["education", "home"], "s": "*", "lo": 25, "hi": 54, "fy": 1985, "ty": 2005, "pair": 1, "label": "딸의 학교생활", "src": "./assets/art/base/art_073.webp", "needChild": 1},
+{"n": 74, "t": ["education"], "s": "*", "lo": 35, "hi": 59, "fy": 1985, "ty": 2005, "pair": 1, "label": "청소년 딸", "src": "./assets/art/base/art_074.webp", "needChild": 1},
+{"n": 75, "t": ["independent"], "s": "*", "lo": 40, "hi": 64, "fy": 1990, "ty": 2200, "pair": 1, "label": "장성한 딸", "src": "./assets/art/base/art_075.webp", "needChild": 1},
+{"n": 76, "t": ["dual"], "s": "*", "lo": 25, "hi": 54, "fy": 1985, "ty": 2005, "pair": 1, "label": "맞벌이 부부와 아들의 등교", "src": "./assets/art/base/art_076.webp", "needChild": 1},
+{"n": 77, "t": ["education", "childcare"], "s": "*", "lo": 25, "hi": 54, "fy": 1985, "ty": 2005, "pair": 1, "label": "어머니와 아들의 공부", "src": "./assets/art/base/art_077.webp", "needChild": 1},
+{"n": 78, "t": ["celebrate"], "s": "*", "lo": 25, "hi": 54, "fy": 1985, "ty": 2005, "pair": 1, "label": "가족의 기쁨", "src": "./assets/art/base/art_078.webp"},
+{"n": 79, "t": ["bereaved", "illness"], "s": "*", "lo": 35, "hi": 60, "fy": 1995, "ty": 2045, "solo": 0, "label": "병상 곁을 지키는 가족", "src": "./assets/art/base/art_079.webp"},
+{"n": 80, "t": ["military", "enlist"], "s": "m", "lo": 19, "hi": 28, "fy": 2000, "ty": 2075, "pair": 5, "pl": 18, "ph": 30, "ps": "f", "label": "군복 입은 청년과 연인", "src": "./assets/art/base/art_080.webp"},
+{"n": 81, "t": ["selfmilitary"], "s": "m", "lo": 19, "hi": 30, "fy": 1990, "ty": 2200, "solo": 1, "label": "군 복무 중인 남성", "src": "./assets/art/base/art_081.webp"},
+{"n": 82, "t": ["reunion", "farewell"], "s": "*", "lo": 24, "hi": 38, "fy": 2000, "ty": 2075, "pair": 1, "pl": 22, "ph": 40, "label": "마주 안은 젊은 두 사람", "src": "./assets/art/base/art_082.webp"},
+{"n": 83, "t": ["away", "studyaway", "independent"], "s": "f", "lo": 18, "hi": 28, "fy": 1998, "ty": 2075, "pair": 3, "pl": 40, "ph": 62, "ps": "f", "label": "역에서 어머니와 작별하는 딸", "src": "./assets/art/base/art_083.webp"},
+{"n": 84, "t": ["selfstudy"], "s": "f", "lo": 19, "hi": 35, "fy": 1990, "ty": 2200, "solo": 1, "label": "해외에서 공부하는 여성", "src": "./assets/art/base/art_084.webp"},
+{"n": 85, "t": ["posting"], "s": "m", "lo": 22, "hi": 49, "fy": 1990, "ty": 2200, "solo": 1, "label": "출국을 준비하는 남성", "src": "./assets/art/base/art_085.webp"},
+{"n": 86, "t": ["away", "bereaved"], "s": "f", "lo": 35, "hi": 59, "fy": 1990, "ty": 2200, "solo": 1, "label": "가족의 빈자리를 돌아보는 여성", "src": "./assets/art/base/art_086.webp"},
+{"n": 87, "t": ["divorce", "conflict"], "s": "*", "lo": 25, "hi": 49, "fy": 1990, "ty": 2200, "pair": 1, "pl": 20, "ph": 95, "solo": 1, "label": "부부가 관계를 정리하는 대화", "src": "./assets/art/base/art_087.webp"},
+{"n": 88, "t": ["bereaved"], "s": "f", "lo": 35, "hi": 59, "fy": 1990, "ty": 2200, "pair": 1, "pl": 20, "ph": 95, "solo": 1, "label": "떠난 배우자를 추모하는 여성", "src": "./assets/art/base/art_088.webp"},
+{"n": 89, "t": ["bereaved", "memory"], "s": "*", "lo": 68, "hi": 90, "fy": 2000, "ty": 2075, "pair": 1, "pl": 65, "ph": 90, "label": "영정 앞에 선 노부부", "src": "./assets/art/base/art_089.webp", "loss": "parent"},
+{"n": 90, "t": ["date"], "s": "*", "lo": 25, "hi": 49, "fy": 1990, "ty": 2200, "solo": 1, "label": "새로운 인연과 대화", "src": "./assets/art/base/art_090.webp"},
+{"n": 91, "t": ["date", "home"], "s": "*", "lo": 28, "hi": 40, "fy": 1993, "ty": 2045, "pair": 1, "pl": 26, "ph": 42, "label": "야외에서 웃는 부부", "src": "./assets/art/base/art_091.webp"},
+{"n": 92, "t": ["wedding"], "s": "*", "lo": 26, "hi": 38, "fy": 1998, "ty": 2075, "pair": 1, "pl": 25, "ph": 40, "label": "가족과 함께한 결혼식", "src": "./assets/art/base/art_092.webp"},
+{"n": 93, "t": ["home", "childcare"], "s": "f", "lo": 38, "hi": 55, "fy": 1993, "ty": 2045, "kids": [["f", 7, 14]], "label": "딸을 안아 주는 어머니", "src": "./assets/art/base/art_093.webp"},
+{"n": 94, "t": ["military", "discharge"], "s": "m", "lo": 19, "hi": 28, "fy": 2000, "ty": 2075, "pair": 3, "pl": 42, "ph": 62, "ps": "f", "label": "어머니와 안고 있는 군복 차림 청년", "src": "./assets/art/base/art_094.webp"},
+{"n": 95, "t": ["date", "away"], "s": "*", "lo": 19, "hi": 30, "fy": 1998, "ty": 2075, "pair": 1, "pl": 19, "ph": 32, "label": "배낭을 메고 손을 흔드는 젊은 두 사람", "src": "./assets/art/base/art_095.webp"},
+{"n": 96, "t": ["old", "memory", "bereaved", "debt", "home"], "s": "m", "lo": 65, "hi": 100, "fy": 1975, "ty": 2005, "solo": 1, "label": "혼자 창가에서 보내는 노년", "src": "./assets/art/base/art_096.webp"},
+{"n": 97, "t": ["old", "memory", "bereaved", "debt", "home"], "s": "f", "lo": 65, "hi": 100, "fy": 1975, "ty": 2005, "solo": 1, "label": "혼자 창가에서 보내는 노년", "src": "./assets/art/base/art_097.webp"},
+{"n": 98, "t": ["bereaved", "illness", "farewell"], "s": "*", "lo": 32, "hi": 60, "fy": 1995, "ty": 2045, "solo": 0, "label": "병상의 노인을 둘러싼 가족", "src": "./assets/art/base/art_098.webp"},
+{"n": 99, "t": ["bereaved", "illness", "farewell"], "s": "*", "lo": 32, "hi": 60, "fy": 1995, "ty": 2045, "solo": 0, "label": "병상의 노모를 살피는 가족", "src": "./assets/art/base/art_099.webp", "loss": "parent"},
+{"n": 100, "t": ["walk", "old"], "s": "m", "lo": 65, "hi": 100, "fy": 1980, "ty": 2200, "solo": 1, "label": "노년의 산책", "src": "./assets/art/base/art_100.webp"},
+{"n": 101, "t": ["walk", "old"], "s": "f", "lo": 65, "hi": 100, "fy": 1980, "ty": 2200, "solo": 1, "label": "노년의 산책", "src": "./assets/art/base/art_101.webp"},
+{"n": 102, "t": ["memory"], "s": "*", "lo": 65, "hi": 100, "fy": 1980, "ty": 2200, "pair": 1, "label": "사진첩을 펼친 노부부", "src": "./assets/art/base/art_102.webp"},
+{"n": 103, "t": ["old", "home"], "s": "*", "lo": 65, "hi": 100, "fy": 1975, "ty": 2005, "pair": 1, "label": "함께 시간을 보내는 노부부", "src": "./assets/art/base/art_103.webp"},
+{"n": 104, "t": ["wedding"], "s": "*", "lo": 20, "hi": 39, "fy": 1901, "ty": 1959, "pair": 1, "label": "전통 혼례", "src": "./assets/art/base/art_104.webp"},
+{"n": 105, "t": ["home", "childcare"], "s": "m", "lo": 32, "hi": 48, "fy": 1990, "ty": 2030, "kids": [["m", 5, 11], ["f", 3, 9]], "label": "마당에서 아이들과 웃는 아버지", "src": "./assets/art/base/art_105.webp"},
+{"n": 106, "t": ["market"], "s": "f", "lo": 20, "hi": 59, "fy": 1940, "ty": 1989, "solo": 1, "label": "주판을 사용한 옛 시대 생업", "src": "./assets/art/base/art_106.webp"},
+{"n": 107, "t": ["tech"], "s": "m", "lo": 20, "hi": 59, "fy": 1948, "ty": 1989, "solo": 1, "label": "산업화 시기의 기술 현장", "src": "./assets/art/base/art_107.webp"},
+{"n": 108, "t": ["home", "old", "memory"], "s": "m", "lo": 68, "hi": 90, "fy": 1995, "ty": 2045, "pair": 2, "pl": 35, "ph": 60, "label": "아들과 마주 앉은 노년 남성", "src": "./assets/art/base/art_108.webp"},
+{"n": 109, "t": ["home", "old", "memory"], "s": "f", "lo": 65, "hi": 88, "fy": 1995, "ty": 2045, "pair": 2, "pl": 30, "ph": 55, "label": "며느리와 마주 앉은 노년 여성", "src": "./assets/art/base/art_109.webp"},
+{"n": 110, "t": ["farewell", "illness"], "s": "m", "lo": 65, "hi": 100, "fy": 1975, "ty": 2005, "solo": 1, "label": "노년의 병상", "src": "./assets/art/base/art_110.webp"},
+{"n": 111, "t": ["farewell", "illness"], "s": "f", "lo": 65, "hi": 100, "fy": 1975, "ty": 2005, "solo": 1, "label": "노년의 병상", "src": "./assets/art/base/art_111.webp"},
+{"n": 112, "t": ["childhood", "school"], "s": "m", "lo": 7, "hi": 13, "fy": 1901, "ty": 1960, "solo": 1, "level": ["low", "mid"], "label": "옛 농촌의 소년", "src": "./assets/art/base/art_112.webp"},
+{"n": 113, "t": ["school"], "s": "m", "lo": 16, "hi": 22, "fy": 1920, "ty": 1954, "solo": 1, "label": "옛 시대의 학생", "src": "./assets/art/base/art_113.webp"},
+{"n": 114, "t": ["date"], "s": "*", "lo": 20, "hi": 39, "fy": 1962, "ty": 1979, "solo": 1, "label": "산업화 시대의 만남", "src": "./assets/art/base/art_114.webp"},
+{"n": 115, "t": ["childbirth"], "s": "f", "lo": 20, "hi": 39, "fy": 1962, "ty": 1979, "solo": 1, "label": "어머니와 신생아", "src": "./assets/art/base/art_115.webp", "needChild": 1},
+{"n": 116, "t": ["office", "desk"], "s": "m", "lo": 25, "hi": 49, "fy": 1980, "ty": 1989, "solo": 1, "label": "1980년대 사무실", "src": "./assets/art/base/art_116.webp"},
+{"n": 117, "t": ["layoff", "crisis", "debt"], "s": "m", "lo": 35, "hi": 55, "fy": 1997, "ty": 1999, "solo": 1, "label": "외환위기의 일터", "src": "./assets/art/base/art_117.webp"},
+{"n": 118, "t": ["familybiz", "tech"], "s": "m", "lo": 40, "hi": 59, "fy": 2000, "ty": 2009, "solo": 1, "label": "새롭게 시작한 작은 가게", "src": "./assets/art/base/art_118.webp"},
+{"n": 119, "t": ["walk"], "s": "f", "lo": 50, "hi": 64, "fy": 2010, "ty": 2019, "solo": 1, "label": "중년의 산책", "src": "./assets/art/base/art_119.webp"},
+{"n": 4096, "t": [], "use": 0, "label": "원화 크롭(이벤트 미사용)", "src": "./assets/art/base/crop49_4096.webp"},
+{"n": 4097, "t": [], "use": 0, "label": "원화 크롭(이벤트 미사용)", "src": "./assets/art/base/crop49_4097.webp"},
+{"n": 4098, "t": [], "use": 0, "label": "원화 크롭(이벤트 미사용)", "src": "./assets/art/base/crop49_4098.webp"},
+{"n": 4099, "t": [], "use": 0, "label": "원화 크롭(이벤트 미사용)", "src": "./assets/art/base/crop49_4099.webp"},
+{"n": 4100, "t": [], "use": 0, "label": "원화 크롭(이벤트 미사용)", "src": "./assets/art/base/crop49_4100.webp"},
+{"n": 4101, "t": [], "use": 0, "label": "원화 크롭(이벤트 미사용)", "src": "./assets/art/base/crop49_4101.webp"},
+{"n": 4102, "t": [], "use": 0, "label": "원화 크롭(이벤트 미사용)", "src": null},
+{"n": 4103, "t": [], "use": 0, "label": "원화 크롭(이벤트 미사용)", "src": "./assets/art/base/crop49_4103.webp"},
+{"n": 4104, "t": [], "use": 0, "label": "원화 크롭(이벤트 미사용)", "src": "./assets/art/base/crop49_4104.webp"},
+{"n": 4105, "t": [], "use": 0, "label": "원화 크롭(이벤트 미사용)", "src": null},
+{"n": 4106, "t": [], "use": 0, "label": "원화 크롭(이벤트 미사용)", "src": "./assets/art/base/crop49_4106.webp"},
+{"n": 5000, "t": ["school"], "s": "m", "lo": 8, "hi": 12, "fy": 1905, "ty": 1969, "solo": 1, "rural": 1, "level": ["low", "mid"], "label": "옛 농촌에서 책 읽는 소년", "src": "./assets/art/batch01/art_5000.webp"},
+{"n": 5001, "t": ["school"], "s": "f", "lo": 8, "hi": 12, "fy": 1905, "ty": 1969, "solo": 1, "rural": 1, "level": ["low", "mid"], "label": "옛 농촌에서 책 읽는 소녀", "src": "./assets/art/batch01/art_5001.webp"},
+{"n": 5002, "t": ["school"], "s": "m", "lo": 14, "hi": 19, "fy": 1920, "ty": 1954, "solo": 1, "urban": 1, "label": "교복을 입고 공부하는 학생", "src": "./assets/art/batch01/art_5002.webp"},
+{"n": 5003, "t": ["school"], "s": "f", "lo": 13, "hi": 18, "fy": 1920, "ty": 1954, "solo": 1, "urban": 1, "label": "교복을 입고 공부하는 여학생", "src": "./assets/art/batch01/art_5003.webp"},
+{"n": 5004, "t": ["tech"], "s": "m", "lo": 20, "hi": 35, "fy": 1920, "ty": 1969, "solo": 1, "urban": 1, "job": "tech", "label": "선반 공작에 집중하는 청년", "src": "./assets/art/batch01/art_5004.webp"},
+{"n": 5005, "t": ["market"], "s": "f", "lo": 20, "hi": 39, "fy": 1925, "ty": 1979, "solo": 1, "urban": 1, "job": "market", "label": "시장에서 주판을 놓는 젊은 여성", "src": "./assets/art/batch01/art_5005.webp"},
+{"n": 5006, "t": ["market"], "s": "m", "lo": 40, "hi": 59, "fy": 1925, "ty": 1989, "solo": 1, "rural": 1, "label": "밭을 가꾸는 중년 남성", "src": "./assets/art/batch01/art_5006.webp"},
+{"n": 5007, "t": ["market", "budget"], "s": "f", "lo": 40, "hi": 59, "fy": 1940, "ty": 1989, "solo": 1, "urban": 1, "job": "market", "label": "상점 장부를 쓰는 중년 여성", "src": "./assets/art/batch01/art_5007.webp"},
+{"n": 5008, "t": ["school"], "s": "m", "lo": 7, "hi": 12, "fy": 1948, "ty": 1989, "solo": 1, "level": ["low", "mid"], "label": "책상에서 글을 쓰는 소년", "src": "./assets/art/batch01/art_5008.webp"},
+{"n": 5009, "t": ["school"], "s": "f", "lo": 7, "hi": 12, "fy": 1948, "ty": 1989, "solo": 1, "level": ["low", "mid"], "label": "책상에서 글을 쓰는 소녀", "src": "./assets/art/batch01/art_5009.webp"},
+{"n": 5010, "t": ["school"], "s": "m", "lo": 13, "hi": 19, "fy": 1957, "ty": 1992, "solo": 1, "label": "검은 교복 차림의 남학생", "src": "./assets/art/batch01/art_5010.webp"},
+{"n": 5011, "t": ["school"], "s": "f", "lo": 13, "hi": 19, "fy": 1957, "ty": 1992, "solo": 1, "label": "교복 차림의 여학생", "src": "./assets/art/batch01/art_5011.webp"},
+{"n": 5012, "t": ["tech"], "s": "m", "lo": 20, "hi": 39, "fy": 1957, "ty": 1989, "solo": 1, "urban": 1, "job": "tech", "label": "산업화 시대 공장 근로자", "src": "./assets/art/batch01/art_5012.webp"},
+{"n": 5013, "t": ["tech"], "s": "f", "lo": 20, "hi": 39, "fy": 1957, "ty": 1989, "solo": 1, "urban": 1, "job": "tech", "label": "산업화 시대 봉제 근로자", "src": "./assets/art/batch01/art_5013.webp"},
+{"n": 5014, "t": ["desk", "budget"], "s": "m", "lo": 40, "hi": 59, "fy": 1957, "ty": 1989, "solo": 1, "level": ["low", "mid"], "label": "산업화 시대 장부를 점검하는 남성", "src": "./assets/art/batch01/art_5014.webp"},
+{"n": 5015, "t": ["desk", "budget"], "s": "f", "lo": 40, "hi": 59, "fy": 1957, "ty": 1989, "solo": 1, "level": ["low", "mid"], "label": "산업화 시대 장부를 점검하는 여성", "src": "./assets/art/batch01/art_5015.webp"},
+{"n": 5016, "t": ["school", "childhood"], "s": "m", "lo": 7, "hi": 11, "fy": 1905, "ty": 1969, "pair": 3, "pl": 24, "ph": 49, "ps": "f", "rural": 1, "level": ["low", "mid"], "label": "어머니와 책을 읽는 소년", "src": "./assets/art/batch01/art_5016.webp"},
+{"n": 5017, "t": ["school"], "s": "m", "lo": 16, "hi": 19, "fy": 1920, "ty": 1954, "solo": 1, "urban": 1, "label": "도시의 남학생", "src": "./assets/art/batch01/art_5017.webp"},
+{"n": 5018, "t": ["tech"], "s": "m", "lo": 20, "hi": 35, "fy": 1925, "ty": 1971, "solo": 1, "urban": 1, "job": "tech", "label": "옛 공장의 선반공", "src": "./assets/art/batch01/art_5018.webp"},
+{"n": 5019, "t": ["military"], "s": "m", "lo": 20, "hi": 36, "fy": 1948, "ty": 1955, "solo": 1, "level": ["low", "mid"], "label": "전쟁터의 군인", "src": "./assets/art/batch01/art_5019.webp"},
+{"n": 5020, "t": ["date"], "s": "*", "lo": 20, "hi": 39, "fy": 1953, "ty": 1979, "pair": 5, "pl": 20, "ph": 39, "ps": "*", "label": "옛 골목에서 연인과 대화", "src": "./assets/art/batch01/art_5020.webp"},
+{"n": 5021, "t": ["wedding"], "s": "*", "lo": 20, "hi": 39, "fy": 1953, "ty": 1989, "pair": 1, "pl": 20, "ph": 39, "ps": "*", "label": "혼례를 마친 젊은 부부", "src": "./assets/art/batch01/art_5021.webp"},
+{"n": 5022, "t": ["childcare"], "s": "*", "lo": 20, "hi": 39, "fy": 1953, "ty": 1989, "kids": [["*", 0, 3]], "label": "어린 아이와 젊은 부부", "src": "./assets/art/batch01/art_5022.webp"},
+{"n": 5023, "t": ["office", "desk"], "s": "m", "lo": 30, "hi": 44, "fy": 1975, "ty": 2005, "solo": 1, "urban": 1, "job": "office", "label": "사무실에서 서류를 살피는 남성", "src": "./assets/art/batch01/art_5023.webp"},
+{"n": 5024, "t": ["crisis"], "s": "m", "lo": 35, "hi": 54, "fy": 1997, "ty": 2075, "solo": 1, "urban": 1, "label": "시장 하락에 고민하는 남성", "src": "./assets/art/batch01/art_5024.webp"},
+{"n": 5025, "t": ["celebrate", "tech"], "s": "m", "lo": 38, "hi": 60, "fy": 1957, "ty": 1998, "solo": 0, "label": "공장 동료들과 웃는 중년 노동자", "src": "./assets/art/batch01/art_5025.webp"},
+{"n": 5026, "t": ["home", "old"], "s": "*", "lo": 64, "hi": 90, "fy": 1985, "ty": 2005, "pair": 1, "pl": 20, "ph": 95, "solo": 0, "label": "성인 자녀와 함께한 노부부", "src": "./assets/art/batch01/art_5026.webp", "needChild": 1},
+{"n": 5027, "t": ["bereaved", "memory"], "s": "m", "lo": 65, "hi": 100, "fy": 1980, "ty": 2075, "solo": 1, "label": "사별한 배우자의 사진을 보는 노인", "src": "./assets/art/batch01/art_5027.webp", "loss": "spouse"},
+{"n": 5028, "t": ["birth"], "s": "*", "lo": 0, "hi": 0, "fy": 1910, "ty": 1961, "pair": 3, "pl": 20, "ph": 42, "ps": "f", "level": ["low", "mid"], "label": "아기를 품은 어머니", "src": "./assets/art/batch01/art_5028.webp"},
+{"n": 5029, "t": ["childhood"], "s": "m", "lo": 4, "hi": 8, "fy": 1905, "ty": 1969, "solo": 1, "rural": 1, "level": ["low", "mid"], "exact": ["r35Child4", "r35Child2", "childDaily", "r30Quiet"], "label": "옛 시골 골목에서 뛰노는 소년", "src": "./assets/art/batch01/art_5029.webp"},
+{"n": 5030, "t": ["school"], "s": "m", "lo": 10, "hi": 14, "fy": 1920, "ty": 1969, "solo": 1, "label": "교실에서 글을 쓰는 남학생", "src": "./assets/art/batch01/art_5030.webp"},
+{"n": 5031, "t": ["school"], "s": "m", "lo": 16, "hi": 19, "fy": 1920, "ty": 1954, "solo": 1, "urban": 1, "label": "도시의 교복 차림 남학생", "src": "./assets/art/batch01/art_5031.webp"},
+{"n": 5032, "t": ["tech"], "s": "m", "lo": 20, "hi": 35, "fy": 1925, "ty": 1971, "solo": 1, "urban": 1, "job": "tech", "label": "공장에서 일하는 젊은 남성", "src": "./assets/art/batch01/art_5032.webp"},
+{"n": 5033, "t": ["military"], "s": "m", "lo": 20, "hi": 33, "fy": 1948, "ty": 1955, "solo": 1, "label": "전쟁에 나선 젊은 군인", "src": "./assets/art/batch01/art_5033.webp"},
+{"n": 5034, "t": ["date"], "s": "*", "lo": 20, "hi": 39, "fy": 1953, "ty": 1989, "pair": 5, "pl": 20, "ph": 39, "ps": "*", "label": "꽃이 핀 길의 젊은 연인", "src": "./assets/art/batch01/art_5034.webp"},
+{"n": 5035, "t": ["proposal"], "s": "m", "lo": 22, "hi": 35, "fy": 1995, "ty": 2075, "pair": 5, "pl": 20, "ph": 34, "ps": "f", "label": "반지를 건네는 청혼", "src": "./assets/art/batch01/art_5035.webp"},
+{"n": 5036, "t": ["wedding"], "s": "*", "lo": 20, "hi": 39, "fy": 1953, "ty": 1989, "pair": 1, "pl": 20, "ph": 39, "ps": "*", "label": "결혼식의 신랑과 신부", "src": "./assets/art/batch01/art_5036.webp"},
+{"n": 5037, "t": ["childbirth"], "s": "*", "lo": 20, "hi": 39, "fy": 1953, "ty": 1989, "kids": [["*", 0, 0]], "label": "신생아를 바라보는 부부", "src": "./assets/art/batch01/art_5037.webp"},
+{"n": 5038, "t": ["education"], "s": "*", "lo": 25, "hi": 49, "fy": 1957, "ty": 2005, "kids": [["m", 6, 12]], "label": "부모와 함께 공부하는 아들", "src": "./assets/art/batch01/art_5038.webp"},
+{"n": 5039, "t": ["childcare"], "s": "m", "lo": 25, "hi": 44, "fy": 1962, "ty": 1999, "kids": [["m", 4, 9]], "label": "아들을 업어주는 아버지", "src": "./assets/art/batch01/art_5039.webp"},
+{"n": 5040, "t": ["desk"], "s": "m", "lo": 25, "hi": 44, "fy": 1965, "ty": 2005, "solo": 1, "level": ["low", "mid"], "label": "책상에서 공부와 서류를 정리하는 남성", "src": "./assets/art/batch01/art_5040.webp"},
+{"n": 5041, "t": ["office"], "s": "m", "lo": 30, "hi": 49, "fy": 1995, "ty": 2045, "solo": 1, "urban": 1, "job": "office", "label": "도시 사무실에서 통화하는 남성", "src": "./assets/art/batch01/art_5041.webp"},
+{"n": 5042, "t": ["celebrate", "office"], "s": "m", "lo": 30, "hi": 52, "fy": 1985, "ty": 2005, "solo": 0, "label": "동료들과 건배하는 남성", "src": "./assets/art/batch01/art_5042.webp"},
+{"n": 5043, "t": ["crisis"], "s": "m", "lo": 35, "hi": 54, "fy": 1997, "ty": 2075, "solo": 1, "urban": 1, "label": "주가 급락에 고민하는 남성", "src": "./assets/art/batch01/art_5043.webp"},
+{"n": 5044, "t": ["tech"], "s": "m", "lo": 35, "hi": 54, "fy": 1965, "ty": 2005, "solo": 1, "urban": 1, "job": "tech", "label": "작업대에 다시 선 남성", "src": "./assets/art/batch01/art_5044.webp"},
+{"n": 5045, "t": ["home", "celebrate"], "s": "m", "lo": 34, "hi": 52, "fy": 1985, "ty": 2005, "pair": 2, "pl": 15, "ph": 35, "label": "아들과 함께 웃는 남성", "src": "./assets/art/batch01/art_5045.webp"},
+{"n": 5046, "t": ["conflict"], "s": "*", "lo": 30, "hi": 49, "fy": 1970, "ty": 2075, "pair": 1, "pl": 30, "ph": 49, "ps": "*", "label": "부부가 진지하게 대화하는 장면", "src": "./assets/art/batch01/art_5046.webp"},
+{"n": 5047, "t": ["divorce", "away"], "s": "*", "lo": 30, "hi": 50, "fy": 1990, "ty": 2075, "pair": 1, "pl": 28, "ph": 60, "label": "떨어져 걸어가는 두 사람", "src": "./assets/art/batch01/art_5047.webp"},
+{"n": 5048, "t": ["home"], "s": "*", "lo": 40, "hi": 59, "fy": 1965, "ty": 2005, "pair": 1, "pl": 40, "ph": 59, "ps": "*", "exact": ["r41Role", "r41HomeYear"], "label": "함께 앉은 중년 부부", "src": "./assets/art/batch01/art_5048.webp"},
+{"n": 5049, "t": ["care"], "s": "m", "lo": 40, "hi": 65, "fy": 1975, "ty": 2005, "pair": 3, "pl": 70, "ph": 98, "ps": "f", "label": "연로한 어머니를 돌보는 아들", "src": "./assets/art/batch01/art_5049.webp"},
+{"n": 5050, "t": ["illness"], "s": "m", "lo": 48, "hi": 66, "fy": 1980, "ty": 2005, "pair": 1, "pl": 44, "ph": 66, "label": "입원한 남성과 배우자", "src": "./assets/art/batch01/art_5050.webp"},
+{"n": 5051, "t": ["bereaved"], "s": "m", "lo": 35, "hi": 64, "fy": 1980, "ty": 2075, "solo": 1, "label": "어머니의 영정 앞에 선 남성", "src": "./assets/art/batch01/art_5051.webp", "loss": "parent"},
+{"n": 5052, "t": ["walk", "old"], "s": "*", "lo": 65, "hi": 100, "fy": 1980, "ty": 2075, "pair": 1, "pl": 65, "ph": 100, "ps": "*", "label": "함께 산책하는 노부부", "src": "./assets/art/batch01/art_5052.webp"},
+{"n": 5053, "t": ["grandchild", "home"], "s": "m", "lo": 60, "hi": 82, "fy": 1985, "ty": 2005, "solo": 0, "label": "손주 둘과 웃는 할아버지", "src": "./assets/art/batch01/art_5053.webp", "needGrand": 1},
+{"n": 5054, "t": ["graduation", "celebrate"], "s": "m", "lo": 50, "hi": 72, "fy": 1985, "ty": 2005, "pair": 2, "pl": 20, "ph": 32, "label": "아들의 졸업을 축하하는 아버지", "src": "./assets/art/batch01/art_5054.webp"},
+{"n": 5055, "t": ["memory", "old"], "s": "m", "lo": 65, "hi": 100, "fy": 1980, "ty": 2075, "solo": 1, "label": "노인이 창가에서 과거를 돌아보는 모습", "src": "./assets/art/batch01/art_5055.webp"},
+{"n": 5056, "t": ["bereaved", "farewell"], "s": "m", "lo": 65, "hi": 95, "fy": 1990, "ty": 2075, "solo": 0, "label": "임종을 지키는 가족", "src": "./assets/art/batch01/art_5056.webp"},
+{"n": 5057, "t": ["walk", "old", "memory", "farewell"], "s": "*", "lo": 0, "hi": 110, "fy": 1900, "ty": 2200, "safe": 1, "label": "해 질 무렵 언덕의 실루엣", "src": "./assets/art/batch01/art_5057.webp"},
+{"n": 6000, "t": ["tech"], "s": "f", "lo": 19, "hi": 34, "fy": 1963, "ty": 1992, "solo": 0, "urban": 1, "job": "tech", "text": "봉제|섬유|재봉", "label": "봉제공장 재봉틀 앞의 젊은 여성", "src": "./assets/art/batch02/art_6000.webp"},
+{"n": 6001, "t": ["away", "history"], "s": "m", "lo": 18, "hi": 28, "fy": 1908, "ty": 1940, "pair": 3, "pl": 40, "ph": 60, "label": "옛 역에서 가족과 헤어지는 청년", "src": "./assets/art/batch02/art_6001.webp"},
+{"n": 6002, "t": ["school"], "s": "m", "lo": 7, "hi": 12, "fy": 1905, "ty": 1969, "pair": 3, "pl": 20, "ph": 49, "ps": "f", "rural": 1, "level": ["low"], "label": "초가집에서 어머니 곁에 책을 펴는 소년", "src": "./assets/art/batch02/art_6002.webp"},
+{"n": 6003, "t": ["layoff", "crisis"], "s": "m", "lo": 35, "hi": 55, "fy": 1997, "ty": 1999, "solo": 0, "urban": 1, "job": "office", "text": "해고|실직|구조조정|외환위기|부도", "label": "외환위기 사무실에서 고민하는 중년 남성", "src": "./assets/art/batch02/art_6003.webp"},
+{"n": 6004, "t": ["childhood"], "s": "m", "lo": 8, "hi": 14, "fy": 1940, "ty": 1970, "solo": 1, "level": ["low"], "label": "보따리를 진 소년", "src": "./assets/art/batch02/art_6004.webp"},
+{"n": 6005, "t": ["school"], "s": "m", "lo": 10, "hi": 14, "fy": 1910, "ty": 1954, "solo": 0, "text": "공부|시험|수업|배움|학교", "label": "옛 교실에서 글을 쓰는 남학생", "src": "./assets/art/batch02/art_6005.webp"},
+{"n": 6006, "t": ["school", "desk"], "s": "m", "lo": 16, "hi": 22, "fy": 1940, "ty": 1971, "solo": 0, "rural": 1, "text": "꿈|진로|미래", "label": "산골 마을을 바라보는 청년", "src": "./assets/art/batch02/art_6006.webp"},
+{"n": 6007, "t": ["date"], "s": "*", "lo": 20, "hi": 35, "fy": 1953, "ty": 1979, "pair": 5, "pl": 20, "ph": 35, "ps": "*", "label": "꽃나무 아래 대화하는 젊은 연인", "src": "./assets/art/batch02/art_6007.webp"},
+{"n": 6008, "t": ["military"], "s": "m", "lo": 20, "hi": 32, "fy": 1948, "ty": 1955, "solo": 1, "label": "군장을 메고 선 청년 군인", "src": "./assets/art/batch02/art_6008.webp"},
+{"n": 6009, "t": ["tech"], "s": "m", "lo": 25, "hi": 48, "fy": 1948, "ty": 1978, "solo": 0, "level": ["low", "mid"], "label": "전후 복구 현장의 노동자", "src": "./assets/art/batch02/art_6009.webp"},
+{"n": 6010, "t": ["tech"], "s": "m", "lo": 20, "hi": 39, "fy": 1957, "ty": 1999, "solo": 0, "urban": 1, "job": "tech", "text": "공장|기술|생산|기계|설비|현장", "label": "공장 선반에서 일하는 청년", "src": "./assets/art/batch02/art_6010.webp"},
+{"n": 6011, "t": ["office"], "s": "m", "lo": 25, "hi": 39, "fy": 1965, "ty": 2005, "solo": 0, "urban": 1, "job": "office", "text": "전화|통화", "label": "사무실에서 전화하는 남성", "src": "./assets/art/batch02/art_6011.webp"},
+{"n": 6012, "t": ["wedding"], "s": "*", "lo": 20, "hi": 39, "fy": 1970, "ty": 2075, "pair": 1, "pl": 20, "ph": 39, "ps": "*", "label": "꽃 장식 앞의 젊은 신랑 신부", "src": "./assets/art/batch02/art_6012.webp"},
+{"n": 6013, "t": ["childbirth"], "s": "*", "lo": 20, "hi": 39, "fy": 1980, "ty": 2075, "kids": [["*", 0, 0]], "label": "병실에서 신생아를 품은 부부", "src": "./assets/art/batch02/art_6013.webp"},
+{"n": 6014, "t": ["education"], "s": "*", "lo": 25, "hi": 49, "fy": 1975, "ty": 2005, "kids": [["f", 6, 12]], "label": "부모 곁에서 공부하는 딸", "src": "./assets/art/batch02/art_6014.webp"},
+{"n": 6015, "t": ["graduation", "celebrate"], "s": "m", "lo": 18, "hi": 26, "fy": 1950, "ty": 1988, "pair": 3, "pl": 40, "ph": 60, "ps": "f", "label": "어머니와 함께한 졸업식", "src": "./assets/art/batch02/art_6015.webp"},
+{"n": 6016, "t": ["reunion", "away"], "s": "m", "lo": 44, "hi": 62, "fy": 1995, "ty": 2075, "pair": 2, "pl": 19, "ph": 32, "label": "공항에서 아들을 안는 아버지", "src": "./assets/art/batch02/art_6016.webp"},
+{"n": 6017, "t": ["debt", "crisis"], "s": "m", "lo": 35, "hi": 55, "fy": 1980, "ty": 2075, "solo": 0, "urban": 1, "job": "office", "text": "채무|부채|손실|위기|빚", "label": "서류를 쓰며 고민하는 중년 남성", "src": "./assets/art/batch02/art_6017.webp"},
+{"n": 6018, "t": ["tech"], "s": "m", "lo": 35, "hi": 55, "fy": 1965, "ty": 2005, "solo": 0, "urban": 1, "job": "tech", "text": "기술|공장|기계|설비|현장", "label": "작업장에서 기계를 만지는 중년 남성", "src": "./assets/art/batch02/art_6018.webp"},
+{"n": 6019, "t": ["office", "celebrate"], "s": "m", "lo": 36, "hi": 58, "fy": 1990, "ty": 2045, "solo": 1, "label": "고층 빌딩 앞에 선 중년 남성", "src": "./assets/art/batch02/art_6019.webp"},
+{"n": 6020, "t": ["illness", "bereaved"], "s": "m", "lo": 45, "hi": 66, "fy": 1985, "ty": 2005, "pair": 1, "pl": 42, "ph": 66, "label": "병실의 남성과 슬퍼하는 여성", "src": "./assets/art/batch02/art_6020.webp"},
+{"n": 6021, "t": ["bereaved"], "s": "m", "lo": 65, "hi": 100, "fy": 1980, "ty": 2075, "solo": 0, "text": "배우자|아내|사별", "label": "여성 영정 앞에서 눈물 흘리는 노년 남성", "src": "./assets/art/batch02/art_6021.webp", "loss": "spouse"},
+{"n": 6022, "t": ["home", "old"], "s": "*", "lo": 60, "hi": 85, "fy": 1990, "ty": 2045, "solo": 0, "label": "삼대가 함께한 자리", "src": "./assets/art/batch02/art_6022.webp"},
+{"n": 6023, "t": ["bereaved", "farewell"], "s": "*", "lo": 30, "hi": 65, "fy": 1995, "ty": 2075, "solo": 0, "label": "임종을 지키는 성인 가족", "src": "./assets/art/batch02/art_6023.webp"},
+{"n": 6024, "t": ["birth"], "s": "*", "lo": 0, "hi": 0, "fy": 1910, "ty": 1961, "pair": 3, "pl": 18, "ph": 42, "ps": "f", "level": ["low", "mid"], "label": "옛집에서 신생아를 안은 어머니", "src": "./assets/art/batch02/art_6024.webp"},
+{"n": 6025, "t": ["childhood"], "s": "m", "lo": 1, "hi": 3, "fy": 1905, "ty": 1971, "solo": 1, "rural": 1, "level": ["low", "mid"], "exact": ["r35Child2", "r30Quiet", "childDaily"], "label": "초가집 마당에서 웃는 남자 유아", "src": "./assets/art/batch02/art_6025.webp", "needChild": 1},
+{"n": 6026, "t": ["childhood"], "s": "*", "lo": 6, "hi": 12, "fy": 1940, "ty": 2000, "solo": 0, "level": ["low", "mid"], "label": "나무 아래의 소년과 소녀", "src": "./assets/art/batch02/art_6026.webp"},
+{"n": 6027, "t": ["school"], "s": "m", "lo": 7, "hi": 12, "fy": 1905, "ty": 1971, "solo": 0, "level": ["low", "mid"], "text": "공부|책|글|배움|시험", "label": "옛집에서 책을 읽는 소년", "src": "./assets/art/batch02/art_6027.webp"},
+{"n": 6028, "t": ["school"], "s": "f", "lo": 7, "hi": 12, "fy": 1905, "ty": 1971, "solo": 0, "level": ["low", "mid"], "text": "공부|책|글|배움|시험", "label": "옛집에서 글을 쓰는 소녀", "src": "./assets/art/batch02/art_6028.webp"},
+{"n": 6029, "t": ["school"], "s": "m", "lo": 13, "hi": 19, "fy": 1930, "ty": 1968, "solo": 0, "label": "교복과 모자를 쓴 남학생들", "src": "./assets/art/batch02/art_6029.webp"},
+{"n": 6030, "t": ["school"], "s": "m", "lo": 14, "hi": 19, "fy": 1920, "ty": 1989, "solo": 0, "text": "학교|진로|배움|공부", "label": "교복과 모자를 쓴 남학생", "src": "./assets/art/batch02/art_6030.webp"},
+{"n": 6031, "t": ["school"], "s": "f", "lo": 14, "hi": 19, "fy": 1920, "ty": 1989, "solo": 0, "text": "학교|진로|배움|공부", "label": "교복을 입고 창밖을 보는 여학생", "src": "./assets/art/batch02/art_6031.webp"},
+{"n": 6032, "t": ["market"], "s": "m", "lo": 30, "hi": 59, "fy": 1905, "ty": 1999, "solo": 0, "rural": 1, "text": "농|밭|수확", "label": "논밭에서 곡식을 거두는 남성", "src": "./assets/art/batch02/art_6032.webp"},
+{"n": 6033, "t": ["market"], "s": "f", "lo": 20, "hi": 49, "fy": 1905, "ty": 1999, "solo": 0, "rural": 1, "text": "농|밭|수확", "label": "밭을 가꾸는 여성", "src": "./assets/art/batch02/art_6033.webp"},
+{"n": 6034, "t": ["tech"], "s": "m", "lo": 30, "hi": 49, "fy": 1925, "ty": 1999, "solo": 0, "urban": 1, "job": "tech", "text": "공장|생산|기계|설비|현장", "label": "공작기계를 다루는 남성 노동자", "src": "./assets/art/batch02/art_6034.webp"},
+{"n": 6035, "t": ["tech"], "s": "f", "lo": 19, "hi": 39, "fy": 1948, "ty": 1999, "solo": 0, "urban": 1, "job": "tech", "text": "봉제|섬유|재봉", "label": "재봉틀을 다루는 여성 노동자", "src": "./assets/art/batch02/art_6035.webp"},
+{"n": 6036, "t": ["desk", "office"], "s": "m", "lo": 20, "hi": 35, "fy": 1965, "ty": 2005, "solo": 0, "urban": 1, "job": "office", "text": "문서|업무|서류|일터|직장", "label": "책상에서 문서를 쓰는 젊은 남성", "src": "./assets/art/batch02/art_6036.webp"},
+{"n": 6037, "t": ["office"], "s": "f", "lo": 20, "hi": 35, "fy": 1965, "ty": 2005, "solo": 0, "urban": 1, "job": "office", "text": "전화|통화", "label": "사무실에서 전화받는 젊은 여성", "src": "./assets/art/batch02/art_6037.webp"},
+{"n": 6038, "t": ["date"], "s": "*", "lo": 20, "hi": 39, "fy": 1970, "ty": 2075, "pair": 5, "pl": 20, "ph": 39, "ps": "*", "label": "거리에서 대화하는 젊은 연인", "src": "./assets/art/batch02/art_6038.webp"},
+{"n": 6039, "t": ["proposal", "date"], "s": "*", "lo": 22, "hi": 36, "fy": 2000, "ty": 2075, "pair": 5, "pl": 20, "ph": 36, "label": "꽃다발을 건네는 연인", "src": "./assets/art/batch02/art_6039.webp"},
+{"n": 6040, "t": ["proposal"], "s": "m", "lo": 24, "hi": 36, "fy": 1998, "ty": 2075, "pair": 5, "pl": 22, "ph": 34, "ps": "f", "label": "반지를 내미는 청혼", "src": "./assets/art/batch02/art_6040.webp"},
+{"n": 6041, "t": ["wedding"], "s": "*", "lo": 20, "hi": 39, "fy": 1970, "ty": 2075, "pair": 1, "pl": 20, "ph": 39, "ps": "*", "label": "신랑 신부의 혼례", "src": "./assets/art/batch02/art_6041.webp"},
+{"n": 6042, "t": ["planchild", "childbirth", "birth"], "s": "*", "lo": 27, "hi": 40, "fy": 1998, "ty": 2075, "pair": 1, "pl": 26, "ph": 42, "label": "임신한 아내와 남편", "src": "./assets/art/batch02/art_6042.webp"},
+{"n": 6043, "t": ["childbirth"], "s": "*", "lo": 20, "hi": 39, "fy": 1980, "ty": 2075, "kids": [["*", 0, 0]], "label": "신생아를 품은 두 부모", "src": "./assets/art/batch02/art_6043.webp"},
+{"n": 6044, "t": ["childcare"], "s": "*", "lo": 20, "hi": 39, "fy": 1980, "ty": 2075, "kids": [["*", 0, 1]], "label": "아기에게 젖병을 물리는 부부", "src": "./assets/art/batch02/art_6044.webp"},
+{"n": 6045, "t": ["celebrate", "childcare"], "s": "*", "lo": 30, "hi": 46, "fy": 1995, "ty": 2045, "kids": [["*", 3, 12]], "label": "생일 케이크 앞의 세 가족", "src": "./assets/art/batch02/art_6045.webp"},
+{"n": 6046, "t": ["education"], "s": "m", "lo": 25, "hi": 49, "fy": 1965, "ty": 2005, "kids": [["m", 6, 12]], "label": "아들과 공부하는 아버지", "src": "./assets/art/batch02/art_6046.webp"},
+{"n": 6047, "t": ["home", "childcare"], "s": "m", "lo": 30, "hi": 48, "fy": 1995, "ty": 2045, "kids": [["*", 4, 12], ["*", 4, 12]], "label": "두 자녀와 나들이하는 아버지", "src": "./assets/art/batch02/art_6047.webp"},
+{"n": 6048, "t": ["selfmilitary", "military"], "s": "m", "lo": 19, "hi": 30, "fy": 1953, "ty": 1999, "solo": 1, "label": "군복을 입은 청년", "src": "./assets/art/batch02/art_6048.webp"},
+{"n": 6049, "t": ["away", "enlist"], "s": "m", "lo": 19, "hi": 27, "fy": 2000, "ty": 2075, "pair": 3, "pl": 40, "ph": 62, "label": "가족과 포옹하며 작별하는 청년", "src": "./assets/art/batch02/art_6049.webp"},
+{"n": 6050, "t": ["school"], "s": "f", "lo": 13, "hi": 19, "fy": 1975, "ty": 2005, "solo": 0, "text": "공부|시험|수업|학교", "label": "교실에서 공부하는 여학생", "src": "./assets/art/batch02/art_6050.webp"},
+{"n": 6051, "t": ["office"], "s": "m", "lo": 22, "hi": 36, "fy": 1993, "ty": 2045, "solo": 1, "label": "도심 빌딩 앞의 젊은 회사원", "src": "./assets/art/batch02/art_6051.webp"},
+{"n": 6052, "t": ["doctor"], "s": "f", "lo": 26, "hi": 39, "fy": 1985, "ty": 2005, "solo": 1, "job": "doctor", "label": "병원에서 근무하는 젊은 여성 의료인", "src": "./assets/art/batch02/art_6052.webp"},
+{"n": 6053, "t": ["office", "conflict"], "s": "m", "lo": 38, "hi": 60, "fy": 1990, "ty": 2045, "solo": 0, "label": "회의석의 중년 남성", "src": "./assets/art/batch02/art_6053.webp"},
+{"n": 6054, "t": ["office"], "s": "m", "lo": 45, "hi": 59, "fy": 1985, "ty": 2005, "solo": 0, "urban": 1, "job": "office", "text": "회의|업무|직장|일터", "label": "회의실에 앉은 중년 회사원", "src": "./assets/art/batch02/art_6054.webp"},
+{"n": 6055, "t": ["art"], "s": "f", "lo": 20, "hi": 39, "fy": 1985, "ty": 2005, "solo": 0, "job": "art", "text": "공연|노래|무대|가수", "label": "무대에서 노래하는 여성 가수", "src": "./assets/art/batch02/art_6055.webp"},
+{"n": 6056, "t": ["contract"], "s": "m", "lo": 35, "hi": 60, "fy": 1990, "ty": 2045, "pair": 7, "pl": 35, "ph": 65, "label": "계약 서류를 맞바꾸는 두 남성", "src": "./assets/art/batch02/art_6056.webp"},
+{"n": 6057, "t": ["crisis"], "s": "m", "lo": 30, "hi": 49, "fy": 1997, "ty": 2075, "solo": 0, "urban": 1, "text": "주식|투자|증권|시장 급락", "label": "주가 하락에 머리를 짚은 남성", "src": "./assets/art/batch02/art_6057.webp"},
+{"n": 6058, "t": ["market"], "s": "m", "lo": 40, "hi": 59, "fy": 1965, "ty": 2005, "solo": 0, "urban": 1, "job": "market", "text": "시장|장사|점포|가게", "label": "시장 점포의 중년 상인", "src": "./assets/art/batch02/art_6058.webp"},
+{"n": 6059, "t": ["tech"], "s": "m", "lo": 28, "hi": 55, "fy": 1990, "ty": 2045, "pair": 7, "pl": 25, "ph": 58, "label": "공사 도면을 보는 기술자들", "src": "./assets/art/batch02/art_6059.webp"},
+{"n": 6060, "t": ["home", "move"], "s": "*", "lo": 30, "hi": 48, "fy": 1993, "ty": 2045, "kids": [["f", 6, 13], ["m", 3, 10]], "label": "아파트를 바라보는 부모와 두 자녀", "src": "./assets/art/batch02/art_6060.webp"},
+{"n": 6061, "t": ["celebrate"], "s": "*", "lo": 27, "hi": 42, "fy": 1993, "ty": 2045, "pair": 1, "pl": 25, "ph": 45, "level": ["high"], "label": "고급 승용차 곁의 젊은 부부", "src": "./assets/art/batch02/art_6061.webp"},
+{"n": 6062, "t": ["celebrate"], "s": "m", "lo": 38, "hi": 60, "fy": 1995, "ty": 2045, "solo": 0, "label": "건배하는 중년 남성들", "src": "./assets/art/batch02/art_6062.webp"},
+{"n": 6063, "t": ["studyaway", "away"], "s": "m", "lo": 18, "hi": 28, "fy": 2000, "ty": 2075, "solo": 1, "label": "비행기를 바라보는 청년", "src": "./assets/art/batch02/art_6063.webp"},
+{"n": 6064, "t": ["conflict"], "s": "*", "lo": 30, "hi": 49, "fy": 1980, "ty": 2075, "pair": 1, "pl": 30, "ph": 49, "ps": "*", "label": "식탁에서 갈등하는 부부", "src": "./assets/art/batch02/art_6064.webp"},
+{"n": 6065, "t": ["crisis", "debt"], "s": "f", "lo": 35, "hi": 59, "fy": 1980, "ty": 2075, "solo": 0, "text": "빚|채무|생활비|손실|위기", "label": "혼자 앉아 고민하는 중년 여성", "src": "./assets/art/batch02/art_6065.webp"},
+{"n": 6066, "t": ["illness"], "s": "m", "lo": 45, "hi": 64, "fy": 1975, "ty": 2005, "solo": 1, "label": "병상에 누워 쉬는 중년 남성", "src": "./assets/art/batch02/art_6066.webp"},
+{"n": 6067, "t": ["bereaved"], "s": "m", "lo": 30, "hi": 60, "fy": 1995, "ty": 2075, "solo": 1, "label": "영정 앞에서 인사하는 남성", "src": "./assets/art/batch02/art_6067.webp"},
+{"n": 6068, "t": ["walk", "memory"], "s": "m", "lo": 50, "hi": 64, "fy": 1980, "ty": 2075, "solo": 0, "text": "산책|회고|기억|추억", "label": "석양의 강가를 바라보는 중년 남성", "src": "./assets/art/batch02/art_6068.webp"},
+{"n": 6069, "t": ["care", "mentor"], "s": "f", "lo": 20, "hi": 40, "fy": 1990, "ty": 2045, "pair": 7, "pl": 65, "ph": 98, "label": "노인과 이야기를 나누는 젊은 여성", "src": "./assets/art/batch02/art_6069.webp"},
+{"n": 6070, "t": ["old", "walk"], "s": "m", "lo": 65, "hi": 100, "fy": 1970, "ty": 2075, "solo": 0, "text": "정원|텃밭|원예|화초", "label": "정원에서 식물을 가꾸는 노년 남성", "src": "./assets/art/batch02/art_6070.webp"},
+{"n": 6071, "t": ["old", "walk"], "s": "*", "lo": 65, "hi": 100, "fy": 1980, "ty": 2075, "pair": 1, "pl": 65, "ph": 100, "ps": "*", "label": "함께 산책하는 노부부", "src": "./assets/art/batch02/art_6071.webp"},
+{"n": 6072, "t": ["childcare", "home"], "s": "m", "lo": 30, "hi": 48, "fy": 1995, "ty": 2045, "kids": [["*", 4, 13], ["*", 4, 13]], "label": "두 아이와 식사하는 아버지", "src": "./assets/art/batch02/art_6072.webp"},
+{"n": 6073, "t": ["home"], "s": "*", "lo": 35, "hi": 72, "fy": 1990, "ty": 2045, "solo": 0, "label": "여러 세대의 가족 단체사진", "src": "./assets/art/batch02/art_6073.webp"},
+{"n": 6074, "t": ["old", "walk"], "s": "*", "lo": 65, "hi": 100, "fy": 1980, "ty": 2075, "pair": 1, "pl": 65, "ph": 100, "ps": "*", "label": "공원 벤치에 앉은 노부부", "src": "./assets/art/batch02/art_6074.webp"},
+{"n": 6075, "t": ["illness", "old"], "s": "*", "lo": 64, "hi": 90, "fy": 1985, "ty": 2005, "pair": 1, "pl": 62, "ph": 92, "label": "병상에서 함께하는 노부부", "src": "./assets/art/batch02/art_6075.webp"},
+{"n": 6076, "t": ["bereaved", "farewell"], "s": "*", "lo": 30, "hi": 65, "fy": 1995, "ty": 2075, "solo": 0, "label": "임종을 지키는 가족", "src": "./assets/art/batch02/art_6076.webp"},
+{"n": 6077, "t": ["memory", "old", "walk"], "s": "m", "lo": 65, "hi": 100, "fy": 1980, "ty": 2075, "solo": 0, "text": "회고|기억|추억|산책|창가", "label": "노인이 홀로 노을을 바라보는 장면", "src": "./assets/art/batch02/art_6077.webp"},
+{"n": 6078, "t": ["memory", "farewell"], "s": "*", "lo": 55, "hi": 95, "fy": 1990, "ty": 2075, "solo": 0, "label": "빛 속에서 가족을 떠올리는 장면", "src": "./assets/art/batch02/art_6078.webp"},
+{"n": 7000, "t": ["school"], "s": "f", "lo": 7, "hi": 12, "fy": 1905, "ty": 1971, "solo": 0, "rural": 1, "level": ["low", "mid"], "text": "공부|글|책|배움|학습|시험", "label": "옛 농촌 집에서 글을 쓰는 소녀", "src": "./assets/art/batch03/art_7000.webp"},
+{"n": 7001, "t": ["childhood"], "s": "f", "lo": 5, "hi": 10, "fy": 1940, "ty": 1989, "solo": 0, "rural": 1, "level": ["low", "mid"], "text": "친구|골목|놀이", "exact": ["r35Child4"], "label": "옛 마당에서 굴렁쇠 놀이하는 소녀와 두 친구", "src": "./assets/art/batch03/art_7001.webp"},
+{"n": 7002, "t": ["school"], "s": "f", "lo": 13, "hi": 19, "fy": 1940, "ty": 1992, "solo": 0, "text": "공부|시험|수업|학업|배움|학교", "label": "옛 교실에서 시험 공부하는 여학생", "src": "./assets/art/batch03/art_7002.webp"},
+{"n": 7003, "t": ["school"], "s": "f", "lo": 15, "hi": 23, "fy": 1993, "ty": 2045, "solo": 0, "level": ["mid", "high"], "text": "공부|시험|수업|학업|배움|학교", "label": "노트와 노트북으로 공부하는 현대 여학생", "src": "./assets/art/batch03/art_7003.webp"},
+{"n": 7004, "t": ["market"], "s": "f", "lo": 20, "hi": 39, "fy": 1948, "ty": 1999, "solo": 0, "job": "market", "text": "시장|장사|점포|가게|상인", "label": "옛 시장에서 채소를 건네는 여성 상인", "src": "./assets/art/batch03/art_7004.webp"},
+{"n": 7005, "t": ["tech"], "s": "f", "lo": 18, "hi": 34, "fy": 1957, "ty": 1999, "solo": 0, "urban": 1, "job": "tech", "text": "봉제|재봉|섬유", "label": "봉제공장에서 재봉하는 젊은 여성", "src": "./assets/art/batch03/art_7005.webp"},
+{"n": 7006, "t": ["office"], "s": "f", "lo": 20, "hi": 35, "fy": 1983, "ty": 2005, "solo": 0, "urban": 1, "job": "office", "text": "전화|통화", "label": "CRT 컴퓨터 앞에서 전화받는 젊은 여성 회사원", "src": "./assets/art/batch03/art_7006.webp"},
+{"n": 7007, "t": ["tech"], "s": "f", "lo": 23, "hi": 39, "fy": 1995, "ty": 2045, "solo": 0, "urban": 1, "job": "tech", "text": "건설|공사|도면|건축", "label": "건설 현장에서 도면을 검토하는 젊은 여성 기술자", "src": "./assets/art/batch03/art_7007.webp"},
+{"n": 7008, "t": ["budget"], "s": "f", "lo": 35, "hi": 59, "fy": 1948, "ty": 1999, "solo": 0, "level": ["low", "mid"], "text": "장부|저축|가계|생활비|돈|자금|부채|재산|투자", "label": "옛 부엌에서 주판과 장부를 보는 중년 여성", "src": "./assets/art/batch03/art_7008.webp"},
+{"n": 7009, "t": ["school", "returnwork", "desk"], "s": "f", "lo": 35, "hi": 59, "fy": 1965, "ty": 2005, "solo": 0, "level": ["mid", "high"], "text": "공부|학습|자격|교육|시험|배움", "label": "밤에 책을 펴고 자격 공부하는 중년 여성", "src": "./assets/art/batch03/art_7009.webp"},
+{"n": 7010, "t": ["office", "returnwork"], "s": "f", "lo": 38, "hi": 59, "fy": 1995, "ty": 2045, "solo": 0, "urban": 1, "job": "office", "text": "업무|직장|일터|근무|사무", "label": "현대 사무실 컴퓨터 앞 중년 여성 회사원", "src": "./assets/art/batch03/art_7010.webp"},
+{"n": 7011, "t": ["debt", "crisis", "budget"], "s": "f", "lo": 38, "hi": 59, "fy": 1985, "ty": 2005, "solo": 0, "level": ["low", "mid"], "text": "부채|빚|채무|고지서|손실|위기|생활비", "label": "집에서 고지서를 보고 걱정하는 중년 여성", "src": "./assets/art/batch03/art_7011.webp"},
+{"n": 7012, "t": ["old", "memory"], "s": "f", "lo": 65, "hi": 100, "fy": 1945, "ty": 1989, "solo": 0, "rural": 1, "level": ["low", "mid"], "text": "회고|추억|기억|마당|창가|계절", "label": "옛 농촌 마당에서 바깥을 바라보는 노년 여성", "src": "./assets/art/batch03/art_7012.webp"},
+{"n": 7013, "t": ["old", "memory"], "s": "f", "lo": 65, "hi": 100, "fy": 1970, "ty": 2075, "solo": 0, "level": ["mid"], "text": "책|독서|글|읽|기록", "label": "집에서 책을 읽는 노년 여성", "src": "./assets/art/batch03/art_7013.webp"},
+{"n": 7014, "t": ["illness"], "s": "f", "lo": 65, "hi": 100, "fy": 1985, "ty": 2005, "solo": 0, "text": "진료|검사|병원|건강|치료", "label": "병원에서 의사와 진료 상담하는 노년 여성", "src": "./assets/art/batch03/art_7014.webp"},
+{"n": 7015, "t": ["old", "walk"], "s": "f", "lo": 65, "hi": 100, "fy": 1990, "ty": 2075, "solo": 0, "urban": 1, "text": "산책|공원|걷|나들이", "label": "가을 공원을 혼자 걷는 노년 여성", "src": "./assets/art/batch03/art_7015.webp"},
+{"n": 7016, "t": ["home", "history"], "s": "*", "lo": 26, "hi": 65, "fy": 1943, "ty": 1990, "solo": 0, "level": ["low", "mid"], "label": "옛 시골집 마당의 가족", "src": "./assets/art/batch03/art_7016.webp"},
+{"n": 7017, "t": ["home", "old"], "s": "*", "lo": 25, "hi": 44, "fy": 1957, "ty": 1989, "solo": 0, "rural": 1, "level": ["low", "mid"], "text": "식탁|식사|밥|저녁", "label": "1960~70년대 농촌 식사: 부모, 아들 둘, 딸", "src": "./assets/art/batch03/art_7017.webp", "needChild": 1},
+{"n": 7018, "t": ["home", "history"], "s": "*", "lo": 26, "hi": 65, "fy": 1945, "ty": 1995, "solo": 0, "rural": 1, "level": ["low", "mid"], "label": "옛 시골집의 저녁 식사", "src": "./assets/art/batch03/art_7018.webp"},
+{"n": 7019, "t": ["home", "history"], "s": "*", "lo": 24, "hi": 62, "fy": 1957, "ty": 2000, "solo": 0, "level": ["low", "mid"], "label": "옛집 마루에 모인 가족", "src": "./assets/art/batch03/art_7019.webp"},
+{"n": 7020, "t": ["home", "childcare", "history"], "s": "f", "lo": 22, "hi": 48, "fy": 1957, "ty": 2000, "solo": 0, "level": ["low", "mid"], "label": "옛 부엌의 어머니와 아이들", "src": "./assets/art/batch03/art_7020.webp", "needChild": 1},
+{"n": 7021, "t": ["childbirth", "birth"], "s": "*", "lo": 23, "hi": 38, "fy": 1960, "ty": 1985, "pair": 1, "pl": 22, "ph": 40, "level": ["low", "mid"], "label": "옛집에서 아기를 본 부부", "src": "./assets/art/batch03/art_7021.webp", "needChild": 1},
+{"n": 8000, "t": ["education"], "s": "m", "lo": 33, "hi": 50, "fy": 1993, "ty": 2045, "kids": [["m", 7, 13]], "label": "아들의 숙제를 함께 보는 부모", "src": "./assets/art/batch04/art_8000.webp"},
+{"n": 8001, "t": ["graduation", "celebrate"], "s": "m", "lo": 20, "hi": 28, "fy": 1993, "ty": 2045, "pair": 3, "pl": 44, "ph": 62, "label": "꽃다발을 든 졸업생과 부모", "src": "./assets/art/batch04/art_8001.webp"},
+{"n": 8002, "t": ["date"], "s": "*", "lo": 20, "hi": 35, "fy": 1998, "ty": 2075, "pair": 5, "pl": 20, "ph": 35, "level": ["mid", "high"], "text": "만났|데이트|오후", "exact": ["r33Date"], "label": "청년 카페 데이트", "src": "./assets/art/batch04/art_8002.webp"},
+{"n": 8003, "t": ["wedding"], "s": "*", "lo": 23, "hi": 39, "fy": 1990, "ty": 2075, "pair": 1, "pl": 23, "ph": 39, "label": "현대 결혼식", "src": "./assets/art/batch04/art_8003.webp"},
+{"n": 8004, "t": ["childbirth"], "s": "*", "lo": 22, "hi": 39, "fy": 1990, "ty": 2075, "kids": [["*", 0, 0]], "label": "부부 신생아", "src": "./assets/art/batch04/art_8004.webp"},
+{"n": 8005, "t": ["military"], "s": "m", "lo": 19, "hi": 27, "fy": 1998, "ty": 2075, "pair": 5, "pl": 18, "ph": 30, "ps": "f", "label": "군복 입은 청년을 안는 여인", "src": "./assets/art/batch04/art_8005.webp"},
+{"n": 8006, "t": ["away", "studyaway"], "s": "m", "lo": 18, "hi": 27, "fy": 1998, "ty": 2075, "pair": 3, "pl": 40, "ph": 60, "ps": "f", "label": "공항에서 어머니와 헤어지는 청년", "src": "./assets/art/batch04/art_8006.webp"},
+{"n": 8007, "t": ["conflict", "divorce"], "s": "*", "lo": 23, "hi": 52, "fy": 1995, "ty": 2075, "pair": 1, "pl": 22, "ph": 58, "label": "부부의 말다툼", "src": "./assets/art/batch04/art_8007.webp"},
+{"n": 8008, "t": ["divorce"], "s": "*", "lo": 30, "hi": 49, "fy": 2000, "ty": 2075, "pair": 1, "pl": 30, "ph": 49, "text": "이혼|조정", "label": "이혼 조정", "src": "./assets/art/batch04/art_8008.webp"},
+{"n": 8009, "t": ["bereaved", "farewell"], "s": "m", "lo": 25, "hi": 45, "fy": 1998, "ty": 2075, "solo": 0, "label": "영정을 지키는 두 남성", "src": "./assets/art/batch04/art_8009.webp"},
+{"n": 8010, "t": ["wedding"], "s": "*", "lo": 25, "hi": 36, "fy": 1998, "ty": 2075, "pair": 1, "pl": 24, "ph": 40, "label": "가족과 함께한 예식", "src": "./assets/art/batch04/art_8010.webp"},
+{"n": 8011, "t": ["away", "independent"], "s": "m", "lo": 18, "hi": 27, "fy": 1998, "ty": 2075, "pair": 3, "pl": 38, "ph": 60, "label": "부모의 배웅을 받으며 떠나는 아들", "src": "./assets/art/batch04/art_8011.webp"},
+{"n": 8012, "t": ["reunion", "celebrate"], "s": "m", "lo": 20, "hi": 36, "fy": 1993, "ty": 2045, "pair": 7, "pl": 18, "ph": 40, "label": "오랜만에 만나 안는 두 남성", "src": "./assets/art/batch04/art_8012.webp"},
+{"n": 8013, "t": ["illness", "care", "bereaved"], "s": "f", "lo": 33, "hi": 58, "fy": 1995, "ty": 2045, "pair": 3, "pl": 70, "ph": 95, "label": "병상의 아버지를 돌보는 딸", "src": "./assets/art/batch04/art_8013.webp", "loss": "parent"},
+{"n": 8014, "t": ["bereaved", "memory"], "s": "m", "lo": 65, "hi": 100, "fy": 1990, "ty": 2075, "solo": 1, "text": "배우자|아내|사별|추억", "label": "노년 남성 사별 회고", "src": "./assets/art/batch04/art_8014.webp", "loss": "spouse"},
+{"n": 8015, "t": ["bereaved", "illness"], "s": "m", "lo": 35, "hi": 60, "fy": 1995, "ty": 2045, "solo": 0, "label": "임종을 지키는 가족", "src": "./assets/art/batch04/art_8015.webp"},
+{"n": 8016, "t": ["market", "familybiz"], "s": "f", "lo": 33, "hi": 55, "fy": 1995, "ty": 2045, "pair": 1, "pl": 30, "ph": 58, "label": "가게에서 일하는 부부", "src": "./assets/art/batch04/art_8016.webp"},
+{"n": 8017, "t": ["office"], "s": "f", "lo": 25, "hi": 39, "fy": 1995, "ty": 2045, "solo": 1, "urban": 1, "job": "office", "text": "업무|직장|근무|회사", "label": "여성 사무직", "src": "./assets/art/batch04/art_8017.webp"},
+{"n": 8018, "t": ["budget"], "s": "f", "lo": 27, "hi": 45, "fy": 1985, "ty": 2005, "solo": 1, "level": ["low", "mid"], "text": "가계|생활비|장부|저축|가계부", "label": "여성 가계부", "src": "./assets/art/batch04/art_8018.webp"},
+{"n": 8019, "t": ["move"], "s": "*", "lo": 27, "hi": 45, "fy": 2000, "ty": 2075, "pair": 1, "pl": 27, "ph": 45, "urban": 1, "level": ["mid", "high"], "text": "주택|아파트|집", "label": "부부 주택 검토", "src": "./assets/art/batch04/art_8019.webp"},
+{"n": 8020, "t": ["childcare"], "s": "m", "lo": 2, "hi": 5, "fy": 2000, "ty": 2075, "solo": 1, "text": "식사|밥|먹|돌봄", "label": "어머니 어린 아들 식사", "src": "./assets/art/batch04/art_8020.webp", "needChild": 1},
+{"n": 8021, "t": ["office", "jobsearch"], "s": "f", "lo": 22, "hi": 40, "fy": 1993, "ty": 2045, "solo": 1, "label": "유리창 너머를 바라보는 직장 여성", "src": "./assets/art/batch04/art_8021.webp"},
+{"n": 8022, "t": ["jobsearch", "returnwork"], "s": "f", "lo": 35, "hi": 52, "fy": 1993, "ty": 2045, "solo": 1, "urban": 1, "text": "면접", "label": "여성 면접", "src": "./assets/art/batch04/art_8022.webp"},
+{"n": 8023, "t": ["market"], "s": "f", "lo": 30, "hi": 55, "fy": 1990, "ty": 2075, "pair": 1, "pl": 28, "ph": 58, "label": "길거리 음식점의 여성", "src": "./assets/art/batch04/art_8023.webp"},
+{"n": 8024, "t": ["home", "old"], "s": "*", "lo": 63, "hi": 88, "fy": 1995, "ty": 2045, "pair": 1, "pl": 20, "ph": 95, "solo": 0, "label": "차를 건네는 노부부", "src": "./assets/art/batch04/art_8024.webp"},
+{"n": 8025, "t": ["debt", "crisis"], "s": "f", "lo": 35, "hi": 55, "fy": 1990, "ty": 2075, "pair": 1, "pl": 35, "ph": 55, "level": ["low", "mid"], "text": "부채|빚|채무|손실", "label": "부부 채무 걱정", "src": "./assets/art/batch04/art_8025.webp"},
+{"n": 8026, "t": ["budget", "debt", "conflict"], "s": "f", "lo": 24, "hi": 58, "fy": 1993, "ty": 2075, "pair": 1, "pl": 24, "ph": 60, "label": "서류를 보며 고민하는 부부", "src": "./assets/art/batch04/art_8026.webp"},
+{"n": 8027, "t": ["move"], "s": "*", "lo": 30, "hi": 52, "fy": 1998, "ty": 2075, "kids": [["*", 4, 12], ["*", 4, 12]], "label": "이삿짐을 옮기는 가족", "src": "./assets/art/batch04/art_8027.webp"},
+{"n": 8028, "t": ["education"], "s": "f", "lo": 36, "hi": 52, "fy": 1995, "ty": 2045, "kids": [["f", 12, 18]], "label": "딸의 공부를 함께하는 어머니", "src": "./assets/art/batch04/art_8028.webp"},
+{"n": 8029, "t": ["care", "illness"], "s": "*", "lo": 35, "hi": 60, "fy": 1995, "ty": 2045, "solo": 0, "label": "병상의 노인을 살피는 가족", "src": "./assets/art/batch04/art_8029.webp"},
+{"n": 8030, "t": ["art"], "s": "f", "lo": 48, "hi": 64, "fy": 1995, "ty": 2045, "solo": 1, "urban": 1, "text": "그림|회화|미술|그리", "label": "중년 여성 그림 취미", "src": "./assets/art/batch04/art_8030.webp"},
+{"n": 8031, "t": ["home"], "s": "*", "lo": 58, "hi": 80, "fy": 1995, "ty": 2045, "solo": 0, "label": "삼대가 둘러앉은 식탁", "src": "./assets/art/batch04/art_8031.webp"},
+{"n": 8032, "t": ["childbirth", "birth"], "s": "*", "lo": 25, "hi": 38, "fy": 1998, "ty": 2075, "pair": 1, "pl": 24, "ph": 40, "label": "신생아를 품은 젊은 부부", "src": "./assets/art/batch04/art_8032.webp", "needChild": 1},
+{"n": 8033, "t": ["childcare", "home"], "s": "m", "lo": 30, "hi": 48, "fy": 1993, "ty": 2045, "kids": [["f", 4, 10]], "label": "꽃을 든 딸과 웃는 아버지", "src": "./assets/art/batch04/art_8033.webp"},
+{"n": 8034, "t": ["childcare", "education"], "s": "f", "lo": 30, "hi": 45, "fy": 1993, "ty": 2045, "kids": [["f", 5, 11]], "label": "등굣길 아이를 배웅하는 어머니", "src": "./assets/art/batch04/art_8034.webp"},
+{"n": 8035, "t": ["school"], "s": "f", "lo": 10, "hi": 15, "fy": 1990, "ty": 2045, "solo": 1, "text": "공부|학습|필기|시험", "label": "여학생 필기", "src": "./assets/art/batch04/art_8035.webp"},
+{"n": 8036, "t": ["school"], "s": "f", "lo": 13, "hi": 18, "fy": 1995, "ty": 2045, "solo": 1, "text": "등교|학교|수업", "label": "여학생 등교", "src": "./assets/art/batch04/art_8036.webp"},
+{"n": 8037, "t": ["school"], "s": "f", "lo": 14, "hi": 19, "fy": 1990, "ty": 2045, "solo": 1, "text": "시험|공부|입시", "label": "여학생 시험 준비", "src": "./assets/art/batch04/art_8037.webp"},
+{"n": 8038, "t": ["school"], "s": "f", "lo": 19, "hi": 25, "fy": 2005, "ty": 2045, "solo": 1, "urban": 1, "text": "대학|캠퍼스", "label": "여대생 캠퍼스", "src": "./assets/art/batch04/art_8038.webp"},
+{"n": 8039, "t": ["reunion", "home"], "s": "*", "lo": 43, "hi": 65, "fy": 1995, "ty": 2045, "solo": 0, "label": "다시 만나 안는 모녀", "src": "./assets/art/batch04/art_8039.webp"},
+{"n": 8040, "t": ["date"], "s": "*", "lo": 20, "hi": 35, "fy": 2000, "ty": 2075, "pair": 5, "pl": 20, "ph": 35, "text": "만났|데이트|오후", "exact": ["r33Date"], "label": "청년 데이트", "src": "./assets/art/batch04/art_8040.webp"},
+{"n": 8041, "t": ["wedding"], "s": "*", "lo": 22, "hi": 39, "fy": 1990, "ty": 2075, "pair": 1, "pl": 22, "ph": 39, "label": "현대 결혼식", "src": "./assets/art/batch04/art_8041.webp"},
+{"n": 8042, "t": ["childcare"], "s": "*", "lo": 0, "hi": 2, "fy": 2000, "ty": 2075, "solo": 1, "text": "돌봄|안아|육아", "label": "어머니 유아 안기", "src": "./assets/art/batch04/art_8042.webp", "needChild": 1},
+{"n": 8043, "t": ["office", "desk", "childcare"], "s": "f", "lo": 30, "hi": 48, "fy": 1993, "ty": 2075, "kids": [["m", 7, 13]], "label": "노트북으로 일하는 어머니와 아들", "src": "./assets/art/batch04/art_8043.webp"},
+{"n": 8044, "t": ["care", "illness"], "s": "f", "lo": 33, "hi": 58, "fy": 1995, "ty": 2045, "pair": 3, "pl": 70, "ph": 95, "label": "병상 아버지 곁의 딸", "src": "./assets/art/batch04/art_8044.webp"},
+{"n": 8045, "t": ["school", "education"], "s": "*", "lo": 19, "hi": 28, "fy": 1993, "ty": 2045, "solo": 0, "label": "책상에 마주 앉은 두 청년", "src": "./assets/art/batch04/art_8045.webp"},
+{"n": 8046, "t": ["home", "childcare"], "s": "m", "lo": 28, "hi": 42, "fy": 1990, "ty": 2030, "solo": 0, "label": "가족과 함께 앉은 젊은 남성", "src": "./assets/art/batch04/art_8046.webp"},
+{"n": 8047, "t": ["home"], "s": "*", "lo": 30, "hi": 60, "fy": 1995, "ty": 2045, "solo": 0, "label": "세대가 모인 가족사진", "src": "./assets/art/batch04/art_8047.webp"},
+{"n": 8048, "t": ["childbirth", "home", "birth"], "s": "f", "lo": 22, "hi": 38, "fy": 1955, "ty": 1995, "pair": 1, "pl": 24, "ph": 42, "level": ["low", "mid"], "label": "한옥에서 아기를 품은 여성", "src": "./assets/art/batch04/art_8048.webp", "needChild": 1},
+{"n": 8049, "t": ["childcare", "home"], "s": "*", "lo": 26, "hi": 42, "fy": 1963, "ty": 1998, "kids": [["*", 1, 6]], "level": ["low", "mid"], "label": "옛 살림집의 부부와 아기", "src": "./assets/art/batch04/art_8049.webp"},
+{"n": 8050, "t": ["childcare", "home"], "s": "*", "lo": 26, "hi": 45, "fy": 1965, "ty": 2000, "kids": [["*", 1, 6]], "label": "거실에서 아이와 노는 부부", "src": "./assets/art/batch04/art_8050.webp"},
+{"n": 8051, "t": ["school", "education"], "s": "m", "lo": 8, "hi": 14, "fy": 1960, "ty": 2000, "pair": 3, "pl": 32, "ph": 55, "label": "아이를 학교에 데려다주는 부모", "src": "./assets/art/batch04/art_8051.webp"},
+{"n": 8052, "t": ["education", "school"], "s": "f", "lo": 9, "hi": 15, "fy": 1960, "ty": 2000, "pair": 3, "pl": 30, "ph": 50, "ps": "f", "label": "어머니 곁에서 공부하는 여학생", "src": "./assets/art/batch04/art_8052.webp"},
+{"n": 8053, "t": ["home"], "s": "*", "lo": 35, "hi": 65, "fy": 1960, "ty": 2000, "solo": 0, "label": "옛집에 모인 가족의 식사", "src": "./assets/art/batch04/art_8053.webp"},
+{"n": 8054, "t": ["move"], "s": "*", "lo": 26, "hi": 48, "fy": 1962, "ty": 1995, "kids": [["*", 3, 12], ["*", 3, 12]], "label": "이삿짐을 든 가족", "src": "./assets/art/batch04/art_8054.webp"},
+{"n": 8055, "t": ["care", "illness"], "s": "*", "lo": 28, "hi": 45, "fy": 1965, "ty": 2005, "kids": [["*", 4, 12]], "label": "앓는 아이를 살피는 부모", "src": "./assets/art/batch04/art_8055.webp"},
+{"n": 8056, "t": ["childhood"], "s": "m", "lo": 8, "hi": 13, "fy": 1975, "ty": 2005, "solo": 1, "urban": 1, "text": "축구|공놀이|운동", "label": "남학생 축구", "src": "./assets/art/batch04/art_8056.webp"},
+{"n": 8057, "t": ["childhood", "education"], "s": "f", "lo": 6, "hi": 12, "fy": 1953, "ty": 2000, "pair": 6, "pl": 58, "ph": 88, "ps": "f", "label": "할머니와 피아노 앞의 소녀", "src": "./assets/art/batch04/art_8057.webp"},
+{"n": 8058, "t": ["market"], "s": "m", "lo": 38, "hi": 62, "fy": 1955, "ty": 2000, "pair": 1, "pl": 35, "ph": 60, "label": "시장에서 채소를 파는 남성", "src": "./assets/art/batch04/art_8058.webp"},
+{"n": 8059, "t": ["school", "celebrate"], "s": "m", "lo": 10, "hi": 16, "fy": 1965, "ty": 2005, "solo": 0, "label": "상을 받는 남학생과 박수치는 가족", "src": "./assets/art/batch04/art_8059.webp"},
+{"n": 8060, "t": ["school"], "s": "m", "lo": 14, "hi": 19, "fy": 1995, "ty": 2045, "solo": 1, "urban": 1, "text": "진로|고민|생각", "label": "남학생 창가 고민", "src": "./assets/art/batch04/art_8060.webp"},
+{"n": 8061, "t": ["home"], "s": "*", "lo": 30, "hi": 60, "fy": 1965, "ty": 2005, "solo": 0, "label": "삼대 가족의 단체사진", "src": "./assets/art/batch04/art_8061.webp"},
+{"n": 8062, "t": ["school"], "s": "m", "lo": 13, "hi": 18, "fy": 1955, "ty": 1992, "solo": 1, "urban": 1, "text": "등교|학교|수업", "label": "남학생 옛 교복 등교", "src": "./assets/art/batch04/art_8062.webp"},
+{"n": 8063, "t": ["school"], "s": "f", "lo": 13, "hi": 19, "fy": 1985, "ty": 2005, "solo": 1, "text": "독서|책|공부|학습", "label": "여학생 독서", "src": "./assets/art/batch04/art_8063.webp"},
+{"n": 8064, "t": ["education"], "s": "m", "lo": 38, "hi": 52, "fy": 1985, "ty": 2005, "kids": [["m", 14, 19]], "label": "아들의 공부를 지켜보는 부모", "src": "./assets/art/batch04/art_8064.webp"},
+{"n": 8065, "t": ["home"], "s": "*", "lo": 38, "hi": 55, "fy": 1990, "ty": 2030, "kids": [["f", 12, 18]], "label": "사진을 함께 보는 가족", "src": "./assets/art/batch04/art_8065.webp"},
+{"n": 8066, "t": ["military", "farewell"], "s": "m", "lo": 19, "hi": 27, "fy": 2000, "ty": 2075, "pair": 5, "pl": 18, "ph": 30, "ps": "f", "label": "버스 앞에서 안는 군인과 연인", "src": "./assets/art/batch04/art_8066.webp"},
+{"n": 8067, "t": ["office"], "s": "f", "lo": 24, "hi": 40, "fy": 1993, "ty": 2045, "solo": 0, "label": "회의를 이끄는 여성", "src": "./assets/art/batch04/art_8067.webp"},
+{"n": 8068, "t": ["tech"], "s": "m", "lo": 19, "hi": 34, "fy": 1960, "ty": 2005, "solo": 1, "urban": 1, "job": "tech", "text": "기계|선반|공장|가공", "label": "청년 남성 기계 작업", "src": "./assets/art/batch04/art_8068.webp"},
+{"n": 8069, "t": ["office", "market"], "s": "f", "lo": 21, "hi": 38, "fy": 1993, "ty": 2045, "solo": 0, "label": "카페에서 일하는 여성", "src": "./assets/art/batch04/art_8069.webp"},
+{"n": 8070, "t": ["date"], "s": "*", "lo": 20, "hi": 35, "fy": 1995, "ty": 2075, "pair": 5, "pl": 20, "ph": 35, "text": "만났|데이트|오후", "exact": ["r33Date"], "label": "카페 데이트", "src": "./assets/art/batch04/art_8070.webp"},
+{"n": 8071, "t": ["date"], "s": "*", "lo": 20, "hi": 35, "fy": 2000, "ty": 2075, "pair": 5, "pl": 20, "ph": 35, "text": "산책|걸|걷", "exact": ["r33Date"], "label": "연인 봄 산책", "src": "./assets/art/batch04/art_8071.webp"},
+{"n": 8072, "t": ["proposal"], "s": "*", "lo": 23, "hi": 39, "fy": 2000, "ty": 2075, "pair": 5, "pl": 23, "ph": 39, "text": "청혼|결혼", "label": "남성 청혼", "src": "./assets/art/batch04/art_8072.webp"},
+{"n": 8073, "t": ["wedding"], "s": "*", "lo": 25, "hi": 35, "fy": 1995, "ty": 2025, "pair": 1, "pl": 24, "ph": 40, "label": "하객 속 신랑 신부", "src": "./assets/art/batch04/art_8073.webp"},
+{"n": 8074, "t": ["move"], "s": "*", "lo": 23, "hi": 39, "fy": 1990, "ty": 2075, "pair": 1, "pl": 23, "ph": 39, "level": ["low", "mid"], "text": "신혼|집|주택", "label": "신혼 주택", "src": "./assets/art/batch04/art_8074.webp"},
+{"n": 8075, "t": ["childbirth"], "s": "f", "lo": 23, "hi": 39, "fy": 1990, "ty": 2075, "kids": [["*", 0, 0]], "label": "여성 출산 후 신생아", "src": "./assets/art/batch04/art_8075.webp"},
+{"n": 8076, "t": ["reunion", "farewell"], "s": "*", "lo": 24, "hi": 40, "fy": 1998, "ty": 2075, "pair": 1, "pl": 22, "ph": 42, "label": "공항에서 안는 두 사람", "src": "./assets/art/batch04/art_8076.webp"},
+{"n": 8077, "t": ["reunion", "date"], "s": "*", "lo": 21, "hi": 35, "fy": 1998, "ty": 2075, "pair": 1, "pl": 20, "ph": 38, "label": "배낭을 멘 채 안는 두 사람", "src": "./assets/art/batch04/art_8077.webp"},
+{"n": 8078, "t": ["market", "familybiz"], "s": "f", "lo": 25, "hi": 45, "fy": 2005, "ty": 2045, "solo": 1, "label": "꽃가게에서 손을 드는 여성", "src": "./assets/art/batch04/art_8078.webp"},
+{"n": 8079, "t": ["office"], "s": "m", "lo": 23, "hi": 39, "fy": 1993, "ty": 2045, "solo": 1, "urban": 1, "job": "office", "text": "업무|직장|근무|회사", "label": "청년 남성 사무 업무", "src": "./assets/art/batch04/art_8079.webp"},
+{"n": 8080, "t": ["budget"], "s": "f", "lo": 28, "hi": 45, "fy": 1995, "ty": 2045, "pair": 1, "pl": 28, "ph": 45, "text": "가계|생활비|장부|저축", "label": "여성 가계부와 남편 출근", "src": "./assets/art/batch04/art_8080.webp"},
+{"n": 8081, "t": ["doctor", "home"], "s": "m", "lo": 33, "hi": 50, "fy": 1993, "ty": 2045, "kids": [["*", 3, 12], ["*", 3, 12]], "label": "가족과 식탁에 앉은 의사", "src": "./assets/art/batch04/art_8081.webp"},
+{"n": 8082, "t": ["graduation", "celebrate"], "s": "m", "lo": 21, "hi": 30, "fy": 1993, "ty": 2045, "solo": 0, "label": "사무실에서 임명장을 받는 남성", "src": "./assets/art/batch04/art_8082.webp"},
+{"n": 8083, "t": ["tech"], "s": "m", "lo": 25, "hi": 45, "fy": 1995, "ty": 2045, "solo": 1, "urban": 1, "job": "tech", "text": "건설|공사|도면|건축", "label": "남성 건설 기술자", "src": "./assets/art/batch04/art_8083.webp"},
+{"n": 8084, "t": ["move"], "s": "*", "lo": 30, "hi": 52, "fy": 1998, "ty": 2075, "kids": [["f", 6, 12], ["m", 3, 9]], "label": "이삿짐 앞에서 웃는 가족", "src": "./assets/art/batch04/art_8084.webp"},
+{"n": 8085, "t": ["move"], "s": "*", "lo": 30, "hi": 49, "fy": 2000, "ty": 2075, "pair": 1, "pl": 30, "ph": 49, "urban": 1, "text": "집|주택|아파트", "label": "부부 부동산 검토", "src": "./assets/art/batch04/art_8085.webp"},
+{"n": 8086, "t": ["home", "old"], "s": "*", "lo": 63, "hi": 85, "fy": 1995, "ty": 2045, "pair": 1, "pl": 20, "ph": 95, "solo": 0, "label": "자녀와 함께한 노부부", "src": "./assets/art/batch04/art_8086.webp", "needChild": 1},
+{"n": 8087, "t": ["conflict", "divorce"], "s": "*", "lo": 24, "hi": 58, "fy": 1998, "ty": 2075, "pair": 1, "pl": 24, "ph": 60, "label": "집 모형을 두고 다투는 부부", "src": "./assets/art/batch04/art_8087.webp"},
+{"n": 8088, "t": ["celebrate", "office"], "s": "m", "lo": 28, "hi": 45, "fy": 1993, "ty": 2045, "solo": 0, "label": "동료들과 건배하는 남성", "src": "./assets/art/batch04/art_8088.webp"},
+{"n": 8089, "t": ["debt", "crisis"], "s": "*", "lo": 30, "hi": 49, "fy": 2000, "ty": 2075, "pair": 1, "pl": 30, "ph": 49, "job": "market", "text": "가게|점포|장사", "label": "부부 점포 위기", "src": "./assets/art/batch04/art_8089.webp"},
+{"n": 8090, "t": ["fraud", "contract"], "s": "*", "lo": 30, "hi": 49, "fy": 2005, "ty": 2045, "pair": 1, "pl": 30, "ph": 49, "text": "사기|계약|분쟁", "label": "부부 계약 분쟁", "src": "./assets/art/batch04/art_8090.webp"},
+{"n": 8091, "t": ["conflict"], "s": "*", "lo": 30, "hi": 49, "fy": 2000, "ty": 2075, "pair": 1, "pl": 30, "ph": 49, "text": "갈등|다툼|싸움", "label": "부부 경제 갈등", "src": "./assets/art/batch04/art_8091.webp"},
+{"n": 8092, "t": ["divorce"], "s": "*", "lo": 30, "hi": 49, "fy": 1990, "ty": 2075, "pair": 1, "pl": 30, "ph": 49, "text": "이혼|조정", "label": "부부 법적 상담", "src": "./assets/art/batch04/art_8092.webp"},
+{"n": 8093, "t": ["office"], "s": "f", "lo": 26, "hi": 45, "fy": 1993, "ty": 2045, "solo": 1, "label": "로비에 홀로 선 여성", "src": "./assets/art/batch04/art_8093.webp"},
+{"n": 8094, "t": ["away", "studyaway"], "s": "f", "lo": 38, "hi": 55, "fy": 1998, "ty": 2075, "pair": 2, "pl": 17, "ph": 27, "label": "아들의 출국을 배웅하는 어머니", "src": "./assets/art/batch04/art_8094.webp"},
+{"n": 8095, "t": ["reunion", "home"], "s": "m", "lo": 33, "hi": 50, "fy": 1993, "ty": 2045, "kids": [["*", 4, 12], ["*", 4, 12]], "label": "두 아이를 안는 아버지", "src": "./assets/art/batch04/art_8095.webp"},
+{"n": 8096, "t": ["away", "independent"], "s": "m", "lo": 18, "hi": 26, "fy": 1998, "ty": 2075, "pair": 3, "pl": 38, "ph": 60, "label": "부모와 작별하고 떠나는 청년", "src": "./assets/art/batch04/art_8096.webp"},
+{"n": 8097, "t": ["reunion", "home"], "s": "*", "lo": 48, "hi": 66, "fy": 1995, "ty": 2045, "solo": 0, "label": "성인 자녀와 안는 부모", "src": "./assets/art/batch04/art_8097.webp", "needChild": 1},
+{"n": 8098, "t": ["military", "farewell"], "s": "m", "lo": 19, "hi": 27, "fy": 2000, "ty": 2075, "pair": 3, "pl": 40, "ph": 62, "label": "입대하는 아들과 부모", "src": "./assets/art/batch04/art_8098.webp", "loss": "parent"},
+{"n": 8099, "t": ["bereaved", "memory"], "s": "m", "lo": 45, "hi": 64, "fy": 2000, "ty": 2075, "solo": 1, "text": "배우자|아내|사별|추억", "label": "중년 남성 사별 회고", "src": "./assets/art/batch04/art_8099.webp", "loss": "spouse"},
+{"n": 8100, "t": ["bereaved", "farewell"], "s": "m", "lo": 25, "hi": 45, "fy": 2000, "ty": 2075, "solo": 0, "label": "조문하는 남성들", "src": "./assets/art/batch04/art_8100.webp"},
+{"n": 8101, "t": ["wedding"], "s": "*", "lo": 25, "hi": 38, "fy": 1998, "ty": 2075, "pair": 1, "pl": 24, "ph": 40, "label": "아이와 함께한 결혼식", "src": "./assets/art/batch04/art_8101.webp", "needChild": 1},
+{"n": 8102, "t": ["walk", "home"], "s": "m", "lo": 33, "hi": 50, "fy": 1993, "ty": 2045, "kids": [["m", 6, 12]], "label": "아들과 낚시하는 아버지", "src": "./assets/art/batch04/art_8102.webp"},
+{"n": 8103, "t": ["old", "walk"], "s": "*", "lo": 65, "hi": 79, "fy": 2000, "ty": 2075, "pair": 1, "pl": 65, "ph": 79, "text": "산책|걷|둘이", "exact": ["r46OldBonds"], "label": "노부부 산책", "src": "./assets/art/batch04/art_8103.webp"},
+{"n": 8104, "t": ["care", "bereaved"], "s": "m", "lo": 33, "hi": 55, "fy": 1995, "ty": 2045, "pair": 3, "pl": 70, "ph": 95, "ps": "f", "label": "병상의 어머니 곁에 앉은 아들", "src": "./assets/art/batch04/art_8104.webp", "loss": "parent"},
+{"n": 8105, "t": ["home"], "s": "*", "lo": 25, "hi": 70, "fy": 1995, "ty": 2045, "solo": 0, "label": "식탁에 둘러앉은 대가족", "src": "./assets/art/batch04/art_8105.webp"},
+{"n": 8106, "t": ["memory", "old", "home"], "s": "m", "lo": 48, "hi": 64, "fy": 1995, "ty": 2045, "solo": 1, "text": "혼자|창가|회고", "label": "중년 남성 혼자 창가", "src": "./assets/art/batch04/art_8106.webp"},
+{"n": 8107, "t": ["art"], "s": "m", "lo": 50, "hi": 69, "fy": 1995, "ty": 2045, "solo": 1, "text": "미술|그림|회화|그리", "label": "중년 남성 그림 취미", "src": "./assets/art/batch04/art_8107.webp"},
+{"n": 8108, "t": ["letter", "home"], "s": "m", "lo": 38, "hi": 60, "fy": 1993, "ty": 2045, "solo": 1, "label": "화상 통화를 하는 남성", "src": "./assets/art/batch04/art_8108.webp"},
+{"n": 8109, "t": ["bereaved", "farewell"], "s": "*", "lo": 30, "hi": 60, "fy": 2000, "ty": 2075, "solo": 0, "label": "병상의 노모를 지키는 가족", "src": "./assets/art/batch04/art_8109.webp", "loss": "parent"},
+{"n": 8110, "t": ["bereaved", "farewell"], "s": "m", "lo": 25, "hi": 55, "fy": 2000, "ty": 2075, "solo": 0, "label": "산소에서 절하는 가족", "src": "./assets/art/batch04/art_8110.webp"},
+{"n": 8111, "t": ["memory", "old", "home"], "s": "m", "lo": 65, "hi": 95, "fy": 1993, "ty": 2075, "solo": 0, "label": "가족과 앨범을 보는 노년 남성", "src": "./assets/art/batch04/art_8111.webp"},
+{"n": 9200, "t": ["birth", "childbirth"], "s": "*", "lo": 20, "hi": 34, "fy": 1958, "ty": 1978, "pair": 1, "pl": 20, "ph": 38, "level": ["low", "mid"], "label": "산후 아기를 안은 젊은 부부와 시어머니", "src": "./assets/art/batch05/DM_0401.webp", "needChild": 1},
+{"n": 9201, "t": ["education", "school"], "s": "f", "lo": 7, "hi": 12, "fy": 1957, "ty": 1992, "pair": 3, "pl": 28, "ph": 48, "ps": "f", "level": ["low", "mid"], "label": "어머니 곁에서 글을 쓰는 여학생", "src": "./assets/art/batch05/DM_0402.webp"},
+{"n": 9202, "t": ["education", "school"], "s": "m", "lo": 13, "hi": 19, "fy": 1963, "ty": 2000, "pair": 3, "pl": 30, "ph": 50, "ps": "f", "label": "어머니가 음식을 건네는 수험생 아들", "src": "./assets/art/batch05/DM_0403.webp"},
+{"n": 9203, "t": ["away", "studyaway", "enlist", "independent"], "s": "m", "lo": 18, "hi": 27, "fy": 1992, "ty": 2020, "pair": 3, "pl": 38, "ph": 62, "label": "큰 배낭을 멘 청년과 부모의 작별", "src": "./assets/art/batch05/DM_0404.webp"},
+{"n": 9204, "t": ["wedding"], "s": "*", "lo": 25, "hi": 36, "fy": 2002, "ty": 2075, "pair": 1, "pl": 24, "ph": 40, "level": ["mid", "high"], "label": "예식장의 신랑 신부와 가족", "src": "./assets/art/batch05/DM_0405.webp"},
+{"n": 9205, "t": ["childbirth", "birth"], "s": "*", "lo": 27, "hi": 39, "fy": 1998, "ty": 2075, "pair": 1, "pl": 26, "ph": 42, "label": "아기를 안은 젊은 부부", "src": "./assets/art/batch05/DM_0406.webp", "needChild": 1},
+{"n": 9206, "t": ["market", "familybiz"], "s": "m", "lo": 36, "hi": 56, "fy": 1973, "ty": 2005, "pair": 1, "pl": 28, "ph": 52, "job": "market", "label": "가게 앞에서 웃는 부부 상인", "src": "./assets/art/batch05/DM_0407.webp"},
+{"n": 9207, "t": ["education", "childcare"], "s": "f", "lo": 31, "hi": 46, "fy": 1983, "ty": 2005, "kids": [["f", 7, 12], ["m", 10, 16]], "label": "두 자녀의 공부를 돌보는 어머니", "src": "./assets/art/batch05/DM_0408.webp"},
+{"n": 9208, "t": ["away", "studyaway"], "s": "m", "lo": 18, "hi": 27, "fy": 1998, "ty": 2022, "solo": 0, "label": "역에서 배웅받는 청년", "src": "./assets/art/batch05/DM_0409.webp"},
+{"n": 9209, "t": ["bereaved", "illness", "farewell"], "s": "*", "lo": 74, "hi": 96, "fy": 1993, "ty": 2045, "solo": 0, "label": "병상의 노모를 지키는 성인 자녀들", "src": "./assets/art/batch05/DM_0410.webp", "loss": "parent", "needChild": 1},
+{"n": 9210, "t": ["school", "history"], "s": "*", "lo": 15, "hi": 19, "fy": 1940, "ty": 1972, "solo": 0, "level": ["low", "mid"], "label": "1950년대 교복 차림 학생들", "src": "./assets/art/batch05/DM_0411.webp"},
+{"n": 9211, "t": ["tech"], "s": "f", "lo": 18, "hi": 35, "fy": 1963, "ty": 2002, "job": "tech", "label": "봉제공장 재봉틀 앞 여성", "src": "./assets/art/batch06/DM_0412.webp"},
+{"n": 9212, "t": ["childcare", "home"], "s": "f", "lo": 24, "hi": 40, "fy": 1950, "ty": 1988, "kids": [["f", 3, 8], ["m", 3, 8]], "rural": 1, "level": ["low", "mid"], "label": "옛 부엌에서 두 아이를 돌보는 어머니", "src": "./assets/art/batch06/DM_0413.webp"},
+{"n": 9213, "t": ["history"], "s": "*", "lo": 4, "hi": 13, "fy": 1948, "ty": 1955, "solo": 0, "level": ["low", "mid"], "label": "전쟁 통 피란길의 아이들", "src": "./assets/art/batch06/DM_0414.webp", "needChild": 1},
+{"n": 9214, "t": ["history"], "s": "f", "lo": 24, "hi": 42, "fy": 1948, "ty": 1955, "kids": [["f", 2, 8], ["m", 2, 10]], "level": ["low", "mid"], "label": "피란길의 어머니와 아이들", "src": "./assets/art/batch06/DM_0415.webp"},
+{"n": 9215, "t": ["office", "desk"], "s": "m", "lo": 24, "hi": 44, "fy": 1970, "ty": 2005, "solo": 1, "job": "office", "label": "1980년대 사무실의 젊은 직원", "src": "./assets/art/batch06/DM_0416.webp"},
+{"n": 9216, "t": ["tech"], "s": "f", "lo": 19, "hi": 36, "fy": 1967, "ty": 2002, "job": "tech", "label": "공장 기계 앞 여성 노동자", "src": "./assets/art/batch06/DM_0417.webp"},
+{"n": 9217, "t": ["school"], "s": "f", "lo": 14, "hi": 19, "fy": 1950, "ty": 1988, "solo": 0, "label": "교복 입은 여학생들의 수다", "src": "./assets/art/batch06/DM_0418.webp"},
+{"n": 9218, "t": ["school", "education"], "s": "m", "lo": 6, "hi": 12, "fy": 1950, "ty": 1988, "label": "옛 교실에서 공부하는 남학생", "src": "./assets/art/batch06/DM_0419.webp"},
+{"n": 9219, "t": ["tech"], "s": "m", "lo": 20, "hi": 40, "fy": 1957, "ty": 1996, "job": "tech", "label": "제철 공장의 젊은 노동자", "src": "./assets/art/batch06/DM_0420.webp"},
+{"n": 9220, "t": ["tech"], "s": "m", "lo": 24, "hi": 46, "fy": 1963, "ty": 2002, "job": "tech", "label": "공장에서 일하는 남성", "src": "./assets/art/batch06/DM_0421.webp"},
+{"n": 9221, "t": ["school", "education"], "s": "f", "lo": 13, "hi": 19, "fy": 1957, "ty": 1996, "label": "교실에서 공부하는 여학생", "src": "./assets/art/batch06/DM_0422.webp"},
+{"n": 9222, "t": ["school", "education"], "s": "m", "lo": 13, "hi": 19, "fy": 1957, "ty": 1996, "label": "교실에서 시험을 보는 남학생", "src": "./assets/art/batch06/DM_0423.webp"},
+{"n": 9223, "t": ["office", "desk"], "s": "m", "lo": 24, "hi": 48, "fy": 1977, "ty": 2005, "solo": 1, "job": "office", "label": "사무실 컴퓨터 앞의 남성", "src": "./assets/art/batch06/DM_0424.webp"},
+{"n": 9224, "t": ["school"], "s": "f", "lo": 15, "hi": 19, "fy": 1983, "ty": 2005, "solo": 0, "label": "책가방을 든 여학생들", "src": "./assets/art/batch06/DM_0425.webp"},
+{"n": 9225, "t": ["date", "conflict"], "s": "*", "lo": 20, "hi": 32, "fy": 1998, "ty": 2075, "pair": 5, "pl": 20, "ph": 34, "label": "카페에서 마주 앉은 연인", "src": "./assets/art/batch06/DM_0426.webp"},
+{"n": 9226, "t": ["school", "childhood"], "s": "f", "lo": 6, "hi": 12, "fy": 1950, "ty": 2002, "solo": 1, "level": ["low", "mid"], "label": "옛 마을 길을 걷는 여학생", "src": "./assets/art/batch06/DM_0427.webp"},
+{"n": 9227, "t": ["childhood"], "s": "m", "lo": 4, "hi": 10, "fy": 1940, "ty": 1995, "solo": 1, "level": ["low", "mid"], "label": "마당에서 놀던 시골 소년", "src": "./assets/art/batch06/DM_0428.webp"},
+{"n": 9228, "t": ["childhood"], "s": "*", "lo": 5, "hi": 12, "fy": 1940, "ty": 1995, "solo": 0, "level": ["low", "mid"], "label": "장터의 아이들", "src": "./assets/art/batch06/DM_0429.webp", "needChild": 1},
+{"n": 9229, "t": ["childhood"], "s": "f", "lo": 7, "hi": 12, "fy": 1940, "ty": 1995, "solo": 1, "level": ["low", "mid"], "label": "물동이를 든 소녀", "src": "./assets/art/batch06/DM_0430.webp"},
+{"n": 9230, "t": ["market"], "s": "f", "lo": 30, "hi": 50, "fy": 1947, "ty": 1988, "job": "market", "label": "장터에서 채소를 파는 여성", "src": "./assets/art/batch06/DM_0431.webp"},
+{"n": 9231, "t": ["tech", "market"], "s": "f", "lo": 24, "hi": 46, "fy": 1947, "ty": 1988, "rural": 1, "label": "베틀 앞의 여성", "src": "./assets/art/batch06/DM_0432.webp"},
+{"n": 9232, "t": ["market", "tech"], "s": "m", "lo": 30, "hi": 55, "fy": 1947, "ty": 1988, "rural": 1, "label": "논에서 일하는 농부", "src": "./assets/art/batch06/DM_0433.webp"},
+{"n": 9233, "t": ["market", "budget"], "s": "f", "lo": 24, "hi": 46, "fy": 1943, "ty": 1982, "job": "market", "label": "상점에서 주판을 놓는 여성", "src": "./assets/art/batch06/DM_0434.webp"},
+{"n": 9234, "t": ["tech"], "s": "m", "lo": 30, "hi": 56, "fy": 1943, "ty": 1988, "label": "자전거를 고치는 수리공", "src": "./assets/art/batch06/DM_0435.webp"},
+{"n": 9235, "t": ["doctor", "care"], "s": "f", "lo": 19, "hi": 36, "fy": 1953, "ty": 1992, "job": "doctor", "label": "간호사가 돌보는 노인", "src": "./assets/art/batch06/DM_0436.webp"},
+{"n": 9236, "t": ["mentor", "education", "school"], "s": "m", "lo": 26, "hi": 46, "fy": 1950, "ty": 1990, "label": "칠판 앞에 선 교사", "src": "./assets/art/batch06/DM_0437.webp"},
+{"n": 9237, "t": ["tech"], "s": "f", "lo": 20, "hi": 40, "fy": 1947, "ty": 1988, "job": "tech", "label": "재봉틀 앞의 여성 노동자", "src": "./assets/art/batch06/DM_0438.webp"},
+{"n": 9238, "t": ["tech"], "s": "m", "lo": 34, "hi": 56, "fy": 1947, "ty": 1990, "label": "버스를 모는 기사", "src": "./assets/art/batch06/DM_0439.webp"},
+{"n": 9239, "t": ["office", "desk"], "s": "f", "lo": 21, "hi": 44, "fy": 1950, "ty": 2000, "solo": 1, "job": "office", "label": "타자기 앞의 여성 사무원", "src": "./assets/art/batch06/DM_0440.webp"},
+{"n": 9240, "t": ["tech"], "s": "m", "lo": 28, "hi": 52, "fy": 1967, "ty": 2005, "label": "건설 현장의 노동자", "src": "./assets/art/batch06/DM_0441.webp"},
+{"n": 9241, "t": ["market", "doctor"], "s": "f", "lo": 24, "hi": 46, "fy": 1953, "ty": 1998, "label": "약국에서 일하는 약사", "src": "./assets/art/batch06/DM_0442.webp"},
+{"n": 9242, "t": ["market"], "s": "m", "lo": 42, "hi": 66, "fy": 1953, "ty": 1998, "label": "식당 주방의 요리사", "src": "./assets/art/batch06/DM_0443.webp"},
+{"n": 9243, "t": ["office", "desk"], "s": "f", "lo": 23, "hi": 40, "fy": 1993, "ty": 2045, "job": "office", "label": "사무실에서 일하는 여성", "src": "./assets/art/batch06/DM_0444.webp"},
+{"n": 9244, "t": ["doctor", "care"], "s": "m", "lo": 38, "hi": 62, "fy": 1993, "ty": 2045, "job": "doctor", "label": "진찰 중인 의사", "src": "./assets/art/batch06/DM_0445.webp"},
+{"n": 9245, "t": ["tech"], "s": "f", "lo": 24, "hi": 46, "fy": 1993, "ty": 2045, "label": "물류센터에서 일하는 여성", "src": "./assets/art/batch06/DM_0446.webp"},
+{"n": 9246, "t": ["market"], "s": "m", "lo": 58, "hi": 80, "fy": 1997, "ty": 2045, "rural": 1, "label": "밭을 가꾸는 노농", "src": "./assets/art/batch06/DM_0447.webp"},
+{"n": 9311, "t": ["tech"], "s": "f", "lo": 40, "hi": 59, "fy": 2005, "ty": 2075, "solo": 1, "label": "컴퓨터 직업교육", "src": "./assets/art/batch09/DM_0512.webp"},
+{"n": 9312, "t": ["jobsearch"], "s": "f", "lo": 40, "hi": 59, "fy": 2005, "ty": 2075, "solo": 1, "label": "입사지원서 검토", "src": "./assets/art/batch09/DM_0513.webp"},
+{"n": 9313, "t": ["office"], "s": "f", "lo": 40, "hi": 59, "fy": 2005, "ty": 2075, "solo": 0, "text": "계산|마트|카트", "label": "마트 계산원", "src": "./assets/art/batch09/DM_0514.webp"},
+{"n": 9314, "t": ["illness"], "s": "f", "lo": 40, "hi": 59, "fy": 2005, "ty": 2075, "solo": 0, "job": "tech", "text": "품질|검사", "label": "공장 품질검사", "src": "./assets/art/batch09/DM_0515.webp"},
+{"n": 9315, "t": ["illness"], "s": "m", "lo": 25, "hi": 44, "fy": 2005, "ty": 2075, "solo": 1, "job": "doctor", "label": "동물 진료", "src": "./assets/art/batch09/DM_0516.webp"},
+{"n": 9316, "t": ["doctor"], "s": "f", "lo": 30, "hi": 49, "fy": 2005, "ty": 2075, "solo": 0, "job": "doctor", "text": "약국|약사|조제", "label": "약국 조제 준비", "src": "./assets/art/batch09/DM_0517.webp"},
+{"n": 9317, "t": ["tech"], "s": "m", "lo": 35, "hi": 54, "fy": 2005, "ty": 2075, "solo": 0, "job": "tech", "text": "교량|다리|건설", "label": "교량 건설 현장", "src": "./assets/art/batch09/DM_0518.webp"},
+{"n": 9318, "t": ["office"], "s": "f", "lo": 30, "hi": 49, "fy": 2005, "ty": 2075, "solo": 1, "urban": 1, "job": "office", "label": "법률 서류 검토", "src": "./assets/art/batch09/DM_0519.webp"},
+{"n": 9319, "t": ["illness"], "s": "m", "lo": 30, "hi": 49, "fy": 2005, "ty": 2075, "solo": 0, "job": "doctor", "text": "치과|치료", "label": "치과 진료", "src": "./assets/art/batch09/DM_0520.webp"},
+{"n": 9320, "t": ["tech"], "s": "f", "lo": 25, "hi": 39, "fy": 2005, "ty": 2075, "solo": 1, "urban": 1, "label": "소프트웨어 개발", "src": "./assets/art/batch09/DM_0521.webp"},
+{"n": 9321, "t": ["tech"], "s": "m", "lo": 50, "hi": 69, "fy": 2005, "ty": 2075, "solo": 0, "text": "택시|운전", "label": "택시 운전", "src": "./assets/art/batch09/DM_0522.webp"},
+{"n": 9322, "t": ["tech"], "s": "f", "lo": 40, "hi": 59, "fy": 2005, "ty": 2075, "solo": 0, "text": "버스|운행|운전", "label": "버스 운전", "src": "./assets/art/batch09/DM_0523.webp"},
+{"n": 9323, "t": ["market"], "s": "m", "lo": 40, "hi": 59, "fy": 2005, "ty": 2075, "solo": 0, "text": "제빵|빵|오븐", "label": "제빵 작업", "src": "./assets/art/batch09/DM_0524.webp"},
+{"n": 9324, "t": ["market"], "s": "f", "lo": 40, "hi": 59, "fy": 2005, "ty": 2075, "solo": 0, "text": "식당|주방|요리", "label": "식당 재고 확인", "src": "./assets/art/batch09/DM_0525.webp"},
+{"n": 9325, "t": ["office"], "s": "m", "lo": 65, "hi": 79, "fy": 2005, "ty": 2075, "solo": 0, "text": "경비|경비실", "label": "경비실 근무", "src": "./assets/art/batch09/DM_0526.webp"},
+{"n": 9326, "t": ["office"], "s": "f", "lo": 45, "hi": 64, "fy": 2005, "ty": 2075, "solo": 0, "text": "청소|미화", "label": "건물 청소", "src": "./assets/art/batch09/DM_0527.webp"},
+{"n": 9327, "t": ["crisis", "debt"], "s": "m", "lo": 40, "hi": 59, "fy": 1998, "ty": 2025, "solo": 1, "label": "중년 남성 재정난", "src": "./assets/art/batch09/DM_0528.webp"},
+{"n": 9328, "t": ["tech"], "s": "f", "lo": 40, "hi": 59, "fy": 2005, "ty": 2075, "solo": 1, "urban": 1, "label": "건축가의 성취", "src": "./assets/art/batch09/DM_0529.webp"},
+{"n": 9329, "t": ["old", "home"], "s": "f", "lo": 65, "hi": 85, "fy": 2005, "ty": 2075, "solo": 0, "text": "뜨개질|타래|바늘", "label": "노년 뜨개질 교실", "src": "./assets/art/batch09/DM_0530.webp"},
+{"n": 9330, "t": ["market"], "s": "m", "lo": 45, "hi": 64, "fy": 2005, "ty": 2075, "solo": 0, "text": "식당|주방|요리", "label": "손님이 많은 식당", "src": "./assets/art/batch09/DM_0531.webp"},
+{"n": 9331, "t": ["old", "home"], "s": "m", "lo": 70, "hi": 90, "fy": 1990, "ty": 2075, "solo": 1, "level": ["low", "mid"], "label": "노년 남성의 소박한 식사", "src": "./assets/art/batch09/DM_0532.webp"},
+{"n": 9332, "t": ["office"], "s": "f", "lo": 35, "hi": 55, "fy": 2005, "ty": 2075, "solo": 1, "urban": 1, "label": "건축 프로젝트 성과 발표", "src": "./assets/art/batch09/DM_0533.webp"},
+{"n": 9333, "t": ["care"], "s": "f", "lo": 65, "hi": 85, "fy": 2005, "ty": 2075, "solo": 0, "urban": 1, "text": "화초|화분|가꾸", "label": "노년 여성의 화초 돌보기", "src": "./assets/art/batch09/DM_0534.webp"},
+{"n": 9334, "t": ["office"], "s": "m", "lo": 45, "hi": 64, "fy": 1993, "ty": 2075, "solo": 1, "urban": 1, "level": ["mid", "high"], "job": "office", "label": "중년 임원의 만족", "src": "./assets/art/batch09/DM_0535.webp"},
+{"n": 9335, "t": ["home"], "s": "f", "lo": 40, "hi": 59, "fy": 1993, "ty": 2075, "solo": 1, "level": ["mid", "high"], "label": "여유 있는 중년 여성", "src": "./assets/art/batch09/DM_0536.webp"},
+{"n": 9336, "t": ["tech"], "s": "m", "lo": 40, "hi": 59, "fy": 1993, "ty": 2075, "solo": 1, "job": "tech", "label": "건설현장 피로", "src": "./assets/art/batch09/DM_0537.webp"},
+{"n": 9337, "t": ["market"], "s": "f", "lo": 45, "hi": 64, "fy": 1993, "ty": 2075, "solo": 0, "text": "분식|떡볶이|국수|시장|장터|장사", "label": "시장 분식 판매", "src": "./assets/art/batch09/DM_0538.webp"},
+{"n": 9338, "t": ["home"], "s": "m", "lo": 40, "hi": 59, "fy": 1993, "ty": 2075, "solo": 1, "label": "중년 남성 혼자 식사", "src": "./assets/art/batch09/DM_0539.webp"},
+{"n": 9339, "t": ["school"], "s": "f", "lo": 40, "hi": 59, "fy": 1993, "ty": 2075, "solo": 1, "label": "중년 여성의 공부", "src": "./assets/art/batch09/DM_0540.webp"},
+{"n": 9340, "t": ["old", "home"], "s": "m", "lo": 65, "hi": 85, "fy": 1993, "ty": 2075, "solo": 0, "text": "반려견|개와|산책", "label": "노년 남성과 반려견", "src": "./assets/art/batch09/DM_0541.webp"},
+{"n": 9341, "t": ["old", "memory"], "s": "f", "lo": 65, "hi": 98, "fy": 1995, "ty": 2075, "solo": 1, "label": "창가에 앉은 노년 여성", "src": "./assets/art/batch09/DM_0542.webp"},
+{"n": 9342, "t": ["memory"], "s": "m", "lo": 65, "hi": 80, "fy": 1998, "ty": 2025, "solo": 0, "text": "사진|사진첩|앨범", "label": "노년 사진 취미", "src": "./assets/art/batch09/DM_0543.webp"},
+{"n": 9343, "t": ["celebrate", "office"], "s": "m", "lo": 35, "hi": 54, "fy": 2005, "ty": 2075, "solo": 1, "job": "market", "label": "기업 성장 축하", "src": "./assets/art/batch09/DM_0544.webp"},
+{"n": 9344, "t": ["illness"], "s": "f", "lo": 30, "hi": 49, "fy": 2005, "ty": 2075, "solo": 1, "job": "doctor", "label": "의사의 진료 보람", "src": "./assets/art/batch09/DM_0545.webp"},
+{"n": 9345, "t": ["office"], "s": "f", "lo": 30, "hi": 49, "fy": 2005, "ty": 2075, "solo": 1, "job": "office", "label": "교사의 졸업 축하", "src": "./assets/art/batch09/DM_0546.webp"},
+{"n": 9346, "t": ["tech"], "s": "m", "lo": 35, "hi": 54, "fy": 2005, "ty": 2075, "solo": 1, "job": "tech", "label": "기술자의 프로젝트 성취", "src": "./assets/art/batch09/DM_0547.webp"},
+{"n": 9347, "t": ["market"], "s": "f", "lo": 45, "hi": 64, "fy": 2005, "ty": 2075, "solo": 0, "text": "식당|주방|요리", "label": "식당 운영 성취", "src": "./assets/art/batch09/DM_0548.webp"},
+{"n": 9348, "t": ["office"], "s": "m", "lo": 40, "hi": 59, "fy": 2005, "ty": 2075, "solo": 0, "urban": 1, "job": "market", "text": "파산|법정 관리|채권자", "label": "파산 서류 앞 고민", "src": "./assets/art/batch09/DM_0549.webp"},
+{"n": 9349, "t": ["layoff"], "s": "m", "lo": 35, "hi": 54, "fy": 2010, "ty": 2025, "solo": 1, "label": "구조조정 퇴사", "src": "./assets/art/batch09/DM_0550.webp"},
+{"n": 9350, "t": ["doctor"], "s": "f", "lo": 25, "hi": 44, "fy": 2005, "ty": 2075, "solo": 1, "job": "doctor", "label": "의료진의 과로", "src": "./assets/art/batch09/DM_0551.webp"},
+{"n": 9351, "t": ["illness"], "s": "m", "lo": 35, "hi": 59, "fy": 2005, "ty": 2075, "solo": 1, "job": "tech", "label": "현장 부상", "src": "./assets/art/batch09/DM_0552.webp"},
+{"n": 9352, "t": ["market"], "s": "f", "lo": 45, "hi": 64, "fy": 2005, "ty": 2075, "solo": 1, "label": "가게 매출 부진", "src": "./assets/art/batch09/DM_0553.webp"},
+{"n": 9353, "t": ["tech"], "s": "f", "lo": 40, "hi": 59, "fy": 1990, "ty": 1999, "solo": 1, "label": "재취업 컴퓨터 교육", "src": "./assets/art/batch10/DM_0554.webp"},
+{"n": 9354, "t": ["away", "farewell"], "s": "f", "lo": 44, "hi": 66, "fy": 1998, "ty": 2075, "pair": 2, "pl": 17, "ph": 28, "label": "공항에서 딸과 헤어지는 어머니", "src": "./assets/art/batch10/DM_0555.webp", "loss": "parent"},
+{"n": 9355, "t": ["military", "farewell"], "s": "m", "lo": 19, "hi": 28, "fy": 2000, "ty": 2075, "pair": 3, "pl": 40, "ph": 62, "label": "역에서 가족과 작별하는 군인", "src": "./assets/art/batch10/DM_0556.webp"},
+{"n": 9356, "t": ["budget", "debt", "crisis"], "s": "*", "lo": 28, "hi": 58, "fy": 1960, "ty": 2000, "solo": 0, "label": "서류를 보며 걱정하는 가족", "src": "./assets/art/batch10/DM_0557.webp"},
+{"n": 9357, "t": ["home", "history"], "s": "*", "lo": 25, "hi": 65, "fy": 1953, "ty": 2000, "solo": 0, "level": ["low", "mid"], "label": "옛 가족의 저녁 식사", "src": "./assets/art/batch10/DM_0558.webp"},
+{"n": 9358, "t": ["old", "letter"], "s": "f", "lo": 68, "hi": 92, "fy": 2005, "ty": 2045, "solo": 1, "label": "태블릿으로 가족과 통화하는 노년 여성", "src": "./assets/art/batch10/DM_0559.webp"},
+{"n": 9359, "t": ["budget", "debt", "conflict"], "s": "*", "lo": 26, "hi": 64, "fy": 1993, "ty": 2075, "solo": 0, "label": "서류를 함께 검토하는 가족", "src": "./assets/art/batch10/DM_0560.webp"},
+{"n": 9360, "t": ["market"], "s": "f", "lo": 38, "hi": 62, "fy": 1995, "ty": 2045, "solo": 1, "label": "음식점에서 일하는 여성", "src": "./assets/art/batch10/DM_0561.webp"},
+{"n": 9361, "t": ["bereaved", "illness"], "s": "*", "lo": 30, "hi": 60, "fy": 1993, "ty": 2045, "solo": 0, "label": "병상의 노인을 지키는 가족", "src": "./assets/art/batch10/DM_0562.webp"},
+{"n": 9362, "t": ["home", "reunion"], "s": "f", "lo": 25, "hi": 45, "fy": 1993, "ty": 2045, "solo": 0, "label": "어머니와 시장에 나온 성인 딸", "src": "./assets/art/batch10/DM_0563.webp", "needChild": 1},
+{"n": 9363, "t": ["art"], "s": "f", "lo": 20, "hi": 39, "fy": 1955, "ty": 1985, "solo": 0, "text": "재봉|봉제|옷을 만드|바느질", "label": "재봉 작업", "src": "./assets/art/batch10/DM_0564.webp"},
+{"n": 9364, "t": ["tech"], "s": "m", "lo": 30, "hi": 49, "fy": 1960, "ty": 1995, "solo": 0, "job": "tech", "text": "전자기기|수리", "label": "전자기기 수리", "src": "./assets/art/batch10/DM_0565.webp"},
+{"n": 9365, "t": ["office"], "s": "f", "lo": 20, "hi": 39, "fy": 1975, "ty": 2005, "solo": 0, "job": "office", "text": "은행|창구|금융", "label": "은행 창구 업무", "src": "./assets/art/batch10/DM_0566.webp"},
+{"n": 9366, "t": ["tech"], "s": "m", "lo": 35, "hi": 59, "fy": 1975, "ty": 2005, "solo": 0, "text": "버스|운행|운전", "label": "시내버스 운전", "src": "./assets/art/batch10/DM_0567.webp"},
+{"n": 9367, "t": ["tech"], "s": "f", "lo": 40, "hi": 59, "fy": 1985, "ty": 2005, "solo": 1, "label": "중년 여성 컴퓨터 실습", "src": "./assets/art/batch10/DM_0568.webp"},
+{"n": 9368, "t": ["jobsearch"], "s": "m", "lo": 40, "hi": 59, "fy": 1975, "ty": 2005, "solo": 0, "text": "구직|신문|채용", "label": "구직 신문 읽기", "src": "./assets/art/batch10/DM_0569.webp"},
+{"n": 9369, "t": ["market"], "s": "f", "lo": 40, "hi": 59, "fy": 1990, "ty": 2075, "solo": 0, "text": "상점|가게|셔터|셔터|가게|닫", "label": "상점 셔터 잠그기", "src": "./assets/art/batch10/DM_0570.webp"},
+{"n": 9370, "t": ["tech"], "s": "m", "lo": 40, "hi": 59, "fy": 1990, "ty": 2075, "solo": 0, "job": "tech", "text": "정비|수리|고치", "label": "정비 작업 성취", "src": "./assets/art/batch10/DM_0571.webp"},
+{"n": 9371, "t": ["office"], "s": "f", "lo": 25, "hi": 44, "fy": 2005, "ty": 2075, "solo": 1, "urban": 1, "job": "office", "label": "여성 법률 업무", "src": "./assets/art/batch10/DM_0572.webp"},
+{"n": 9372, "t": ["care"], "s": "m", "lo": 25, "hi": 39, "fy": 2005, "ty": 2075, "solo": 0, "job": "doctor", "text": "간호사|간호|병동", "label": "남성 간호사 업무", "src": "./assets/art/batch10/DM_0573.webp"},
+{"n": 9373, "t": ["old", "home"], "s": "f", "lo": 45, "hi": 64, "fy": 1995, "ty": 2075, "solo": 1, "label": "집에서 독서", "src": "./assets/art/batch10/DM_0574.webp"},
+{"n": 9374, "t": ["move"], "s": "m", "lo": 40, "hi": 59, "fy": 2000, "ty": 2025, "solo": 0, "urban": 1, "text": "이사|상자를|짐을", "label": "이사 상자 옮기기", "src": "./assets/art/batch10/DM_0575.webp"},
+{"n": 9375, "t": ["old", "home"], "s": "f", "lo": 65, "hi": 90, "fy": 1985, "ty": 2005, "solo": 0, "rural": 1, "text": "텃밭|밭을|가꾸", "label": "노년 텃밭 가꾸기", "src": "./assets/art/batch10/DM_0576.webp"},
+{"n": 9376, "t": ["walk"], "s": "m", "lo": 65, "hi": 90, "fy": 2010, "ty": 2025, "solo": 1, "label": "노년 공원 운동", "src": "./assets/art/batch10/DM_0577.webp"},
+{"n": 9377, "t": ["office"], "s": "f", "lo": 30, "hi": 49, "fy": 2005, "ty": 2075, "solo": 1, "urban": 1, "job": "office", "label": "여성 사무 업무", "src": "./assets/art/batch10/DM_0578.webp"},
+{"n": 9378, "t": ["old", "home"], "s": "m", "lo": 65, "hi": 90, "fy": 2005, "ty": 2075, "solo": 0, "text": "봉사|급식|배식", "label": "노년 급식 봉사", "src": "./assets/art/batch10/DM_0579.webp"},
+{"n": 9379, "t": ["jobsearch"], "s": "m", "lo": 40, "hi": 59, "fy": 1995, "ty": 2005, "solo": 1, "label": "중년 남성 직업훈련", "src": "./assets/art/batch10/DM_0580.webp"},
+{"n": 9380, "t": ["memory", "old"], "s": "m", "lo": 62, "hi": 95, "fy": 1990, "ty": 2075, "solo": 1, "label": "앨범을 넘기는 노년 남성", "src": "./assets/art/batch10/DM_0581.webp"},
+{"n": 9381, "t": ["memory", "old"], "s": "*", "lo": 62, "hi": 95, "fy": 1990, "ty": 2075, "pair": 1, "pl": 60, "ph": 95, "label": "사진을 함께 보는 노부부", "src": "./assets/art/batch10/DM_0582.webp"},
+{"n": 9382, "t": ["graduation", "celebrate"], "s": "m", "lo": 23, "hi": 33, "fy": 1993, "ty": 2045, "pair": 3, "pl": 48, "ph": 66, "label": "대학원 졸업식의 아들과 부모", "src": "./assets/art/batch11/DM_0583.webp"},
+{"n": 9383, "t": ["education"], "s": "f", "lo": 23, "hi": 39, "fy": 1975, "ty": 2004, "solo": 1, "label": "야간 실험 연구", "src": "./assets/art/batch11/DM_0584.webp"},
+{"n": 9384, "t": ["office"], "s": "m", "lo": 28, "hi": 45, "fy": 1985, "ty": 2005, "solo": 0, "text": "수업|수업하|교실|대학|캠퍼스|학과|대학원|석사|박사", "label": "직장인 야간대학원 수업", "src": "./assets/art/batch11/DM_0585.webp"},
+{"n": 9385, "t": ["away", "studyaway"], "s": "f", "lo": 18, "hi": 28, "fy": 1998, "ty": 2075, "pair": 3, "pl": 44, "ph": 64, "label": "유학 떠나는 딸을 배웅하는 가족", "src": "./assets/art/batch11/DM_0586.webp"},
+{"n": 9386, "t": ["education"], "s": "f", "lo": 26, "hi": 42, "fy": 1995, "ty": 2022, "pair": 1, "pl": 22, "ph": 48, "text": "대학|캠퍼스|학과|대학원|석사|박사", "label": "육아와 대학원 병행", "src": "./assets/art/batch11/DM_0587.webp"},
+{"n": 9387, "t": ["mentor"], "s": "f", "lo": 23, "hi": 39, "fy": 1980, "ty": 2005, "solo": 0, "rural": 1, "text": "논|모를 심|모내기|논문|심사|구두 발표", "label": "지도교수와 논문 수정 면담", "src": "./assets/art/batch11/DM_0588.webp"},
+{"n": 9388, "t": ["education"], "s": "f", "lo": 27, "hi": 45, "fy": 1990, "ty": 2036, "solo": 0, "rural": 1, "text": "논|모를 심|모내기|논문|심사|구두 발표", "label": "박사 논문 심사 통과", "src": "./assets/art/batch11/DM_0589.webp"},
+{"n": 9389, "t": ["education"], "s": "f", "lo": 23, "hi": 37, "fy": 1993, "ty": 2036, "solo": 0, "rural": 1, "text": "논|모를 심|모내기|논문|심사|구두 발표", "label": "논문 스트레스와 동료 위로", "src": "./assets/art/batch11/DM_0590.webp"},
+{"n": 9390, "t": ["jobsearch"], "s": "f", "lo": 25, "hi": 42, "fy": 1993, "ty": 2036, "solo": 1, "label": "학계 진로 전환을 고민하는 여성", "src": "./assets/art/batch11/DM_0591.webp"},
+{"n": 9391, "t": ["education"], "s": "f", "lo": 38, "hi": 55, "fy": 1993, "ty": 2036, "solo": 0, "text": "대학|캠퍼스|학과|대학원|석사|박사", "label": "중년 직장인 대학원 토론", "src": "./assets/art/batch11/DM_0592.webp"},
+{"n": 9392, "t": ["education"], "s": "m", "lo": 22, "hi": 32, "fy": 1985, "ty": 2005, "solo": 0, "text": "대학|캠퍼스|학과|대학원|석사|박사", "label": "대학원 첫 등교", "src": "./assets/art/batch11/DM_0593.webp"},
+{"n": 9393, "t": ["education"], "s": "m", "lo": 30, "hi": 46, "fy": 1993, "ty": 2036, "solo": 0, "text": "대학|캠퍼스|학과|대학원|석사|박사", "label": "직장 병행 야간 대학원", "src": "./assets/art/batch11/DM_0594.webp"},
+{"n": 9394, "t": ["jobsearch"], "s": "m", "lo": 22, "hi": 32, "fy": 1993, "ty": 2036, "solo": 1, "label": "진학 고민", "src": "./assets/art/batch11/DM_0595.webp"},
+{"n": 9395, "t": ["jobsearch"], "s": "f", "lo": 22, "hi": 34, "fy": 1993, "ty": 2036, "solo": 1, "label": "지원서 준비", "src": "./assets/art/batch11/DM_0596.webp"},
+{"n": 9396, "t": ["education"], "s": "m", "lo": 22, "hi": 35, "fy": 1993, "ty": 2036, "solo": 0, "text": "필기|공책|대학|캠퍼스|학과|대학원|석사|박사", "label": "대학원 필기시험", "src": "./assets/art/batch11/DM_0597.webp"},
+{"n": 9397, "t": ["education"], "s": "f", "lo": 22, "hi": 35, "fy": 1993, "ty": 2036, "solo": 0, "text": "대학|캠퍼스|학과|대학원|석사|박사", "label": "대학원 합격 통지", "src": "./assets/art/batch11/DM_0598.webp"},
+{"n": 9398, "t": ["school", "education"], "s": "f", "lo": 19, "hi": 29, "fy": 1993, "ty": 2045, "solo": 0, "label": "대학원 건물 앞의 학생들", "src": "./assets/art/batch11/DM_0599.webp"},
+{"n": 9399, "t": ["mentor"], "s": "m", "lo": 23, "hi": 38, "fy": 1993, "ty": 2036, "solo": 1, "label": "지도교수 면담", "src": "./assets/art/batch11/DM_0600.webp"},
+{"n": 9400, "t": ["tech"], "s": "f", "lo": 23, "hi": 38, "fy": 1993, "ty": 2036, "solo": 0, "text": "실험실|실험|연구실", "label": "실험실 연구", "src": "./assets/art/batch11/DM_0601.webp"},
+{"n": 9401, "t": ["education"], "s": "m", "lo": 23, "hi": 40, "fy": 1993, "ty": 2036, "solo": 0, "text": "도서관|문헌|서가", "label": "도서관 문헌 조사", "src": "./assets/art/batch11/DM_0602.webp"},
+{"n": 9402, "t": ["education"], "s": "f", "lo": 23, "hi": 38, "fy": 1993, "ty": 2036, "solo": 1, "label": "연구실 공동 연구", "src": "./assets/art/batch11/DM_0603.webp"},
+{"n": 9403, "t": ["education"], "s": "m", "lo": 23, "hi": 39, "fy": 1993, "ty": 2036, "solo": 1, "label": "연구 난관", "src": "./assets/art/batch11/DM_0604.webp"},
+{"n": 9404, "t": ["education"], "s": "f", "lo": 23, "hi": 40, "fy": 1993, "ty": 2036, "solo": 0, "rural": 1, "text": "논|모를 심|모내기|논문|심사|구두 발표", "label": "논문 작성 피로", "src": "./assets/art/batch11/DM_0605.webp"},
+{"n": 9405, "t": ["education"], "s": "m", "lo": 23, "hi": 38, "fy": 1993, "ty": 2036, "solo": 0, "text": "장학|등록금|학비", "label": "장학금 수혜", "src": "./assets/art/batch11/DM_0606.webp"},
+{"n": 9406, "t": ["education"], "s": "f", "lo": 23, "hi": 39, "fy": 1993, "ty": 2036, "solo": 1, "label": "학비와 생활비 부담", "src": "./assets/art/batch11/DM_0607.webp"},
+{"n": 9407, "t": ["education"], "s": "m", "lo": 27, "hi": 48, "fy": 1993, "ty": 2036, "solo": 0, "text": "대학|캠퍼스|학과|대학원|석사|박사", "label": "직장과 대학원 병행", "src": "./assets/art/batch11/DM_0608.webp"},
+{"n": 9408, "t": ["education", "childcare"], "s": "f", "lo": 29, "hi": 45, "fy": 2005, "ty": 2045, "kids": [["*", 3, 10]], "label": "아이와 노트북을 보는 어머니", "src": "./assets/art/batch11/DM_0609.webp"},
+{"n": 9409, "t": ["office"], "s": "m", "lo": 24, "hi": 50, "fy": 1993, "ty": 2036, "solo": 0, "text": "학회|발표|포스터", "label": "국제 학회 발표", "src": "./assets/art/batch11/DM_0610.webp"},
+{"n": 9410, "t": ["education"], "s": "f", "lo": 22, "hi": 36, "fy": 1993, "ty": 2036, "solo": 0, "text": "대학|캠퍼스|학과|대학원|석사|박사", "label": "해외 대학원 캠퍼스", "src": "./assets/art/batch11/DM_0611.webp"},
+{"n": 9411, "t": ["mentor"], "s": "m", "lo": 23, "hi": 40, "fy": 1993, "ty": 2036, "solo": 1, "label": "지도교수와 갈등", "src": "./assets/art/batch11/DM_0612.webp"},
+{"n": 9412, "t": ["office"], "s": "f", "lo": 24, "hi": 45, "fy": 1993, "ty": 2036, "solo": 0, "rural": 1, "text": "논|모를 심|모내기|논문|심사|구두 발표", "label": "논문 심사 발표", "src": "./assets/art/batch11/DM_0613.webp"},
+{"n": 9413, "t": ["graduation"], "s": "m", "lo": 24, "hi": 45, "fy": 1993, "ty": 2036, "solo": 0, "text": "학위|졸업|학위복", "label": "학위 취득", "src": "./assets/art/batch11/DM_0614.webp"},
+{"n": 9414, "t": ["jobsearch"], "s": "m", "lo": 30, "hi": 49, "fy": 1993, "ty": 2036, "solo": 1, "label": "교수 임용 도전", "src": "./assets/art/batch11/DM_0615.webp"},
+{"n": 9415, "t": ["education"], "s": "f", "lo": 25, "hi": 43, "fy": 1993, "ty": 2036, "solo": 1, "label": "기업 연구소 진출", "src": "./assets/art/batch11/DM_0616.webp"},
+{"n": 9416, "t": ["education"], "s": "m", "lo": 28, "hi": 44, "fy": 1993, "ty": 2036, "solo": 1, "label": "박사 후 연구", "src": "./assets/art/batch11/DM_0617.webp"},
+{"n": 9417, "t": ["jobsearch"], "s": "m", "lo": 24, "hi": 42, "fy": 1993, "ty": 2036, "solo": 1, "label": "학업 중단 후 진로 전환", "src": "./assets/art/batch11/DM_0618.webp"},
+{"n": 9418, "t": ["tech"], "s": "f", "lo": 28, "hi": 55, "fy": 1990, "ty": 2075, "solo": 1, "label": "재봉틀 앞의 양복점 여성", "src": "./assets/art/batch12/DM_0619.webp"},
+{"n": 9419, "t": ["jobsearch"], "s": "m", "lo": 45, "hi": 64, "fy": 2005, "ty": 2036, "solo": 1, "label": "재취업 교육", "src": "./assets/art/batch12/DM_0620.webp"},
+{"n": 9420, "t": ["jobsearch"], "s": "m", "lo": 35, "hi": 54, "fy": 2005, "ty": 2036, "solo": 0, "text": "자격증|시험|공부", "label": "자격증 공부", "src": "./assets/art/batch12/DM_0621.webp"},
+{"n": 9421, "t": ["office"], "s": "m", "lo": 45, "hi": 64, "fy": 2005, "ty": 2036, "solo": 0, "urban": 1, "text": "면접|입사|지원", "label": "재취업 면접", "src": "./assets/art/batch12/DM_0622.webp"},
+{"n": 9422, "t": ["office"], "s": "f", "lo": 35, "hi": 54, "fy": 2005, "ty": 2036, "solo": 0, "text": "변호사|법률|법조|법정", "label": "여성 변호사", "src": "./assets/art/batch12/DM_0623.webp"},
+{"n": 9423, "t": ["care"], "s": "m", "lo": 25, "hi": 44, "fy": 2005, "ty": 2036, "solo": 0, "text": "간호사|간호|병동", "label": "남성 간호사", "src": "./assets/art/batch12/DM_0624.webp"},
+{"n": 9424, "t": ["tech"], "s": "m", "lo": 30, "hi": 49, "fy": 2005, "ty": 2036, "solo": 0, "text": "정비|수리|고치", "label": "자동차 정비사", "src": "./assets/art/batch12/DM_0625.webp"},
+{"n": 9425, "t": ["home"], "s": "m", "lo": 35, "hi": 54, "fy": 2005, "ty": 2036, "solo": 1, "label": "혼자 식사", "src": "./assets/art/batch12/DM_0626.webp"},
+{"n": 9426, "t": ["move"], "s": "*", "lo": 25, "hi": 48, "fy": 1998, "ty": 2075, "pair": 1, "pl": 24, "ph": 50, "label": "이삿짐 상자를 든 부부", "src": "./assets/art/batch12/DM_0627.webp"},
+{"n": 9427, "t": ["contract", "familybiz"], "s": "m", "lo": 35, "hi": 54, "fy": 2005, "ty": 2036, "solo": 1, "job": "biz", "label": "카페 개업", "src": "./assets/art/batch12/DM_0628.webp"},
+{"n": 9428, "t": ["contract", "familybiz"], "s": "m", "lo": 35, "hi": 54, "fy": 2005, "ty": 2036, "solo": 1, "urban": 1, "job": "biz", "label": "사업 성장", "src": "./assets/art/batch12/DM_0629.webp"},
+{"n": 9429, "t": ["contract", "familybiz"], "s": "m", "lo": 35, "hi": 54, "fy": 2005, "ty": 2036, "solo": 1, "urban": 1, "job": "biz", "label": "사업 위기", "src": "./assets/art/batch12/DM_0630.webp"},
+{"n": 9430, "t": ["walk"], "s": "m", "lo": 65, "hi": 85, "fy": 2010, "ty": 2026, "solo": 1, "label": "노년 운동", "src": "./assets/art/batch12/DM_0631.webp"},
+{"n": 9431, "t": ["old", "home"], "s": "m", "lo": 60, "hi": 85, "fy": 2005, "ty": 2036, "solo": 0, "rural": 1, "text": "수확|벼|텃밭|밭을|가꾸", "label": "텃밭 수확", "src": "./assets/art/batch12/DM_0632.webp"},
+{"n": 9432, "t": ["old", "home"], "s": "f", "lo": 45, "hi": 64, "fy": 2005, "ty": 2036, "solo": 0, "text": "봉사|급식|배식", "label": "지역 봉사", "src": "./assets/art/batch12/DM_0633.webp"},
+{"n": 9433, "t": ["old", "home"], "s": "m", "lo": 65, "hi": 90, "fy": 2005, "ty": 2036, "solo": 1, "label": "노년 창가 휴식", "src": "./assets/art/batch12/DM_0634.webp"},
+{"n": 9434, "t": ["old", "home"], "s": "*", "lo": 64, "hi": 86, "fy": 1993, "ty": 2045, "pair": 1, "pl": 62, "ph": 88, "label": "커피를 들고 웃는 노부부", "src": "./assets/art/batch12/DM_0635.webp"},
+{"n": 9435, "t": ["grandchild", "away"], "s": "*", "lo": 63, "hi": 85, "fy": 1998, "ty": 2075, "pair": 1, "pl": 20, "ph": 95, "solo": 0, "label": "손자를 배웅하는 노부부", "src": "./assets/art/batch12/DM_0636.webp", "needGrand": 1},
+{"n": 9436, "t": ["grandchild", "home"], "s": "*", "lo": 63, "hi": 85, "fy": 1993, "ty": 2045, "pair": 1, "pl": 20, "ph": 95, "solo": 0, "label": "손주들과 웃는 노부부", "src": "./assets/art/batch12/DM_0637.webp", "needGrand": 1},
+{"n": 9437, "t": ["memory"], "s": "m", "lo": 65, "hi": 90, "fy": 2010, "ty": 2026, "solo": 0, "text": "기록|자서전|회고", "label": "인생 기록", "src": "./assets/art/batch12/DM_0638.webp"},
+{"n": 9438, "t": ["illness"], "s": "m", "lo": 65, "hi": 90, "fy": 2005, "ty": 2036, "solo": 0, "text": "병상|입원|병실|침상", "label": "노년 병상 휴식", "src": "./assets/art/batch12/DM_0639.webp"},
+{"n": 9439, "t": ["market"], "s": "m", "lo": 20, "hi": 39, "fy": 1905, "ty": 1969, "solo": 0, "rural": 1, "text": "어망|그물|어부", "label": "어망 수선", "src": "./assets/art/batch12/DM_0640.webp"},
+{"n": 9440, "t": ["market"], "s": "f", "lo": 35, "hi": 59, "fy": 1905, "ty": 1969, "solo": 0, "text": "채소|야채|시장", "label": "장터 채소 판매", "src": "./assets/art/batch12/DM_0641.webp"},
+{"n": 9441, "t": ["tech"], "s": "m", "lo": 18, "hi": 35, "fy": 1905, "ty": 1969, "solo": 0, "text": "활판|인쇄", "label": "활판 인쇄", "src": "./assets/art/batch12/DM_0642.webp"},
+{"n": 9442, "t": ["market", "art"], "s": "f", "lo": 18, "hi": 35, "fy": 1905, "ty": 1969, "solo": 1, "rural": 1, "label": "물 긷기", "src": "./assets/art/batch12/DM_0643.webp"},
+{"n": 9443, "t": ["education", "school", "childhood"], "s": "f", "lo": 9, "hi": 16, "fy": 1920, "ty": 1985, "solo": 1, "level": ["low", "mid"], "label": "한옥에서 글을 쓰는 여학생", "src": "./assets/art/batch12/DM_0644.webp"},
+{"n": 9444, "t": ["school"], "s": "m", "lo": 10, "hi": 16, "fy": 1915, "ty": 1969, "solo": 0, "text": "교복|등교|하교", "label": "교복 입은 학생", "src": "./assets/art/batch12/DM_0645.webp"},
+{"n": 9445, "t": ["market"], "s": "m", "lo": 30, "hi": 55, "fy": 1945, "ty": 1985, "solo": 1, "rural": 1, "level": ["low", "mid"], "label": "소와 함께 밭을 가는 농부", "src": "./assets/art/batch12/DM_0646.webp"},
+{"n": 9446, "t": ["art"], "s": "f", "lo": 18, "hi": 39, "fy": 1905, "ty": 1969, "solo": 0, "text": "바느질|등잔 아래", "label": "등잔 아래 바느질", "src": "./assets/art/batch12/DM_0647.webp"},
+{"n": 9447, "t": ["history"], "s": "m", "lo": 20, "hi": 44, "fy": 1953, "ty": 1959, "solo": 1, "label": "전후 복구", "src": "./assets/art/batch12/DM_0648.webp"},
+{"n": 9448, "t": ["childcare", "market"], "s": "f", "lo": 28, "hi": 50, "fy": 1945, "ty": 1985, "solo": 0, "rural": 1, "level": ["low", "mid"], "label": "아궁이 앞의 어머니와 아이", "src": "./assets/art/batch12/DM_0649.webp", "needChild": 1},
+{"n": 9449, "t": ["tech"], "s": "m", "lo": 20, "hi": 39, "fy": 1905, "ty": 1969, "solo": 0, "text": "철도|기관사|열차", "label": "철도원", "src": "./assets/art/batch12/DM_0650.webp"},
+{"n": 9450, "t": ["illness"], "s": "f", "lo": 20, "hi": 39, "fy": 1940, "ty": 1969, "solo": 1, "label": "환자 간호", "src": "./assets/art/batch12/DM_0651.webp"},
+{"n": 9451, "t": ["market"], "s": "f", "lo": 65, "hi": 85, "fy": 1905, "ty": 1969, "solo": 1, "rural": 1, "label": "노년 농사", "src": "./assets/art/batch12/DM_0652.webp"},
+{"n": 9452, "t": ["old", "home"], "s": "m", "lo": 65, "hi": 85, "fy": 1905, "ty": 1969, "solo": 1, "label": "노년 바구니 짜기", "src": "./assets/art/batch12/DM_0653.webp"},
+{"n": 9453, "t": ["move", "away"], "s": "f", "lo": 18, "hi": 35, "fy": 1950, "ty": 1959, "solo": 0, "text": "버스|운행|운전", "label": "버스 이동", "src": "./assets/art/batch12/DM_0654.webp"},
+{"n": 9454, "t": ["education"], "s": "m", "lo": 20, "hi": 44, "fy": 1940, "ty": 1969, "solo": 1, "label": "성인 문해 교육", "src": "./assets/art/batch12/DM_0655.webp"},
+{"n": 9455, "t": ["office"], "s": "f", "lo": 30, "hi": 49, "fy": 2005, "ty": 2036, "solo": 1, "label": "여성 직장 발표 성과", "src": "./assets/art/batch13/DM_0656.webp"},
+{"n": 9456, "t": ["home", "history"], "s": "*", "lo": 30, "hi": 70, "fy": 1950, "ty": 1985, "solo": 0, "rural": 1, "level": ["low", "mid"], "label": "옛 시골집 대청에 모인 사람들", "src": "./assets/art/batch13/DM_0657.webp"},
+{"n": 9457, "t": ["home", "childcare"], "s": "f", "lo": 28, "hi": 45, "fy": 1950, "ty": 1985, "solo": 0, "level": ["low", "mid"], "label": "옛 살림집의 어머니와 아이들", "src": "./assets/art/batch13/DM_0658.webp", "needChild": 1},
+{"n": 9458, "t": ["education", "school"], "s": "m", "lo": 7, "hi": 13, "fy": 1950, "ty": 1985, "solo": 0, "level": ["low", "mid"], "label": "옛집 마루에서 공부하는 아이들", "src": "./assets/art/batch13/DM_0659.webp", "needChild": 1},
+{"n": 9459, "t": ["home", "childhood", "childcare", "budget", "debt", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 1900, "ty": 1975, "rural": 1, "level": ["low", "mid"], "safe": 1, "label": "아궁이 불을 때는 초가집 부엌", "src": "./assets/art/batch13/DM_0660.webp"},
+{"n": 9460, "t": ["home", "old", "memory", "letter", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 1900, "ty": 1978, "level": ["low", "mid"], "safe": 1, "label": "한옥 안방의 이부자리", "src": "./assets/art/batch13/DM_0661.webp"},
+{"n": 9461, "t": ["desk", "office", "education", "jobsearch", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 1900, "ty": 1978, "level": ["low", "mid"], "safe": 1, "label": "한옥 사랑방 서재", "src": "./assets/art/batch13/DM_0662.webp"},
+{"n": 9462, "t": ["home", "budget", "debt", "crisis", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 1945, "ty": 1985, "level": ["low"], "safe": 1, "label": "판잣집 마당의 살림살이", "src": "./assets/art/batch13/DM_0663.webp"},
+{"n": 9463, "t": ["home", "old", "memory", "letter", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 1930, "ty": 1975, "level": ["low", "mid"], "safe": 1, "label": "옛 방의 라디오와 이부자리", "src": "./assets/art/batch13/DM_0664.webp"},
+{"n": 9464, "t": ["home", "childhood", "market", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 1900, "ty": 1970, "rural": 1, "level": ["low", "mid"], "safe": 1, "label": "초가집 마당과 닭", "src": "./assets/art/batch13/DM_0665.webp"},
+{"n": 9465, "t": ["school", "studyaway", "independent", "move", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 1968, "ty": 2005, "level": ["low", "mid"], "safe": 1, "label": "이층 침대가 있는 기숙사", "src": "./assets/art/batch13/DM_0666.webp"},
+{"n": 9466, "t": ["home", "budget", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 1975, "ty": 1995, "level": ["low", "mid"], "safe": 1, "label": "1980년대 거실과 브라운관 TV", "src": "./assets/art/batch13/DM_0667.webp"},
+{"n": 9467, "t": ["home", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 1985, "ty": 2015, "level": ["mid"], "safe": 1, "label": "1990년대 아파트 거실", "src": "./assets/art/batch13/DM_0668.webp"},
+{"n": 9468, "t": ["home", "budget", "debt", "crisis", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 1962, "ty": 1998, "level": ["low"], "safe": 1, "label": "옛 셋방의 침대와 장롱", "src": "./assets/art/batch13/DM_0669.webp"},
+{"n": 9469, "t": ["home", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 2003, "ty": 2200, "level": ["mid", "high"], "safe": 1, "label": "현대 아파트 거실과 도시 전망", "src": "./assets/art/batch13/DM_0670.webp"},
+{"n": 9470, "t": ["independent", "move", "budget", "jobsearch"], "s": "*", "lo": 0, "hi": 110, "fy": 2000, "ty": 2200, "level": ["low", "mid"], "safe": 1, "label": "홀로 쓰는 작은 원룸", "src": "./assets/art/batch13/DM_0671.webp"},
+{"n": 9471, "t": ["independent", "home", "move"], "s": "*", "lo": 0, "hi": 110, "fy": 2005, "ty": 2200, "level": ["mid", "high"], "safe": 1, "label": "오피스텔 주방과 침실", "src": "./assets/art/batch13/DM_0672.webp"},
+{"n": 9472, "t": ["home", "move"], "s": "*", "lo": 0, "hi": 110, "fy": 2000, "ty": 2200, "level": ["mid"], "safe": 1, "label": "붉은 벽돌 주택의 골목", "src": "./assets/art/batch13/DM_0673.webp"},
+{"n": 9473, "t": ["home", "celebrate"], "s": "*", "lo": 0, "hi": 110, "fy": 2010, "ty": 2200, "level": ["high"], "safe": 1, "label": "고층 아파트의 넓은 거실", "src": "./assets/art/batch13/DM_0674.webp"},
+{"n": 9474, "t": ["home", "old", "walk", "retire"], "s": "*", "lo": 0, "hi": 110, "fy": 2000, "ty": 2200, "level": ["mid", "high"], "safe": 1, "label": "꽃이 핀 한옥 마당", "src": "./assets/art/batch13/DM_0675.webp"},
+{"n": 9475, "t": ["market"], "s": "m", "lo": 40, "hi": 64, "fy": 1905, "ty": 1985, "solo": 0, "text": "수확|벼", "label": "벼 수확 농부", "src": "./assets/art/batch13/DM_0676.webp"},
+{"n": 9476, "t": ["market"], "s": "m", "lo": 40, "hi": 69, "fy": 1935, "ty": 2000, "solo": 0, "text": "어망|그물|어부", "label": "어망을 올리는 어부", "src": "./assets/art/batch13/DM_0677.webp"},
+{"n": 9477, "t": ["tech"], "s": "m", "lo": 30, "hi": 55, "fy": 1905, "ty": 1970, "solo": 0, "text": "대장간|쇠|풀무", "label": "대장간 작업", "src": "./assets/art/batch13/DM_0678.webp"},
+{"n": 9478, "t": ["market", "art"], "s": "f", "lo": 20, "hi": 39, "fy": 1905, "ty": 1970, "solo": 1, "label": "베 짜는 여성", "src": "./assets/art/batch13/DM_0679.webp"},
+{"n": 9479, "t": ["school", "history"], "s": "m", "lo": 15, "hi": 20, "fy": 1930, "ty": 1965, "solo": 1, "level": ["low", "mid"], "label": "교복 차림의 학생", "src": "./assets/art/batch13/DM_0680.webp"},
+{"n": 9480, "t": ["tech"], "s": "f", "lo": 20, "hi": 39, "fy": 1960, "ty": 2005, "solo": 0, "text": "선반|기계가공|금속", "label": "여성 선반 작업자", "src": "./assets/art/batch13/DM_0681.webp"},
+{"n": 9481, "t": ["tech"], "s": "m", "lo": 25, "hi": 44, "fy": 1965, "ty": 2005, "solo": 1, "label": "건설현장 기술자", "src": "./assets/art/batch13/DM_0682.webp"},
+{"n": 9482, "t": ["illness"], "s": "f", "lo": 20, "hi": 39, "fy": 1965, "ty": 2005, "solo": 0, "text": "간호사|간호|병동", "label": "여성 간호사와 노인 환자", "src": "./assets/art/batch13/DM_0683.webp"},
+{"n": 9483, "t": ["military"], "s": "m", "lo": 19, "hi": 29, "fy": 1990, "ty": 2026, "solo": 1, "label": "군복 입은 청년", "src": "./assets/art/batch13/DM_0684.webp"},
+{"n": 9484, "t": ["office"], "s": "m", "lo": 25, "hi": 39, "fy": 1995, "ty": 2036, "solo": 0, "text": "금융|상담|대출", "label": "남성 금융업무", "src": "./assets/art/batch13/DM_0685.webp"},
+{"n": 9485, "t": ["office"], "s": "f", "lo": 30, "hi": 49, "fy": 1985, "ty": 2005, "solo": 0, "text": "수업|수업하|교실", "label": "여성 교사 수업", "src": "./assets/art/batch13/DM_0686.webp"},
+{"n": 9486, "t": ["doctor"], "s": "m", "lo": 30, "hi": 49, "fy": 1995, "ty": 2036, "solo": 1, "job": "doctor", "label": "남성 의사", "src": "./assets/art/batch13/DM_0687.webp"},
+{"n": 9487, "t": ["tech"], "s": "f", "lo": 25, "hi": 39, "fy": 1995, "ty": 2036, "solo": 0, "text": "현미경|실험|시료", "label": "여성 연구원 현미경", "src": "./assets/art/batch13/DM_0688.webp"},
+{"n": 9488, "t": ["office"], "s": "m", "lo": 30, "hi": 49, "fy": 1985, "ty": 2005, "solo": 1, "label": "남성 법조인", "src": "./assets/art/batch13/DM_0689.webp"},
+{"n": 9489, "t": ["tech"], "s": "m", "lo": 20, "hi": 39, "fy": 2005, "ty": 2036, "solo": 1, "label": "남성 개발자 성취", "src": "./assets/art/batch13/DM_0690.webp"},
+{"n": 9490, "t": ["contract", "familybiz"], "s": "f", "lo": 30, "hi": 49, "fy": 1995, "ty": 2036, "solo": 1, "job": "biz", "label": "여성 경영직 성취", "src": "./assets/art/batch13/DM_0691.webp"},
+{"n": 9491, "t": ["graduation"], "s": "m", "lo": 20, "hi": 39, "fy": 1985, "ty": 2005, "solo": 0, "text": "학위|졸업|학위복", "label": "남성 학위 졸업", "src": "./assets/art/batch13/DM_0692.webp"},
+{"n": 9492, "t": ["celebrate", "office"], "s": "m", "lo": 35, "hi": 59, "fy": 1985, "ty": 2005, "solo": 1, "label": "남성 수상", "src": "./assets/art/batch13/DM_0693.webp"},
+{"n": 9493, "t": ["mentor"], "s": "m", "lo": 65, "hi": 85, "fy": 1985, "ty": 2005, "solo": 1, "label": "노년 남성 후배들과 대화", "src": "./assets/art/batch13/DM_0694.webp"},
+{"n": 9494, "t": ["illness"], "s": "m", "lo": 65, "hi": 90, "fy": 1995, "ty": 2036, "solo": 0, "text": "병문안|문병", "label": "노년 남성 병문안", "src": "./assets/art/batch13/DM_0695.webp"},
+{"n": 9495, "t": ["bereaved", "illness"], "s": "*", "lo": 30, "hi": 60, "fy": 1995, "ty": 2045, "solo": 0, "label": "병상의 노인을 지키는 가족", "src": "./assets/art/batch13/DM_0696.webp"},
+{"n": 9496, "t": ["illness"], "s": "m", "lo": 65, "hi": 90, "fy": 1995, "ty": 2036, "solo": 0, "text": "재활|보행|걷", "label": "노년 남성 보행 재활", "src": "./assets/art/batch13/DM_0697.webp"},
+{"n": 9497, "t": ["care", "bereaved"], "s": "m", "lo": 35, "hi": 55, "fy": 1995, "ty": 2045, "pair": 3, "pl": 70, "ph": 95, "ps": "f", "label": "병상 어머니 곁의 아들", "src": "./assets/art/batch13/DM_0698.webp", "loss": "parent"},
+{"n": 9498, "t": ["old", "home", "walk"], "s": "*", "lo": 63, "hi": 88, "fy": 1995, "ty": 2045, "pair": 1, "pl": 62, "ph": 90, "label": "창가에 함께 앉은 노부부", "src": "./assets/art/batch13/DM_0699.webp"},
+{"n": 9499, "t": ["bereaved", "farewell"], "s": "m", "lo": 65, "hi": 90, "fy": 2000, "ty": 2026, "solo": 1, "label": "노년 남성 마지막 병실", "src": "./assets/art/batch13/DM_0700.webp"},
+{"n": 9500, "t": ["bereaved", "farewell"], "s": "f", "lo": 30, "hi": 59, "fy": 1990, "ty": 2026, "solo": 0, "text": "영정|조문|추모", "label": "남성 영정 앞 조문", "src": "./assets/art/batch13/DM_0701.webp"},
+{"n": 9501, "t": ["bereaved", "farewell"], "s": "*", "lo": 25, "hi": 60, "fy": 1995, "ty": 2075, "solo": 0, "label": "장례 행렬", "src": "./assets/art/batch13/DM_0702.webp"},
+{"n": 9502, "t": ["bereaved", "farewell"], "s": "*", "lo": 30, "hi": 60, "fy": 2000, "ty": 2075, "solo": 0, "label": "묘소 앞의 가족", "src": "./assets/art/batch13/DM_0703.webp"},
+{"n": 9503, "t": ["bereaved", "farewell"], "s": "f", "lo": 35, "hi": 59, "fy": 1970, "ty": 2026, "solo": 0, "text": "영정|조문|추모", "label": "남성 영정 추모", "src": "./assets/art/batch13/DM_0704.webp"},
+{"n": 9504, "t": ["old", "home", "walk"], "s": "*", "lo": 63, "hi": 88, "fy": 1975, "ty": 2005, "pair": 1, "pl": 60, "ph": 88, "level": ["low", "mid"], "label": "마당에 앉은 노부부", "src": "./assets/art/batch13/DM_0705.webp"},
+{"n": 9505, "t": ["walk", "old", "memory"], "s": "*", "lo": 0, "hi": 110, "fy": 1990, "ty": 2200, "rural": 1, "level": ["low", "mid"], "safe": 1, "label": "노을 지는 들판과 평상", "src": "./assets/art/batch13/DM_0706.webp"},
+{"n": 9506, "t": ["childhood"], "s": "m", "lo": 5, "hi": 12, "fy": 1945, "ty": 2000, "solo": 1, "level": ["low", "mid"], "label": "볏단 앞에서 웃는 소년", "src": "./assets/art/batch13/DM_0707.webp"},
+{"n": 9507, "t": ["military"], "s": "m", "lo": 19, "hi": 35, "fy": 1950, "ty": 1953, "solo": 1, "label": "전쟁 중 군인", "src": "./assets/art/batch13/DM_0708.webp"},
+{"n": 9508, "t": ["tech"], "s": "m", "lo": 20, "hi": 39, "fy": 1955, "ty": 2005, "solo": 1, "label": "남성 공장 근로", "src": "./assets/art/batch13/DM_0709.webp"},
+{"n": 9509, "t": ["education", "school"], "s": "f", "lo": 13, "hi": 19, "fy": 1945, "ty": 1985, "solo": 1, "level": ["low", "mid"], "label": "옛 교실에서 글씨를 쓰는 여학생", "src": "./assets/art/batch13/DM_0710.webp"},
+{"n": 9510, "t": ["graduation"], "s": "m", "lo": 20, "hi": 35, "fy": 1985, "ty": 2005, "solo": 1, "label": "남성 졸업", "src": "./assets/art/batch13/DM_0711.webp"},
+{"n": 9511, "t": ["wedding"], "s": "*", "lo": 25, "hi": 36, "fy": 2000, "ty": 2075, "pair": 1, "pl": 24, "ph": 40, "label": "꽃 아래의 신랑 신부", "src": "./assets/art/batch13/DM_0712.webp"},
+{"n": 9512, "t": ["childbirth", "birth"], "s": "*", "lo": 26, "hi": 38, "fy": 2000, "ty": 2075, "pair": 1, "pl": 25, "ph": 40, "label": "아기를 바라보는 부부", "src": "./assets/art/batch13/DM_0713.webp", "needChild": 1},
+{"n": 9513, "t": ["celebrate", "office"], "s": "m", "lo": 30, "hi": 49, "fy": 1985, "ty": 2005, "solo": 1, "label": "남성 직업 성취", "src": "./assets/art/batch13/DM_0714.webp"},
+{"n": 9514, "t": ["crisis", "debt"], "s": "m", "lo": 30, "hi": 49, "fy": 2000, "ty": 2026, "solo": 0, "text": "투자|주식|차트", "label": "남성 투자 손실", "src": "./assets/art/batch13/DM_0715.webp"},
+{"n": 9515, "t": ["crisis", "debt"], "s": "m", "lo": 45, "hi": 69, "fy": 1990, "ty": 2026, "solo": 0, "level": ["low", "mid"], "text": "노숙|거리에서", "label": "노숙 중년 남성", "src": "./assets/art/batch13/DM_0716.webp"},
+{"n": 9516, "t": ["market"], "s": "m", "lo": 30, "hi": 49, "fy": 1975, "ty": 2005, "solo": 0, "text": "제빵|빵|오븐", "label": "남성 제빵 재기", "src": "./assets/art/batch13/DM_0717.webp"},
+{"n": 9517, "t": ["market"], "s": "m", "lo": 40, "hi": 59, "fy": 1975, "ty": 2005, "solo": 0, "text": "식당|주방|요리", "label": "남성 식당 성과", "src": "./assets/art/batch13/DM_0718.webp"},
+{"n": 9518, "t": ["office"], "s": "m", "lo": 35, "hi": 59, "fy": 1985, "ty": 2005, "solo": 0, "text": "강의|교단", "label": "남성 강의", "src": "./assets/art/batch13/DM_0719.webp"},
+{"n": 9519, "t": ["celebrate", "office"], "s": "m", "lo": 35, "hi": 59, "fy": 1985, "ty": 2005, "solo": 1, "label": "남성 시상식", "src": "./assets/art/batch13/DM_0720.webp"},
+{"n": 9520, "t": ["walk"], "s": "m", "lo": 30, "hi": 49, "fy": 1990, "ty": 2026, "solo": 1, "label": "남성 산 정상 휴식", "src": "./assets/art/batch13/DM_0721.webp"},
+{"n": 9521, "t": ["illness"], "s": "m", "lo": 45, "hi": 69, "fy": 1985, "ty": 2005, "solo": 1, "label": "남성 환자와 여성", "src": "./assets/art/batch13/DM_0722.webp"},
+{"n": 9522, "t": ["celebrate", "office"], "s": "m", "lo": 35, "hi": 59, "fy": 1985, "ty": 2005, "solo": 1, "label": "노년 여성과 성인 남성 포옹", "src": "./assets/art/batch13/DM_0723.webp"},
+{"n": 9523, "t": ["celebrate", "home"], "s": "*", "lo": 60, "hi": 85, "fy": 1995, "ty": 2045, "solo": 0, "label": "생일 케이크 앞의 대가족", "src": "./assets/art/batch13/DM_0724.webp"},
+{"n": 9524, "t": ["old", "home"], "s": "m", "lo": 65, "hi": 90, "fy": 1965, "ty": 2005, "solo": 0, "rural": 1, "text": "텃밭|밭을|가꾸", "label": "노년 남성 텃밭", "src": "./assets/art/batch13/DM_0725.webp"},
+{"n": 9525, "t": ["bereaved", "farewell"], "s": "m", "lo": 65, "hi": 90, "fy": 1980, "ty": 2026, "solo": 1, "label": "노을 보는 노년 남성", "src": "./assets/art/batch13/DM_0726.webp"},
+{"n": 9526, "t": ["home", "childcare"], "s": "*", "lo": 25, "hi": 55, "fy": 1945, "ty": 1985, "solo": 0, "rural": 1, "level": ["low", "mid"], "label": "초가집 마당에 모인 가족", "src": "./assets/art/batch13/DM_0727.webp"},
+{"n": 9527, "t": ["home"], "s": "f", "lo": 20, "hi": 39, "fy": 1905, "ty": 1970, "solo": 0, "rural": 1, "text": "한옥|기와|대청|빨래|널|마당|뜰", "label": "한옥 마당 빨래", "src": "./assets/art/batch13/DM_0728.webp"},
+{"n": 9528, "t": ["home", "history"], "s": "*", "lo": 28, "hi": 65, "fy": 1940, "ty": 1982, "solo": 0, "level": ["mid", "high"], "label": "한복 차림의 가족 식사", "src": "./assets/art/batch13/DM_0729.webp"},
+{"n": 9529, "t": ["home"], "s": "f", "lo": 20, "hi": 39, "fy": 1925, "ty": 1975, "solo": 1, "label": "노동자 주거 여성", "src": "./assets/art/batch13/DM_0730.webp"},
+{"n": 9530, "t": ["childcare", "home"], "s": "f", "lo": 28, "hi": 45, "fy": 1950, "ty": 1988, "kids": [["*", 4, 12]], "level": ["low", "mid"], "label": "부엌에서 아이를 돌보는 어머니", "src": "./assets/art/batch13/DM_0731.webp"},
+{"n": 9531, "t": ["childhood", "budget"], "s": "*", "lo": 5, "hi": 12, "fy": 1945, "ty": 2000, "solo": 0, "level": ["low", "mid"], "label": "골목의 아이들", "src": "./assets/art/batch13/DM_0732.webp", "needChild": 1},
+{"n": 9532, "t": ["home", "move", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 1962, "ty": 1990, "level": ["low", "mid"], "safe": 1, "label": "1970년대 동네 골목", "src": "./assets/art/batch13/DM_0733.webp"},
+{"n": 9533, "t": ["home", "history"], "s": "*", "lo": 25, "hi": 65, "fy": 1963, "ty": 2002, "solo": 0, "level": ["low", "mid"], "label": "1970년대 가족의 저녁 식사", "src": "./assets/art/batch13/DM_0734.webp"},
+{"n": 9534, "t": ["desk", "office", "jobsearch"], "s": "m", "lo": 20, "hi": 42, "fy": 1960, "ty": 2005, "solo": 1, "label": "전등 아래 책상에 앉은 남성", "src": "./assets/art/batch13/DM_0735.webp"},
+{"n": 9535, "t": ["home", "history"], "s": "*", "lo": 26, "hi": 64, "fy": 1973, "ty": 2005, "solo": 0, "level": ["mid"], "label": "1980년대 가족의 거실", "src": "./assets/art/batch13/DM_0736.webp"},
+{"n": 9536, "t": ["home", "office", "history"], "s": "*", "lo": 28, "hi": 58, "fy": 1993, "ty": 2075, "solo": 0, "level": ["mid"], "label": "노트북을 함께 보는 가족", "src": "./assets/art/batch13/DM_0737.webp"},
+{"n": 9537, "t": ["home", "childcare", "history"], "s": "*", "lo": 28, "hi": 58, "fy": 1993, "ty": 2075, "kids": [["*", 3, 12], ["*", 3, 12]], "level": ["mid", "high"], "label": "마당에서 바비큐하는 가족", "src": "./assets/art/batch13/DM_0738.webp"},
+{"n": 9538, "t": ["home", "history"], "s": "*", "lo": 26, "hi": 70, "fy": 1993, "ty": 2075, "solo": 0, "level": ["mid", "high"], "label": "도시 아파트 거실의 가족", "src": "./assets/art/batch13/DM_0739.webp"},
+{"n": 9539, "t": ["home", "old", "history"], "s": "*", "lo": 0, "hi": 110, "fy": 2008, "ty": 2200, "level": ["high"], "safe": 1, "label": "지중해풍 저택의 정원", "src": "./assets/art/batch13/DM_0740.webp"},
+{"n": 9540, "t": ["home"], "s": "m", "lo": 40, "hi": 59, "fy": 2005, "ty": 2036, "solo": 0, "urban": 1, "level": ["mid", "high"], "text": "펜트하우스|고층", "label": "고급 펜트하우스 남성", "src": "./assets/art/batch13/DM_0741.webp"},
+{"n": 9541, "t": ["history"], "s": "*", "lo": 18, "hi": 60, "fy": 1900, "ty": 1935, "solo": 0, "level": ["low", "mid"], "label": "개화기 거리의 사람들", "src": "./assets/art/batch13/DM_0742.webp"},
+{"n": 9542, "t": ["school", "education"], "s": "f", "lo": 14, "hi": 22, "fy": 1905, "ty": 1950, "solo": 1, "level": ["low", "mid"], "label": "한복 차림으로 글을 쓰는 여성", "src": "./assets/art/batch13/DM_0743.webp"},
+{"n": 9543, "t": ["history"], "s": "m", "lo": 20, "hi": 39, "fy": 1930, "ty": 1970, "solo": 1, "label": "산업 노동자", "src": "./assets/art/batch13/DM_0744.webp"},
+{"n": 9544, "t": ["celebrate", "office"], "s": "f", "lo": 25, "hi": 44, "fy": 1950, "ty": 1953, "solo": 1, "label": "전쟁 피란 여성과 두 아이", "src": "./assets/art/batch13/DM_0745.webp", "needChild": 1},
+{"n": 9545, "t": ["market", "home", "history"], "s": "*", "lo": 28, "hi": 60, "fy": 1940, "ty": 1985, "solo": 0, "rural": 1, "level": ["low", "mid"], "label": "농촌 가족의 수확", "src": "./assets/art/batch13/DM_0746.webp"},
+{"n": 9546, "t": ["market", "tech", "history"], "s": "m", "lo": 28, "hi": 60, "fy": 1945, "ty": 1990, "solo": 0, "rural": 1, "level": ["low", "mid"], "label": "들판의 농부와 아이", "src": "./assets/art/batch13/DM_0747.webp", "needChild": 1},
+{"n": 9547, "t": ["tech"], "s": "m", "lo": 20, "hi": 39, "fy": 1970, "ty": 2000, "solo": 1, "urban": 1, "label": "도시 건설 노동자", "src": "./assets/art/batch13/DM_0748.webp"},
+{"n": 9548, "t": ["tech"], "s": "f", "lo": 18, "hi": 39, "fy": 1960, "ty": 2005, "solo": 0, "text": "재봉|봉제|봉제공장", "label": "여성 봉제 공장", "src": "./assets/art/batch13/DM_0749.webp"},
+{"n": 9549, "t": ["history"], "s": "m", "lo": 20, "hi": 39, "fy": 1987, "ty": 1987, "solo": 1, "label": "민주화 시위 참여 남성", "src": "./assets/art/batch13/DM_0750.webp"},
+{"n": 9550, "t": ["home", "history"], "s": "*", "lo": 24, "hi": 64, "fy": 1967, "ty": 2005, "solo": 0, "level": ["low", "mid"], "label": "TV를 보며 웃는 가족", "src": "./assets/art/batch13/DM_0751.webp"},
+{"n": 9551, "t": ["celebrate", "history"], "s": "*", "lo": 16, "hi": 50, "fy": 2002, "ty": 2003, "solo": 0, "label": "길거리 응원의 두 사람", "src": "./assets/art/batch13/DM_0752.webp"},
+{"n": 9552, "t": ["office"], "s": "m", "lo": 25, "hi": 39, "fy": 1985, "ty": 2005, "solo": 0, "text": "CRT|컴퓨터|전산|단말", "label": "남성 사무직 CRT 업무", "src": "./assets/art/batch13/DM_0753.webp"},
+{"n": 9553, "t": ["layoff"], "s": "m", "lo": 30, "hi": 49, "fy": 1997, "ty": 2001, "solo": 1, "label": "남성 실직", "src": "./assets/art/batch13/DM_0754.webp"},
+{"n": 9554, "t": ["education"], "s": "f", "lo": 30, "hi": 48, "fy": 1963, "ty": 2000, "kids": [["m", 8, 14]], "label": "아들의 공부를 봐 주는 어머니", "src": "./assets/art/batch13/DM_0755.webp"},
+{"n": 9555, "t": ["tech"], "s": "m", "lo": 20, "hi": 39, "fy": 1995, "ty": 2036, "solo": 1, "label": "남성 컴퓨터 개발", "src": "./assets/art/batch13/DM_0756.webp"},
+{"n": 9556, "t": ["school"], "s": "m", "lo": 20, "hi": 35, "fy": 1985, "ty": 2005, "solo": 0, "text": "도서관|문헌|서가", "label": "남성 도서관 공부", "src": "./assets/art/batch13/DM_0757.webp"},
+{"n": 9557, "t": ["childbirth", "birth"], "s": "*", "lo": 26, "hi": 38, "fy": 1998, "ty": 2075, "pair": 1, "pl": 25, "ph": 40, "label": "아기를 품은 부부", "src": "./assets/art/batch13/DM_0758.webp", "needChild": 1},
+{"n": 9558, "t": ["home"], "s": "*", "lo": 32, "hi": 55, "fy": 2005, "ty": 2045, "kids": [["m", 8, 14], ["m", 5, 10]], "level": ["mid"], "label": "아파트 앞에 선 가족", "src": "./assets/art/batch13/DM_0759.webp"},
+{"n": 9559, "t": ["illness", "crisis", "history"], "s": "*", "lo": 18, "hi": 75, "fy": 2020, "ty": 2022, "solo": 0, "label": "방역복을 입고 검사를 받는 사람들", "src": "./assets/art/batch13/DM_0760.webp"},
+{"n": 9560, "t": ["office"], "s": "m", "lo": 40, "hi": 59, "fy": 1995, "ty": 2036, "solo": 1, "label": "남성 카페 근로", "src": "./assets/art/batch13/DM_0761.webp"},
+{"n": 9561, "t": ["walk", "home"], "s": "*", "lo": 45, "hi": 68, "fy": 1995, "ty": 2045, "pair": 1, "pl": 42, "ph": 68, "label": "산 정상에서 웃는 중년 부부", "src": "./assets/art/batch13/DM_0762.webp"},
+{"n": 9562, "t": ["home", "celebrate"], "s": "*", "lo": 30, "hi": 70, "fy": 1993, "ty": 2045, "solo": 0, "label": "삼대가 모인 식탁", "src": "./assets/art/batch13/DM_0763.webp"},
+{"n": 9563, "t": ["memory"], "s": "m", "lo": 65, "hi": 90, "fy": 1980, "ty": 2026, "solo": 0, "text": "회고|지난날|추억", "label": "노년 남성 강변 회고", "src": "./assets/art/batch13/DM_0764.webp"},
+{"n": 9564, "t": ["planchild", "childbirth", "birth"], "s": "*", "lo": 27, "hi": 40, "fy": 1998, "ty": 2075, "pair": 1, "pl": 26, "ph": 42, "label": "만삭의 아내와 남편", "src": "./assets/art/batch13/DM_0765.webp"},
+{"n": 9565, "t": ["childbirth", "birth"], "s": "*", "lo": 27, "hi": 40, "fy": 1998, "ty": 2075, "pair": 1, "pl": 26, "ph": 42, "label": "아기를 안은 부부", "src": "./assets/art/batch13/DM_0766.webp", "needChild": 1},
+{"n": 9566, "t": ["grandchild", "childhood"], "s": "m", "lo": 58, "hi": 82, "fy": 1985, "ty": 2005, "solo": 0, "level": ["mid", "high"], "label": "한옥 마당의 할아버지와 아이", "src": "./assets/art/batch13/DM_0767.webp", "needChild": 1},
+{"n": 9567, "t": ["school", "childhood"], "s": "*", "lo": 6, "hi": 12, "fy": 1990, "ty": 2075, "solo": 0, "label": "등굣길의 아이들", "src": "./assets/art/batch13/DM_0768.webp", "needChild": 1},
+{"n": 9568, "t": ["education", "school"], "s": "m", "lo": 8, "hi": 16, "fy": 1993, "ty": 2045, "solo": 1, "label": "책상에서 공부하는 남학생", "src": "./assets/art/batch13/DM_0769.webp"},
+{"n": 9569, "t": ["school"], "s": "m", "lo": 12, "hi": 18, "fy": 1993, "ty": 2045, "solo": 1, "label": "운동장을 달리는 남학생", "src": "./assets/art/batch13/DM_0770.webp"},
+{"n": 9570, "t": ["school", "education"], "s": "m", "lo": 14, "hi": 19, "fy": 1993, "ty": 2045, "solo": 0, "label": "교복 입은 남학생의 교실", "src": "./assets/art/batch13/DM_0771.webp"},
+{"n": 9571, "t": ["education"], "s": "m", "lo": 18, "hi": 26, "fy": 1985, "ty": 2005, "solo": 0, "text": "대학|캠퍼스|학과", "label": "남성 대학 캠퍼스", "src": "./assets/art/batch13/DM_0772.webp"},
+{"n": 9572, "t": ["school"], "s": "*", "lo": 18, "hi": 26, "fy": 1993, "ty": 2045, "solo": 0, "label": "캠퍼스를 걷는 대학생들", "src": "./assets/art/batch13/DM_0773.webp"},
+{"n": 9573, "t": ["office"], "s": "m", "lo": 22, "hi": 35, "fy": 1995, "ty": 2036, "solo": 1, "label": "남성 첫 직장", "src": "./assets/art/batch13/DM_0774.webp"},
+{"n": 9574, "t": ["date"], "s": "m", "lo": 20, "hi": 35, "fy": 2000, "ty": 2026, "pair": 1, "pl": 18, "ph": 41, "label": "청년 남녀 데이트", "src": "./assets/art/batch13/DM_0775.webp"},
+{"n": 9575, "t": ["proposal"], "s": "m", "lo": 22, "hi": 39, "fy": 2000, "ty": 2026, "pair": 1, "pl": 18, "ph": 45, "text": "청혼|프러포즈", "label": "남성 청혼", "src": "./assets/art/batch13/DM_0776.webp"},
+{"n": 9576, "t": ["wedding"], "s": "m", "lo": 22, "hi": 39, "fy": 2000, "ty": 2026, "pair": 1, "pl": 18, "ph": 45, "text": "결혼식|예식|웨딩", "label": "남성 결혼식", "src": "./assets/art/batch13/DM_0777.webp"},
+{"n": 9577, "t": ["market"], "s": "m", "lo": 22, "hi": 39, "fy": 1995, "ty": 2036, "pair": 1, "pl": 18, "ph": 45, "label": "신혼 부부 요리", "src": "./assets/art/batch13/DM_0778.webp"},
+{"n": 9578, "t": ["move"], "s": "m", "lo": 22, "hi": 39, "fy": 2000, "ty": 2026, "pair": 1, "pl": 18, "ph": 45, "text": "이사|상자를|짐을", "label": "젊은 부부 이사", "src": "./assets/art/batch13/DM_0779.webp"},
+{"n": 9579, "t": ["childbirth", "home", "birth"], "s": "*", "lo": 26, "hi": 40, "fy": 2005, "ty": 2045, "pair": 1, "pl": 25, "ph": 42, "label": "아기를 안고 웃는 젊은 부부", "src": "./assets/art/batch13/DM_0780.webp", "needChild": 1},
+{"n": 9580, "t": ["school"], "s": "m", "lo": 7, "hi": 12, "fy": 1993, "ty": 2045, "solo": 0, "label": "초등학생 자녀를 배웅하는 부모", "src": "./assets/art/batch13/DM_0781.webp", "needChild": 1},
+{"n": 9581, "t": ["studyaway", "away"], "s": "m", "lo": 18, "hi": 26, "fy": 1998, "ty": 2075, "solo": 1, "label": "캠퍼스로 향하는 유학생", "src": "./assets/art/batch13/DM_0782.webp"},
+{"n": 9582, "t": ["old", "home"], "s": "*", "lo": 68, "hi": 92, "fy": 1993, "ty": 2045, "pair": 1, "pl": 65, "ph": 92, "label": "나란히 웃는 노부부", "src": "./assets/art/batch13/DM_0783.webp"},
+{"n": 9583, "t": ["away", "studyaway", "independent"], "s": "m", "lo": 18, "hi": 27, "fy": 1998, "ty": 2075, "pair": 3, "pl": 45, "ph": 65, "label": "부모의 배웅을 받으며 떠나는 아들", "src": "./assets/art/batch13/DM_0784.webp"},
+{"n": 9584, "t": ["childhood"], "s": "f", "lo": 3, "hi": 5, "fy": 1995, "ty": 2036, "solo": 1, "label": "블록 놀이", "src": "./assets/art/batch14/DM_0785.webp"},
+{"n": 9585, "t": ["art"], "s": "f", "lo": 5, "hi": 8, "fy": 1995, "ty": 2036, "solo": 0, "text": "그림|그리|화폭|스케치", "label": "그림 그리기", "src": "./assets/art/batch14/DM_0786.webp"},
+{"n": 9586, "t": ["school"], "s": "f", "lo": 7, "hi": 11, "fy": 1995, "ty": 2036, "solo": 1, "label": "초등 학습", "src": "./assets/art/batch14/DM_0787.webp"},
+{"n": 9587, "t": ["school"], "s": "f", "lo": 11, "hi": 15, "fy": 1995, "ty": 2036, "solo": 1, "label": "등굣길", "src": "./assets/art/batch14/DM_0788.webp"},
+{"n": 9588, "t": ["school"], "s": "f", "lo": 12, "hi": 16, "fy": 1995, "ty": 2036, "solo": 0, "text": "청소|미화", "label": "청소년의 고민", "src": "./assets/art/batch14/DM_0789.webp"},
+{"n": 9589, "t": ["school"], "s": "f", "lo": 14, "hi": 18, "fy": 1995, "ty": 2036, "solo": 1, "label": "시험 준비", "src": "./assets/art/batch14/DM_0790.webp"},
+{"n": 9590, "t": ["jobsearch"], "s": "f", "lo": 15, "hi": 19, "fy": 1995, "ty": 2036, "solo": 1, "label": "진로 고민", "src": "./assets/art/batch14/DM_0791.webp"},
+{"n": 9591, "t": ["education"], "s": "f", "lo": 18, "hi": 24, "fy": 1995, "ty": 2036, "solo": 0, "text": "대학|캠퍼스|학과", "label": "대학 캠퍼스", "src": "./assets/art/batch14/DM_0792.webp"},
+{"n": 9592, "t": ["education"], "s": "f", "lo": 19, "hi": 26, "fy": 1995, "ty": 2036, "solo": 0, "text": "대학|캠퍼스|학과", "label": "대학 동료와 대화", "src": "./assets/art/batch14/DM_0793.webp"},
+{"n": 9593, "t": ["jobsearch"], "s": "f", "lo": 21, "hi": 30, "fy": 1995, "ty": 2036, "solo": 0, "text": "대학|캠퍼스|학과|대학원|석사|박사", "label": "대학원 진학 고민", "src": "./assets/art/batch14/DM_0794.webp"},
+{"n": 9594, "t": ["education"], "s": "f", "lo": 22, "hi": 32, "fy": 1995, "ty": 2036, "solo": 0, "text": "대학|캠퍼스|학과|대학원|석사|박사", "label": "대학원 첫날", "src": "./assets/art/batch14/DM_0795.webp"},
+{"n": 9595, "t": ["tech"], "s": "f", "lo": 22, "hi": 35, "fy": 1995, "ty": 2036, "solo": 0, "text": "실험실|실험|연구실", "label": "실험실 연구", "src": "./assets/art/batch14/DM_0796.webp"},
+{"n": 9596, "t": ["office"], "s": "f", "lo": 22, "hi": 35, "fy": 1995, "ty": 2036, "solo": 0, "urban": 1, "text": "면접|입사|지원", "label": "취업 면접", "src": "./assets/art/batch14/DM_0797.webp"},
+{"n": 9597, "t": ["office"], "s": "f", "lo": 22, "hi": 35, "fy": 1995, "ty": 2036, "solo": 1, "urban": 1, "label": "첫 직장 출근", "src": "./assets/art/batch14/DM_0798.webp"},
+{"n": 9598, "t": ["move"], "s": "f", "lo": 23, "hi": 38, "fy": 2000, "ty": 2026, "solo": 0, "text": "이사|상자를|짐을", "label": "독립 이사", "src": "./assets/art/batch14/DM_0799.webp"},
+{"n": 9599, "t": ["memory"], "s": "f", "lo": 27, "hi": 40, "fy": 2000, "ty": 2026, "solo": 0, "urban": 1, "text": "회고|지난날|추억", "label": "성인 여성의 회고", "src": "./assets/art/batch14/DM_0800.webp"}];
+/* =========================================================================
+   v5.2 · 전 원화(824장) 정밀 매칭 엔진
+   - 등장인물(나/배우자/자녀/부모)의 나이와 역할을 이미지 규칙과 하나하나 대조한다.
+   - 조건이 맞지 않으면 엉뚱한 원화를 절대 쓰지 않고, 인물 없는 배경 컷으로 대체한다.
+   - 같은 그림이 몇 해 안에 반복되지 않도록 사용 이력을 점수에 반영한다.
+   ========================================================================= */
+(function () {
+  'use strict';
+  if (typeof ART30 === 'undefined' || typeof resolve49 !== 'function' || typeof META52 === 'undefined') return;
+
+  var M = META52;
+  var byTag = {};
+  for (var i = 0; i < M.length; i++) {
+    var r = M[i];
+    if (r.src && !ART30[r.n]) { ART30[r.n] = r.src; imgs30[r.n] = new Image(); }
+    if (r.safe) { continue; }
+    var ts = r.t || [];
+    for (var j = 0; j < ts.length; j++) { (byTag[ts[j]] = byTag[ts[j]] || []).push(r); }
+  }
+  var SAFE = M.filter(function (r) { return r.safe; });
+  var COUPLE = ['wedding', 'childbirth', 'date', 'proposal', 'conflict', 'divorce', 'planchild', 'dual'];
+
+  function compRole(f, actor) {
+    if (!f) return 0;
+    if (f.id === 'candidate') return 5;
+    if (f.id === 'self') { if (actor && actor.id === 'self') return 0; return role49(actor) === 1 ? 1 : 3; }
+    return role49(f) || 7;
+  }
+  function kidsOk(m, c) {
+    if (!m.kids) return true;
+    var list = (c.cs || []).filter(function (f) { return f.alive && !f.departed; });
+    if (list.length !== m.kids.length) return false;
+    var pool = list.slice();
+    for (var i = 0; i < m.kids.length; i++) {
+      var k = m.kids[i], hit = -1;
+      for (var q = 0; q < pool.length; q++) {
+        var f = pool[q];
+        if ((k[0] === '*' || sex42(f) === k[0]) && f.age >= k[1] && f.age <= k[2]) { hit = q; break; }
+      }
+      if (hit < 0) return false;
+      pool.splice(hit, 1);
+    }
+    return true;
+  }
+  var NEAR = {
+    education: ['school', 'desk'], school: ['education'], desk: ['office'], office: ['desk', 'tech'], tech: ['office'],
+    market: ['tech'], contract: ['office'], jobsearch: ['desk', 'office'], layoff: ['office'], returnwork: ['office'],
+    art: ['desk'], doctor: ['care'], mentor: ['desk'], home: ['celebrate'], celebrate: ['home'], dual: ['home'],
+    gift: ['budget'], budget: ['debt'], debt: ['budget', 'crisis'], crisis: ['debt', 'budget'], fraud: ['debt'],
+    care: ['illness'], illness: ['care'], bereaved: ['farewell'], farewell: ['bereaved'],
+    old: ['memory', 'walk', 'retire'], memory: ['old', 'walk'], walk: ['old'], retire: ['old'],
+    wedding: ['proposal'], proposal: ['date'], date: ['proposal'], conflict: ['divorce'], divorce: ['conflict'],
+    childbirth: ['planchild'], planchild: ['childbirth'], birth: ['childbirth'], childhood: ['school'],
+    childcare: ['childhood'], grandchild: ['childhood'], move: ['independent'], independent: ['move'],
+    away: ['independent'], studyaway: ['selfstudy'], selfstudy: ['studyaway'], posting: ['away'], reunion: ['away'],
+    letter: ['memory'], military: ['history'], selfmilitary: ['military'], enlist: ['military'], discharge: ['military'],
+    history: ['old'], graduation: ['school'], familybiz: ['market']
+  };
+  function lossKind52(c) {
+    var t = (c.e && (c.e.title || '')) || '';
+    if (/배우자|아내|남편/.test(t)) return 'spouse';
+    if (/어머니|아버지|부모|모친|부친|노모/.test(t)) return 'parent';
+    if (/자녀|아들|딸/.test(t)) return 'child';
+    if (c.target) { var r = role49(c.target); if (r === 1) return 'spouse'; if (r === 2) return 'child'; if (r === 3) return 'parent'; }
+    return 'any';
+  }
+  function ok52(m, c, o, near) {
+    if (!m || !m.t || !ART30[m.n]) return false;
+    if (m.use === 0) return false;
+    if (near) { if (!m.t.some(function (t) { return near.indexOf(t) >= 0; })) return false; }
+    else if (m.t.indexOf(c.tag) < 0) return false;
+    var lo = (m.lo == null ? 0 : m.lo), hi = (m.hi == null ? 110 : m.hi);
+    if (c.age < lo || c.age > hi) return false;
+    if (m.fy && c.year < m.fy) return false;
+    if (m.ty && c.year > m.ty) return false;
+    if (m.s && m.s !== '*' && c.sex !== m.s) return false;
+    if (c.regionIndex === 5) return false;
+    if (m.urban && c.regionIndex === 0) return false;
+    if (m.rural && c.regionIndex !== 0) return false;
+    if (m.level && m.level.indexOf(c.level) < 0) return false;
+    if (m.job) { var jk = null; try { jk = jobKind49(c); } catch (e) {} if (jk !== m.job) return false; }
+    if (o && o.declined && ['date', 'proposal', 'wedding', 'childbirth'].indexOf(c.tag) >= 0) return false;
+    if (m.loss) { var lk = lossKind52(c); if (lk !== 'any' && m.loss !== lk) return false; }
+    var nkids = (c.cs || []).filter(function (f) { return f.alive && !f.departed; }).length;
+    if (m.needChild && c.age >= 19 && nkids === 0) return false;
+    if (m.needGrand && (c.age < 45 || nkids === 0)) return false;
+    if (m.exclude && c.e && m.exclude.indexOf(c.e.id) >= 0) return false;
+    if (m.exact && (!c.e || m.exact.indexOf(c.e.id) < 0)) return false;
+    if (m.text) {
+      var txt = [c.e && c.e.title, c.e && c.e.story, c.e && c.e.body, o && o.choice].filter(Boolean).join(' ');
+      if (!new RegExp(m.text).test(txt)) return false;
+    }
+    if (m.kids) { if (!kidsOk(m, c)) return false; }
+    else if (m.pair) {
+      var f = c.second;
+      if (!f) return false;
+      var cr = compRole(f, c.actor);
+      // 출생(0세) 사건에서 부모가 함께 있는 컷은 부모 역할로 인정한다.
+      if (c.tag === 'birth' && m.pair === 1 && cr === 3) cr = 1;
+      if (cr !== m.pair) return false;
+      if (m.pl != null && (f.age < m.pl || f.age > m.ph)) return false;
+      var fs = sex42(f) || f.sex;
+      if (m.ps && m.ps !== '*' && fs !== m.ps) return false;
+    } else if (m.solo === 1) {
+      if (c.second || c.third) return false;
+    }
+    if (COUPLE.indexOf(c.tag) >= 0 && c.second && !m.pair && !m.kids) return false;
+    return true;
+  }
+  function recentGap(x, n) {
+    if (!x._recent52 || x._recent52[n] == null) return 999;
+    return x.age - x._recent52[n];
+  }
+  function recentPenalty(x, n) {
+    if (!x._recent52) return 0;
+    var last = x._recent52[n];
+    if (last == null) return 0;
+    var gap = x.age - last;
+    if (gap <= 5) return -520;
+    if (gap <= 12) return -230;
+    if (gap <= 30) return -90;
+    return -20;
+  }
+  function score52(m, c, x) {
+    var s = 200;
+    if (m.exact) s += 140;
+    if (m.text) s += 70;
+    if (m.job) s += 30;
+    if (m.kids) s += 60;
+    if (m.pair) s += 45;
+    if (m.solo === 1) s += 20;
+    var ctr = ((m.lo == null ? 0 : m.lo) + (m.hi == null ? 110 : m.hi)) / 2;
+    s += Math.max(0, 26 - Math.abs(c.age - ctr) * 0.6);
+    if (m.fy && m.ty) { var yctr = (m.fy + m.ty) / 2, width = (m.ty - m.fy); s += Math.max(0, 14 - Math.abs(c.year - yctr) * (width > 25 ? 0.12 : 0.5)); }
+    if (m.s && m.s !== '*') s += 12;
+    if (m.level && m.level.indexOf(c.level) >= 0) s += 8;
+    s += recentPenalty(x, m.n);
+    return s;
+  }
+  function pick52(c, x, o, keepScore) {
+    var pool = byTag[c.tag] || [];
+    var best = null, bs = -1e9, i, m, s;
+    var near = NEAR[c.tag] || [], seen = {}, j, arr;
+    for (var pass = 0; pass < 2; pass++) {
+      best = null; bs = -1e9;
+      for (i = 0; i < pool.length; i++) {
+        m = pool[i];
+        if (!ok52(m, c, o)) continue;
+        if (pass === 0 && recentGap(x, m.n) <= 7) continue;
+        s = score52(m, c, x);
+        if (s > bs) { bs = s; best = m; }
+      }
+      if (best) return keepScore ? { m: best, s: bs } : best;
+    }
+    for (var pass2 = 0; pass2 < 2; pass2++) {
+      best = null; bs = -1e9; seen = {};
+      for (i = 0; i < near.length; i++) {
+        arr = byTag[near[i]] || [];
+        for (j = 0; j < arr.length; j++) {
+          m = arr[j];
+          if (seen[m.n]) continue; seen[m.n] = 1;
+          if (!ok52(m, c, o, near)) continue;
+          if (pass2 === 0 && recentGap(x, m.n) <= 7) continue;
+          s = score52(m, c, x) - 150;
+          if (s > bs) { bs = s; best = m; }
+        }
+      }
+      if (best) return keepScore ? { m: best, s: bs } : best;
+    }
+    return keepScore ? null : null;
+  }
+  function pickSafe52(c, x, ignoreTag) {
+    var tags = { birth: ['childbirth', 'childhood', 'home'], childbirth: ['childbirth', 'childhood', 'home'], childhood: ['childhood', 'home'], school: ['school', 'desk', 'home'], education: ['desk', 'school', 'home'], desk: ['desk', 'home'], office: ['office', 'desk'], tech: ['tech', 'office'], market: ['market', 'home'], contract: ['office', 'desk'], art: ['art', 'home'], jobsearch: ['jobsearch', 'desk', 'home'], layoff: ['layoff', 'office', 'home'], fraud: ['budget', 'home'], debt: ['budget', 'home'], crisis: ['budget', 'home'], budget: ['budget', 'home'], care: ['care', 'home'], illness: ['illness', 'home'], bereaved: ['bereaved', 'home'], farewell: ['farewell', 'home'], wedding: ['wedding', 'home'], proposal: ['proposal', 'home'], date: ['date', 'home'], conflict: ['conflict', 'home'], divorce: ['conflict', 'home'], home: ['home'], move: ['move', 'home'], walk: ['walk', 'home'], old: ['old', 'home'], memory: ['memory', 'home'], retire: ['retire', 'old', 'home'], graduation: ['graduation', 'school', 'home'], mentor: ['mentor', 'desk', 'home'], gift: ['gift', 'home'], grandchild: ['grandchild', 'home'], military: ['history', 'home'], selfmilitary: ['history', 'home'], enlist: ['history', 'home'], discharge: ['history', 'home'], studyaway: ['studyaway', 'desk', 'home'], selfstudy: ['desk', 'school', 'home'], posting: ['posting', 'home'], away: ['away', 'home'], independent: ['independent', 'home'], reunion: ['reunion', 'home'], letter: ['letter', 'home'], familybiz: ['market', 'home'], celebrate: ['celebrate', 'home'], dual: ['home'], history: ['history', 'home'], doctor: ['doctor', 'care', 'home'], returnwork: ['office', 'desk'], planchild: ['planchild', 'home'], childcare: ['home', 'childhood'] };
+    var order = tags[c.tag] || ['home'];
+    var best = null, bs = -1e9;
+    for (var pass = 0; pass < 2; pass++) {
+     best = null; bs = -1e9;
+     for (var i = 0; i < SAFE.length; i++) {
+      var m = SAFE[i];
+      if (pass === 0 && recentGap(x, m.n) <= 6) continue;
+      if (m.fy && c.year < m.fy) continue;
+      if (m.ty && c.year > m.ty) continue;
+      if (m.urban && c.regionIndex === 0) continue;
+      if (m.rural && c.regionIndex !== 0) continue;
+      if (m.level && m.level.indexOf(c.level) < 0 && m.level.indexOf('mid') < 0) continue;
+      var idx = -1;
+      for (var k = 0; k < order.length; k++) { if ((m.t || []).indexOf(order[k]) >= 0) { idx = k; break; } }
+      if (idx < 0 && !ignoreTag) continue;
+      var s = idx < 0 ? 0 : (120 - idx * 25);
+      if (m.level && m.level.indexOf(c.level) >= 0) s += 25;
+      if (m.rural && c.regionIndex === 0) s += 20;
+      var yctr = ((m.fy || 1950) + (m.ty || 2035)) / 2;
+      s += Math.max(0, 18 - Math.abs(c.year - yctr) * 0.2);
+      s += recentPenalty(x, m.n);
+      if (s > bs) { bs = s; best = m; }
+     }
+     if (best) return best;
+    }
+    return null;
+  }
+  function markUsed(x, n) { if (!x._recent52) x._recent52 = {}; x._recent52[n] = x.age; }
+  function cap52(c, label) {
+    var q = c.cp || {};
+    var cast = (q.cast || []).map(function (f) { return f.name + ' ' + f.age + '세'; }).join(' · ');
+    var t = (c.e && c.e.title) || '현재의 생활';
+    var line = t + ' · ' + (q.year || c.year) + '년' + (cast ? ' · ' + cast : '');
+    if (label) line += ' · ' + label;
+    return line;
+  }
+  function make52(m, c, kind) {
+    markUsed(c.x, m.n);
+    return {
+      art: m.n, text: cap52(c, m.label), tag: c.tag, plate: false, kind49: kind || 'painting',
+      context: Object.assign({}, c.cp, { source: kind || 'painting', visualId: m.n, artDescription: m.label })
+    };
+  }
+
+  window.__dbg52 = function (c) {
+    var pool = byTag[c.tag] || [];
+    var out = [];
+    for (var i = 0; i < pool.length; i++) { var m = pool[i]; out.push({ n: m.n, ok: ok52(m, c, null), label: m.label, s: m.s, lo: m.lo, hi: m.hi, fy: m.fy, ty: m.ty, pair: m.pair, kids: !!m.kids, solo: m.solo, level: m.level, rural: m.rural }); }
+    return out;
+  };
+
+  /* 매 해·사건마다 같은 맥락이면 같은 그림을 쓰도록 결과를 고정한다. */
+  var artMemo = new WeakMap();
+  var baseResolve = resolve49;
+  resolve49 = function (x, e, tag, target, outcome) {
+    var c;
+    try { c = visual49Context(x, e, tag, target, outcome); } catch (err) { return baseResolve(x, e, tag, target, outcome); }
+    if (!c) return baseResolve(x, e, tag, target, outcome);
+    var pick = (!e && !outcome) ? null : pick52(c, x, outcome, true);
+    var safePick = pickSafe52(c, x) || pickSafe52(c, x, true);
+    if (pick && (!safePick || pick.s >= 0 || !safePick.safeCompare)) return make52(pick.m, c);
+    if (pick && pick.s < 0 && safePick) {
+      var sc = Math.max(0, 130 - Math.abs(c.age - ((safePick.lo || 0) + (safePick.hi || 110)) / 2));
+      if (pick.s < sc - 120) return make52(safePick, c, 'background');
+      return make52(pick.m, c);
+    }
+    var s = safePick;
+    if (s) return make52(s, c, 'background');
+    return { art: 100, text: cap52(c, ''), tag: c.tag, plate: true, kind49: 'none', context: Object.assign({}, c.cp, { source: 'none', visualId: 100 }) };
+  };
+  var baseArt = art48Resolve;
+  art48Resolve = function (x, e, tag, target) {
+    var key = x.age + '|' + x.phase + '|' + ((e && e.id) || '') + '|' + (tag || '') + '|' + (target ? (target.id || '') : '');
+    var store = artMemo.get(x);
+    if (store && store[key]) return store[key];
+    var v = baseArt(x, e, tag, target);
+    if (!store) { store = {}; artMemo.set(x, store); }
+    store[key] = v;
+    return v;
+  };
+
+  /* 사진첩에 저장된 그림이 모달 그림과 어긋나지 않게 한 번 더 맞춘다. */
+  var baseShow = showAlbum43;
+  showAlbum43 = function (x) {
+    try {
+      var sh = x._shown51;
+      (life43(x).album || []).forEach(function (r) {
+        if ((r.art == null || !ART30[r.art]) && r.showArt != null) r.art = r.showArt;
+        // 같은 해에 모달에서 본 장면이 있으면 사진첩도 그 장면으로 맞춘다(특히 상실 기록).
+        if (sh && Number.isInteger(sh.art) && r.age === sh.age && r.art !== sh.art && /Mourning|Widow|ParentDeath|ChildDeath|Decision/.test(String(r.kind || ''))) {
+          r.art = sh.art;
+          r.fromShown = true;
+        }
+      });
+    } catch (e) {}
+    return baseShow(x);
+  };
+})();
+
+</script>
+<!-- v52-block-end -->
 </body></html>
