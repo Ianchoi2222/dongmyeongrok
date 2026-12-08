@@ -525,6 +525,12 @@
     eventFor = function (x) {
       var e = baseEventFor53(x);
       try {
+        /* 집을 잃은 뒤 자산이 회복되면 거처 상태도 함께 회복한다. */
+        var nwH = 0;
+        try { nwH = (typeof net === 'function') ? net(x) : (x.cash || 0); } catch (eH) { nwH = x.cash || 0; }
+        if (x.housing === 'homeless' && nwH > 150000000) x.housing = 'small';
+        else if (x.housing === 'shelter' && nwH > 300000000) x.housing = 'normal';
+        else if (x.housing === 'small' && nwH > 800000000) x.housing = 'normal';
         if (e && e.id === 'krHistory') {
           if (x.age - (x._lastKr53 == null ? -99 : x._lastKr53) < 6) return quiet46(x, '시대의 변화를 지켜보며 한 해를 보냈다.');
           x._lastKr53 = x.age;
