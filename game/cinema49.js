@@ -707,33 +707,61 @@
     return '마지막 장 · 남은 날들';
   }
   function pickScenes(x) {
-    var rows = [];
+    /* 엔딩 회고는 '그 플레이에서 실제로 모달로 보고 선택한 사건'을 그대로 쓴다.
+       예전에는 사진첩(알림 기록)에서 나이대별로 한 장씩 뽑아, 플레이 중 본 적 없는
+       사건과 다른 그림이 섞였다. 이제는 state46.history 의 shown 기록만 쓴다. */
+    var hist = [];
     try {
-      var st = state46(x);
-      if (st && st.farewell && st.farewell.photos && st.farewell.photos.length) rows = st.farewell.photos.slice(0);
+      hist = (state46(x).history || []).filter(function (r) {
+        return r && Number.isInteger(r.art) && ART30[r.art];
+      });
     } catch (e) {}
-    var all = [];
-    try { all = (life43(x).album || []).filter(function (r) { return r && r.art != null; }); } catch (e) {}
-    /* 주마등: 한 사람의 인생을 관통하는 장면을 고른다. */
-    var keyRe = /r34Birth|krCareer|r33Date|r33Proposal|r33Marriage|r34Birth|r41ChildPlan|v17Child|r34Layoff|r44Fork|mourning|ParentDeath|Widow|r43Enlist|r43Discharge|r46Old|Farewell|retire|graduate/;
-    var picked = [];
-    function add(r) { if (!r || r.art == null) return; for (var i = 0; i < picked.length; i++) if (picked[i].age === r.age && picked[i].art === r.art) return; picked.push(r); }
-    /* 1) 인생의 갈림길·상실·시작은 반드시 */
-    all.filter(function (r) { return keyRe.test(String(r.id || '') + ' ' + String(r.kind || '') + ' ' + String(r.title || '')); }).forEach(add);
-    /* 2) 나이대별로 한 장면씩 */
+    var played = hist.filter(function (r) { return r.shown; });
+    if (!played.length) played = hist;
+    var rows = played.map(function (r) {
+      return {
+        age: r.age,
+        year: (x.chart && x.chart.y != null ? x.chart.y + r.age : ''),
+        title: r.title,
+        art: r.art,
+        choice: r.choice,
+        text: String(r.text || r.choice || '').replace(/\s+/g, ' ').trim(),
+        id: r.id
+      };
+    }).filter(function (r) { return r.title; });
+    if (!rows.length) {
+      /* 아주 예전 세이브: 사진첩 기록으로 대신한다. */
+      try {
+        rows = (life43(x).album || []).filter(function (r) { return r && Number.isInteger(r.art) && ART30[r.art]; })
+          .map(function (r) { return { age: r.age, year: v17year ? x.chart.y + r.age : r.year, title: r.title, art: r.art, choice: '', text: String(r.text || ''), id: r.kind }; });
+      } catch (e2) {}
+    }
+    if (!rows.length) return [];
+
+    var IMPORT = /r34Birth|krCareer|r33Date|r33Proposal|r33Marriage|r41ChildPlan|v17Child|r34Layoff|r44Fork|r41Intro|r41Role|mourning|ParentDeath|Widow|ChildDeath|r43Enlist|r43Discharge|r45|r47|retire|graduate|startup/i;
+    var picked = [], seen = {};
+    function add(r) {
+      if (!r) return;
+      var k = r.age + '|' + r.art + '|' + (r.title || '');
+      if (seen[k]) return;
+      seen[k] = 1; picked.push(r);
+    }
+    rows.filter(function (r) { return IMPORT.test(String(r.id || '')); }).forEach(add);
     var bands = [[0, 12], [13, 19], [20, 29], [30, 39], [40, 54], [55, 69], [70, 120]];
     bands.forEach(function (b) {
-      var cand = all.filter(function (r) { return r.age >= b[0] && r.age <= b[1]; });
-      if (cand.length) add(cand[Math.floor(cand.length / 2)]);
+      var c = rows.filter(function (r) { return r.age >= b[0] && r.age <= b[1]; });
+      if (c.length) add(c[Math.min(c.length - 1, Math.floor(c.length / 2))]);
     });
+    add(rows[0]); add(rows[rows.length - 1]);
     picked.sort(function (a, b) { return a.age - b.age; });
-    if (picked.length > 12) {
-      var out = [], step = (picked.length - 1) / 11;
-      for (var i = 0; i < 12; i++) out.push(picked[Math.round(i * step)]);
-      picked = out;
+    if (picked.length > 14) {
+      /* 14장을 넘으면 양 끝을 지키며 고르게 줄인다. */
+      var out = [picked[0]], step = (picked.length - 1) / 12;
+      for (var q = 1; q < 13; q++) out.push(picked[Math.round(q * step)]);
+      out.push(picked[picked.length - 1]);
+      picked = out.filter(function (r, i, a) { return i === 0 || r !== a[i - 1]; });
     }
-    if (rows.length >= 3) return rows;
-    return picked.length ? picked : rows;
+    return picked;
   }
 
   function artSrc(idx) {
@@ -815,7 +843,6 @@
       var who = [];
       try {
         (x.family || []).forEach(function (f) {
-          if (!f.alive || f.departed) return;
           if (/^(spouse|kid|grand)/.test(f.id || '')) {
             var n = (typeof person43 === 'function') ? person43(f) : (f.role || '가족');
             if (who.indexOf(n) < 0) who.push(n);
