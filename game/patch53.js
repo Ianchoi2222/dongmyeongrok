@@ -181,9 +181,9 @@
     { n: 9625, t: ['birth', 'childhood'], s: 'f', lo: 0, hi: 2, fy: 1975, ty: 1998, pair: 3, pl: 20, ph: 45, urban: 1, label: '1980년대 아파트의 어머니와 딸' },
     { n: 9626, t: ['childhood', 'home'], s: 'm', lo: 3, hi: 7, fy: 1978, ty: 2002, solo: 1, urban: 1, label: '1980년대 골목의 남자아이' },
     { n: 9627, t: ['childhood', 'home'], s: 'f', lo: 3, hi: 7, fy: 1978, ty: 2002, solo: 1, urban: 1, label: '1980년대 골목의 여자아이' },
-    { n: 9628, t: ['birth', 'childhood'], s: 'm', lo: 0, hi: 3, fy: 1925, ty: 1968, pair: 3, pl: 20, ph: 45, rural: 1, label: '1930년대 한옥 마당의 어머니와 아들' },
-    { n: 9629, t: ['birth', 'childhood'], s: 'f', lo: 0, hi: 4, fy: 1925, ty: 1970, pair: 3, pl: 20, ph: 45, rural: 1, label: '1940년대 한옥방의 딸과 어머니' },
-    { n: 9630, t: ['childhood', 'home', 'education'], s: '*', lo: 5, hi: 12, fy: 1930, ty: 1975, solo: 0, rural: 1, label: '1950년대 한옥방에서 공부하는 아이들' }
+    { n: 9628, t: ['birth', 'childhood'], s: 'm', lo: 0, hi: 3, fy: 1925, ty: 1968, pair: 3, pl: 20, ph: 45, label: '1930년대 한옥 마당의 어머니와 아들' },
+    { n: 9629, t: ['birth', 'childhood'], s: 'f', lo: 0, hi: 4, fy: 1925, ty: 1970, pair: 3, pl: 20, ph: 45, label: '1940년대 한옥방의 딸과 어머니' },
+    { n: 9630, t: ['childhood', 'home', 'education'], s: '*', lo: 5, hi: 12, fy: 1930, ty: 1975, solo: 0, label: '1950년대 한옥방에서 공부하는 아이들' }
   ];
   for (var ni = 0; ni < NEWMETA53.length; ni++) META52.push(NEWMETA53[ni]);
 
