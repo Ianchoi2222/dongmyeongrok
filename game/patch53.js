@@ -519,6 +519,20 @@
     };
   } catch (e53b) {}
 
+  /* ---------- 3-c. 자산과 주거 상태의 동기화 ---------- */
+  function fixHome53(x) {
+    if (!x) return;
+    var nw = 0;
+    try { nw = (typeof net === 'function') ? net(x) : ((x.cash || 0) + (x.invest || 0) - (x.debt || 0)); } catch (e) { nw = (x.cash || 0) - (x.debt || 0); }
+    if (x.housing === 'homeless' && nw > 150000000) x.housing = 'small';
+    else if (x.housing === 'shelter' && nw > 300000000) x.housing = 'normal';
+    else if (x.housing === 'small' && nw > 800000000) x.housing = 'normal';
+  }
+  try {
+    var baseRender53 = render;
+    render = function () { try { fixHome53(g); } catch (e) {} return baseRender53(); };
+  } catch (eR) {}
+
   /* ---------- 4. 같은 사건의 잦은 반복 완화 ---------- */
   try {
     var baseEventFor53 = eventFor;
