@@ -362,6 +362,10 @@
     if (c.tag === 'childbirth' && /신생아|출산|아기를 안|아기를 품/.test(lab53)) s += 35;
     if (c.tag === 'military' || c.tag === 'enlist' || c.tag === 'discharge') { if (/군복|입영|제대|전역|군인/.test(lab53)) s += 35; }
     if (c.tag === 'move' && /이사|이삿짐|아파트|주택|새 집/.test(lab53)) s += 35;
+    if (c.shop53) {
+      if (/제빵|주방|요리사|작업장|공장|선반/.test(lab53)) s -= 70;
+      if (/시장|가게|좌판|상인|장보|채소|분식/.test(lab53)) s += 45;
+    }
     var gap = recentGap53(x, m.n);
     if (gap <= 3) s -= 150; else if (gap <= 7) s -= 80; else if (gap <= 15) s -= 30;
     var sgap = (x._shown53 && x._shown53[m.n] != null) ? x.age - x._shown53[m.n] : 999;
@@ -474,6 +478,7 @@
         c.rich53 = nw53 > 300000000;
         c.poor53 = nw53 < 30000000;
       } catch (e1) {}
+      try { c.shop53 = /장보|시장|가게|좌판/.test(((c.e && c.e.title) || '') + ' ' + ((c.e && c.e.body) || '')); } catch (eS) { c.shop53 = false; }
       window.__lastC53 = c;
       var pick = pick53(c, x, outcome);
       if (pick) {
