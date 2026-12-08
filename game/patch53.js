@@ -278,6 +278,7 @@
     if (m.urban && c.regionIndex === 0) return false;
     if (m.rural && c.regionIndex !== 0) return false;
     if (m.level && (!relax || !relax.level) && m.level.indexOf(c.level) < 0) return false;
+    if (m.level && c.rich53 && m.level.indexOf('low') >= 0 && m.level.indexOf('high') < 0) return false;
     if (m.job && (!relax || !relax.job)) { var jk = null; try { jk = jobKind49(c); } catch (e) {} if (jk !== m.job) return false; }
     if (o && o.declined && ['date', 'proposal', 'wedding', 'childbirth'].indexOf(c.tag) >= 0) return false;
     if (m.loss) {
@@ -464,6 +465,12 @@
           c.cp.cast = (c.cp.cast || []).concat([{ id: par.id, name: relName53(par), age: age49(par.age), sex: sex42(par) || par.sex, role: par.role, home: !!par.home }]);
         }
       }
+      try {
+        var nw53 = 0;
+        try { nw53 = (typeof net === 'function') ? net(x) : (x.cash || 0); } catch (e0) { nw53 = x.cash || 0; }
+        c.rich53 = nw53 > 300000000;
+        c.poor53 = nw53 < 30000000;
+      } catch (e1) {}
       window.__lastC53 = c;
       var pick = pick53(c, x, outcome);
       if (pick) {
