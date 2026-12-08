@@ -147,7 +147,7 @@
   };
 
   /* ---------- 2-b. 새로 그린 원화 9600~9614 ---------- */
-  var NEW53 = [9600, 9601, 9602, 9603, 9604, 9605, 9606, 9607, 9608, 9609, 9610, 9611, 9612, 9613, 9614, 9615, 9616, 9617, 9618, 9619, 9620, 9621, 9622, 9623, 9624, 9625, 9626, 9627];
+  var NEW53 = [9600, 9601, 9602, 9603, 9604, 9605, 9606, 9607, 9608, 9609, 9610, 9611, 9612, 9613, 9614, 9615, 9616, 9617, 9618, 9620, 9621, 9622, 9623, 9624, 9625, 9626, 9627];
   for (var n53i = 0; n53i < NEW53.length; n53i++) {
     var nn = NEW53[n53i];
     ART30[nn] = './assets/art/batch15/art_' + nn + '.webp';
@@ -173,10 +173,10 @@
     { n: 9616, t: ['move', 'home'], s: '*', lo: 45, hi: 80, fy: 1985, ty: 2040, pair: 1, pl: 40, ph: 82, label: '중년 부부의 이사' },
     { n: 9617, t: ['budget', 'debt', 'crisis'], s: 'm', lo: 64, hi: 96, fy: 1995, ty: 2045, solo: 1, label: '노년 남성의 장부' },
     { n: 9618, t: ['bereaved', 'farewell'], s: '*', lo: 4, hi: 14, fy: 1935, ty: 2005, loss: 'parent', label: '아이의 부모 장례' },
-    { n: 9619, t: ['conflict', 'mentor', 'letter'], s: '*', lo: 22, hi: 58, fy: 1995, ty: 2045, solo: 0, label: '친구와의 진지한 대화' },
-    { n: 9620, t: ['budget', 'debt', 'crisis'], s: 'm', lo: 40, hi: 72, fy: 1955, ty: 1998, solo: 1, label: '1960년대 마을 사무소의 장부' },
-    { n: 9621, t: ['move', 'home', 'independent'], s: 'm', lo: 58, hi: 90, fy: 1995, ty: 2045, solo: 1, label: '노년 남성의 새 집' },
-    { n: 9622, t: ['move', 'home'], s: 'f', lo: 58, hi: 90, fy: 1995, ty: 2045, solo: 1, label: '노년 여성의 새 집' },
+    { n: 9620, t: ['conflict', 'mentor', 'letter'], s: '*', lo: 22, hi: 58, fy: 1995, ty: 2045, solo: 0, label: '친구와의 진지한 대화' },
+    { n: 9621, t: ['budget', 'debt', 'crisis'], s: 'm', lo: 40, hi: 72, fy: 1955, ty: 1998, solo: 1, label: '1960년대 마을 사무소의 장부' },
+    { n: 9622, t: ['move', 'home', 'independent'], s: 'm', lo: 58, hi: 90, fy: 1995, ty: 2045, solo: 1, label: '노년 남성의 새 집' },
+    { n: 9623, t: ['move', 'home'], s: 'f', lo: 58, hi: 90, fy: 1995, ty: 2045, solo: 1, label: '노년 여성의 새 집' },
     { n: 9624, t: ['birth', 'childhood'], s: 'm', lo: 0, hi: 2, fy: 1965, ty: 1992, pair: 3, pl: 20, ph: 45, urban: 1, label: '1970년대 아파트의 어머니와 아기' },
     { n: 9625, t: ['birth', 'childhood'], s: 'f', lo: 0, hi: 2, fy: 1975, ty: 1998, pair: 3, pl: 20, ph: 45, urban: 1, label: '1980년대 아파트의 어머니와 딸' },
     { n: 9626, t: ['childhood', 'home'], s: 'm', lo: 3, hi: 7, fy: 1978, ty: 2002, solo: 1, urban: 1, label: '1980년대 골목의 남자아이' },
