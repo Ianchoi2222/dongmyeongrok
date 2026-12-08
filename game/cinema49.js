@@ -761,6 +761,7 @@
       out.push(picked[picked.length - 1]);
       picked = out.filter(function (r, i, a) { return i === 0 || r !== a[i - 1]; });
     }
+    try { x._scenes49 = picked; } catch (e3) {}
     return picked;
   }
 
