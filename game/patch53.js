@@ -42,12 +42,30 @@
     return ['첫째', '둘째', '셋째', '넷째', '다섯째'][i] + ' ' + base;
   }
 
+  /* 연인 후보가 둘 이상이면 성씨 대신 A·B로 구분한다 */
+  function loverLabel53(f) {
+    var lab = '연인';
+    var x = null;
+    try { x = (typeof g !== 'undefined' && g) ? g : null; } catch (e) {}
+    if (!x || !x.family) return lab;
+    function isLover(k) {
+      if (!k) return false;
+      var id = String(k.id || ''), role = String(k.role || '');
+      return id === 'candidate' || /^(meet|candidate|love|intro|manual-partner)/.test(id) || /교제/.test(role);
+    }
+    var list = x.family.filter(function (k) { return isLover(k) && k.alive !== false; });
+    if (list.length < 2) return lab;
+    var i = list.indexOf(f);
+    if (i < 0) return lab;
+    return lab + ' ' + String.fromCharCode(65 + (i % 26));
+  }
+
   function relName53(f) {
     if (!f) return '가족';
     var id = f.id || '', role = f.role || '';
     var s = (typeof sex42 === 'function' && sex42(f)) || f.sex || (f.profile && f.profile.sex);
     if (id === 'self') return '나';
-    if (id === 'candidate') return '연인';
+    if (id === 'candidate') return loverLabel53(f);
     if (id === 'mom' || role === '어머니') return '어머니';
     if (id === 'dad' || role === '아버지') return '아버지';
     if (/^spouse|^inlaw/.test(id) || role === '배우자') return s === 'f' ? '아내' : '남편';
@@ -56,7 +74,7 @@
     if (/^sib/.test(id) || /형제/.test(role)) return s === 'f' ? '자매' : '형제';
     if (/partner/.test(id) || /동업/.test(role)) return '동업자';
     if (/mentor/.test(id)) return '스승';
-    if (/교제/.test(role)) return '연인';
+    if (/교제/.test(role)) return loverLabel53(f);
     return role || '가족';
   }
   window.relName53 = relName53;
@@ -80,6 +98,28 @@
     } catch (e) {}
     return p;
   };
+
+  /* ---------- 1-b. 호칭에 성씨가 붙는 오표기 제거 ---------- */
+  /* '최연인·강아내·박아들'처럼 관계 호칭 앞에 성씨가 붙은 이름을 호칭으로 되돌리고,
+     관계가 바뀐 사람(연인 → 배우자)의 이름도 현재 관계에 맞춘다. */
+  var RLWORD53 = '연인|아내|남편|아들|딸|어머니|아버지|배우자|손주|형제|자매|동업자|스승|가족|보호자|자녀|사람|나';
+  var ROLEONLY53 = new RegExp('^(' + RLWORD53 + ')$');
+  var CORRUPT53 = new RegExp('^[가-힣](' + RLWORD53 + ')$');
+  function syncNames53(x) {
+    var who = x;
+    if (!who) { try { who = (typeof g !== 'undefined' && g) ? g : null; } catch (e) { who = null; } }
+    if (!who || !who.family || !who.family.length) return;
+    for (var i = 0; i < who.family.length; i++) {
+      var f = who.family[i], p = f && f.profile;
+      if (!p || !p.name) continue;
+      var nm = String(p.name), m = CORRUPT53.exec(nm);
+      if (m) p.name = m[1];
+      else if (!ROLEONLY53.test(nm)) continue;
+      var want = relName53(f);
+      if (want && p.name !== want) p.name = want;
+    }
+  }
+  window.syncNames53 = syncNames53;
 
   /* ---------- 2. 원화 메타 보정 ---------- */
   var A53 = {
@@ -539,13 +579,14 @@
   }
   try {
     var baseRender53 = render;
-    render = function () { try { fixHome53(g); } catch (e) {} return baseRender53(); };
+    render = function () { try { fixHome53(g); } catch (e) {} try { syncNames53(g); } catch (e2) {} return baseRender53(); };
   } catch (eR) {}
 
   /* ---------- 4. 같은 사건의 잦은 반복 완화 ---------- */
   try {
     var baseEventFor53 = eventFor;
     eventFor = function (x) {
+      try { syncNames53(x); } catch (eN) {}
       var e = baseEventFor53(x);
       try {
         /* 집을 잃은 뒤 자산이 회복되면 거처 상태도 함께 회복한다. */

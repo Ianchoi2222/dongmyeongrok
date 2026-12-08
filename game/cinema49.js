@@ -35,7 +35,7 @@
 
   var CSS = [
     /* ---------- 간명지 두루마리 ---------- */
-    '#gmWrap49{position:fixed;inset:0;z-index:96;display:none;align-items:center;justify-content:center;padding:12px 8px calc(12px + env(safe-area-inset-bottom));background:rgba(4,6,10,.965);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}',
+    '#gmWrap49{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:12px 8px calc(12px + env(safe-area-inset-bottom));background:rgba(3,5,9,.99);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overscroll-behavior:contain}',
     '#gmWrap49.on49{display:flex}',
     '.gmscroll49{width:min(520px,94vw);max-height:calc(100dvh - 24px - env(safe-area-inset-bottom));overflow:auto;-webkit-overflow-scrolling:touch;transform-origin:top center;animation:gmUnroll49 .85s cubic-bezier(.2,.9,.2,1) both}',
     '@keyframes gmUnroll49{0%{transform:scaleY(.04) translateY(-8%);opacity:.2}55%{transform:scaleY(1.02) translateY(0);opacity:1}100%{transform:scaleY(1);opacity:1}}',
@@ -439,8 +439,20 @@
       '<span class="gmstamp49" id="gmStamp49">' + STAMP + '</span></div></div>' +
       '<div class="gmhint49">화면을 누르면 접힙니다</div></div>';
     document.body.appendChild(w);
-    w.addEventListener('click', function () { w.classList.remove('on49'); });
+    w.addEventListener('click', function () { closeGm(); });
     return w;
+  }
+
+  function gmOpen() {
+    var w = $('gmWrap49');
+    return !!(w && w.classList.contains('on49'));
+  }
+
+  function closeGm() {
+    var w = $('gmWrap49');
+    if (w) { w.classList.remove('on49'); w.classList.remove('strike49'); }
+    /* 간명지를 접은 뒤에는 자동 진행 시계를 새로 잰다 */
+    CINE.key = null; CINE.at = Date.now();
   }
 
   function openGm(gm) {
@@ -609,6 +621,8 @@
   function tick() {
     try {
       if (!CINE.on) return;
+      /* 간명지 두루마리를 읽는 동안에는 인생이 저절로 흘러가지 않는다 */
+      if (gmOpen()) { CINE.key = null; CINE.at = Date.now(); return; }
       var gnow = curG();
       if (!gnow || gnow.ended) return;
       var md = $('decisionModal');
@@ -857,7 +871,7 @@
       try {
         var span = daeunSpan(0);
         var gm = gmFor(curG(), span.k || 1);
-        setTimeout(function () { try { openGm(gm); } catch (e) {} }, 700);
+        setTimeout(function () { try { openGm(gm); } catch (e) {} }, 260);
       } catch (e) {}
       return r;
     };
