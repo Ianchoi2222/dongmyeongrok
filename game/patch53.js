@@ -147,7 +147,7 @@
   };
 
   /* ---------- 2-b. 새로 그린 원화 9600~9614 ---------- */
-  var NEW53 = [9600, 9601, 9602, 9603, 9604, 9605, 9606, 9607, 9608, 9609, 9610, 9611, 9612, 9613, 9614, 9615, 9616, 9617, 9618, 9620, 9621, 9622, 9623, 9624, 9625, 9626, 9627];
+  var NEW53 = [9600, 9601, 9602, 9603, 9604, 9605, 9606, 9607, 9608, 9609, 9610, 9611, 9612, 9613, 9614, 9615, 9616, 9617, 9618, 9620, 9621, 9622, 9623, 9624, 9625, 9626, 9627, 9628, 9629, 9630];
   for (var n53i = 0; n53i < NEW53.length; n53i++) {
     var nn = NEW53[n53i];
     ART30[nn] = './assets/art/batch15/art_' + nn + '.webp';
@@ -180,7 +180,10 @@
     { n: 9624, t: ['birth', 'childhood'], s: 'm', lo: 0, hi: 2, fy: 1965, ty: 1992, pair: 3, pl: 20, ph: 45, urban: 1, label: '1970년대 아파트의 어머니와 아기' },
     { n: 9625, t: ['birth', 'childhood'], s: 'f', lo: 0, hi: 2, fy: 1975, ty: 1998, pair: 3, pl: 20, ph: 45, urban: 1, label: '1980년대 아파트의 어머니와 딸' },
     { n: 9626, t: ['childhood', 'home'], s: 'm', lo: 3, hi: 7, fy: 1978, ty: 2002, solo: 1, urban: 1, label: '1980년대 골목의 남자아이' },
-    { n: 9627, t: ['childhood', 'home'], s: 'f', lo: 3, hi: 7, fy: 1978, ty: 2002, solo: 1, urban: 1, label: '1980년대 골목의 여자아이' }
+    { n: 9627, t: ['childhood', 'home'], s: 'f', lo: 3, hi: 7, fy: 1978, ty: 2002, solo: 1, urban: 1, label: '1980년대 골목의 여자아이' },
+    { n: 9628, t: ['birth', 'childhood'], s: 'm', lo: 0, hi: 3, fy: 1925, ty: 1968, pair: 3, pl: 20, ph: 45, rural: 1, label: '1930년대 한옥 마당의 어머니와 아들' },
+    { n: 9629, t: ['birth', 'childhood'], s: 'f', lo: 0, hi: 4, fy: 1925, ty: 1970, pair: 3, pl: 20, ph: 45, rural: 1, label: '1940년대 한옥방의 딸과 어머니' },
+    { n: 9630, t: ['childhood', 'home', 'education'], s: '*', lo: 5, hi: 12, fy: 1930, ty: 1975, solo: 0, rural: 1, label: '1950년대 한옥방에서 공부하는 아이들' }
   ];
   for (var ni = 0; ni < NEWMETA53.length; ni++) META52.push(NEWMETA53[ni]);
 
